@@ -1,19 +1,5 @@
 {
   "lock": "deno.lock",
-  "compilerOptions": {
-    "strict": true,
-    "noUncheckedIndexedAccess": true,
-    "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "dom.asynciterable",
-      "deno.ns"
-    ],
-    "jsx": "react-jsx",
-    "jsxImportSource": "preact"
-  },
   "tasks": {
     "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
     "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
@@ -27,5 +13,33 @@
     "$CoreHeap$": "./core/controller/heap.ts",
     "$CoreHeap$/": "./core/controller/heap/",
     "@std/assert": "jsr:@std/assert@1"
+  },
+  "compilerOptions": {
+    "paths": {
+      "$TypeScriptExtend$": [
+        "./plugin/_.ts"
+      ],
+      "$CoreHeap$": [
+        "./core/controller/heap.ts"
+      ],
+      "$CoreHeap$/*": [
+        "./core/controller/heap/*"
+      ],
+      "@/*": [
+        "./*"
+      ]
+    },
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "dom.asynciterable",
+      "deno.ns"
+    ],
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
   }
 }
