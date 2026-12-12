@@ -1,11 +1,10 @@
 // ./core/controller/heap.spec.ts
 
 import { assert, assertEquals, assertFalse, assertThrows } from "@std/assert";
-import { SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
 import {
   HeapPoints,
   HeapSegments,
-  type PointKey,
+  type PointSpec,
   type SegmentSpec,
 } from "./heap.ts";
 
@@ -23,23 +22,22 @@ const captureLog = (f: () => void): unknown[][] => {
 };
 
 // dane z playground.ts
-const points14 = (a: number) =>
-  new SetStrict<Vec3XYZ>([
-    [0, 0, a],
-    [0, 0, -a],
-    [0, a, 0],
-    [0, -a, 0],
-    [a, 0, 0],
-    [-a, 0, 0],
-    [a, -a, -a],
-    [-a, a, a],
-    [-a, -a, a],
-    [a, a, -a],
-    [-a, a, -a],
-    [a, -a, a],
-    [a, a, a],
-    [-a, -a, -a],
-  ]);
+const points14 = (a: number): PointSpec[] => [
+  [[0, 0, a], "pZ⁺"],
+  [[0, 0, -a], "pZ⁻"],
+  [[0, a, 0], "pY⁺"],
+  [[0, -a, 0], "pY⁻"],
+  [[a, 0, 0], "pX⁺"],
+  [[-a, 0, 0], "pX⁻"],
+  [[a, -a, -a], "pW⁺"],
+  [[-a, a, a], "pW⁻"],
+  [[-a, -a, a], "pV⁺"],
+  [[a, a, -a], "pV⁻"],
+  [[-a, a, -a], "pU⁺"],
+  [[a, -a, a], "pU⁻"],
+  [[a, a, a], "pT⁺"],
+  [[-a, -a, -a], "pT⁻"],
+];
 
 const segments7 = (a: number): SegmentSpec[] => [
   [[0, 0, -a], [0, 0, a], [4, 6], "🔵z"],
@@ -104,34 +102,55 @@ Deno.test("HeapPoints.getByXyzAll — punkt albo pusta lista", () => {
   assertEquals(p.getByXyzAll(9, 9, 9), []);
 });
 
-Deno.test("HeapPoints.add — punkty z callbacka", () => {
+Deno.test("HeapPoints.add — punkty z kluczami z callbacka", () => {
   const p = new HeapPoints().add(points14, 1);
   assert(p.has(14));
   assertFalse(p.has(15));
   assertEquals(p.get(13).xyz, [1, 1, 1]);
+  assertEquals(p.getByKeyOne("pZ⁺").xyz, [0, 0, 1]);
+  assertEquals(p.getByKeyOne("pT⁻").id, 14);
+});
+
+Deno.test("HeapPoints.add — klucz opcjonalny, kilka kluczy, kilka zmiennych", () => {
+  const p = new HeapPoints().add(
+    (a: number, b: number) => [[[a, 0, 0]], [[0, b, 0], ["k1", "k2"]]],
+    1,
+    2,
+  );
+  assertEquals(p.get(1), { id: 1, xyz: [1, 0, 0], keys: [] });
+  assertEquals(p.get(2), { id: 2, xyz: [0, 2, 0], keys: ["k1", "k2"] });
 });
 
 Deno.test("HeapPoints.add — wszystkie albo żaden", () => {
-  const p = new HeapPoints();
-  assertThrows(() => p.add(() => [[5, 5, 5], [0, 0, 0]]), Error);
+  const p = new HeapPoints().add(() => [[[1, 1, 1], "zajęty"]]);
+  // punkt już jest
+  assertThrows(() => p.add(() => [[[5, 5, 5]], [[0, 0, 0]]]), Error);
+  // punkt powtórzony na liście (także zapisany inaczej)
+  assertThrows(() => p.add(() => [[["1/2", 0, 0]], [[0.5, 0, 0]]]), Error);
+  // klucz zajęty
+  assertThrows(() => p.add(() => [[[5, 5, 5], "zajęty"]]), Error);
+  // klucz powtórzony na liście
+  assertThrows(() => p.add(() => [[[5, 5, 5], "k"], [[6, 6, 6], "k"]]), Error);
   assertEquals(p.getByXyzAll(5, 5, 5), []);
-  assertThrows(() => p.add(() => [[6, 6, 6], [6, 6, 6]]), Error);
   assertEquals(p.getByXyzAll(6, 6, 6), []);
+  assertFalse(p.has(2));
 });
 
 Deno.test("HeapPoints.addKeys — klucze dla istniejących punktów", () => {
   const p = new HeapPoints().add(points14, 1).addKeys(
-    (a: number) =>
-      new SetStrict<[Vec3XYZ, SetStrict<PointKey>]>([
-        [[0, 0, 0], new SetStrict<PointKey>(["p0"])],
-        [[0, 0, a], new SetStrict<PointKey>(["pZ⁺"])],
-        [[-a, -a, -a], new SetStrict<PointKey>(["pT⁻"])],
-      ]),
+    (a: number) => [[[0, 0, 0], "p0"], [[a, a, a], ["pT⁺bis", "x"]]],
     1,
   );
   assertEquals(p.get(0).keys, ["p0"]);
-  assertEquals(p.getByKeyOne("pZ⁺").xyz, [0, 0, 1]);
-  assertEquals(p.getByKeyOne("pT⁻").id, 14);
+  assertEquals(p.get(13).keys, ["pT⁺", "pT⁺bis", "x"]);
+});
+
+Deno.test("HeapPoints.addKeys — po id albo po współrzędnych, w jednej liście", () => {
+  const p = new HeapPoints().add(points14, 1).addKeys(
+    () => [[0, "p0"], [13, "pT⁺bis"], [[1, 1, 1], "x"]],
+  );
+  assertEquals(p.get(0).keys, ["p0"]);
+  assertEquals(p.get(13).keys, ["pT⁺", "pT⁺bis", "x"]);
 });
 
 Deno.test("HeapPoints.addKeys — brak punktu → błąd, nic nie dodane", () => {
@@ -140,6 +159,7 @@ Deno.test("HeapPoints.addKeys — brak punktu → błąd, nic nie dodane", () =>
     () => p.addKeys(() => [[[0, 0, 0], "p0"], [[7, 7, 7], "x"]]),
     RangeError,
   );
+  assertThrows(() => p.addKeys(() => [[0, "p0"], [9, "x"]]), RangeError);
   assertEquals([...p.keyByID], []);
 });
 

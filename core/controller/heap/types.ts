@@ -25,6 +25,15 @@ export const fromPointXYZ = (xyz: PointXYZ): Readonly<Vec3XYZ> => {
   return Object.freeze<Vec3XYZ>([x!, y!, z!]);
 };
 
+/**
+ * Punkt do utworzenia: `[punkt, klucz?]`, np. `[[0, 0, a], "pZ⁺"]`.
+ * Klucz: jeden albo kilka.
+ */
+export type PointSpec = readonly [
+  xyz: Readonly<Vec3XYZ>,
+  keys?: PointKey | readonly PointKey[],
+];
+
 /** Początek układu: punkt [0, 0, 0], tworzony w każdym magazynie punktów. */
 export const ORIGIN: Readonly<Vec3XYZ> = Object.freeze<Vec3XYZ>([0, 0, 0]);
 

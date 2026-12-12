@@ -25,6 +25,7 @@ import {
   LAST_KEY,
   ORIGIN,
   type PointKey,
+  type PointSpec,
   type PointXYZ,
   type SegmentSpec,
   toPointXYZ,
@@ -103,16 +104,23 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
 
   /**
    * Dodaje punkty z callbacka: `points.add(budowa, ...zmienne)`.
-   * Punkt, który już jest, albo powtórzony na liście → błąd; wszystkie albo żaden.
+   * Callback zwraca listę `[punkt, klucz?]`, np.
+   * `points.add((a: number) => [[[0, 0, a], "pZ⁺"], [[0, 0, -a]]], 1)`.
+   * Punkt, który już jest, albo powtórzony na liście → błąd;
+   * klucz zajęty albo powtórzony na liście → błąd; wszystkie albo żaden.
    * Zwraca ten sam magazyn.
    */
   add<Args extends readonly unknown[]>(
-    build: (...args: Args) => Iterable<XYZ>,
+    build: (...args: Args) => Iterable<PointSpec>,
     ...args: Args
   ): this {
-    const list = [...build(...args)];
+    const list = [...build(...args)].map(([xyz, keys = []]) =>
+      [xyz, typeof keys === "string" ? [keys] : [...keys]] as const
+    );
     const batch = new SetStrict<PointXYZ>();
-    for (const xyz of list) {
+    const usedKeys = new SetStrict([...this.keyByID.values()].flat());
+    const keyOwner = new MapStrict<HeapKey, number>();
+    list.forEach(([xyz, keys], i) => {
       const key = toPointXYZ(xyz[0], xyz[1], xyz[2]);
       const owner = this.#idByXYZ.get(key);
       if (owner !== undefined) {
@@ -122,21 +130,32 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
         throw new Error(`Punkt ${showXYZ(xyz)} powtarza się na liście`);
       }
       batch.add(key);
+      for (const k of keys) {
+        if (usedKeys.has(k)) throw new Error(`Klucz "${k}" jest już zajęty`);
+        if ((keyOwner.get(k) ?? i) !== i) {
+          throw new Error(`Klucz "${k}" powtarza się na liście`);
+        }
+        keyOwner.set(k, i);
+      }
+    });
+    for (const [xyz, keys] of list) {
+      const id = this.set(xyz);
+      for (const k of keys) this.keyByID = [id, k];
     }
-    for (const xyz of list) this.set(xyz);
     return this;
   }
 
   /**
    * Dodaje klucze istniejącym punktom z callbacka: `points.addKeys(budowa, ...zmienne)`.
-   * Callback zwraca pary [współrzędne, klucze]. Brak punktu o tych współrzędnych
-   * albo klucz zajęty przez inny punkt → błąd; wszystkie albo żaden.
-   * Zwraca ten sam magazyn.
+   * Callback zwraca listę `[cel, klucz]`; cel to id punktu albo jego współrzędne,
+   * np. `[[0, "p0"], [[1, 1, 1], "pT⁺"]]`.
+   * Brak punktu o tym id / tych współrzędnych albo klucz zajęty przez inny
+   * punkt → błąd; wszystkie albo żaden. Zwraca ten sam magazyn.
    */
   addKeys<Args extends readonly unknown[]>(
     build: (
       ...args: Args
-    ) => Iterable<readonly [XYZ, PointKey | Iterable<PointKey>]>,
+    ) => Iterable<readonly [HeapId | XYZ, PointKey | readonly PointKey[]]>,
     ...args: Args
   ): this {
     const owners = new MapStrict<HeapKey, HeapId>();
@@ -144,10 +163,16 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
       for (const key of keys) owners.set(key, id);
     }
     const pairs: [HeapId, HeapKey][] = [];
-    for (const [xyz, keys] of build(...args)) {
-      const id = this.#idByXYZ.get(toPointXYZ(xyz[0], xyz[1], xyz[2]));
-      if (id === undefined) {
-        throw new RangeError(`Nie ma punktu ${showXYZ(xyz)}`);
+    for (const [target, keys] of build(...args)) {
+      const id = typeof target === "number"
+        ? target
+        : this.#idByXYZ.get(toPointXYZ(target[0], target[1], target[2]));
+      if (id === undefined || !this.has(id)) {
+        throw new RangeError(
+          typeof target === "number"
+            ? `Nie ma punktu o id ${target}`
+            : `Nie ma punktu ${showXYZ(target)}`,
+        );
       }
       for (const key of typeof keys === "string" ? [keys] : keys) {
         const owner = owners.get(key);
