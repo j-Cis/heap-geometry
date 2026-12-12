@@ -1,7 +1,10 @@
 {
   "lock": "deno.lock",
   "vendor": true,
-  "exclude": ["types/"],
+  "exclude": [
+    "types/",
+    "__to_delete/"
+  ],
   "tasks": {
     "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
     "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
@@ -17,20 +20,6 @@
     "@std/assert": "jsr:@std/assert@1"
   },
   "compilerOptions": {
-    "paths": {
-      "$TypeScriptExtend$": [
-        "./plugin/_.ts"
-      ],
-      "$CoreHeap$": [
-        "./core/controller/heap.ts"
-      ],
-      "$CoreHeap$/*": [
-        "./core/controller/heap/*"
-      ],
-      "@/*": [
-        "./*"
-      ]
-    },
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,

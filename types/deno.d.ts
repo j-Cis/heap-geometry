@@ -1,20 +1,21 @@
 // Copyright 2018-2026 the Deno authors. MIT license.
 
 
-/** Deno provides extra properties on `import.meta`. These are included here
- * to ensure that these are still available when using the Deno namespace in
- * conjunction with other type libs, like `dom`.
+/**
+ * Deno dodaje do `import.meta` dodatkowe właściwości. Są zadeklarowane tutaj,
+ * aby pozostały dostępne także wtedy, gdy przestrzeń nazw Deno jest używana
+ * razem z innymi bibliotekami typów, np. `dom`.
  *
  * @category Platform
  */
 interface ImportMeta {
-  /** A string representation of the fully qualified module URL. When the
-   * module is loaded locally, the value will be a file URL (e.g.
-   * `file:///path/module.ts`).
+  /**
+   * Tekstowa postać pełnego adresu URL modułu. Gdy moduł jest wczytany
+   * lokalnie, wartością jest adres pliku (np. `file:///path/module.ts`).
    *
-   * You can also parse the string as a URL to determine more information about
-   * how the current module was loaded. For example to determine if a module was
-   * local or not:
+   * Ten tekst można też rozłożyć jako URL, żeby dowiedzieć się więcej o tym,
+   * jak bieżący moduł został wczytany. Na przykład, żeby sprawdzić, czy moduł
+   * był lokalny:
    *
    * ```ts
    * const url = new URL(import.meta.url);
@@ -25,11 +26,13 @@ interface ImportMeta {
    */
   url: string;
 
-  /** The absolute path of the current module.
+  /**
+   * Ścieżka bezwzględna bieżącego modułu.
    *
-   * This property is only provided for local modules (ie. using `file://` URLs).
+   * Ta właściwość istnieje tylko dla modułów lokalnych (czyli z adresami
+   * `file://`).
    *
-   * Example:
+   * Przykład:
    * ```
    * // Unix
    * console.log(import.meta.filename); // /home/alice/my_module.ts
@@ -40,11 +43,13 @@ interface ImportMeta {
    */
   filename?: string;
 
-  /** The absolute path of the directory containing the current module.
+  /**
+   * Ścieżka bezwzględna katalogu, w którym leży bieżący moduł.
    *
-   * This property is only provided for local modules (ie. using `file://` URLs).
+   * Ta właściwość istnieje tylko dla modułów lokalnych (czyli z adresami
+   * `file://`).
    *
-   * * Example:
+   * * Przykład:
    * ```
    * // Unix
    * console.log(import.meta.dirname); // /home/alice
@@ -55,8 +60,9 @@ interface ImportMeta {
    */
   dirname?: string;
 
-  /** A flag that indicates if the current module is the main module that was
-   * called when starting the program under Deno.
+  /**
+   * Flaga mówiąca, czy bieżący moduł jest modułem głównym, wywołanym przy
+   * uruchamianiu programu w Deno.
    *
    * ```ts
    * if (import.meta.main) {
@@ -66,8 +72,9 @@ interface ImportMeta {
    */
   main: boolean;
 
-  /** A function that returns resolved specifier as if it would be imported
-   * using `import(specifier)`.
+  /**
+   * Funkcja zwracająca rozwiązany specyfikator, tak jakby był importowany przez
+   * `import(specifier)`.
    *
    * ```ts
    * console.log(import.meta.resolve("./foo.js"));
@@ -77,21 +84,24 @@ interface ImportMeta {
   resolve(specifier: string): string;
 }
 
-/** Deno supports [User Timing Level 3](https://w3c.github.io/user-timing)
- * which is not widely supported yet in other runtimes.
+/**
+ * Deno obsługuje [User Timing Level 3](https://w3c.github.io/user-timing),
+ * które w innych środowiskach uruchomieniowych nie jest jeszcze szeroko
+ * obsługiwane.
  *
- * Check out the
- * [Performance API](https://developer.mozilla.org/en-US/docs/Web/API/Performance)
- * documentation on MDN for further information about how to use the API.
+ * Więcej o używaniu tego API znajdziesz w dokumentacji [Performance API](https://developer.mozilla.org/en-US/docs/Web/API/Performance)
+ * na MDN.
  *
  * @category Performance
  */
 interface Performance {
-  /** Stores a timestamp with the associated name (a "mark"). */
+  /** Zapisuje znacznik czasu pod podaną nazwą (tzw. „mark”). */
   mark(markName: string, options?: PerformanceMarkOptions): PerformanceMark;
 
-  /** Stores the `DOMHighResTimeStamp` duration between two marks along with the
-   * associated name (a "measure"). */
+  /**
+   * Zapisuje czas trwania `DOMHighResTimeStamp` między dwoma znacznikami pod
+   * podaną nazwą (tzw. „measure”).
+   */
   measure(
     measureName: string,
     options?: PerformanceMeasureOptions,
@@ -99,53 +109,57 @@ interface Performance {
 }
 
 /**
- * Options which are used in conjunction with `performance.mark`. Check out the
- * MDN
- * [`performance.mark()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/mark#markoptions)
- * documentation for more details.
+ * Opcje używane razem z `performance.mark`. Szczegóły w dokumentacji MDN
+ * [`performance.mark()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/mark#markoptions).
  *
  * @category Performance
  */
 interface PerformanceMarkOptions {
-  /** Metadata to be included in the mark. */
+  /** Metadane dołączane do znacznika. */
   // deno-lint-ignore no-explicit-any
   detail?: any;
 
-  /** Timestamp to be used as the mark time. */
+  /** Znacznik czasu użyty jako czas znacznika. */
   startTime?: number;
 }
 
 /**
- * Options which are used in conjunction with `performance.measure`. Check out the
- * MDN
- * [`performance.mark()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure#measureoptions)
- * documentation for more details.
+ * Opcje używane razem z `performance.measure`. Szczegóły w dokumentacji MDN
+ * [`performance.mark()`](https://developer.mozilla.org/en-US/docs/Web/API/Performance/measure#measureoptions).
  *
  * @category Performance
  */
 interface PerformanceMeasureOptions {
-  /** Metadata to be included in the measure. */
+  /** Metadane dołączane do pomiaru. */
   // deno-lint-ignore no-explicit-any
   detail?: any;
 
-  /** Timestamp to be used as the start time or string to be used as start
-   * mark. */
+  /**
+   * Znacznik czasu użyty jako czas początku albo tekst — nazwa znacznika
+   * początkowego.
+   */
   start?: string | number;
 
-  /** Duration between the start and end times. */
+  /** Czas trwania między czasem początku i końca. */
   duration?: number;
 
-  /** Timestamp to be used as the end time or string to be used as end mark. */
+  /**
+   * Znacznik czasu użyty jako czas końca albo tekst — nazwa znacznika
+   * końcowego.
+   */
   end?: string | number;
 }
 
-/** The global namespace where Deno specific, non-standard APIs are located. */
+/**
+ * Globalna przestrzeń nazw, w której są niestandardowe API specyficzne dla
+ * Deno.
+ */
 declare namespace Deno {
-  /** A set of error constructors that are raised by Deno APIs.
+  /**
+   * Zestaw konstruktorów błędów rzucanych przez API Deno.
    *
-   * Can be used to provide more specific handling of failures within code
-   * which is using Deno APIs. For example, handling attempting to open a file
-   * which does not exist:
+   * Pozwala dokładniej obsługiwać niepowodzenia w kodzie korzystającym z API
+   * Deno. Na przykład obsługa próby otwarcia pliku, który nie istnieje:
    *
    * ```ts
    * try {
@@ -164,171 +178,188 @@ declare namespace Deno {
    */
   export namespace errors {
     /**
-     * Raised when the underlying operating system indicates that the file
-     * was not found.
+     * Rzucany, gdy system operacyjny zgłasza, że nie znaleziono pliku.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class NotFound extends Error {}
     /**
-     * Raised when the underlying operating system indicates the current user
-     * which the Deno process is running under does not have the appropriate
-     * permissions to a file or resource.
+     * Rzucany, gdy system operacyjny zgłasza, że bieżący użytkownik, na którym
+     * działa proces Deno, nie ma odpowiednich uprawnień do pliku lub zasobu.
      *
-     * Before Deno 2.0, this error was raised when the user _did not_ provide
-     * required `--allow-*` flag. As of Deno 2.0, that case is now handled by
-     * the {@link NotCapable} error.
+     * Przed Deno 2.0 ten błąd był rzucany, gdy użytkownik _nie podał_ wymaganej
+     * flagi `--allow-*`. Od Deno 2.0 ten przypadek obsługuje błąd {@link NotCapable}.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class PermissionDenied extends Error {}
     /**
-     * Raised when the underlying operating system reports that a connection to
-     * a resource is refused.
+     * Rzucany, gdy system operacyjny zgłasza, że połączenie z zasobem zostało
+     * odrzucone.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class ConnectionRefused extends Error {}
     /**
-     * Raised when the underlying operating system reports that a connection has
-     * been reset. With network servers, it can be a _normal_ occurrence where a
-     * client will abort a connection instead of properly shutting it down.
+     * Rzucany, gdy system operacyjny zgłasza, że połączenie zostało
+     * zresetowane. Przy serwerach sieciowych może to być _zwykła_ sytuacja, gdy
+     * klient przerywa połączenie zamiast je poprawnie zamknąć.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class ConnectionReset extends Error {}
     /**
-     * Raised when the underlying operating system reports an `ECONNABORTED`
-     * error.
+     * Rzucany, gdy system operacyjny zgłasza błąd `ECONNABORTED`.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class ConnectionAborted extends Error {}
     /**
-     * Raised when the underlying operating system reports an `ENOTCONN` error.
+     * Rzucany, gdy system operacyjny zgłasza błąd `ENOTCONN`.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class NotConnected extends Error {}
     /**
-     * Raised when attempting to open a server listener on an address and port
-     * that already has a listener.
+     * Rzucany przy próbie uruchomienia nasłuchiwania serwera na adresie i
+     * porcie, na których już ktoś nasłuchuje.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class AddrInUse extends Error {}
     /**
-     * Raised when the underlying operating system reports an `EADDRNOTAVAIL`
-     * error.
+     * Rzucany, gdy system operacyjny zgłasza błąd `EADDRNOTAVAIL`.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class AddrNotAvailable extends Error {}
     /**
-     * Raised when trying to write to a resource and a broken pipe error occurs.
-     * This can happen when trying to write directly to `stdout` or `stderr`
-     * and the operating system is unable to pipe the output for a reason
-     * external to the Deno runtime.
+     * Rzucany, gdy przy zapisie do zasobu wystąpi błąd przerwanego potoku
+     * (broken pipe). Może się to zdarzyć przy zapisie wprost do `stdout` lub
+     * `stderr`, gdy system operacyjny nie może przekazać wyjścia z powodu
+     * niezależnego od środowiska Deno.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class BrokenPipe extends Error {}
     /**
-     * Raised when trying to create a resource, like a file, that already
-     * exits.
+     * Rzucany przy próbie utworzenia zasobu, np. pliku, który już istnieje.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class AlreadyExists extends Error {}
     /**
-     * Raised when an operation returns data that is invalid for the
-     * operation being performed.
+     * Rzucany, gdy operacja zwraca dane nieprawidłowe dla wykonywanej operacji.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class InvalidData extends Error {}
     /**
-     * Raised when the underlying operating system reports that an I/O operation
-     * has timed out (`ETIMEDOUT`).
+     * Rzucany, gdy system operacyjny zgłasza przekroczenie czasu operacji
+     * wejścia/wyjścia (`ETIMEDOUT`).
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class TimedOut extends Error {}
     /**
-     * Raised when the underlying operating system reports an `EINTR` error. In
-     * many cases, this underlying IO error will be handled internally within
-     * Deno, or result in an {@link BadResource} error instead.
+     * Rzucany, gdy system operacyjny zgłasza błąd `EINTR`. W wielu przypadkach
+     * ten błąd wejścia/wyjścia jest obsługiwany wewnątrz Deno albo kończy się
+     * zamiast niego błędem {@link BadResource}.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class Interrupted extends Error {}
     /**
-     * Raised when the underlying operating system would need to block to
-     * complete but an asynchronous (non-blocking) API is used.
+     * Rzucany, gdy system operacyjny musiałby zablokować wykonanie, żeby
+     * dokończyć operację, a użyto API asynchronicznego (nieblokującego).
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class WouldBlock extends Error {}
     /**
-     * Raised when expecting to write to a IO buffer resulted in zero bytes
-     * being written.
+     * Rzucany, gdy przy oczekiwanym zapisie do bufora wejścia/wyjścia zapisano
+     * zero bajtów.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class WriteZero extends Error {}
     /**
-     * Raised when attempting to read bytes from a resource, but the EOF was
-     * unexpectedly encountered.
+     * Rzucany, gdy przy odczycie bajtów z zasobu niespodziewanie napotkano
+     * koniec danych (EOF).
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class UnexpectedEof extends Error {}
     /**
-     * The underlying IO resource is invalid or closed, and so the operation
-     * could not be performed.
+     * Zasób wejścia/wyjścia jest nieprawidłowy albo zamknięty, więc operacji
+     * nie dało się wykonać.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class BadResource extends Error {}
     /**
-     * Raised in situations where when attempting to load a dynamic import,
-     * too many redirects were encountered.
+     * Rzucany, gdy przy wczytywaniu dynamicznego importu napotkano zbyt wiele
+     * przekierowań.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class Http extends Error {}
     /**
-     * Raised when the underlying IO resource is not available because it is
-     * being awaited on in another block of code.
+     * Rzucany, gdy zasób wejścia/wyjścia jest niedostępny, bo w innym miejscu
+     * kodu trwa na niego oczekiwanie (await).
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class Busy extends Error {}
     /**
-     * Raised when the underlying Deno API is asked to perform a function that
-     * is not currently supported.
+     * Rzucany, gdy API Deno ma wykonać działanie, które obecnie nie jest
+     * obsługiwane.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class NotSupported extends Error {}
     /**
-     * Raised when too many symbolic links were encountered when resolving the
-     * filename.
+     * Rzucany, gdy przy rozwiązywaniu nazwy pliku napotkano zbyt wiele dowiązań
+     * symbolicznych.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class FilesystemLoop extends Error {}
     /**
-     * Raised when trying to open, create or write to a directory.
+     * Rzucany przy próbie otwarcia, utworzenia lub zapisu katalogu.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class IsADirectory extends Error {}
     /**
-     * Raised when performing a socket operation but the remote host is
-     * not reachable.
+     * Rzucany, gdy przy operacji na gnieździe zdalny host jest nieosiągalny.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class NetworkUnreachable extends Error {}
     /**
-     * Raised when trying to perform an operation on a path that is not a
-     * directory, when directory is required.
+     * Rzucany przy próbie wykonania operacji na ścieżce, która nie jest
+     * katalogiem, gdy katalog jest wymagany.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class NotADirectory extends Error {}
 
     /**
-     * Raised when trying to perform an operation while the relevant Deno
-     * permission (like `--allow-read`) has not been granted.
+     * Rzucany przy próbie wykonania operacji, gdy odpowiednie uprawnienie Deno
+     * (np. `--allow-read`) nie zostało przyznane.
      *
-     * Before Deno 2.0, this condition was covered by the {@link PermissionDenied}
-     * error.
+     * Przed Deno 2.0 ten przypadek obsługiwał błąd {@link PermissionDenied}.
      *
-     * @category Errors */
+     * @category Errors
+     */
     export class NotCapable extends Error {}
 
-    export {}; // only export exports
+    export {}; // eksportuj tylko to, co jawnie wyeksportowano
   }
 
-  /** The current process ID of this instance of the Deno CLI.
+  /**
+   * Identyfikator bieżącego procesu tej instancji Deno CLI.
    *
    * ```ts
    * console.log(Deno.pid);
@@ -339,7 +370,7 @@ declare namespace Deno {
   export const pid: number;
 
   /**
-   * The process ID of parent process of this instance of the Deno CLI.
+   * Identyfikator procesu nadrzędnego tej instancji Deno CLI.
    *
    * ```ts
    * console.log(Deno.ppid);
@@ -351,34 +382,38 @@ declare namespace Deno {
 
   /** @category Runtime */
   export interface MemoryUsage {
-    /** The number of bytes of the current Deno's process resident set size,
-     * which is the amount of memory occupied in main memory (RAM). */
+    /**
+     * Liczba bajtów zbioru rezydentnego (RSS) bieżącego procesu Deno, czyli
+     * ilość pamięci zajmowanej w pamięci głównej (RAM).
+     */
     rss: number;
-    /** The total size of the heap for V8, in bytes. */
+    /** Całkowity rozmiar sterty V8, w bajtach. */
     heapTotal: number;
-    /** The amount of the heap used for V8, in bytes. */
+    /** Ilość używanej sterty V8, w bajtach. */
     heapUsed: number;
-    /** Memory, in bytes, associated with JavaScript objects outside of the
-     * JavaScript isolate. */
+    /**
+     * Pamięć w bajtach związana z obiektami JavaScript spoza izolatu
+     * JavaScript.
+     */
     external: number;
   }
 
   /**
-   * Returns an object describing the memory usage of the Deno process and the
-   * V8 subsystem measured in bytes.
+   * Zwraca obiekt opisujący zużycie pamięci przez proces Deno i podsystem V8, w
+   * bajtach.
    *
    * @category Runtime
    */
   export function memoryUsage(): MemoryUsage;
 
   /**
-   * Get the `hostname` of the machine the Deno process is running on.
+   * Zwraca nazwę hosta (`hostname`) maszyny, na której działa proces Deno.
    *
    * ```ts
    * console.log(Deno.hostname());
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
    * @tags allow-sys
    * @category Runtime
@@ -386,19 +421,20 @@ declare namespace Deno {
   export function hostname(): string;
 
   /**
-   * Returns an array containing the 1, 5, and 15 minute load averages. The
-   * load average is a measure of CPU and IO utilization of the last one, five,
-   * and 15 minute periods expressed as a fractional number.  Zero means there
-   * is no load. On Windows, the three values are always the same and represent
-   * the current load, not the 1, 5 and 15 minute load averages.
+   * Zwraca tablicę ze średnim obciążeniem z 1, 5 i 15 minut. Średnie obciążenie
+   * mierzy wykorzystanie procesora i wejścia/wyjścia w ostatnich jednej, pięciu
+   * i piętnastu minutach, jako liczbę ułamkową. Zero oznacza brak obciążenia.
+   * Na Windows wszystkie trzy wartości są zawsze takie same i oznaczają bieżące
+   * obciążenie, a nie średnie z 1, 5 i 15 minut.
    *
    * ```ts
    * console.log(Deno.loadavg());  // e.g. [ 0.71, 0.44, 0.44 ]
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
-   * On Windows there is no API available to retrieve this information and this method returns `[ 0, 0, 0 ]`.
+   * Na Windows nie ma API, które udostępnia tę informację, więc ta metoda
+   * zwraca `[ 0, 0, 0 ]`.
    *
    * @tags allow-sys
    * @category Runtime
@@ -406,36 +442,35 @@ declare namespace Deno {
   export function loadavg(): number[];
 
   /**
-   * The information for a network interface returned from a call to
-   * {@linkcode Deno.networkInterfaces}.
+   * Informacje o interfejsie sieciowym zwracane przez {@linkcode Deno.networkInterfaces}.
    *
    * @category Network
    */
   export interface NetworkInterfaceInfo {
-    /** The network interface name. */
+    /** Nazwa interfejsu sieciowego. */
     name: string;
-    /** The IP protocol version. */
+    /** Wersja protokołu IP. */
     family: "IPv4" | "IPv6";
-    /** The IP address bound to the interface. */
+    /** Adres IP przypisany do interfejsu. */
     address: string;
-    /** The netmask applied to the interface. */
+    /** Maska sieci ustawiona na interfejsie. */
     netmask: string;
-    /** The IPv6 scope id or `null`. */
+    /** Identyfikator zakresu (scope id) IPv6 albo `null`. */
     scopeid: number | null;
-    /** The CIDR range. */
+    /** Zakres CIDR. */
     cidr: string;
-    /** The MAC address. */
+    /** Adres MAC. */
     mac: string;
   }
 
   /**
-   * Returns an array of the network interface information.
+   * Zwraca tablicę z informacjami o interfejsach sieciowych.
    *
    * ```ts
    * console.log(Deno.networkInterfaces());
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
    * @tags allow-sys
    * @category Network
@@ -443,16 +478,16 @@ declare namespace Deno {
   export function networkInterfaces(): NetworkInterfaceInfo[];
 
   /**
-   * Displays the total amount of free and used physical and swap memory in the
-   * system, as well as the buffers and caches used by the kernel.
+   * Pokazuje całkowitą ilość wolnej i zajętej pamięci fizycznej i wymiany
+   * (swap) w systemie oraz bufory i pamięć podręczną używane przez jądro.
    *
-   * This is similar to the `free` command in Linux
+   * Działa podobnie do polecenia `free` w Linuksie.
    *
    * ```ts
    * console.log(Deno.systemMemoryInfo());
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
    * @tags allow-sys
    * @category Runtime
@@ -460,53 +495,56 @@ declare namespace Deno {
   export function systemMemoryInfo(): SystemMemoryInfo;
 
   /**
-   * Information returned from a call to {@linkcode Deno.systemMemoryInfo}.
+   * Informacje zwracane przez {@linkcode Deno.systemMemoryInfo}.
    *
    * @category Runtime
    */
   export interface SystemMemoryInfo {
-    /** Total installed memory in bytes. */
+    /** Całkowita zainstalowana pamięć w bajtach. */
     total: number;
-    /** Unused memory in bytes. */
+    /** Nieużywana pamięć w bajtach. */
     free: number;
-    /** Estimation of how much memory, in bytes, is available for starting new
-     * applications, without swapping. Unlike the data provided by the cache or
-     * free fields, this field takes into account page cache and also that not
-     * all reclaimable memory will be reclaimed due to items being in use.
+    /**
+     * Szacunek, ile pamięci (w bajtach) jest dostępne na uruchomienie nowych
+     * aplikacji bez użycia pamięci wymiany. W odróżnieniu od pól cache i free
+     * to pole uwzględnia pamięć podręczną stron oraz to, że nie cała pamięć
+     * możliwa do odzyskania zostanie odzyskana, bo część jest w użyciu.
      */
     available: number;
-    /** Memory used by kernel buffers. */
+    /** Pamięć używana przez bufory jądra. */
     buffers: number;
-    /** Memory used by the page cache and slabs. */
+    /** Pamięć używana przez pamięć podręczną stron i płyty (slabs). */
     cached: number;
-    /** Total swap memory. */
+    /** Całkowita pamięć wymiany (swap). */
     swapTotal: number;
-    /** Unused swap memory. */
+    /** Nieużywana pamięć wymiany (swap). */
     swapFree: number;
   }
 
-  /** Reflects the `NO_COLOR` environment variable at program start.
+  /**
+   * Odzwierciedla zmienną środowiskową `NO_COLOR` w chwili uruchomienia
+   * programu.
    *
-   * When the value is `true`, the Deno CLI will attempt to not send color codes
-   * to `stderr` or `stdout` and other command line programs should also attempt
-   * to respect this value.
+   * Gdy wartość to `true`, Deno CLI stara się nie wysyłać kodów kolorów do
+   * `stderr` ani `stdout`, a inne programy wiersza poleceń też powinny tę
+   * wartość uwzględniać.
    *
-   * See: https://no-color.org/
+   * Zobacz: https://no-color.org/
    *
    * @category Runtime
    */
   export const noColor: boolean;
 
   /**
-   * Returns the release version of the Operating System.
+   * Zwraca wersję wydania systemu operacyjnego.
    *
    * ```ts
    * console.log(Deno.osRelease());
    * ```
    *
-   * Requires `allow-sys` permission.
-   * Under consideration to possibly move to Deno.build or Deno.versions and if
-   * it should depend sys-info, which may not be desirable.
+   * Wymaga uprawnienia `allow-sys`.
+   * Rozważane jest przeniesienie tego do Deno.build lub Deno.versions oraz to,
+   * czy ma zależeć od sys-info, co może być niepożądane.
    *
    * @tags allow-sys
    * @category Runtime
@@ -514,13 +552,13 @@ declare namespace Deno {
   export function osRelease(): string;
 
   /**
-   * Returns the Operating System uptime in number of seconds.
+   * Zwraca czas działania systemu operacyjnego w sekundach.
    *
    * ```ts
    * console.log(Deno.osUptime());
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
    * @tags allow-sys
    * @category Runtime
@@ -528,59 +566,66 @@ declare namespace Deno {
   export function osUptime(): number;
 
   /**
-   * Options which define the permissions within a test or worker context.
+   * Opcje określające uprawnienia w kontekście testu albo wątku roboczego
+   * (worker).
    *
-   * `"inherit"` ensures that all permissions of the parent process will be
-   * applied to the test context. `"none"` ensures the test context has no
-   * permissions. A `PermissionOptionsObject` provides a more specific
-   * set of permissions to the test context.
+   * `"inherit"` sprawia, że do kontekstu testu trafiają wszystkie uprawnienia
+   * procesu nadrzędnego. `"none"` sprawia, że kontekst testu nie ma żadnych
+   * uprawnień. Obiekt `PermissionOptionsObject` pozwala nadać kontekstowi testu
+   * dokładniej określony zestaw uprawnień.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export type PermissionOptions = "inherit" | "none" | PermissionOptionsObject;
 
   /**
-   * A set of options which can define the permissions within a test or worker
-   * context at a highly specific level.
+   * Zestaw opcji, który bardzo szczegółowo określa uprawnienia w kontekście
+   * testu albo wątku roboczego.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface PermissionOptionsObject {
-    /** Specifies if the `env` permission should be requested or revoked.
-     * If set to `"inherit"`, the current `env` permission will be inherited.
-     * If set to `true`, the global `env` permission will be requested.
-     * If set to `false`, the global `env` permission will be revoked.
+    /**
+     * Określa, czy uprawnienie `env` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `env` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `env`.
+     * Przy `false` globalne uprawnienie `env` zostanie odebrane.
      *
      * @default {false}
      */
     env?: "inherit" | boolean | string[];
 
-    /** Specifies if the `ffi` permission should be requested or revoked.
-     * If set to `"inherit"`, the current `ffi` permission will be inherited.
-     * If set to `true`, the global `ffi` permission will be requested.
-     * If set to `false`, the global `ffi` permission will be revoked.
+    /**
+     * Określa, czy uprawnienie `ffi` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `ffi` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `ffi`.
+     * Przy `false` globalne uprawnienie `ffi` zostanie odebrane.
      *
      * @default {false}
      */
     ffi?: "inherit" | boolean | Array<string | URL>;
 
-    /** Specifies if the `import` permission should be requested or revoked.
-     * If set to `"inherit"` the current `import` permission will be inherited.
-     * If set to `true`, the global `import` permission will be requested.
-     * If set to `false`, the global `import` permission will be revoked.
-     * If set to `Array<string>`, the `import` permissions will be requested with the
-     * specified domains.
+    /**
+     * Określa, czy uprawnienie `import` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `import` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `import`.
+     * Przy `false` globalne uprawnienie `import` zostanie odebrane.
+     * Przy `Array<string>` uprawnienia `import` zostaną zażądane dla podanych
+     * domen.
      */
     import?: "inherit" | boolean | Array<string>;
 
-    /** Specifies if the `net` permission should be requested or revoked.
-     * if set to `"inherit"`, the current `net` permission will be inherited.
-     * if set to `true`, the global `net` permission will be requested.
-     * if set to `false`, the global `net` permission will be revoked.
-     * if set to `string[]`, the `net` permission will be requested with the
-     * specified host strings with the format `"<host>[:<port>]`.
+    /**
+     * Określa, czy uprawnienie `net` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `net` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `net`.
+     * Przy `false` globalne uprawnienie `net` zostanie odebrane.
+     * Przy `string[]` uprawnienie `net` zostanie zażądane dla podanych hostów,
+     * w formacie `"<host>[:<port>]`.
      *
      * @default {false}
      *
-     * Examples:
+     * Przykłady:
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -644,41 +689,45 @@ declare namespace Deno {
      */
     net?: "inherit" | boolean | string[];
 
-    /** Specifies if the `read` permission should be requested or revoked.
-     * If set to `"inherit"`, the current `read` permission will be inherited.
-     * If set to `true`, the global `read` permission will be requested.
-     * If set to `false`, the global `read` permission will be revoked.
-     * If set to `Array<string | URL>`, the `read` permission will be requested with the
-     * specified file paths.
+    /**
+     * Określa, czy uprawnienie `read` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `read` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `read`.
+     * Przy `false` globalne uprawnienie `read` zostanie odebrane.
+     * Przy `Array<string | URL>` uprawnienie `read` zostanie zażądane dla
+     * podanych ścieżek plików.
      *
      * @default {false}
      */
     read?: "inherit" | boolean | Array<string | URL>;
 
-    /** Specifies if the `run` permission should be requested or revoked.
-     * If set to `"inherit"`, the current `run` permission will be inherited.
-     * If set to `true`, the global `run` permission will be requested.
-     * If set to `false`, the global `run` permission will be revoked.
+    /**
+     * Określa, czy uprawnienie `run` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `run` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `run`.
+     * Przy `false` globalne uprawnienie `run` zostanie odebrane.
      *
      * @default {false}
      */
     run?: "inherit" | boolean | Array<string | URL>;
 
-    /** Specifies if the `sys` permission should be requested or revoked.
-     * If set to `"inherit"`, the current `sys` permission will be inherited.
-     * If set to `true`, the global `sys` permission will be requested.
-     * If set to `false`, the global `sys` permission will be revoked.
+    /**
+     * Określa, czy uprawnienie `sys` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `sys` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `sys`.
+     * Przy `false` globalne uprawnienie `sys` zostanie odebrane.
      *
      * @default {false}
      */
     sys?: "inherit" | boolean | string[];
 
-    /** Specifies if the `write` permission should be requested or revoked.
-     * If set to `"inherit"`, the current `write` permission will be inherited.
-     * If set to `true`, the global `write` permission will be requested.
-     * If set to `false`, the global `write` permission will be revoked.
-     * If set to `Array<string | URL>`, the `write` permission will be requested with the
-     * specified file paths.
+    /**
+     * Określa, czy uprawnienie `write` ma zostać zażądane, czy odebrane.
+     * Przy `"inherit"` bieżące uprawnienie `write` zostanie odziedziczone.
+     * Przy `true` zostanie zażądane globalne uprawnienie `write`.
+     * Przy `false` globalne uprawnienie `write` zostanie odebrane.
+     * Przy `Array<string | URL>` uprawnienie `write` zostanie zażądane dla
+     * podanych ścieżek plików.
      *
      * @default {false}
      */
@@ -686,26 +735,31 @@ declare namespace Deno {
   }
 
   /**
-   * Context that is passed to a testing function, which can be used to either
-   * gain information about the current test, or register additional test
-   * steps within the current test.
+   * Kontekst przekazywany do funkcji testowej. Pozwala uzyskać informacje o
+   * bieżącym teście albo zarejestrować w nim dodatkowe kroki.
    *
-   * @category Testing */
+   * @category Testing
+   */
   export interface TestContext {
-    /** The current test name. */
+    /** Nazwa bieżącego testu. */
     name: string;
-    /** The string URL of the current test. */
+    /** Adres URL (jako tekst) bieżącego testu. */
     origin: string;
-    /** If the current test is a step of another test, the parent test context
-     * will be set here. */
+    /**
+     * Jeśli bieżący test jest krokiem innego testu, tutaj jest kontekst testu
+     * nadrzędnego.
+     */
     parent?: TestContext;
 
-    /** Run a sub step of the parent test or step. Returns a promise
-     * that resolves to a boolean signifying if the step completed successfully.
+    /**
+     * Uruchamia krok podrzędny testu lub kroku nadrzędnego. Zwraca obietnicę
+     * (Promise), która rozwiązuje się wartością logiczną mówiącą, czy krok
+     * zakończył się powodzeniem.
      *
-     * The returned promise never rejects unless the arguments are invalid.
+     * Zwrócona obietnica nigdy nie jest odrzucana, chyba że argumenty są
+     * nieprawidłowe.
      *
-     * If the test was ignored the promise returns `false`.
+     * Jeśli test został pominięty, obietnica zwraca `false`.
      *
      * ```ts
      * Deno.test({
@@ -725,12 +779,15 @@ declare namespace Deno {
      */
     step(definition: TestStepDefinition): Promise<boolean>;
 
-    /** Run a sub step of the parent test or step. Returns a promise
-     * that resolves to a boolean signifying if the step completed successfully.
+    /**
+     * Uruchamia krok podrzędny testu lub kroku nadrzędnego. Zwraca obietnicę
+     * (Promise), która rozwiązuje się wartością logiczną mówiącą, czy krok
+     * zakończył się powodzeniem.
      *
-     * The returned promise never rejects unless the arguments are invalid.
+     * Zwrócona obietnica nigdy nie jest odrzucana, chyba że argumenty są
+     * nieprawidłowe.
      *
-     * If the test was ignored the promise returns `false`.
+     * Jeśli test został pominięty, obietnica zwraca `false`.
      *
      * ```ts
      * Deno.test(
@@ -753,12 +810,15 @@ declare namespace Deno {
       fn: (t: TestContext) => void | Promise<void>,
     ): Promise<boolean>;
 
-    /** Run a sub step of the parent test or step. Returns a promise
-     * that resolves to a boolean signifying if the step completed successfully.
+    /**
+     * Uruchamia krok podrzędny testu lub kroku nadrzędnego. Zwraca obietnicę
+     * (Promise), która rozwiązuje się wartością logiczną mówiącą, czy krok
+     * zakończył się powodzeniem.
      *
-     * The returned promise never rejects unless the arguments are invalid.
+     * Zwrócona obietnica nigdy nie jest odrzucana, chyba że argumenty są
+     * nieprawidłowe.
      *
-     * If the test was ignored the promise returns `false`.
+     * Jeśli test został pominięty, obietnica zwraca `false`.
      *
      * ```ts
      * Deno.test(async function aParentTest(t) {
@@ -772,21 +832,22 @@ declare namespace Deno {
      */
     step(fn: (t: TestContext) => void | Promise<void>): Promise<boolean>;
 
-    /** Assert that `actual` matches a snapshot stored in a snapshot file.
+    /**
+     * Sprawdza, czy `actual` zgadza się z migawką (snapshot) zapisaną w pliku
+     * migawek.
      *
-     * The snapshot is stored in `__snapshots__/<test file name>.snap` next
-     * to the test file, under a key derived from the test (and step) name.
-     * On the first run, create the snapshot file by running the tests with
-     * the `--update-snapshots` flag; commit it alongside the test. On
-     * subsequent runs the assertion fails if the serialized value no longer
-     * matches the stored snapshot. To intentionally change snapshots, run
-     * the tests with `--update-snapshots` again.
+     * Migawka jest zapisywana w `__snapshots__/<test file name>.snap` obok
+     * pliku testu, pod kluczem utworzonym z nazwy testu (i kroku). Przy
+     * pierwszym uruchomieniu plik migawek tworzy się, uruchamiając testy z
+     * flagą `--update-snapshots`; plik trzeba zatwierdzić razem z testem. Przy
+     * kolejnych uruchomieniach sprawdzenie kończy się niepowodzeniem, jeśli
+     * zserializowana wartość nie zgadza się już z zapisaną migawką. Aby celowo
+     * zmienić migawki, uruchom testy ponownie z `--update-snapshots`.
      *
-     * No read or write permissions are needed for snapshot files in the
-     * default location; a custom `dir` or `path` requires them.
+     * Dla plików migawek w domyślnym miejscu nie są potrzebne uprawnienia
+     * odczytu ani zapisu; własne `dir` lub `path` ich wymaga.
      *
-     * The snapshot file format is compatible with
-     * `assertSnapshot` from
+     * Format pliku migawek jest zgodny z `assertSnapshot` z
      * [`@std/testing/snapshot`](https://jsr.io/@std/testing/doc/snapshot).
      *
      * ```ts
@@ -800,8 +861,9 @@ declare namespace Deno {
       options?: TestSnapshotOptions<T>,
     ): Promise<void>;
 
-    /** Assert that `actual` matches a snapshot stored in a snapshot file,
-     * using `message` as the failure message if it does not.
+    /**
+     * Sprawdza, czy `actual` zgadza się z migawką zapisaną w pliku migawek;
+     * jeśli nie, używa `message` jako komunikatu błędu.
      *
      * ```ts
      * Deno.test("matches snapshot", async (t) => {
@@ -812,159 +874,195 @@ declare namespace Deno {
     assertSnapshot<T>(actual: T, message?: string): Promise<void>;
   }
 
-  /** Options which can be set when calling
-   * {@linkcode Deno.TestContext.assertSnapshot}.
+  /**
+   * Opcje, które można ustawić przy wywołaniu {@linkcode Deno.TestContext.assertSnapshot}.
    *
-   * @category Testing */
+   * @category Testing
+   */
   export interface TestSnapshotOptions<T = unknown> {
-    /** Snapshot output directory, relative to the directory of the test
-     * file (or absolute). Snapshot files are written to this directory
-     * instead of the default `__snapshots__` directory. Requires read (and,
-     * with `--update-snapshots`, write) permission for the directory.
+    /**
+     * Katalog wyjściowy migawek, względny wobec katalogu pliku testu (albo
+     * bezwzględny). Pliki migawek trafiają do tego katalogu zamiast do
+     * domyślnego `__snapshots__`. Wymaga uprawnienia odczytu (a przy
+     * `--update-snapshots` także zapisu) do tego katalogu.
      *
-     * If both `dir` and `path` are specified, `dir` is ignored. */
+     * Jeśli podano i `dir`, i `path`, `dir` jest pomijane.
+     */
     dir?: string;
-    /** Snapshot output path, relative to the directory of the test file (or
-     * absolute). The snapshot is stored in this file instead of the default
-     * `__snapshots__/<test file name>.snap` file. Requires read (and, with
-     * `--update-snapshots`, write) permission for the file.
+    /**
+     * Ścieżka wyjściowa migawki, względna wobec katalogu pliku testu (albo
+     * bezwzględna). Migawka jest zapisywana w tym pliku zamiast w domyślnym
+     * `__snapshots__/<test file name>.snap`. Wymaga uprawnienia odczytu (a przy
+     * `--update-snapshots` także zapisu) do tego pliku.
      *
-     * If both `dir` and `path` are specified, `dir` is ignored. */
+     * Jeśli podano i `dir`, i `path`, `dir` jest pomijane.
+     */
     path?: string;
-    /** Name of the snapshot to use in the snapshot file instead of the
-     * name derived from the test and step names. */
+    /**
+     * Nazwa migawki w pliku migawek, używana zamiast nazwy utworzonej z nazw
+     * testu i kroku.
+     */
     name?: string;
-    /** Failure message to use when the assertion fails, instead of the
-     * generated diff message. */
+    /**
+     * Komunikat błędu używany, gdy sprawdzenie się nie powiedzie, zamiast
+     * wygenerowanego opisu różnic.
+     */
     msg?: string;
-    /** Function used to serialize the value to a string before comparing it
-     * with the stored snapshot. Defaults to a `Deno.inspect()`-based
-     * serializer. */
+    /**
+     * Funkcja zamieniająca wartość na tekst przed porównaniem z zapisaną
+     * migawką. Domyślnie serializator oparty na `Deno.inspect()`.
+     */
     serializer?: (actual: T) => string;
   }
 
   /** @category Testing */
   export interface TestStepDefinition {
-    /** The test function that will be tested when this step is executed. The
-     * function can take an argument which will provide information about the
-     * current step's context. */
+    /**
+     * Funkcja testowa wykonywana po uruchomieniu tego kroku. Może przyjąć
+     * argument z informacjami o kontekście bieżącego kroku.
+     */
     fn: (t: TestContext) => void | Promise<void>;
-    /** The name of the step. */
+    /** Nazwa kroku. */
     name: string;
-    /** If truthy the current test step will be ignored.
+    /**
+     * Jeśli wartość jest prawdziwa (truthy), bieżący krok testu zostanie
+     * pominięty.
      *
-     * This is a quick way to skip over a step, but also can be used for
-     * conditional logic, like determining if an environment feature is present.
+     * To szybki sposób na pominięcie kroku, ale można go też użyć do logiki
+     * warunkowej, np. sprawdzenia, czy dostępna jest jakaś funkcja środowiska.
      */
     ignore?: boolean;
-    /** Check that the number of async completed operations after the test step
-     * is the same as number of dispatched operations. This ensures that the
-     * code tested does not start async operations which it then does
-     * not await. This helps in preventing logic errors and memory leaks
-     * in the application code.
+    /**
+     * Sprawdza, czy po kroku testu liczba zakończonych operacji
+     * asynchronicznych jest równa liczbie rozpoczętych. Dzięki temu testowany
+     * kod nie zaczyna operacji asynchronicznych, na które potem nie czeka.
+     * Pomaga to unikać błędów logiki i wycieków pamięci w kodzie aplikacji.
      *
-     * Defaults to the parent test or step's value. */
+     * Domyślnie przyjmuje wartość z testu lub kroku nadrzędnego.
+     */
     sanitizeOps?: boolean;
-    /** Ensure the test step does not "leak" resources - like open files or
-     * network connections - by ensuring the open resources at the start of the
-     * step match the open resources at the end of the step.
+    /**
+     * Pilnuje, żeby krok testu nie „wyciekał” zasobów — np. otwartych plików
+     * czy połączeń sieciowych — sprawdzając, czy zasoby otwarte na początku
+     * kroku zgadzają się z otwartymi na jego końcu.
      *
-     * Defaults to the parent test or step's value. */
+     * Domyślnie przyjmuje wartość z testu lub kroku nadrzędnego.
+     */
     sanitizeResources?: boolean;
-    /** Ensure the test step does not prematurely cause the process to exit,
-     * for example via a call to {@linkcode Deno.exit}.
+    /**
+     * Pilnuje, żeby krok testu nie zakończył przedwcześnie procesu, np. przez
+     * wywołanie {@linkcode Deno.exit}.
      *
-     * Defaults to the parent test or step's value. */
+     * Domyślnie przyjmuje wartość z testu lub kroku nadrzędnego.
+     */
     sanitizeExit?: boolean;
   }
 
   /** @category Testing */
   export interface TestDefinition {
     fn: (t: TestContext) => void | Promise<void>;
-    /** The name of the test. */
+    /** Nazwa testu. */
     name: string;
-    /** If truthy the current test step will be ignored.
+    /**
+     * Jeśli wartość jest prawdziwa (truthy), bieżący krok testu zostanie
+     * pominięty.
      *
-     * It is a quick way to skip over a step, but also can be used for
-     * conditional logic, like determining if an environment feature is present.
+     * To szybki sposób na pominięcie kroku, ale można go też użyć do logiki
+     * warunkowej, np. sprawdzenia, czy dostępna jest jakaś funkcja środowiska.
      */
     ignore?: boolean;
-    /** If at least one test has `only` set to `true`, only run tests that have
-     * `only` set to `true` and fail the test suite. */
+    /**
+     * Jeśli przynajmniej jeden test ma `only` ustawione na `true`, uruchamiane
+     * są tylko testy z `only` ustawionym na `true`, a cały zestaw testów kończy
+     * się niepowodzeniem.
+     */
     only?: boolean;
-    /** Check that the number of async completed operations after the test step
-     * is the same as number of dispatched operations. This ensures that the
-     * code tested does not start async operations which it then does
-     * not await. This helps in preventing logic errors and memory leaks
-     * in the application code.
+    /**
+     * Sprawdza, czy po kroku testu liczba zakończonych operacji
+     * asynchronicznych jest równa liczbie rozpoczętych. Dzięki temu testowany
+     * kod nie zaczyna operacji asynchronicznych, na które potem nie czeka.
+     * Pomaga to unikać błędów logiki i wycieków pamięci w kodzie aplikacji.
      *
-     * Can also be enabled globally with the `--sanitize-ops` CLI flag,
-     * the `DENO_TEST_SANITIZE_OPS=1` environment variable, or the
-     * `test.sanitizeOps` option in `deno.json`. Can be set per-module
-     * with {@linkcode Deno.test.sanitizer}.
+     * Można to też włączyć globalnie flagą CLI `--sanitize-ops`, zmienną
+     * środowiskową `DENO_TEST_SANITIZE_OPS=1` albo opcją `test.sanitizeOps` w
+     * `deno.json`. Dla pojedynczego modułu można to ustawić przez {@linkcode Deno.test.sanitizer}.
      *
-     * @default {false} */
+     * @default {false}
+     */
     sanitizeOps?: boolean;
-    /** Ensure the test step does not "leak" resources - like open files or
-     * network connections - by ensuring the open resources at the start of the
-     * test match the open resources at the end of the test.
+    /**
+     * Pilnuje, żeby krok testu nie „wyciekał” zasobów — np. otwartych plików
+     * czy połączeń sieciowych — sprawdzając, czy zasoby otwarte na początku
+     * testu zgadzają się z otwartymi na jego końcu.
      *
-     * Can also be enabled globally with the `--sanitize-resources` CLI flag,
-     * the `DENO_TEST_SANITIZE_RESOURCES=1` environment variable, or the
-     * `test.sanitizeResources` option in `deno.json`. Can be set per-module
-     * with {@linkcode Deno.test.sanitizer}.
+     * Można to też włączyć globalnie flagą CLI `--sanitize-resources`, zmienną
+     * środowiskową `DENO_TEST_SANITIZE_RESOURCES=1` albo opcją
+     * `test.sanitizeResources` w `deno.json`. Dla pojedynczego modułu można to
+     * ustawić przez {@linkcode Deno.test.sanitizer}.
      *
-     * @default {false} */
+     * @default {false}
+     */
     sanitizeResources?: boolean;
-    /** Ensure the test case does not prematurely cause the process to exit,
-     * for example via a call to {@linkcode Deno.exit}.
+    /**
+     * Pilnuje, żeby przypadek testowy nie zakończył przedwcześnie procesu, np.
+     * przez wywołanie {@linkcode Deno.exit}.
      *
-     * @default {true} */
+     * @default {true}
+     */
     sanitizeExit?: boolean;
-    /** Specifies the permissions that should be used to run the test.
+    /**
+     * Określa uprawnienia, z którymi ma zostać uruchomiony test.
      *
-     * Set this to "inherit" to keep the calling runtime permissions, set this
-     * to "none" to revoke all permissions, or set a more specific set of
-     * permissions using a {@linkcode PermissionOptionsObject}.
+     * Ustaw "inherit", żeby zachować uprawnienia wywołującego środowiska,
+     * "none", żeby odebrać wszystkie uprawnienia, albo podaj dokładniejszy
+     * zestaw uprawnień przez {@linkcode PermissionOptionsObject}.
      *
-     * @default {"inherit"} */
+     * @default {"inherit"}
+     */
     permissions?: PermissionOptions;
-    /** Maximum duration in milliseconds that the test is allowed to run
-     * before being marked as a failed test. Both asynchronous hangs and
-     * synchronous hot loops are caught.
+    /**
+     * Maksymalny czas w milisekundach, przez jaki test może działać, zanim
+     * zostanie oznaczony jako nieudany. Wykrywane są zarówno zawieszenia
+     * asynchroniczne, jak i synchroniczne pętle zajmujące procesor.
      *
-     * If unset or `0`, the test runs without a deadline.
+     * Jeśli nie ustawiono albo ustawiono `0`, test działa bez limitu czasu.
      */
     timeout?: number;
-    /** Number of times to re-run the test if it fails. The test is considered
-     * to have passed if any attempt passes. Useful for tolerating flaky tests.
+    /**
+     * Ile razy ponownie uruchomić test, jeśli się nie powiedzie. Test uznaje
+     * się za zaliczony, jeśli zaliczy dowolna próba. Przydatne przy testach
+     * niestabilnych (flaky).
      *
-     * When set, this takes precedence over the `--retry` flag, including an
-     * explicit `0` which opts the test out of a flag-provided default.
+     * Gdy ustawione, ma pierwszeństwo przed flagą `--retry`, także jawne `0`,
+     * które wyłącza dla tego testu wartość domyślną z flagi.
      *
-     * @default {0} */
+     * @default {0}
+     */
     retry?: number;
-    /** Number of additional times to run the test. Every repetition must pass
-     * for the test to pass. Useful for surfacing flaky tests. When combined
-     * with {@linkcode TestDefinition.retry}, each repetition may itself be
-     * retried.
+    /**
+     * Ile dodatkowych razy uruchomić test. Każde powtórzenie musi się powieść,
+     * żeby test był zaliczony. Przydatne do wykrywania testów niestabilnych.
+     * Razem z {@linkcode TestDefinition.retry} każde powtórzenie może być samo
+     * ponawiane.
      *
-     * When set, this takes precedence over the `--repeats` flag, including an
-     * explicit `0` which opts the test out of a flag-provided default.
+     * Gdy ustawione, ma pierwszeństwo przed flagą `--repeats`, także jawne `0`,
+     * które wyłącza dla tego testu wartość domyślną z flagi.
      *
-     * @default {0} */
+     * @default {0}
+     */
     repeats?: number;
   }
 
-  /** Register a test which will be run when `deno test` is used on the command
-   * line and the containing module looks like a test module.
+  /**
+   * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+   * `deno test`, a moduł zawierający wygląda na moduł testowy.
    *
-   * `fn` can be async if required.
+   * `fn` może być w razie potrzeby asynchroniczna.
    *
-   * Tests are discovered before they are executed, so registrations must happen
-   * at module load time.
-   * Nested `Deno.test()` calls are not supported.
-   * Use `t.step()` for nested tests.
+   * Testy są wykrywane przed ich wykonaniem, więc rejestracja musi nastąpić w
+   * czasie wczytywania modułu.
+   * Zagnieżdżone wywołania `Deno.test()` nie są obsługiwane.
+   * Do testów zagnieżdżonych użyj `t.step()`.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1002,10 +1100,11 @@ declare namespace Deno {
    * @category Testing
    */
   export interface DenoTest {
-    /** Register a test which will be run when `deno test` is used on the command
-     * line and the containing module looks like a test module.
+    /**
+     * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+     * `deno test`, a moduł zawierający wygląda na moduł testowy.
      *
-     * `fn` can be async if required.
+     * `fn` może być w razie potrzeby asynchroniczna.
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -1039,10 +1138,11 @@ declare namespace Deno {
      */
     (t: TestDefinition): void;
 
-    /** Register a test which will be run when `deno test` is used on the command
-     * line and the containing module looks like a test module.
+    /**
+     * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+     * `deno test`, a moduł zawierający wygląda na moduł testowy.
      *
-     * `fn` can be async if required.
+     * `fn` może być w razie potrzeby asynchroniczna.
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -1062,10 +1162,12 @@ declare namespace Deno {
      */
     (name: string, fn: (t: TestContext) => void | Promise<void>): void;
 
-    /** Register a test which will be run when `deno test` is used on the command
-     * line and the containing module looks like a test module.
+    /**
+     * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+     * `deno test`, a moduł zawierający wygląda na moduł testowy.
      *
-     * `fn` can be async if required. Declared function must have a name.
+     * `fn` może być w razie potrzeby asynchroniczna. Zadeklarowana funkcja musi
+     * mieć nazwę.
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -1085,10 +1187,11 @@ declare namespace Deno {
      */
     (fn: (t: TestContext) => void | Promise<void>): void;
 
-    /** Register a test which will be run when `deno test` is used on the command
-     * line and the containing module looks like a test module.
+    /**
+     * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+     * `deno test`, a moduł zawierający wygląda na moduł testowy.
      *
-     * `fn` can be async if required.
+     * `fn` może być w razie potrzeby asynchroniczna.
      *
      * ```ts
      * import { assert, fail, assertEquals } from "jsr:@std/assert";
@@ -1112,10 +1215,11 @@ declare namespace Deno {
       fn: (t: TestContext) => void | Promise<void>,
     ): void;
 
-    /** Register a test which will be run when `deno test` is used on the command
-     * line and the containing module looks like a test module.
+    /**
+     * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+     * `deno test`, a moduł zawierający wygląda na moduł testowy.
      *
-     * `fn` can be async if required.
+     * `fn` może być w razie potrzeby asynchroniczna.
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -1150,10 +1254,12 @@ declare namespace Deno {
       fn: (t: TestContext) => void | Promise<void>,
     ): void;
 
-    /** Register a test which will be run when `deno test` is used on the command
-     * line and the containing module looks like a test module.
+    /**
+     * Rejestruje test, który zostanie uruchomiony, gdy w wierszu poleceń użyto
+     * `deno test`, a moduł zawierający wygląda na moduł testowy.
      *
-     * `fn` can be async if required. Declared function must have a name.
+     * `fn` może być w razie potrzeby asynchroniczna. Zadeklarowana funkcja musi
+     * mieć nazwę.
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -1182,19 +1288,22 @@ declare namespace Deno {
       fn: (t: TestContext) => void | Promise<void>,
     ): void;
 
-    /** Register a parameterized group of tests, one per case in `cases`.
+    /**
+     * Rejestruje sparametryzowaną grupę testów, po jednym na każdy przypadek z
+     * `cases`.
      *
-     * Returns a function that takes a name template and a test function. For
-     * each case the name template is interpolated and the test function is
-     * called with the case's value(s) followed by the {@linkcode TestContext}.
+     * Zwraca funkcję, która przyjmuje szablon nazwy i funkcję testową. Dla
+     * każdego przypadku szablon nazwy jest wypełniany, a funkcja testowa
+     * wywoływana z wartością (wartościami) przypadku, a po nich z {@linkcode TestContext}.
      *
-     * Array cases are spread as positional arguments; object (or primitive)
-     * cases are passed as a single argument.
+     * Przypadki-tablice są rozkładane na kolejne argumenty; przypadki-obiekty
+     * (lub wartości proste) są przekazywane jako jeden argument.
      *
-     * The name template supports `printf`-style tokens that consume the case's
-     * values in order (`%s`, `%d`/`%i`, `%f`, `%j`, `%o`/`%O`), `%#` for the
-     * zero-based case index, and `%%` for a literal `%`. For object cases,
-     * `$key` (and `$key.nested`) interpolates the corresponding property.
+     * Szablon nazwy obsługuje znaczniki w stylu `printf`, które po kolei
+     * pobierają wartości przypadku (`%s`, `%d`/`%i`, `%f`, `%j`, `%o`/`%O`),
+     * `%#` dla numeru przypadku liczonego od zera oraz `%%` dla samego znaku
+     * `%`. Dla przypadków-obiektów `$key` (i `$key.nested`) wstawia odpowiednią
+     * właściwość.
      *
      * ```ts
      * import { assertEquals } from "jsr:@std/assert";
@@ -1219,17 +1328,24 @@ declare namespace Deno {
      */
     each: TestEach;
 
-    /** Shorthand property for ignoring a particular test case. */
+    /** Skrótowa właściwość do pominięcia określonego przypadku testowego. */
     ignore: TestIgnore;
 
-    /** Shorthand property for focusing a particular test case. */
+    /**
+     * Skrótowa właściwość do uruchomienia wyłącznie określonego przypadku
+     * testowego.
+     */
     only: TestOnly;
 
-    /** Register a function to be called before all tests in the current scope.
+    /**
+     * Rejestruje funkcję wywoływaną przed wszystkimi testami w bieżącym
+     * zakresie.
      *
-     * These functions are run in FIFO order (first in, first out).
+     * Te funkcje są uruchamiane w kolejności FIFO (pierwsza dodana, pierwsza
+     * wykonana).
      *
-     * If an exception is raised during execution of this hook, the remaining `beforeAll` hooks will not be run.
+     * Jeśli podczas wykonywania tej funkcji zostanie rzucony wyjątek, pozostałe
+     * funkcje `beforeAll` nie zostaną uruchomione.
      *
      * ```ts
      * Deno.test.beforeAll(() => {
@@ -1244,12 +1360,15 @@ declare namespace Deno {
       fn: () => void | Promise<void>,
     ): void;
 
-    /** Register a function to be called before each test in the current scope.
+    /**
+     * Rejestruje funkcję wywoływaną przed każdym testem w bieżącym zakresie.
      *
-     * These functions are run in FIFO order (first in, first out).
+     * Te funkcje są uruchamiane w kolejności FIFO (pierwsza dodana, pierwsza
+     * wykonana).
      *
-     * If an exception is raised during execution of this hook, the remaining hooks will not be run and the currently running
-     * test case will be marked as failed.
+     * Jeśli podczas wykonywania tej funkcji zostanie rzucony wyjątek, pozostałe
+     * funkcje nie zostaną uruchomione, a bieżący przypadek testowy zostanie
+     * oznaczony jako nieudany.
      *
      * ```ts
      * Deno.test.beforeEach(() => {
@@ -1262,12 +1381,15 @@ declare namespace Deno {
      */
     beforeEach(fn: () => void | Promise<void>): void;
 
-    /** Register a function to be called after each test in the current scope.
+    /**
+     * Rejestruje funkcję wywoływaną po każdym teście w bieżącym zakresie.
      *
-     * These functions are run in LIFO order (last in, first out).
+     * Te funkcje są uruchamiane w kolejności LIFO (ostatnia dodana, pierwsza
+     * wykonana).
      *
-     * If an exception is raised during execution of this hook, the remaining hooks will not be run and the currently running
-     * test case will be marked as failed.
+     * Jeśli podczas wykonywania tej funkcji zostanie rzucony wyjątek, pozostałe
+     * funkcje nie zostaną uruchomione, a bieżący przypadek testowy zostanie
+     * oznaczony jako nieudany.
      *
      * ```ts
      * Deno.test.afterEach(() => {
@@ -1280,11 +1402,15 @@ declare namespace Deno {
      */
     afterEach(fn: () => void | Promise<void>): void;
 
-    /** Register a function to be called after all tests in the current scope have finished running.
+    /**
+     * Rejestruje funkcję wywoływaną po zakończeniu wszystkich testów w bieżącym
+     * zakresie.
      *
-     * These functions are run in the LIFO order (last in, first out).
+     * Te funkcje są uruchamiane w kolejności LIFO (ostatnia dodana, pierwsza
+     * wykonana).
      *
-     * If an exception is raised during execution of this hook, the remaining `afterAll` hooks will not be run.
+     * Jeśli podczas wykonywania tej funkcji zostanie rzucony wyjątek, pozostałe
+     * funkcje `afterAll` nie zostaną uruchomione.
      *
      * ```ts
      * Deno.test.afterAll(() => {
@@ -1297,14 +1423,16 @@ declare namespace Deno {
      */
     afterAll(fn: () => void | Promise<void>): void;
 
-    /** Configure sanitizers at the module level. This overrides CLI flags and
-     * config file settings, but can still be overridden per-test via
-     * `sanitizeOps` / `sanitizeResources` in test options.
+    /**
+     * Ustawia sprawdzanie (sanitizery) na poziomie modułu. Zastępuje flagi CLI
+     * i ustawienia z pliku konfiguracyjnego, ale nadal może być zastąpione dla
+     * pojedynczego testu przez `sanitizeOps` / `sanitizeResources` w opcjach
+     * testu.
      *
-     * Should be called at the top of the module, before any `Deno.test()`
-     * registrations — each call sets the defaults that subsequently registered
-     * tests inherit, so tests registered before the call use the previous
-     * defaults.
+     * Należy wywołać na początku modułu, przed rejestracją jakiegokolwiek
+     * `Deno.test()` — każde wywołanie ustawia wartości domyślne dziedziczone
+     * przez testy rejestrowane później, więc testy zarejestrowane przed
+     * wywołaniem używają poprzednich wartości domyślnych.
      *
      * ```ts
      * // Enable both sanitizers for all tests in this file
@@ -1326,22 +1454,30 @@ declare namespace Deno {
      * @category Testing
      */
     sanitizer(options: {
-      /** Enable or disable the ops sanitizer for all tests in this module. */
+      /**
+       * Włącza lub wyłącza sprawdzanie operacji (ops sanitizer) dla wszystkich
+       * testów w tym module.
+       */
       ops?: boolean;
-      /** Enable or disable the resources sanitizer for all tests in this module. */
+      /**
+       * Włącza lub wyłącza sprawdzanie zasobów (resources sanitizer) dla
+       * wszystkich testów w tym module.
+       */
       resources?: boolean;
     }): void;
   }
 
-  /** Register a parameterized group of tests. See {@linkcode DenoTest.each}.
+  /**
+   * Rejestruje sparametryzowaną grupę testów. Zobacz {@linkcode DenoTest.each}.
    *
-   * The first overload handles array cases (their values are spread as
-   * positional arguments); the second handles object or primitive cases (each
-   * passed as a single argument followed by the {@linkcode TestContext}).
+   * Pierwsze przeciążenie obsługuje przypadki-tablice (ich wartości są
+   * rozkładane na kolejne argumenty); drugie obsługuje przypadki-obiekty lub
+   * wartości proste (każdy przekazywany jako jeden argument, a po nim
+   * {@linkcode TestContext}).
    *
-   * The {@linkcode TestContext} is also passed as the final argument to array
-   * case functions at runtime, but is not reflected in their parameter types so
-   * that the case values stay correctly typed.
+   * {@linkcode TestContext} jest w czasie działania przekazywany też jako
+   * ostatni argument do funkcji przypadków-tablic, ale nie widać tego w typach
+   * ich parametrów, żeby wartości przypadków miały poprawne typy.
    *
    * @category Testing
    */
@@ -1374,7 +1510,8 @@ declare namespace Deno {
     };
   }
 
-  /** Shorthand property for ignoring a particular test case. See
+  /**
+   * Skrótowa właściwość do pominięcia określonego przypadku testowego. Zobacz
    * {@linkcode DenoTest.ignore}.
    *
    * @category Testing
@@ -1396,13 +1533,15 @@ declare namespace Deno {
       options: Omit<TestDefinition, "fn" | "ignore">,
       fn: (t: TestContext) => void | Promise<void>,
     ): void;
-    /** Register a parameterized group of ignored tests. See
-     * {@linkcode DenoTest.each}. */
+    /**
+     * Rejestruje sparametryzowaną grupę pomijanych testów. Zobacz {@linkcode DenoTest.each}.
+     */
     each: TestEach;
   }
 
-  /** Shorthand property for focusing a particular test case. See
-   * {@linkcode DenoTest.only}.
+  /**
+   * Skrótowa właściwość do uruchomienia wyłącznie określonego przypadku
+   * testowego. Zobacz {@linkcode DenoTest.only}.
    *
    * @category Testing
    */
@@ -1423,30 +1562,33 @@ declare namespace Deno {
       options: Omit<TestDefinition, "fn" | "only">,
       fn: (t: TestContext) => void | Promise<void>,
     ): void;
-    /** Register a parameterized group of focused tests. See
-     * {@linkcode DenoTest.each}. */
+    /**
+     * Rejestruje sparametryzowaną grupę testów uruchamianych wyłącznie (only).
+     * Zobacz {@linkcode DenoTest.each}.
+     */
     each: TestEach;
   }
 
   /**
-   * Context that is passed to a benchmarked function. The instance is shared
-   * between iterations of the benchmark. Its methods can be used for example
-   * to override of the measured portion of the function.
+   * Kontekst przekazywany do mierzonej funkcji (benchmark). Ta sama instancja
+   * jest współdzielona przez kolejne iteracje pomiaru. Jej metody pozwalają np.
+   * zmienić mierzony fragment funkcji.
    *
    * @category Testing
    */
   export interface BenchContext {
-    /** The current benchmark name. */
+    /** Nazwa bieżącego pomiaru. */
     name: string;
-    /** The string URL of the current benchmark. */
+    /** Adres URL (jako tekst) bieżącego pomiaru. */
     origin: string;
 
-    /** Restarts the timer for the bench measurement. This should be called
-     * after doing setup work which should not be measured.
+    /**
+     * Uruchamia od nowa licznik czasu pomiaru. Należy wywołać po
+     * przygotowaniach, które nie powinny być mierzone.
      *
-     * Warning: This method should not be used for benchmarks averaging less
-     * than 10μs per iteration. In such cases it will be disabled but the call
-     * will still have noticeable overhead, resulting in a warning.
+     * Uwaga: tej metody nie należy używać w pomiarach, w których iteracja trwa
+     * średnio krócej niż 10μs. Wtedy zostanie wyłączona, ale samo wywołanie i
+     * tak zauważalnie wydłuży czas, co skończy się ostrzeżeniem.
      *
      * ```ts
      * Deno.bench("foo", async (t) => {
@@ -1458,12 +1600,13 @@ declare namespace Deno {
      */
     start(): void;
 
-    /** End the timer early for the bench measurement. This should be called
-     * before doing teardown work which should not be measured.
+    /**
+     * Wcześniej zatrzymuje licznik czasu pomiaru. Należy wywołać przed
+     * sprzątaniem, które nie powinno być mierzone.
      *
-     * Warning: This method should not be used for benchmarks averaging less
-     * than 10μs per iteration. In such cases it will be disabled but the call
-     * will still have noticeable overhead, resulting in a warning.
+     * Uwaga: tej metody nie należy używać w pomiarach, w których iteracja trwa
+     * średnio krócej niż 10μs. Wtedy zostanie wyłączona, ale samo wywołanie i
+     * tak zauważalnie wydłuży czas, co skończy się ostrzeżeniem.
      *
      * ```ts
      * Deno.bench("foo", async (t) => {
@@ -1478,51 +1621,62 @@ declare namespace Deno {
   }
 
   /**
-   * The interface for defining a benchmark test using {@linkcode Deno.bench}.
+   * Interfejs do definiowania pomiaru (benchmark) przez {@linkcode Deno.bench}.
    *
    * @category Testing
    */
   export interface BenchDefinition {
-    /** The test function which will be benchmarked. */
+    /** Funkcja testowa, której czas będzie mierzony. */
     fn: (b: BenchContext) => void | Promise<void>;
-    /** The name of the test, which will be used in displaying the results. */
+    /** Nazwa testu, używana przy wyświetlaniu wyników. */
     name: string;
-    /** If truthy, the benchmark test will be ignored/skipped. */
+    /** Jeśli wartość jest prawdziwa (truthy), pomiar zostanie pominięty. */
     ignore?: boolean;
-    /** Group name for the benchmark.
+    /**
+     * Nazwa grupy pomiaru.
      *
-     * Grouped benchmarks produce a group time summary, where the difference
-     * in performance between each test of the group is compared. */
+     * Pomiary w grupie dają podsumowanie czasu grupy, w którym porównywana jest
+     * różnica wydajności między poszczególnymi testami grupy.
+     */
     group?: string;
-    /** Benchmark should be used as the baseline for other benchmarks.
+    /**
+     * Ten pomiar ma być punktem odniesienia dla innych pomiarów.
      *
-     * If there are multiple baselines in a group, the first one is used as the
-     * baseline. */
+     * Jeśli w grupie jest kilka punktów odniesienia, używany jest pierwszy.
+     */
     baseline?: boolean;
-    /** If at least one bench has `only` set to true, only run benches that have
-     * `only` set to `true` and fail the bench suite. */
+    /**
+     * Jeśli przynajmniej jeden pomiar ma `only` ustawione na true, uruchamiane
+     * są tylko pomiary z `only` ustawionym na `true`, a cały zestaw pomiarów
+     * kończy się niepowodzeniem.
+     */
     only?: boolean;
-    /** Number of iterations to perform.
-     * @remarks When the benchmark is very fast, this will only be used as a
-     * suggestion in order to get a more accurate measurement.
+    /**
+     * Liczba iteracji do wykonania.
+     * @remarks Gdy pomiar jest bardzo szybki, ta liczba jest tylko sugestią,
+     * żeby uzyskać dokładniejszy wynik.
      */
     n?: number;
-    /** Number of warmups to do before running the benchmark.
-     * @remarks A warmup will always be performed even if this is `0` in order to
-     * determine the speed of the benchmark in order to improve the measurement. When
-     * the benchmark is very fast, this will be used as a suggestion.
+    /**
+     * Liczba przebiegów rozgrzewkowych przed pomiarem.
+     * @remarks Rozgrzewka jest wykonywana zawsze, nawet przy `0`, żeby ustalić
+     * szybkość pomiaru i poprawić wynik. Gdy pomiar jest bardzo szybki, ta
+     * liczba jest tylko sugestią.
      */
     warmup?: number;
-    /** Ensure the bench case does not prematurely cause the process to exit,
-     * for example via a call to {@linkcode Deno.exit}.
+    /**
+     * Pilnuje, żeby przypadek pomiaru nie zakończył przedwcześnie procesu, np.
+     * przez wywołanie {@linkcode Deno.exit}.
      *
-     * @default {true} */
+     * @default {true}
+     */
     sanitizeExit?: boolean;
-    /** Specifies the permissions that should be used to run the bench.
+    /**
+     * Określa uprawnienia, z którymi ma zostać uruchomiony pomiar.
      *
-     * Set this to `"inherit"` to keep the calling thread's permissions.
+     * Ustaw `"inherit"`, żeby zachować uprawnienia wywołującego wątku.
      *
-     * Set this to `"none"` to revoke all permissions.
+     * Ustaw `"none"`, żeby odebrać wszystkie uprawnienia.
      *
      * @default {"inherit"}
      */
@@ -1530,19 +1684,21 @@ declare namespace Deno {
   }
 
   /**
-   * Register a benchmark test which will be run when `deno bench` is used on
-   * the command line and the containing module looks like a bench module.
+   * Rejestruje pomiar (benchmark), który zostanie uruchomiony, gdy w wierszu
+   * poleceń użyto `deno bench`, a moduł zawierający wygląda na moduł pomiarowy.
    *
-   * A module "looks like a bench module" when `deno bench` selects it for
-   * execution. When you pass explicit file paths to `deno bench`, those files
-   * are always run. When you run `deno bench` without paths, it walks the
-   * directory looking for files whose name (ignoring the extension) ends with
-   * `_bench` or `.bench`, or is exactly `bench`. Examples are `foo_bench.ts`,
-   * `foo.bench.js`, or `bench.ts`. Supported extensions are the same as for
-   * tests (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.mts`, `.cjs`, `.cts`).
+   * Moduł „wygląda na moduł pomiarowy”, gdy `deno bench` wybierze go do
+   * wykonania. Pliki podane wprost jako ścieżki do `deno bench` są uruchamiane
+   * zawsze. Gdy `deno bench` uruchomiono bez ścieżek, przeszukuje katalog w
+   * poszukiwaniu plików, których nazwa (bez rozszerzenia) kończy się na
+   * `_bench` lub `.bench` albo brzmi dokładnie `bench`. Przykłady:
+   * `foo_bench.ts`, `foo.bench.js`, `bench.ts`. Obsługiwane rozszerzenia są
+   * takie same jak dla testów (`.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.mts`,
+   * `.cjs`, `.cts`).
    *
-   * If the test function (`fn`) returns a promise or is async, the test runner
-   * will await resolution to consider the test complete.
+   * Jeśli funkcja testowa (`fn`) zwraca obietnicę albo jest asynchroniczna,
+   * narzędzie uruchamiające testy czeka na jej rozwiązanie, zanim uzna test za
+   * zakończony.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1577,11 +1733,12 @@ declare namespace Deno {
   export function bench(b: BenchDefinition): void;
 
   /**
-   * Register a benchmark test which will be run when `deno bench` is used on
-   * the command line and the containing module looks like a bench module.
+   * Rejestruje pomiar (benchmark), który zostanie uruchomiony, gdy w wierszu
+   * poleceń użyto `deno bench`, a moduł zawierający wygląda na moduł pomiarowy.
    *
-   * If the test function (`fn`) returns a promise or is async, the test runner
-   * will await resolution to consider the test complete.
+   * Jeśli funkcja testowa (`fn`) zwraca obietnicę albo jest asynchroniczna,
+   * narzędzie uruchamiające testy czeka na jej rozwiązanie, zanim uzna test za
+   * zakończony.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1605,11 +1762,12 @@ declare namespace Deno {
   ): void;
 
   /**
-   * Register a benchmark test which will be run when `deno bench` is used on
-   * the command line and the containing module looks like a bench module.
+   * Rejestruje pomiar (benchmark), który zostanie uruchomiony, gdy w wierszu
+   * poleceń użyto `deno bench`, a moduł zawierający wygląda na moduł pomiarowy.
    *
-   * If the test function (`fn`) returns a promise or is async, the test runner
-   * will await resolution to consider the test complete.
+   * Jeśli funkcja testowa (`fn`) zwraca obietnicę albo jest asynchroniczna,
+   * narzędzie uruchamiające testy czeka na jej rozwiązanie, zanim uzna test za
+   * zakończony.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1630,11 +1788,12 @@ declare namespace Deno {
   export function bench(fn: (b: BenchContext) => void | Promise<void>): void;
 
   /**
-   * Register a benchmark test which will be run when `deno bench` is used on
-   * the command line and the containing module looks like a bench module.
+   * Rejestruje pomiar (benchmark), który zostanie uruchomiony, gdy w wierszu
+   * poleceń użyto `deno bench`, a moduł zawierający wygląda na moduł pomiarowy.
    *
-   * If the test function (`fn`) returns a promise or is async, the test runner
-   * will await resolution to consider the test complete.
+   * Jeśli funkcja testowa (`fn`) zwraca obietnicę albo jest asynchroniczna,
+   * narzędzie uruchamiające testy czeka na jej rozwiązanie, zanim uzna test za
+   * zakończony.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1667,11 +1826,12 @@ declare namespace Deno {
   ): void;
 
   /**
-   * Register a benchmark test which will be run when `deno bench` is used on
-   * the command line and the containing module looks like a bench module.
+   * Rejestruje pomiar (benchmark), który zostanie uruchomiony, gdy w wierszu
+   * poleceń użyto `deno bench`, a moduł zawierający wygląda na moduł pomiarowy.
    *
-   * If the test function (`fn`) returns a promise or is async, the test runner
-   * will await resolution to consider the test complete.
+   * Jeśli funkcja testowa (`fn`) zwraca obietnicę albo jest asynchroniczna,
+   * narzędzie uruchamiające testy czeka na jej rozwiązanie, zanim uzna test za
+   * zakończony.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1701,11 +1861,12 @@ declare namespace Deno {
   ): void;
 
   /**
-   * Register a benchmark test which will be run when `deno bench` is used on
-   * the command line and the containing module looks like a bench module.
+   * Rejestruje pomiar (benchmark), który zostanie uruchomiony, gdy w wierszu
+   * poleceń użyto `deno bench`, a moduł zawierający wygląda na moduł pomiarowy.
    *
-   * If the test function (`fn`) returns a promise or is async, the test runner
-   * will await resolution to consider the test complete.
+   * Jeśli funkcja testowa (`fn`) zwraca obietnicę albo jest asynchroniczna,
+   * narzędzie uruchamiające testy czeka na jej rozwiązanie, zanim uzna test za
+   * zakończony.
    *
    * ```ts
    * import { assertEquals } from "jsr:@std/assert";
@@ -1734,12 +1895,14 @@ declare namespace Deno {
     fn: (b: BenchContext) => void | Promise<void>,
   ): void;
 
-  /** Exit the Deno process with optional exit code.
+  /**
+   * Kończy proces Deno z opcjonalnym kodem wyjścia.
    *
-   * If no exit code is supplied then Deno will exit with return code of `0`.
+   * Jeśli nie podano kodu wyjścia, Deno kończy działanie z kodem `0`.
    *
-   * In worker contexts this closes the current worker using Deno's internal
-   * worker close operation. It does not call the current `self.close` property.
+   * W kontekście wątku roboczego (worker) zamyka bieżący wątek przez wewnętrzną
+   * operację zamykania wątków Deno. Nie wywołuje bieżącej właściwości
+   * `self.close`.
    *
    * ```ts
    * Deno.exit(5);
@@ -1749,12 +1912,13 @@ declare namespace Deno {
    */
   export function exit(code?: number): never;
 
-  /** The exit code for the Deno process.
+  /**
+   * Kod wyjścia procesu Deno.
    *
-   * If no exit code has been supplied, then Deno will assume a return code of `0`.
+   * Jeśli nie podano kodu wyjścia, Deno przyjmuje kod `0`.
    *
-   * When setting an exit code value, a number or non-NaN string must be provided,
-   * otherwise a TypeError will be thrown.
+   * Przy ustawianiu kodu wyjścia trzeba podać liczbę albo tekst, który nie daje
+   * NaN; inaczej zostanie rzucony TypeError.
    *
    * ```ts
    * console.log(Deno.exitCode); //-> 0
@@ -1766,85 +1930,91 @@ declare namespace Deno {
    */
   export var exitCode: number;
 
-  /** An interface containing methods to interact with the process environment
-   * variables.
+  /**
+   * Interfejs z metodami do obsługi zmiennych środowiskowych procesu.
    *
-   * Environment variables can also be loaded from a `.env` file by using the
-   * `--env-file` flag when running a Deno program:
+   * Zmienne środowiskowe można też wczytać z pliku `.env`, używając flagi
+   * `--env-file` przy uruchamianiu programu Deno:
    *
    * ```sh
    * deno run --env-file=.env --allow-env main.ts
    * ```
    *
-   * If `--env-file` is specified without a value, it defaults to loading `.env`
-   * from the current working directory:
+   * Jeśli `--env-file` podano bez wartości, domyślnie wczytywany jest `.env` z
+   * bieżącego katalogu roboczego:
    *
    * ```sh
    * deno run --env-file --allow-env main.ts
    * ```
    *
-   * Learn more at [the Deno docs](https://docs.deno.com/runtime/reference/env_variables/).
+   * Więcej w [dokumentacji Deno](https://docs.deno.com/runtime/reference/env_variables/).
    *
    * @tags allow-env
    * @category Runtime
    */
   export interface Env {
-    /** Retrieve the value of an environment variable.
+    /**
+     * Pobiera wartość zmiennej środowiskowej.
      *
-     * Returns `undefined` if the supplied environment variable is not defined.
+     * Zwraca `undefined`, jeśli podana zmienna środowiskowa nie jest
+     * zdefiniowana.
      *
      * ```ts
      * console.log(Deno.env.get("HOME"));  // e.g. outputs "/home/alice"
      * console.log(Deno.env.get("MADE_UP_VAR"));  // outputs undefined
      * ```
      *
-     * Requires `allow-env` permission.
+     * Wymaga uprawnienia `allow-env`.
      *
      * @tags allow-env
      */
     get(key: string): string | undefined;
 
-    /** Set the value of an environment variable.
+    /**
+     * Ustawia wartość zmiennej środowiskowej.
      *
      * ```ts
      * Deno.env.set("SOME_VAR", "Value");
      * Deno.env.get("SOME_VAR");  // outputs "Value"
      * ```
      *
-     * Requires `allow-env` permission.
+     * Wymaga uprawnienia `allow-env`.
      *
      * @tags allow-env
      */
     set(key: string, value: string): void;
 
-    /** Delete the value of an environment variable.
+    /**
+     * Usuwa wartość zmiennej środowiskowej.
      *
      * ```ts
      * Deno.env.set("SOME_VAR", "Value");
      * Deno.env.delete("SOME_VAR");  // outputs "undefined"
      * ```
      *
-     * Requires `allow-env` permission.
+     * Wymaga uprawnienia `allow-env`.
      *
      * @tags allow-env
      */
     delete(key: string): void;
 
-    /** Check whether an environment variable is present or not.
+    /**
+     * Sprawdza, czy zmienna środowiskowa istnieje.
      *
      * ```ts
      * Deno.env.set("SOME_VAR", "Value");
      * Deno.env.has("SOME_VAR");  // outputs true
      * ```
      *
-     * Requires `allow-env` permission.
+     * Wymaga uprawnienia `allow-env`.
      *
      * @tags allow-env
      */
     has(key: string): boolean;
 
-    /** Returns a snapshot of the environment variables at invocation as a
-     * simple object of keys and values.
+    /**
+     * Zwraca migawkę zmiennych środowiskowych z chwili wywołania jako zwykły
+     * obiekt kluczy i wartości.
      *
      * ```ts
      * Deno.env.set("TEST_VAR", "A");
@@ -1854,15 +2024,15 @@ declare namespace Deno {
      * console.log(myEnv.TEST_VAR);  // outputs "A"
      * ```
      *
-     * Requires `allow-env` permission.
+     * Wymaga uprawnienia `allow-env`.
      *
      * @tags allow-env
      */
     toObject(): { [index: string]: string };
   }
 
-  /** An interface containing methods to interact with the process environment
-   * variables.
+  /**
+   * Interfejs z metodami do obsługi zmiennych środowiskowych procesu.
    *
    * @tags allow-env
    * @category Runtime
@@ -1870,7 +2040,7 @@ declare namespace Deno {
   export const env: Env;
 
   /**
-   * Returns the path to the current deno executable.
+   * Zwraca ścieżkę do bieżącego pliku wykonywalnego deno.
    *
    * ```ts
    * console.log(Deno.execPath());  // e.g. "/home/alice/.local/bin/deno"
@@ -1881,7 +2051,7 @@ declare namespace Deno {
   export function execPath(): string;
 
   /**
-   * Change the current working directory to the specified path.
+   * Zmienia bieżący katalog roboczy na podaną ścieżkę.
    *
    * ```ts
    * Deno.chdir("/home/userA");
@@ -1889,12 +2059,12 @@ declare namespace Deno {
    * Deno.chdir("C:\\Program Files (x86)\\Java");
    * ```
    *
-   * Throws {@linkcode Deno.errors.NotFound} if directory not found.
+   * Rzuca {@linkcode Deno.errors.NotFound}, jeśli nie znaleziono katalogu.
    *
-   * Throws {@linkcode Deno.errors.PermissionDenied} if the user does not have
-   * operating system file access rights.
+   * Rzuca {@linkcode Deno.errors.PermissionDenied}, jeśli użytkownik nie ma w
+   * systemie operacyjnym praw dostępu do plików.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category Runtime
@@ -1902,29 +2072,29 @@ declare namespace Deno {
   export function chdir(directory: string | URL): void;
 
   /**
-   * Return a string representing the current working directory.
+   * Zwraca tekst z bieżącym katalogiem roboczym.
    *
-   * If the current directory can be reached via multiple paths (due to symbolic
-   * links), `cwd()` may return any one of them.
+   * Jeśli do bieżącego katalogu prowadzi kilka ścieżek (przez dowiązania
+   * symboliczne), `cwd()` może zwrócić dowolną z nich.
    *
    * ```ts
    * const currentWorkingDirectory = Deno.cwd();
    * ```
    *
-   * Throws {@linkcode Deno.errors.NotFound} if directory not available.
+   * Rzuca {@linkcode Deno.errors.NotFound}, jeśli katalog jest niedostępny.
    *
    * @category Runtime
    */
   export function cwd(): string;
 
   /**
-   * Creates `newpath` as a hard link to `oldpath`.
+   * Tworzy `newpath` jako dowiązanie twarde (hard link) do `oldpath`.
    *
    * ```ts
    * await Deno.link("old/name", "new/name");
    * ```
    *
-   * Requires `allow-read` and `allow-write` permissions.
+   * Wymaga uprawnień `allow-read` i `allow-write`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -1932,13 +2102,14 @@ declare namespace Deno {
   export function link(oldpath: string, newpath: string): Promise<void>;
 
   /**
-   * Synchronously creates `newpath` as a hard link to `oldpath`.
+   * Synchronicznie tworzy `newpath` jako dowiązanie twarde (hard link) do
+   * `oldpath`.
    *
    * ```ts
    * Deno.linkSync("old/name", "new/name");
    * ```
    *
-   * Requires `allow-read` and `allow-write` permissions.
+   * Wymaga uprawnień `allow-read` i `allow-write`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -1946,32 +2117,32 @@ declare namespace Deno {
   export function linkSync(oldpath: string, newpath: string): void;
 
   /**
-   * A enum which defines the seek mode for IO related APIs that support
-   * seeking.
+   * Wyliczenie (enum) określające tryb przesuwania pozycji (seek) dla API
+   * wejścia/wyjścia, które to obsługują.
    *
-   * @category I/O */
+   * @category I/O
+   */
   export enum SeekMode {
-    /* Seek from the start of the file/resource. */
+    /* Przesunięcie od początku pliku/zasobu. */
     Start = 0,
-    /* Seek from the current position within the file/resource. */
+    /* Przesunięcie od bieżącej pozycji w pliku/zasobie. */
     Current = 1,
-    /* Seek from the end of the current file/resource. */
+    /* Przesunięcie od końca bieżącego pliku/zasobu. */
     End = 2,
   }
 
-  /** Open a file and resolve to an instance of {@linkcode Deno.FsFile}. The
-   * file does not need to previously exist if using the `create` or `createNew`
-   * open options. The caller may have the resulting file automatically closed
-   * by the runtime once it's out of scope by declaring the file variable with
-   * the `using` keyword.
+  /**
+   * Otwiera plik i rozwiązuje się instancją {@linkcode Deno.FsFile}. Przy
+   * opcjach otwarcia `create` lub `createNew` plik nie musi wcześniej istnieć.
+   * Jeśli zmienną z plikiem zadeklarujesz słowem `using`, środowisko
+   * uruchomieniowe samo zamknie plik, gdy zmienna wyjdzie poza zakres.
    *
    * ```ts
    * using file = await Deno.open("/foo/bar.txt", { read: true, write: true });
    * // Do work with file
    * ```
    *
-   * Alternatively, the caller may manually close the resource when finished with
-   * it.
+   * Można też zamknąć zasób ręcznie po zakończeniu pracy z nim.
    *
    * ```ts
    * const file = await Deno.open("/foo/bar.txt", { read: true, write: true });
@@ -1979,8 +2150,7 @@ declare namespace Deno {
    * file.close();
    * ```
    *
-   * Requires `allow-read` and/or `allow-write` permissions depending on
-   * options.
+   * Wymaga uprawnień `allow-read` i/lub `allow-write`, zależnie od opcji.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -1990,19 +2160,18 @@ declare namespace Deno {
     options?: OpenOptions,
   ): Promise<FsFile>;
 
-  /** Synchronously open a file and return an instance of
-   * {@linkcode Deno.FsFile}. The file does not need to previously exist if
-   * using the `create` or `createNew` open options. The caller may have the
-   * resulting file automatically closed by the runtime once it's out of scope
-   * by declaring the file variable with the `using` keyword.
+  /**
+   * Synchronicznie otwiera plik i zwraca instancję {@linkcode Deno.FsFile}.
+   * Przy opcjach otwarcia `create` lub `createNew` plik nie musi wcześniej
+   * istnieć. Jeśli zmienną z plikiem zadeklarujesz słowem `using`, środowisko
+   * uruchomieniowe samo zamknie plik, gdy zmienna wyjdzie poza zakres.
    *
    * ```ts
    * using file = Deno.openSync("/foo/bar.txt", { read: true, write: true });
    * // Do work with file
    * ```
    *
-   * Alternatively, the caller may manually close the resource when finished with
-   * it.
+   * Można też zamknąć zasób ręcznie po zakończeniu pracy z nim.
    *
    * ```ts
    * const file = Deno.openSync("/foo/bar.txt", { read: true, write: true });
@@ -2010,46 +2179,48 @@ declare namespace Deno {
    * file.close();
    * ```
    *
-   * Requires `allow-read` and/or `allow-write` permissions depending on
-   * options.
+   * Wymaga uprawnień `allow-read` i/lub `allow-write`, zależnie od opcji.
    *
    * @tags allow-read, allow-write
    * @category File System
    */
   export function openSync(path: string | URL, options?: OpenOptions): FsFile;
 
-  /** Creates a file if none exists or truncates an existing file and resolves to
-   *  an instance of {@linkcode Deno.FsFile}.
+  /**
+   * Tworzy plik, jeśli nie istnieje, albo obcina istniejący do zera, i
+   * rozwiązuje się instancją {@linkcode Deno.FsFile}.
    *
    * ```ts
    * const file = await Deno.create("/foo/bar.txt");
    * ```
    *
-   * Requires `allow-read` and `allow-write` permissions.
+   * Wymaga uprawnień `allow-read` i `allow-write`.
    *
    * @tags allow-read, allow-write
    * @category File System
    */
   export function create(path: string | URL): Promise<FsFile>;
 
-  /** Creates a file if none exists or truncates an existing file and returns
-   *  an instance of {@linkcode Deno.FsFile}.
+  /**
+   * Tworzy plik, jeśli nie istnieje, albo obcina istniejący do zera, i zwraca
+   * instancję {@linkcode Deno.FsFile}.
    *
    * ```ts
    * const file = Deno.createSync("/foo/bar.txt");
    * ```
    *
-   * Requires `allow-read` and `allow-write` permissions.
+   * Wymaga uprawnień `allow-read` i `allow-write`.
    *
    * @tags allow-read, allow-write
    * @category File System
    */
   export function createSync(path: string | URL): FsFile;
 
-  /** The Deno abstraction for reading and writing files.
+  /**
+   * Abstrakcja Deno do odczytu i zapisu plików.
    *
-   * This is the most straight forward way of handling files within Deno and is
-   * recommended over using the discrete functions within the `Deno` namespace.
+   * To najprostszy sposób obsługi plików w Deno, zalecany zamiast osobnych
+   * funkcji z przestrzeni nazw `Deno`.
    *
    * ```ts
    * using file = await Deno.open("/foo/bar.txt", { read: true });
@@ -2064,9 +2235,9 @@ declare namespace Deno {
    * @category File System
    */
   export class FsFile implements Disposable {
-    /** A {@linkcode ReadableStream} instance representing to the byte contents
-     * of the file. This makes it easy to interoperate with other web streams
-     * based APIs.
+    /**
+     * Instancja {@linkcode ReadableStream} z zawartością pliku (bajty). Ułatwia
+     * współpracę z innymi API opartymi na strumieniach webowych.
      *
      * ```ts
      * using file = await Deno.open("my_file.txt", { read: true });
@@ -2076,15 +2247,14 @@ declare namespace Deno {
      * }
      * ```
      *
-     * Note that the readable stream *takes ownership of the file*: reading the
-     * stream to completion (or cancelling it) closes the file automatically, so
-     * you should not close the file yourself while the stream is still being
-     * consumed.
+     * Strumień do odczytu *przejmuje plik na własność*: odczytanie strumienia
+     * do końca (albo jego anulowanie) automatycznie zamyka plik, więc nie
+     * zamykaj pliku samodzielnie, dopóki strumień jest jeszcze czytany.
      */
     readonly readable: ReadableStream<Uint8Array<ArrayBuffer>>;
-    /** A {@linkcode WritableStream} instance to write the contents of the
-     * file. This makes it easy to interoperate with other web streams based
-     * APIs.
+    /**
+     * Instancja {@linkcode WritableStream} do zapisu zawartości pliku. Ułatwia
+     * współpracę z innymi API opartymi na strumieniach webowych.
      *
      * ```ts
      * const items = ["hello", "world"];
@@ -2096,17 +2266,17 @@ declare namespace Deno {
      * }
      * ```
      *
-     * Note that the writable stream *takes ownership of the file*: closing or
-     * aborting the stream closes the file automatically, so you should not
-     * close the file yourself while the stream is still in use.
+     * Strumień do zapisu *przejmuje plik na własność*: zamknięcie lub
+     * przerwanie strumienia automatycznie zamyka plik, więc nie zamykaj pliku
+     * samodzielnie, dopóki strumień jest jeszcze używany.
      */
     readonly writable: WritableStream<Uint8Array<ArrayBufferLike>>;
-    /** Write the contents of the array buffer (`p`) to the file.
+    /**
+     * Zapisuje zawartość bufora (`p`) do pliku.
      *
-     * Resolves to the number of bytes written.
+     * Rozwiązuje się liczbą zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const encoder = new TextEncoder();
@@ -2118,12 +2288,12 @@ declare namespace Deno {
      * @category I/O
      */
     write(p: Uint8Array): Promise<number>;
-    /** Synchronously write the contents of the array buffer (`p`) to the file.
+    /**
+     * Synchronicznie zapisuje zawartość bufora (`p`) do pliku.
      *
-     * Returns the number of bytes written.
+     * Zwraca liczbę zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const encoder = new TextEncoder();
@@ -2133,17 +2303,18 @@ declare namespace Deno {
      * ```
      */
     writeSync(p: Uint8Array): number;
-    /** Truncates (or extends) the file to reach the specified `len`. If `len`
-     * is not specified, then the entire file contents are truncated.
+    /**
+     * Obcina (albo wydłuża) plik do podanej długości `len`. Jeśli nie podano
+     * `len`, cała zawartość pliku jest usuwana.
      *
-     * ### Truncate the entire file
+     * ### Obcięcie całego pliku
      *
      * ```ts
      * using file = await Deno.open("my_file.txt", { write: true });
      * await file.truncate();
      * ```
      *
-     * ### Truncate part of the file
+     * ### Obcięcie części pliku
      *
      * ```ts
      * // if "my_file.txt" contains the text "hello world":
@@ -2155,18 +2326,18 @@ declare namespace Deno {
      * ```
      */
     truncate(len?: number): Promise<void>;
-    /** Synchronously truncates (or extends) the file to reach the specified
-     * `len`. If `len` is not specified, then the entire file contents are
-     * truncated.
+    /**
+     * Synchronicznie obcina (albo wydłuża) plik do podanej długości `len`.
+     * Jeśli nie podano `len`, cała zawartość pliku jest usuwana.
      *
-     * ### Truncate the entire file
+     * ### Obcięcie całego pliku
      *
      * ```ts
      * using file = Deno.openSync("my_file.txt", { write: true });
      * file.truncateSync();
      * ```
      *
-     * ### Truncate part of the file
+     * ### Obcięcie części pliku
      *
      * ```ts
      * // if "my_file.txt" contains the text "hello world":
@@ -2178,16 +2349,16 @@ declare namespace Deno {
      * ```
      */
     truncateSync(len?: number): void;
-    /** Read the file into an array buffer (`p`).
+    /**
+     * Wczytuje dane z pliku do bufora (`p`).
      *
-     * Resolves to either the number of bytes read during the operation or EOF
-     * (`null`) if there was nothing more to read.
+     * Rozwiązuje się liczbą bajtów wczytanych podczas operacji albo końcem
+     * danych EOF (`null`), jeśli nie było już nic do odczytu.
      *
-     * It is possible for a read to successfully return with `0` bytes. This
-     * does not indicate EOF.
+     * Odczyt może się powieść i zwrócić `0` bajtów. Nie oznacza to EOF.
      *
-     * **It is not guaranteed that the full buffer will be read in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie wypełniony w jednym
+     * wywołaniu.**
      *
      * ```ts
      * // if "/foo/bar.txt" contains the text "hello world":
@@ -2198,16 +2369,16 @@ declare namespace Deno {
      * ```
      */
     read(p: Uint8Array): Promise<number | null>;
-    /** Synchronously read from the file into an array buffer (`p`).
+    /**
+     * Synchronicznie wczytuje dane z pliku do bufora (`p`).
      *
-     * Returns either the number of bytes read during the operation or EOF
-     * (`null`) if there was nothing more to read.
+     * Zwraca liczbę bajtów wczytanych podczas operacji albo koniec danych EOF
+     * (`null`), jeśli nie było już nic do odczytu.
      *
-     * It is possible for a read to successfully return with `0` bytes. This
-     * does not indicate EOF.
+     * Odczyt może się powieść i zwrócić `0` bajtów. Nie oznacza to EOF.
      *
-     * **It is not guaranteed that the full buffer will be read in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie wypełniony w jednym
+     * wywołaniu.**
      *
      * ```ts
      * // if "/foo/bar.txt" contains the text "hello world":
@@ -2218,8 +2389,9 @@ declare namespace Deno {
      * ```
      */
     readSync(p: Uint8Array): number | null;
-    /** Seek to the given `offset` under mode given by `whence`. The call
-     * resolves to the new position within the resource (bytes from the start).
+    /**
+     * Przesuwa pozycję o `offset` w trybie podanym w `whence`. Wywołanie
+     * rozwiązuje się nową pozycją w zasobie (w bajtach od początku).
      *
      * ```ts
      * // Given the file contains "Hello world" text, which is 11 bytes long:
@@ -2237,7 +2409,7 @@ declare namespace Deno {
      * console.log(new TextDecoder().decode(buf)); // "world"
      * ```
      *
-     * The seek modes work as follows:
+     * Tryby przesuwania działają tak:
      *
      * ```ts
      * // Given the file contains "Hello world" text, which is 11 bytes long:
@@ -2256,8 +2428,9 @@ declare namespace Deno {
      * ```
      */
     seek(offset: number | bigint, whence: SeekMode): Promise<number>;
-    /** Synchronously seek to the given `offset` under mode given by `whence`.
-     * The new position within the resource (bytes from the start) is returned.
+    /**
+     * Synchronicznie przesuwa pozycję o `offset` w trybie podanym w `whence`.
+     * Zwraca nową pozycję w zasobie (w bajtach od początku).
      *
      * ```ts
      * using file = Deno.openSync(
@@ -2274,7 +2447,7 @@ declare namespace Deno {
      * console.log(new TextDecoder().decode(buf)); // "world"
      * ```
      *
-     * The seek modes work as follows:
+     * Tryby przesuwania działają tak:
      *
      * ```ts
      * // Given the file contains "Hello world" text, which is 11 bytes long:
@@ -2293,7 +2466,8 @@ declare namespace Deno {
      * ```
      */
     seekSync(offset: number | bigint, whence: SeekMode): number;
-    /** Resolves to a {@linkcode Deno.FileInfo} for the file.
+    /**
+     * Rozwiązuje się obiektem {@linkcode Deno.FileInfo} dla tego pliku.
      *
      * ```ts
      * import { assert } from "jsr:@std/assert";
@@ -2304,7 +2478,8 @@ declare namespace Deno {
      * ```
      */
     stat(): Promise<FileInfo>;
-    /** Synchronously returns a {@linkcode Deno.FileInfo} for the file.
+    /**
+     * Synchronicznie zwraca {@linkcode Deno.FileInfo} dla tego pliku.
      *
      * ```ts
      * import { assert } from "jsr:@std/assert";
@@ -2316,8 +2491,8 @@ declare namespace Deno {
      */
     statSync(): FileInfo;
     /**
-     * Flushes any pending data and metadata operations of the given file
-     * stream to disk.
+     * Zapisuje na dysk wszystkie oczekujące operacje na danych i metadanych
+     * podanego strumienia pliku.
      *
      * ```ts
      * const file = await Deno.open(
@@ -2334,8 +2509,8 @@ declare namespace Deno {
      */
     sync(): Promise<void>;
     /**
-     * Synchronously flushes any pending data and metadata operations of the given
-     * file stream to disk.
+     * Synchronicznie zapisuje na dysk wszystkie oczekujące operacje na danych i
+     * metadanych podanego strumienia pliku.
      *
      * ```ts
      * const file = Deno.openSync(
@@ -2352,7 +2527,8 @@ declare namespace Deno {
      */
     syncSync(): void;
     /**
-     * Flushes any pending data operations of the given file stream to disk.
+     * Zapisuje na dysk wszystkie oczekujące operacje na danych podanego
+     * strumienia pliku.
      *  ```ts
      * using file = await Deno.open(
      *   "my_file.txt",
@@ -2367,8 +2543,8 @@ declare namespace Deno {
      */
     syncData(): Promise<void>;
     /**
-     * Synchronously flushes any pending data operations of the given file stream
-     * to disk.
+     * Synchronicznie zapisuje na dysk wszystkie oczekujące operacje na danych
+     * podanego strumienia pliku.
      *
      *  ```ts
      * using file = Deno.openSync(
@@ -2384,9 +2560,9 @@ declare namespace Deno {
      */
     syncDataSync(): void;
     /**
-     * Changes the access (`atime`) and modification (`mtime`) times of the
-     * file stream resource. Given times are either in seconds (UNIX epoch
-     * time) or as `Date` objects.
+     * Zmienia czas dostępu (`atime`) i modyfikacji (`mtime`) zasobu strumienia
+     * pliku. Czasy podaje się w sekundach (czas UNIX od epoki) albo jako
+     * obiekty `Date`.
      *
      * ```ts
      * using file = await Deno.open("file.txt", { create: true, write: true });
@@ -2397,9 +2573,9 @@ declare namespace Deno {
      */
     utime(atime: number | Date, mtime: number | Date): Promise<void>;
     /**
-     * Synchronously changes the access (`atime`) and modification (`mtime`)
-     * times of the file stream resource. Given times are either in seconds
-     * (UNIX epoch time) or as `Date` objects.
+     * Synchronicznie zmienia czas dostępu (`atime`) i modyfikacji (`mtime`)
+     * zasobu strumienia pliku. Czasy podaje się w sekundach (czas UNIX od
+     * epoki) albo jako obiekty `Date`.
      *
      * ```ts
      * using file = Deno.openSync("file.txt", { create: true, write: true });
@@ -2410,7 +2586,7 @@ declare namespace Deno {
      */
     utimeSync(atime: number | Date, mtime: number | Date): void;
     /**
-     * Checks if the file resource is a TTY (terminal).
+     * Sprawdza, czy zasób pliku jest terminalem (TTY).
      *
      * ```ts
      * // This example is system and context specific
@@ -2420,11 +2596,11 @@ declare namespace Deno {
      */
     isTerminal(): boolean;
     /**
-     * Set TTY to be under raw mode or not. In raw mode, characters are read and
-     * returned as is, without being processed. All special processing of
-     * characters by the terminal is disabled, including echoing input
-     * characters. Reading from a TTY device in raw mode is faster than reading
-     * from a TTY device in canonical mode.
+     * Włącza lub wyłącza tryb surowy (raw) terminala TTY. W trybie surowym
+     * znaki są odczytywane i zwracane bez przetwarzania. Całe specjalne
+     * przetwarzanie znaków przez terminal jest wyłączone, łącznie z
+     * wyświetlaniem (echem) wpisywanych znaków. Odczyt z urządzenia TTY w
+     * trybie surowym jest szybszy niż w trybie kanonicznym.
      *
      * ```ts
      * using file = await Deno.open("/dev/tty6");
@@ -2433,47 +2609,49 @@ declare namespace Deno {
      */
     setRaw(mode: boolean, options?: SetRawOptions): void;
     /**
-     * Acquire an advisory file-system lock for the file.
+     * Zakłada na plik doradczą blokadę systemu plików.
      *
      * @param [exclusive=false]
      */
     lock(exclusive?: boolean): Promise<void>;
     /**
-     * Synchronously acquire an advisory file-system lock synchronously for the file.
+     * Synchronicznie zakłada na plik doradczą blokadę systemu plików.
      *
      * @param [exclusive=false]
      */
     lockSync(exclusive?: boolean): void;
     /**
-     * Try to acquire an advisory file-system lock for the file. Returns `true`
-     * if the lock was acquired, `false` if the file is already locked.
+     * Próbuje założyć na plik doradczą blokadę systemu plików. Zwraca `true`,
+     * jeśli blokadę założono, i `false`, jeśli plik jest już zablokowany.
      *
-     * Unlike {@linkcode Deno.FsFile.lock}, this method will not block if the
-     * lock cannot be acquired.
+     * W odróżnieniu od {@linkcode Deno.FsFile.lock} ta metoda nie czeka, gdy
+     * blokady nie da się założyć.
      *
      * @param [exclusive=false]
      */
     tryLock(exclusive?: boolean): Promise<boolean>;
     /**
-     * Synchronously try to acquire an advisory file-system lock for the file.
-     * Returns `true` if the lock was acquired, `false` if the file is already locked.
+     * Synchronicznie próbuje założyć na plik doradczą blokadę systemu plików.
+     * Zwraca `true`, jeśli blokadę założono, i `false`, jeśli plik jest już
+     * zablokowany.
      *
-     * Unlike {@linkcode Deno.FsFile.lockSync}, this method will not block if the
-     * lock cannot be acquired.
+     * W odróżnieniu od {@linkcode Deno.FsFile.lockSync} ta metoda nie czeka,
+     * gdy blokady nie da się założyć.
      *
      * @param [exclusive=false]
      */
     tryLockSync(exclusive?: boolean): boolean;
     /**
-     * Release an advisory file-system lock for the file.
+     * Zdejmuje z pliku doradczą blokadę systemu plików.
      */
     unlock(): Promise<void>;
     /**
-     * Synchronously release an advisory file-system lock for the file.
+     * Synchronicznie zdejmuje z pliku doradczą blokadę systemu plików.
      */
     unlockSync(): void;
-    /** Close the file. Closing a file when you are finished with it is
-     * important to avoid leaking resources.
+    /**
+     * Zamyka plik. Zamykanie pliku po zakończeniu pracy z nim jest ważne, żeby
+     * nie wyciekały zasoby.
      *
      * ```ts
      * using file = await Deno.open("my_file.txt");
@@ -2485,19 +2663,20 @@ declare namespace Deno {
     [Symbol.dispose](): void;
   }
 
-  /** Gets the size of the console as columns/rows.
+  /**
+   * Zwraca rozmiar konsoli w kolumnach i wierszach.
    *
    * ```ts
    * const { columns, rows } = Deno.consoleSize();
    * ```
    *
-   * This returns the size of the console window as reported by the operating
-   * system. It's not a reflection of how many characters will fit within the
-   * console window, but can be used as part of that calculation.
+   * Zwraca rozmiar okna konsoli zgłaszany przez system operacyjny. Nie mówi,
+   * ile znaków zmieści się w oknie konsoli, ale może być częścią takiego
+   * obliczenia.
    *
-   * Throws if none of stdin, stdout, or stderr is connected to a terminal
-   * (e.g. all are piped or redirected). Use {@linkcode Deno.stdout.isTerminal}
-   * to check before calling.
+   * Rzuca błąd, jeśli żaden ze strumieni stdin, stdout i stderr nie jest
+   * podłączony do terminala (np. wszystkie są przekierowane albo idą przez
+   * potok). Przed wywołaniem sprawdź to przez {@linkcode Deno.stdout.isTerminal}.
    *
    * @category I/O
    */
@@ -2509,23 +2688,22 @@ declare namespace Deno {
   /** @category I/O */
   export interface SetRawOptions {
     /**
-     * The `cbreak` option can be used to indicate that characters that
-     * correspond to a signal should still be generated. When disabling raw
-     * mode, this option is ignored. This functionality currently only works on
-     * Linux and Mac OS.
+     * Opcja `cbreak` sprawia, że znaki odpowiadające sygnałom nadal są
+     * generowane. Przy wyłączaniu trybu surowego ta opcja jest pomijana.
+     * Obecnie działa tylko na Linuksie i macOS.
      */
     cbreak: boolean;
   }
 
-  /** A reference to `stdin` which can be used to read directly from `stdin`.
+  /**
+   * Odwołanie do `stdin`, przez które można czytać wprost ze `stdin`.
    *
-   * It implements the Deno specific
-   * {@linkcode https://jsr.io/@std/io/doc/types/~/Reader | Reader},
-   * {@linkcode https://jsr.io/@std/io/doc/types/~/ReaderSync | ReaderSync},
-   * and {@linkcode https://jsr.io/@std/io/doc/types/~/Closer | Closer}
-   * interfaces as well as provides a {@linkcode ReadableStream} interface.
+   * Implementuje specyficzne dla Deno interfejsy {@linkcode https://jsr.io/@std/io/doc/types/~/Reader | Reader},
+   * {@linkcode https://jsr.io/@std/io/doc/types/~/ReaderSync | ReaderSync} i
+   * {@linkcode https://jsr.io/@std/io/doc/types/~/Closer | Closer}, a także
+   * udostępnia interfejs {@linkcode ReadableStream}.
    *
-   * ### Reading chunks from the readable stream
+   * ### Odczyt porcji ze strumienia do odczytu
    *
    * ```ts
    * const decoder = new TextDecoder();
@@ -2538,16 +2716,16 @@ declare namespace Deno {
    * @category I/O
    */
   export const stdin: {
-    /** Read the incoming data from `stdin` into an array buffer (`p`).
+    /**
+     * Wczytuje dane przychodzące ze `stdin` do bufora (`p`).
      *
-     * Resolves to either the number of bytes read during the operation or EOF
-     * (`null`) if there was nothing more to read.
+     * Rozwiązuje się liczbą bajtów wczytanych podczas operacji albo końcem
+     * danych EOF (`null`), jeśli nie było już nic do odczytu.
      *
-     * It is possible for a read to successfully return with `0` bytes. This
-     * does not indicate EOF.
+     * Odczyt może się powieść i zwrócić `0` bajtów. Nie oznacza to EOF.
      *
-     * **It is not guaranteed that the full buffer will be read in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie wypełniony w jednym
+     * wywołaniu.**
      *
      * ```ts
      * // If the text "hello world" is piped into the script:
@@ -2559,17 +2737,16 @@ declare namespace Deno {
      * @category I/O
      */
     read(p: Uint8Array): Promise<number | null>;
-    /** Synchronously read from the incoming data from `stdin` into an array
-     * buffer (`p`).
+    /**
+     * Synchronicznie wczytuje dane przychodzące ze `stdin` do bufora (`p`).
      *
-     * Returns either the number of bytes read during the operation or EOF
-     * (`null`) if there was nothing more to read.
+     * Zwraca liczbę bajtów wczytanych podczas operacji albo koniec danych EOF
+     * (`null`), jeśli nie było już nic do odczytu.
      *
-     * It is possible for a read to successfully return with `0` bytes. This
-     * does not indicate EOF.
+     * Odczyt może się powieść i zwrócić `0` bajtów. Nie oznacza to EOF.
      *
-     * **It is not guaranteed that the full buffer will be read in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie wypełniony w jednym
+     * wywołaniu.**
      *
      * ```ts
      * // If the text "hello world" is piped into the script:
@@ -2581,21 +2758,22 @@ declare namespace Deno {
      * @category I/O
      */
     readSync(p: Uint8Array): number | null;
-    /** Closes `stdin`, freeing the resource.
+    /**
+     * Zamyka `stdin` i zwalnia zasób.
      *
      * ```ts
      * Deno.stdin.close();
      * ```
      */
     close(): void;
-    /** A readable stream interface to `stdin`. */
+    /** Interfejs strumienia do odczytu dla `stdin`. */
     readonly readable: ReadableStream<Uint8Array<ArrayBuffer>>;
     /**
-     * Set TTY to be under raw mode or not. In raw mode, characters are read and
-     * returned as is, without being processed. All special processing of
-     * characters by the terminal is disabled, including echoing input
-     * characters. Reading from a TTY device in raw mode is faster than reading
-     * from a TTY device in canonical mode.
+     * Włącza lub wyłącza tryb surowy (raw) terminala TTY. W trybie surowym
+     * znaki są odczytywane i zwracane bez przetwarzania. Całe specjalne
+     * przetwarzanie znaków przez terminal jest wyłączone, łącznie z
+     * wyświetlaniem (echem) wpisywanych znaków. Odczyt z urządzenia TTY w
+     * trybie surowym jest szybszy niż w trybie kanonicznym.
      *
      * ```ts
      * Deno.stdin.setRaw(true, { cbreak: true });
@@ -2605,7 +2783,7 @@ declare namespace Deno {
      */
     setRaw(mode: boolean, options?: SetRawOptions): void;
     /**
-     * Checks if `stdin` is a TTY (terminal).
+     * Sprawdza, czy `stdin` jest terminalem (TTY).
      *
      * ```ts
      * // This example is system and context specific
@@ -2616,25 +2794,25 @@ declare namespace Deno {
      */
     isTerminal(): boolean;
   };
-  /** A reference to `stdout` which can be used to write directly to `stdout`.
-   * It implements the Deno specific
-   * {@linkcode https://jsr.io/@std/io/doc/types/~/Writer | Writer},
-   * {@linkcode https://jsr.io/@std/io/doc/types/~/WriterSync | WriterSync},
-   * and {@linkcode https://jsr.io/@std/io/doc/types/~/Closer | Closer} interfaces as well as provides a
-   * {@linkcode WritableStream} interface.
+  /**
+   * Odwołanie do `stdout`, przez które można pisać wprost do `stdout`.
+   * Implementuje specyficzne dla Deno interfejsy {@linkcode https://jsr.io/@std/io/doc/types/~/Writer | Writer},
+   * {@linkcode https://jsr.io/@std/io/doc/types/~/WriterSync | WriterSync} i
+   * {@linkcode https://jsr.io/@std/io/doc/types/~/Closer | Closer}, a także
+   * udostępnia interfejs {@linkcode WritableStream}.
    *
-   * These are low level constructs, and the {@linkcode console} interface is a
-   * more straight forward way to interact with `stdout` and `stderr`.
+   * To konstrukcje niskiego poziomu; interfejs {@linkcode console} jest
+   * prostszym sposobem pracy ze `stdout` i `stderr`.
    *
    * @category I/O
    */
   export const stdout: {
-    /** Write the contents of the array buffer (`p`) to `stdout`.
+    /**
+     * Zapisuje zawartość bufora (`p`) do `stdout`.
      *
-     * Resolves to the number of bytes written.
+     * Rozwiązuje się liczbą zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const encoder = new TextEncoder();
@@ -2645,12 +2823,12 @@ declare namespace Deno {
      * @category I/O
      */
     write(p: Uint8Array): Promise<number>;
-    /** Synchronously write the contents of the array buffer (`p`) to `stdout`.
+    /**
+     * Synchronicznie zapisuje zawartość bufora (`p`) do `stdout`.
      *
-     * Returns the number of bytes written.
+     * Zwraca liczbę zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const encoder = new TextEncoder();
@@ -2659,17 +2837,18 @@ declare namespace Deno {
      * ```
      */
     writeSync(p: Uint8Array): number;
-    /** Closes `stdout`, freeing the resource.
+    /**
+     * Zamyka `stdout` i zwalnia zasób.
      *
      * ```ts
      * Deno.stdout.close();
      * ```
      */
     close(): void;
-    /** A writable stream interface to `stdout`. */
+    /** Interfejs strumienia do zapisu dla `stdout`. */
     readonly writable: WritableStream<Uint8Array<ArrayBufferLike>>;
     /**
-     * Checks if `stdout` is a TTY (terminal).
+     * Sprawdza, czy `stdout` jest terminalem (TTY).
      *
      * ```ts
      * // This example is system and context specific
@@ -2680,25 +2859,25 @@ declare namespace Deno {
      */
     isTerminal(): boolean;
   };
-  /** A reference to `stderr` which can be used to write directly to `stderr`.
-   * It implements the Deno specific
-   * {@linkcode https://jsr.io/@std/io/doc/types/~/Writer | Writer},
-   * {@linkcode https://jsr.io/@std/io/doc/types/~/WriterSync | WriterSync},
-   * and {@linkcode https://jsr.io/@std/io/doc/types/~/Closer | Closer} interfaces as well as provides a
-   * {@linkcode WritableStream} interface.
+  /**
+   * Odwołanie do `stderr`, przez które można pisać wprost do `stderr`.
+   * Implementuje specyficzne dla Deno interfejsy {@linkcode https://jsr.io/@std/io/doc/types/~/Writer | Writer},
+   * {@linkcode https://jsr.io/@std/io/doc/types/~/WriterSync | WriterSync} i
+   * {@linkcode https://jsr.io/@std/io/doc/types/~/Closer | Closer}, a także
+   * udostępnia interfejs {@linkcode WritableStream}.
    *
-   * These are low level constructs, and the {@linkcode console} interface is a
-   * more straight forward way to interact with `stdout` and `stderr`.
+   * To konstrukcje niskiego poziomu; interfejs {@linkcode console} jest
+   * prostszym sposobem pracy ze `stdout` i `stderr`.
    *
    * @category I/O
    */
   export const stderr: {
-    /** Write the contents of the array buffer (`p`) to `stderr`.
+    /**
+     * Zapisuje zawartość bufora (`p`) do `stderr`.
      *
-     * Resolves to the number of bytes written.
+     * Rozwiązuje się liczbą zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const encoder = new TextEncoder();
@@ -2709,12 +2888,12 @@ declare namespace Deno {
      * @category I/O
      */
     write(p: Uint8Array): Promise<number>;
-    /** Synchronously write the contents of the array buffer (`p`) to `stderr`.
+    /**
+     * Synchronicznie zapisuje zawartość bufora (`p`) do `stderr`.
      *
-     * Returns the number of bytes written.
+     * Zwraca liczbę zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const encoder = new TextEncoder();
@@ -2723,17 +2902,18 @@ declare namespace Deno {
      * ```
      */
     writeSync(p: Uint8Array): number;
-    /** Closes `stderr`, freeing the resource.
+    /**
+     * Zamyka `stderr` i zwalnia zasób.
      *
      * ```ts
      * Deno.stderr.close();
      * ```
      */
     close(): void;
-    /** A writable stream interface to `stderr`. */
+    /** Interfejs strumienia do zapisu dla `stderr`. */
     readonly writable: WritableStream<Uint8Array<ArrayBufferLike>>;
     /**
-     * Checks if `stderr` is a TTY (terminal).
+     * Sprawdza, czy `stderr` jest terminalem (TTY).
      *
      * ```ts
      * // This example is system and context specific
@@ -2746,97 +2926,111 @@ declare namespace Deno {
   };
 
   /**
-   * Options which can be set when doing {@linkcode Deno.open} and
-   * {@linkcode Deno.openSync}.
+   * Opcje, które można ustawić przy {@linkcode Deno.open} i {@linkcode Deno.openSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface OpenOptions {
-    /** Sets the option for read access. This option, when `true`, means that
-     * the file should be read-able if opened.
+    /**
+     * Ustawia dostęp do odczytu. Przy `true` otwarty plik ma być możliwy do
+     * odczytu.
      *
-     * @default {true} */
+     * @default {true}
+     */
     read?: boolean;
-    /** Sets the option for write access. This option, when `true`, means that
-     * the file should be write-able if opened. If the file already exists,
-     * any write calls on it will overwrite its contents, by default without
-     * truncating it.
+    /**
+     * Ustawia dostęp do zapisu. Przy `true` otwarty plik ma być możliwy do
+     * zapisu. Jeśli plik już istnieje, każdy zapis nadpisuje jego zawartość,
+     * domyślnie bez obcinania pliku.
      *
-     * @default {false} */
+     * @default {false}
+     */
     write?: boolean;
-    /** Sets the option for the append mode. This option, when `true`, means
-     * that writes will append to a file instead of overwriting previous
-     * contents.
+    /**
+     * Ustawia tryb dopisywania. Przy `true` zapisy są dopisywane na końcu pliku
+     * zamiast nadpisywać dotychczasową zawartość.
      *
-     * Note that setting `{ write: true, append: true }` has the same effect as
-     * setting only `{ append: true }`.
+     * Ustawienie `{ write: true, append: true }` działa tak samo jak samo `{ append: true }`.
      *
-     * @default {false} */
+     * @default {false}
+     */
     append?: boolean;
-    /** Sets the option for truncating a previous file. If a file is
-     * successfully opened with this option set it will truncate the file to `0`
-     * size if it already exists. The file must be opened with write access
-     * for truncate to work.
+    /**
+     * Ustawia obcinanie istniejącego pliku. Jeśli plik zostanie otwarty z tą
+     * opcją, a już istnieje, zostanie obcięty do rozmiaru `0`. Żeby obcinanie
+     * zadziałało, plik musi być otwarty z dostępem do zapisu.
      *
-     * @default {false} */
+     * @default {false}
+     */
     truncate?: boolean;
-    /** Sets the option to allow creating a new file, if one doesn't already
-     * exist at the specified path. Requires write or append access to be
-     * used.
+    /**
+     * Pozwala utworzyć nowy plik, jeśli pod podaną ścieżką jeszcze go nie ma.
+     * Wymaga dostępu do zapisu lub dopisywania.
      *
-     * @default {false} */
+     * @default {false}
+     */
     create?: boolean;
-    /** If set to `true`, no file, directory, or symlink is allowed to exist at
-     * the target location. Requires write or append access to be used. When
-     * createNew is set to `true`, create and truncate are ignored.
+    /**
+     * Przy `true` w miejscu docelowym nie może istnieć żaden plik, katalog ani
+     * dowiązanie symboliczne. Wymaga dostępu do zapisu lub dopisywania. Gdy
+     * createNew ma wartość `true`, opcje create i truncate są pomijane.
      *
-     * @default {false} */
+     * @default {false}
+     */
     createNew?: boolean;
-    /** Permissions to use if creating the file (defaults to `0o666`, before
-     * the process's umask).
+    /**
+     * Uprawnienia użyte przy tworzeniu pliku (domyślnie `0o666`, przed
+     * zastosowaniem umask procesu).
      *
-     * Ignored on Windows. */
+     * Pomijane na Windows.
+     */
     mode?: number;
   }
 
   /**
-   * Options which can be set when using {@linkcode Deno.readFile} or
-   * {@linkcode Deno.readFileSync}.
+   * Opcje, które można ustawić przy {@linkcode Deno.readFile} lub {@linkcode Deno.readFileSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface ReadFileOptions {
     /**
-     * An abort signal to allow cancellation of the file read operation.
-     * If the signal becomes aborted the readFile operation will be stopped
-     * and the promise returned will be rejected with an AbortError.
+     * Sygnał przerwania (abort signal), który pozwala anulować odczyt pliku.
+     * Gdy sygnał zostanie przerwany, operacja readFile zostanie zatrzymana, a
+     * zwrócona obietnica odrzucona błędem AbortError.
      */
     signal?: AbortSignal;
   }
 
   /**
-   * Options which can be set when using {@linkcode Deno.mkdir} and
-   * {@linkcode Deno.mkdirSync}.
+   * Opcje, które można ustawić przy {@linkcode Deno.mkdir} i {@linkcode Deno.mkdirSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface MkdirOptions {
-    /** If set to `true`, means that any intermediate directories will also be
-     * created (as with the shell command `mkdir -p`).
+    /**
+     * Przy `true` tworzone są też wszystkie katalogi pośrednie (jak w poleceniu
+     * powłoki `mkdir -p`).
      *
-     * Intermediate directories are created with the same permissions.
+     * Katalogi pośrednie są tworzone z tymi samymi uprawnieniami.
      *
-     * When recursive is set to `true`, succeeds silently (without changing any
-     * permissions) if a directory already exists at the path, or if the path
-     * is a symlink to an existing directory.
+     * Gdy recursive ma wartość `true`, wywołanie kończy się bez błędu (i bez
+     * zmiany uprawnień), jeśli pod ścieżką już jest katalog albo ścieżka jest
+     * dowiązaniem symbolicznym do istniejącego katalogu.
      *
-     * @default {false} */
+     * @default {false}
+     */
     recursive?: boolean;
-    /** Permissions to use when creating the directory (defaults to `0o777`,
-     * before the process's umask).
+    /**
+     * Uprawnienia użyte przy tworzeniu katalogu (domyślnie `0o777`, przed
+     * zastosowaniem umask procesu).
      *
-     * Ignored on Windows. */
+     * Pomijane na Windows.
+     */
     mode?: number;
   }
 
-  /** Creates a new directory with the specified path.
+  /**
+   * Tworzy nowy katalog pod podaną ścieżką.
    *
    * ```ts
    * await Deno.mkdir("new_dir");
@@ -2844,10 +3038,10 @@ declare namespace Deno {
    * await Deno.mkdir("restricted_access_dir", { mode: 0o700 });
    * ```
    *
-   * Throws if the directory already exists, unless `recursive` is set to
+   * Rzuca błąd, jeśli katalog już istnieje, chyba że `recursive` ma wartość
    * `true`.
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
@@ -2857,7 +3051,8 @@ declare namespace Deno {
     options?: MkdirOptions,
   ): Promise<void>;
 
-  /** Synchronously creates a new directory with the specified path.
+  /**
+   * Synchronicznie tworzy nowy katalog pod podaną ścieżką.
    *
    * ```ts
    * Deno.mkdirSync("new_dir");
@@ -2865,10 +3060,10 @@ declare namespace Deno {
    * Deno.mkdirSync("restricted_access_dir", { mode: 0o700 });
    * ```
    *
-   * Throws if the directory already exists, unless `recursive` is set to
+   * Rzuca błąd, jeśli katalog już istnieje, chyba że `recursive` ma wartość
    * `true`.
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
@@ -2876,192 +3071,200 @@ declare namespace Deno {
   export function mkdirSync(path: string | URL, options?: MkdirOptions): void;
 
   /**
-   * Options which can be set when using {@linkcode Deno.makeTempDir},
-   * {@linkcode Deno.makeTempDirSync}, {@linkcode Deno.makeTempFile}, and
-   * {@linkcode Deno.makeTempFileSync}.
+   * Opcje, które można ustawić przy {@linkcode Deno.makeTempDir}, {@linkcode Deno.makeTempDirSync},
+   * {@linkcode Deno.makeTempFile} i {@linkcode Deno.makeTempFileSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface MakeTempOptions {
-    /** Directory where the temporary directory should be created (defaults to
-     * the env variable `TMPDIR`, or the system's default, usually `/tmp`).
+    /**
+     * Katalog, w którym ma powstać katalog tymczasowy (domyślnie ze zmiennej
+     * środowiskowej `TMPDIR` albo domyślny katalog systemu, zwykle `/tmp`).
      *
-     * Note that if the passed `dir` is relative, the path returned by
-     * `makeTempFile()` and `makeTempDir()` will also be relative. Be mindful of
-     * this when changing working directory. */
+     * Jeśli podany `dir` jest względny, ścieżka zwracana przez `makeTempFile()`
+     * i `makeTempDir()` też będzie względna. Pamiętaj o tym przy zmianie
+     * katalogu roboczego.
+     */
     dir?: string;
-    /** String that should precede the random portion of the temporary
-     * directory's name. */
+    /**
+     * Tekst umieszczany przed losową częścią nazwy katalogu tymczasowego.
+     */
     prefix?: string;
-    /** String that should follow the random portion of the temporary
-     * directory's name. */
+    /**
+     * Tekst umieszczany po losowej części nazwy katalogu tymczasowego.
+     */
     suffix?: string;
   }
 
-  /** Creates a new temporary directory in the default directory for temporary
-   * files, unless `dir` is specified. Other optional options include
-   * prefixing and suffixing the directory name with `prefix` and `suffix`
-   * respectively.
+  /**
+   * Tworzy nowy katalog tymczasowy w domyślnym katalogu plików tymczasowych,
+   * chyba że podano `dir`. Inne opcje pozwalają dodać do nazwy katalogu
+   * przedrostek `prefix` i przyrostek `suffix`.
    *
-   * This call resolves to the full path to the newly created directory.
+   * Wywołanie rozwiązuje się pełną ścieżką nowo utworzonego katalogu.
    *
-   * Multiple programs calling this function simultaneously will create different
-   * directories. It is the caller's responsibility to remove the directory when
-   * no longer needed.
+   * Wiele programów wywołujących tę funkcję jednocześnie utworzy różne
+   * katalogi. Usunięcie katalogu, gdy nie jest już potrzebny, należy do
+   * wywołującego.
    *
    * ```ts
    * const tempDirName0 = await Deno.makeTempDir();  // e.g. /tmp/2894ea76
    * const tempDirName1 = await Deno.makeTempDir({ prefix: 'my_temp' }); // e.g. /tmp/my_temp339c944d
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
-  // TODO(ry) Doesn't check permissions.
+  // TODO(ry) Nie sprawdza uprawnień.
   export function makeTempDir(options?: MakeTempOptions): Promise<string>;
 
-  /** Synchronously creates a new temporary directory in the default directory
-   * for temporary files, unless `dir` is specified. Other optional options
-   * include prefixing and suffixing the directory name with `prefix` and
-   * `suffix` respectively.
+  /**
+   * Synchronicznie tworzy nowy katalog tymczasowy w domyślnym katalogu plików
+   * tymczasowych, chyba że podano `dir`. Inne opcje pozwalają dodać do nazwy
+   * katalogu przedrostek `prefix` i przyrostek `suffix`.
    *
-   * The full path to the newly created directory is returned.
+   * Zwraca pełną ścieżkę nowo utworzonego katalogu.
    *
-   * Multiple programs calling this function simultaneously will create different
-   * directories. It is the caller's responsibility to remove the directory when
-   * no longer needed.
+   * Wiele programów wywołujących tę funkcję jednocześnie utworzy różne
+   * katalogi. Usunięcie katalogu, gdy nie jest już potrzebny, należy do
+   * wywołującego.
    *
    * ```ts
    * const tempDirName0 = Deno.makeTempDirSync();  // e.g. /tmp/2894ea76
    * const tempDirName1 = Deno.makeTempDirSync({ prefix: 'my_temp' });  // e.g. /tmp/my_temp339c944d
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
-  // TODO(ry) Doesn't check permissions.
+  // TODO(ry) Nie sprawdza uprawnień.
   export function makeTempDirSync(options?: MakeTempOptions): string;
 
-  /** Creates a new temporary file in the default directory for temporary
-   * files, unless `dir` is specified.
+  /**
+   * Tworzy nowy plik tymczasowy w domyślnym katalogu plików tymczasowych, chyba
+   * że podano `dir`.
    *
-   * Other options include prefixing and suffixing the directory name with
-   * `prefix` and `suffix` respectively.
+   * Inne opcje pozwalają dodać do nazwy przedrostek `prefix` i przyrostek
+   * `suffix`.
    *
-   * This call resolves to the full path to the newly created file.
+   * Wywołanie rozwiązuje się pełną ścieżką nowo utworzonego pliku.
    *
-   * Multiple programs calling this function simultaneously will create
-   * different files. It is the caller's responsibility to remove the file when
-   * no longer needed.
+   * Wiele programów wywołujących tę funkcję jednocześnie utworzy różne pliki.
+   * Usunięcie pliku, gdy nie jest już potrzebny, należy do wywołującego.
    *
    * ```ts
    * const tmpFileName0 = await Deno.makeTempFile();  // e.g. /tmp/419e0bf2
    * const tmpFileName1 = await Deno.makeTempFile({ prefix: 'my_temp' });  // e.g. /tmp/my_temp754d3098
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
   export function makeTempFile(options?: MakeTempOptions): Promise<string>;
 
-  /** Synchronously creates a new temporary file in the default directory for
-   * temporary files, unless `dir` is specified.
+  /**
+   * Synchronicznie tworzy nowy plik tymczasowy w domyślnym katalogu plików
+   * tymczasowych, chyba że podano `dir`.
    *
-   * Other options include prefixing and suffixing the directory name with
-   * `prefix` and `suffix` respectively.
+   * Inne opcje pozwalają dodać do nazwy przedrostek `prefix` i przyrostek
+   * `suffix`.
    *
-   * The full path to the newly created file is returned.
+   * Zwraca pełną ścieżkę nowo utworzonego pliku.
    *
-   * Multiple programs calling this function simultaneously will create
-   * different files. It is the caller's responsibility to remove the file when
-   * no longer needed.
+   * Wiele programów wywołujących tę funkcję jednocześnie utworzy różne pliki.
+   * Usunięcie pliku, gdy nie jest już potrzebny, należy do wywołującego.
    *
    * ```ts
    * const tempFileName0 = Deno.makeTempFileSync(); // e.g. /tmp/419e0bf2
    * const tempFileName1 = Deno.makeTempFileSync({ prefix: 'my_temp' });  // e.g. /tmp/my_temp754d3098
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
   export function makeTempFileSync(options?: MakeTempOptions): string;
 
-  /** Changes the permission of a specific file/directory of specified path.
-   * Ignores the process's umask.
+  /**
+   * Zmienia uprawnienia pliku lub katalogu pod podaną ścieżką. Pomija umask
+   * procesu.
    *
    * ```ts
    * await Deno.chmod("/path/to/file", 0o666);
    * ```
    *
-   * The mode is a sequence of 3 octal numbers. The first/left-most number
-   * specifies the permissions for the owner. The second number specifies the
-   * permissions for the group. The last/right-most number specifies the
-   * permissions for others. For example, with a mode of 0o764, the owner (7)
-   * can read/write/execute, the group (6) can read/write and everyone else (4)
-   * can read only.
+   * Tryb to ciąg 3 cyfr ósemkowych. Pierwsza (skrajnie lewa) określa
+   * uprawnienia właściciela, druga — grupy, ostatnia (skrajnie prawa) —
+   * pozostałych. Na przykład przy trybie 0o764 właściciel (7) może czytać,
+   * zapisywać i wykonywać, grupa (6) może czytać i zapisywać, a wszyscy inni
+   * (4) mogą tylko czytać.
    *
-   * | Number | Description |
-   * | ------ | ----------- |
-   * | 7      | read, write, and execute |
-   * | 6      | read and write |
-   * | 5      | read and execute |
-   * | 4      | read only |
-   * | 3      | write and execute |
-   * | 2      | write only |
-   * | 1      | execute only |
-   * | 0      | no permission |
+   * | Cyfra | Znaczenie |
+   * | ----- | --------- |
+   * | 7     | odczyt, zapis i wykonywanie |
+   * | 6     | odczyt i zapis |
+   * | 5     | odczyt i wykonywanie |
+   * | 4     | tylko odczyt |
+   * | 3     | zapis i wykonywanie |
+   * | 2     | tylko zapis |
+   * | 1     | tylko wykonywanie |
+   * | 0     | brak uprawnień |
    *
-   * Note: On Windows, only the read and write permissions can be modified.
-   * Distinctions between owner, group, and others are not supported.
+   * Uwaga: na Windows można zmieniać tylko uprawnienia odczytu i zapisu.
+   * Rozróżnienie na właściciela, grupę i pozostałych nie jest obsługiwane.
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
   export function chmod(path: string | URL, mode: number): Promise<void>;
 
-  /** Synchronously changes the permission of a specific file/directory of
-   * specified path. Ignores the process's umask.
+  /**
+   * Synchronicznie zmienia uprawnienia pliku lub katalogu pod podaną ścieżką.
+   * Pomija umask procesu.
    *
    * ```ts
    * Deno.chmodSync("/path/to/file", 0o666);
    * ```
    *
-   * For a full description, see {@linkcode Deno.chmod}.
+   * Pełny opis: {@linkcode Deno.chmod}.
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
   export function chmodSync(path: string | URL, mode: number): void;
 
-  /** Change owner of a regular file or directory.
+  /**
+   * Zmienia właściciela zwykłego pliku lub katalogu.
    *
-   * This functionality is not available on Windows.
+   * Ta funkcja nie jest dostępna na Windows.
    *
    * ```ts
    * await Deno.chown("myFile.txt", 1000, 1002);
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
-   * Throws Error (not implemented) if executed on Windows.
+   * Na Windows rzuca Error (nie zaimplementowano).
    *
    * @tags allow-write
    * @category File System
    *
-   * @param path path to the file
-   * @param uid user id (UID) of the new owner, or `null` for no change
-   * @param gid group id (GID) of the new owner, or `null` for no change
+   * @param path ścieżka do pliku
+   * @param uid identyfikator użytkownika (UID) nowego właściciela albo `null`,
+   * żeby go nie zmieniać
+   * @param gid identyfikator grupy (GID) nowego właściciela albo `null`, żeby
+   * jej nie zmieniać
    */
   export function chown(
     path: string | URL,
@@ -3069,24 +3272,27 @@ declare namespace Deno {
     gid: number | null,
   ): Promise<void>;
 
-  /** Synchronously change owner of a regular file or directory.
+  /**
+   * Synchronicznie zmienia właściciela zwykłego pliku lub katalogu.
    *
-   * This functionality is not available on Windows.
+   * Ta funkcja nie jest dostępna na Windows.
    *
    * ```ts
    * Deno.chownSync("myFile.txt", 1000, 1002);
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
-   * Throws Error (not implemented) if executed on Windows.
+   * Na Windows rzuca Error (nie zaimplementowano).
    *
    * @tags allow-write
    * @category File System
    *
-   * @param path path to the file
-   * @param uid user id (UID) of the new owner, or `null` for no change
-   * @param gid group id (GID) of the new owner, or `null` for no change
+   * @param path ścieżka do pliku
+   * @param uid identyfikator użytkownika (UID) nowego właściciela albo `null`,
+   * żeby go nie zmieniać
+   * @param gid identyfikator grupy (GID) nowego właściciela albo `null`, żeby
+   * jej nie zmieniać
    */
   export function chownSync(
     path: string | URL,
@@ -3095,28 +3301,33 @@ declare namespace Deno {
   ): void;
 
   /**
-   * Options which can be set when using {@linkcode Deno.remove} and
-   * {@linkcode Deno.removeSync}.
+   * Opcje, które można ustawić przy {@linkcode Deno.remove} i {@linkcode Deno.removeSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface RemoveOptions {
-    /** If set to `true`, path will be removed even if it's a non-empty directory.
+    /**
+     * Przy `true` ścieżka zostanie usunięta, nawet jeśli jest niepustym
+     * katalogiem.
      *
-     * @default {false} */
+     * @default {false}
+     */
     recursive?: boolean;
   }
 
-  /** Removes the named file or directory.
+  /**
+   * Usuwa podany plik lub katalog.
    *
    * ```ts
    * await Deno.remove("/path/to/empty_dir/or/file");
    * await Deno.remove("/path/to/populated_dir/or/file", { recursive: true });
    * ```
    *
-   * Throws error if permission denied, path not found, or path is a non-empty
-   * directory and the `recursive` option isn't set to `true`.
+   * Rzuca błąd przy braku uprawnień, gdy ścieżki nie znaleziono albo gdy
+   * ścieżka jest niepustym katalogiem, a opcja `recursive` nie ma wartości
+   * `true`.
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
@@ -3126,38 +3337,43 @@ declare namespace Deno {
     options?: RemoveOptions,
   ): Promise<void>;
 
-  /** Synchronously removes the named file or directory.
+  /**
+   * Synchronicznie usuwa podany plik lub katalog.
    *
    * ```ts
    * Deno.removeSync("/path/to/empty_dir/or/file");
    * Deno.removeSync("/path/to/populated_dir/or/file", { recursive: true });
    * ```
    *
-   * Throws error if permission denied, path not found, or path is a non-empty
-   * directory and the `recursive` option isn't set to `true`.
+   * Rzuca błąd przy braku uprawnień, gdy ścieżki nie znaleziono albo gdy
+   * ścieżka jest niepustym katalogiem, a opcja `recursive` nie ma wartości
+   * `true`.
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
   export function removeSync(path: string | URL, options?: RemoveOptions): void;
 
-  /** Synchronously renames (moves) `oldpath` to `newpath`. Paths may be files or
-   * directories. If `newpath` already exists and is not a directory,
-   * `renameSync()` replaces it. OS-specific restrictions may apply when
-   * `oldpath` and `newpath` are in different directories.
+  /**
+   * Synchronicznie zmienia nazwę (przenosi) `oldpath` na `newpath`. Ścieżki
+   * mogą być plikami lub katalogami. Jeśli `newpath` już istnieje i nie jest
+   * katalogiem, `renameSync()` go zastępuje. Gdy `oldpath` i `newpath` są w
+   * różnych katalogach, mogą obowiązywać ograniczenia zależne od systemu
+   * operacyjnego.
    *
    * ```ts
    * Deno.renameSync("old/path", "new/path");
    * ```
    *
-   * On Unix-like OSes, this operation does not follow symlinks at either path.
+   * W systemach uniksowych ta operacja nie podąża za dowiązaniami symbolicznymi
+   * w żadnej ze ścieżek.
    *
-   * It varies between platforms when the operation throws errors, and if so what
-   * they are. It's always an error to rename anything to a non-empty directory.
+   * To, kiedy operacja rzuca błędy i jakie, zależy od platformy. Zmiana nazwy
+   * na niepusty katalog zawsze jest błędem.
    *
-   * Requires `allow-read` and `allow-write` permissions.
+   * Wymaga uprawnień `allow-read` i `allow-write`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3167,22 +3383,23 @@ declare namespace Deno {
     newpath: string | URL,
   ): void;
 
-  /** Renames (moves) `oldpath` to `newpath`. Paths may be files or directories.
-   * If `newpath` already exists and is not a directory, `rename()` replaces it.
-   * OS-specific restrictions may apply when `oldpath` and `newpath` are in
-   * different directories.
+  /**
+   * Zmienia nazwę (przenosi) `oldpath` na `newpath`. Ścieżki mogą być plikami
+   * lub katalogami. Jeśli `newpath` już istnieje i nie jest katalogiem,
+   * `rename()` go zastępuje. Gdy `oldpath` i `newpath` są w różnych katalogach,
+   * mogą obowiązywać ograniczenia zależne od systemu operacyjnego.
    *
    * ```ts
    * await Deno.rename("old/path", "new/path");
    * ```
    *
-   * On Unix-like OSes, this operation does not follow symlinks at either path.
+   * W systemach uniksowych ta operacja nie podąża za dowiązaniami symbolicznymi
+   * w żadnej ze ścieżek.
    *
-   * It varies between platforms when the operation throws errors, and if so
-   * what they are. It's always an error to rename anything to a non-empty
-   * directory.
+   * To, kiedy operacja rzuca błędy i jakie, zależy od platformy. Zmiana nazwy
+   * na niepusty katalog zawsze jest błędem.
    *
-   * Requires `allow-read` and `allow-write` permissions.
+   * Wymaga uprawnień `allow-read` i `allow-write`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3192,21 +3409,21 @@ declare namespace Deno {
     newpath: string | URL,
   ): Promise<void>;
 
-  /** Asynchronously reads and returns the entire contents of a file as an UTF-8
-   *  decoded string.
+  /**
+   * Asynchronicznie wczytuje i zwraca całą zawartość pliku jako tekst
+   * zdekodowany z UTF-8.
    *
    * ```ts
    * const data = await Deno.readTextFile("hello.txt");
    * console.log(data);
    * ```
    *
-   * The returned promise rejects if the operation fails, for example with
-   * {@linkcode Deno.errors.NotFound} if the file does not exist,
-   * {@linkcode Deno.errors.IsADirectory} if `path` refers to a directory, or
-   * {@linkcode Deno.errors.PermissionDenied} if the required permission has not
-   * been granted.
+   * Zwrócona obietnica jest odrzucana, gdy operacja się nie powiedzie, np. z
+   * {@linkcode Deno.errors.NotFound}, gdy plik nie istnieje, {@linkcode Deno.errors.IsADirectory},
+   * gdy `path` wskazuje katalog, albo {@linkcode Deno.errors.PermissionDenied},
+   * gdy nie przyznano wymaganego uprawnienia.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
@@ -3216,30 +3433,31 @@ declare namespace Deno {
     options?: ReadFileOptions,
   ): Promise<string>;
 
-  /** Synchronously reads and returns the entire contents of a file as an UTF-8
-   *  decoded string.
+  /**
+   * Synchronicznie wczytuje i zwraca całą zawartość pliku jako tekst
+   * zdekodowany z UTF-8.
    *
    * ```ts
    * const data = Deno.readTextFileSync("hello.txt");
    * console.log(data);
    * ```
    *
-   * Throws if the operation fails, for example with
-   * {@linkcode Deno.errors.NotFound} if the file does not exist,
-   * {@linkcode Deno.errors.IsADirectory} if `path` refers to a directory, or
-   * {@linkcode Deno.errors.PermissionDenied} if the required permission has not
-   * been granted.
+   * Rzuca błąd, gdy operacja się nie powiedzie, np. {@linkcode Deno.errors.NotFound},
+   * gdy plik nie istnieje, {@linkcode Deno.errors.IsADirectory}, gdy `path`
+   * wskazuje katalog, albo {@linkcode Deno.errors.PermissionDenied}, gdy nie
+   * przyznano wymaganego uprawnienia.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function readTextFileSync(path: string | URL): string;
 
-  /** Reads and resolves to the entire contents of a file as an array of bytes.
-   * `TextDecoder` can be used to transform the bytes to string if required.
-   * Rejects with an error when reading a directory.
+  /**
+   * Wczytuje całą zawartość pliku i rozwiązuje się nią jako tablicą bajtów. W
+   * razie potrzeby bajty można zamienić na tekst przez `TextDecoder`. Przy
+   * odczycie katalogu obietnica jest odrzucana z błędem.
    *
    * ```ts
    * const decoder = new TextDecoder("utf-8");
@@ -3247,7 +3465,7 @@ declare namespace Deno {
    * console.log(decoder.decode(data));
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
@@ -3257,9 +3475,10 @@ declare namespace Deno {
     options?: ReadFileOptions,
   ): Promise<Uint8Array<ArrayBuffer>>;
 
-  /** Synchronously reads and returns the entire contents of a file as an array
-   * of bytes. `TextDecoder` can be used to transform the bytes to string if
-   * required. Throws an error when reading a directory.
+  /**
+   * Synchronicznie wczytuje i zwraca całą zawartość pliku jako tablicę bajtów.
+   * W razie potrzeby bajty można zamienić na tekst przez `TextDecoder`. Przy
+   * odczycie katalogu rzuca błąd.
    *
    * ```ts
    * const decoder = new TextDecoder("utf-8");
@@ -3267,97 +3486,132 @@ declare namespace Deno {
    * console.log(decoder.decode(data));
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function readFileSync(path: string | URL): Uint8Array<ArrayBuffer>;
 
-  /** Provides information about a file and is returned by
-   * {@linkcode Deno.stat}, {@linkcode Deno.lstat}, {@linkcode Deno.statSync},
-   * and {@linkcode Deno.lstatSync} or from calling `stat()` and `statSync()`
-   * on an {@linkcode Deno.FsFile} instance.
+  /**
+   * Informacje o pliku, zwracane przez {@linkcode Deno.stat}, {@linkcode Deno.lstat},
+   * {@linkcode Deno.statSync} i {@linkcode Deno.lstatSync} albo przez wywołanie
+   * `stat()` i `statSync()` na instancji {@linkcode Deno.FsFile}.
    *
    * @category File System
    */
   export interface FileInfo {
-    /** True if this is info for a regular file. Mutually exclusive to
-     * `FileInfo.isDirectory` and `FileInfo.isSymlink`. */
+    /**
+     * Prawda, jeśli to informacje o zwykłym pliku. Wyklucza się wzajemnie z
+     * `FileInfo.isDirectory` i `FileInfo.isSymlink`.
+     */
     isFile: boolean;
-    /** True if this is info for a regular directory. Mutually exclusive to
-     * `FileInfo.isFile` and `FileInfo.isSymlink`. */
+    /**
+     * Prawda, jeśli to informacje o zwykłym katalogu. Wyklucza się wzajemnie z
+     * `FileInfo.isFile` i `FileInfo.isSymlink`.
+     */
     isDirectory: boolean;
-    /** True if this is info for a symlink. Mutually exclusive to
-     * `FileInfo.isFile` and `FileInfo.isDirectory`. */
+    /**
+     * Prawda, jeśli to informacje o dowiązaniu symbolicznym. Wyklucza się
+     * wzajemnie z `FileInfo.isFile` i `FileInfo.isDirectory`.
+     */
     isSymlink: boolean;
-    /** The size of the file, in bytes. */
+    /** Rozmiar pliku w bajtach. */
     size: number;
-    /** The last modification time of the file. This corresponds to the `mtime`
-     * field from `stat` on Linux/Mac OS and `ftLastWriteTime` on Windows. This
-     * may not be available on all platforms. */
+    /**
+     * Czas ostatniej modyfikacji pliku. Odpowiada polu `mtime` ze `stat` na
+     * Linuksie/macOS i `ftLastWriteTime` na Windows. Może nie być dostępny na
+     * wszystkich platformach.
+     */
     mtime: Date | null;
-    /** The last access time of the file. This corresponds to the `atime`
-     * field from `stat` on Unix and `ftLastAccessTime` on Windows. This may not
-     * be available on all platforms. */
+    /**
+     * Czas ostatniego dostępu do pliku. Odpowiada polu `atime` ze `stat` na
+     * Uniksie i `ftLastAccessTime` na Windows. Może nie być dostępny na
+     * wszystkich platformach.
+     */
     atime: Date | null;
-    /** The creation time of the file. This corresponds to the `birthtime`
-     * field from `stat` on Mac/BSD and `ftCreationTime` on Windows. This may
-     * not be available on all platforms. */
+    /**
+     * Czas utworzenia pliku. Odpowiada polu `birthtime` ze `stat` na macOS/BSD
+     * i `ftCreationTime` na Windows. Może nie być dostępny na wszystkich
+     * platformach.
+     */
     birthtime: Date | null;
-    /** The last change time of the file. This corresponds to the `ctime`
-     * field from `stat` on Mac/BSD and `ChangeTime` on Windows. This may
-     * not be available on all platforms. */
+    /**
+     * Czas ostatniej zmiany pliku. Odpowiada polu `ctime` ze `stat` na
+     * macOS/BSD i `ChangeTime` na Windows. Może nie być dostępny na wszystkich
+     * platformach.
+     */
     ctime: Date | null;
-    /** ID of the device containing the file. */
+    /** Identyfikator urządzenia, na którym jest plik. */
     dev: number;
-    /** Corresponds to the inode number on Unix systems. On Windows, this is
-     * the file index number that is unique within a volume. This may not be
-     * available on all platforms. */
+    /**
+     * W systemach uniksowych odpowiada numerowi i-węzła (inode). Na Windows to
+     * numer indeksu pliku, unikalny w obrębie woluminu. Może nie być dostępny
+     * na wszystkich platformach.
+     */
     ino: number | null;
-    /** The underlying raw `st_mode` bits that contain the standard Unix
-     * permissions for this file/directory.
+    /**
+     * Surowe bity `st_mode` ze standardowymi uniksowymi uprawnieniami tego
+     * pliku lub katalogu.
      */
     mode: number | null;
-    /** Number of hard links pointing to this file. */
+    /** Liczba dowiązań twardych wskazujących ten plik. */
     nlink: number | null;
-    /** User ID of the owner of this file.
+    /**
+     * Identyfikator użytkownika właściciela tego pliku.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     uid: number | null;
-    /** Group ID of the owner of this file.
+    /**
+     * Identyfikator grupy właściciela tego pliku.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     gid: number | null;
-    /** Device ID of this file.
+    /**
+     * Identyfikator urządzenia tego pliku.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     rdev: number | null;
-    /** Blocksize for filesystem I/O.
+    /**
+     * Rozmiar bloku dla operacji wejścia/wyjścia systemu plików.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     blksize: number | null;
-    /** Number of blocks allocated to the file, in 512-byte units. */
+    /** Liczba bloków przydzielonych plikowi, w jednostkach po 512 bajtów. */
     blocks: number | null;
-    /**  True if this is info for a block device.
+    /**
+     * Prawda, jeśli to informacje o urządzeniu blokowym.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     isBlockDevice: boolean | null;
-    /**  True if this is info for a char device.
+    /**
+     * Prawda, jeśli to informacje o urządzeniu znakowym.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     isCharDevice: boolean | null;
-    /**  True if this is info for a fifo.
+    /**
+     * Prawda, jeśli to informacje o kolejce FIFO.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     isFifo: boolean | null;
-    /**  True if this is info for a socket.
+    /**
+     * Prawda, jeśli to informacje o gnieździe.
      *
-     * _Linux/Mac OS only._ */
+     * _Tylko Linux/macOS._
+     */
     isSocket: boolean | null;
   }
 
-  /** Resolves to the absolute normalized path, with symbolic links resolved.
+  /**
+   * Rozwiązuje się bezwzględną, znormalizowaną ścieżką, z rozwiązanymi
+   * dowiązaniami symbolicznymi.
    *
    * ```ts
    * // e.g. given /home/alice/file.txt and current directory /home/alice
@@ -3368,18 +3622,19 @@ declare namespace Deno {
    * console.log(realSymLinkPath);  // outputs "/home/alice/file.txt"
    * ```
    *
-   * Requires `allow-read` permission for the target path.
+   * Wymaga uprawnienia `allow-read` dla ścieżki docelowej.
    *
-   * Also requires `allow-read` permission for the `CWD` if the target path is
-   * relative.
+   * Jeśli ścieżka docelowa jest względna, wymaga też uprawnienia `allow-read`
+   * dla bieżącego katalogu (`CWD`).
    *
    * @tags allow-read
    * @category File System
    */
   export function realPath(path: string | URL): Promise<string>;
 
-  /** Synchronously returns absolute normalized path, with symbolic links
-   * resolved.
+  /**
+   * Synchronicznie zwraca bezwzględną, znormalizowaną ścieżkę, z rozwiązanymi
+   * dowiązaniami symbolicznymi.
    *
    * ```ts
    * // e.g. given /home/alice/file.txt and current directory /home/alice
@@ -3390,10 +3645,10 @@ declare namespace Deno {
    * console.log(realSymLinkPath);  // outputs "/home/alice/file.txt"
    * ```
    *
-   * Requires `allow-read` permission for the target path.
+   * Wymaga uprawnienia `allow-read` dla ścieżki docelowej.
    *
-   * Also requires `allow-read` permission for the `CWD` if the target path is
-   * relative.
+   * Jeśli ścieżka docelowa jest względna, wymaga też uprawnienia `allow-read`
+   * dla bieżącego katalogu (`CWD`).
    *
    * @tags allow-read
    * @category File System
@@ -3401,27 +3656,36 @@ declare namespace Deno {
   export function realPathSync(path: string | URL): string;
 
   /**
-   * Information about a directory entry returned from {@linkcode Deno.readDir}
-   * and {@linkcode Deno.readDirSync}.
+   * Informacje o pozycji katalogu zwracane przez {@linkcode Deno.readDir} i
+   * {@linkcode Deno.readDirSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface DirEntry {
-    /** The file name of the entry. It is just the entity name and does not
-     * include the full path. */
+    /**
+     * Nazwa pliku tej pozycji. To sama nazwa, bez pełnej ścieżki.
+     */
     name: string;
-    /** True if this is info for a regular file. Mutually exclusive to
-     * `DirEntry.isDirectory` and `DirEntry.isSymlink`. */
+    /**
+     * Prawda, jeśli to informacje o zwykłym pliku. Wyklucza się wzajemnie z
+     * `DirEntry.isDirectory` i `DirEntry.isSymlink`.
+     */
     isFile: boolean;
-    /** True if this is info for a regular directory. Mutually exclusive to
-     * `DirEntry.isFile` and `DirEntry.isSymlink`. */
+    /**
+     * Prawda, jeśli to informacje o zwykłym katalogu. Wyklucza się wzajemnie z
+     * `DirEntry.isFile` i `DirEntry.isSymlink`.
+     */
     isDirectory: boolean;
-    /** True if this is info for a symlink. Mutually exclusive to
-     * `DirEntry.isFile` and `DirEntry.isDirectory`. */
+    /**
+     * Prawda, jeśli to informacje o dowiązaniu symbolicznym. Wyklucza się
+     * wzajemnie z `DirEntry.isFile` i `DirEntry.isDirectory`.
+     */
     isSymlink: boolean;
   }
 
-  /** Reads the directory given by `path` and returns an async iterable of
-   * {@linkcode Deno.DirEntry}. The order of entries is not guaranteed.
+  /**
+   * Czyta katalog podany w `path` i zwraca asynchroniczny obiekt iterowalny z
+   * {@linkcode Deno.DirEntry}. Kolejność pozycji nie jest gwarantowana.
    *
    * ```ts
    * for await (const dirEntry of Deno.readDir("/")) {
@@ -3429,17 +3693,18 @@ declare namespace Deno {
    * }
    * ```
    *
-   * Throws error if `path` is not a directory.
+   * Rzuca błąd, jeśli `path` nie jest katalogiem.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function readDir(path: string | URL): AsyncIterable<DirEntry>;
 
-  /** Synchronously reads the directory given by `path` and returns an iterable
-   * of {@linkcode Deno.DirEntry}. The order of entries is not guaranteed.
+  /**
+   * Synchronicznie czyta katalog podany w `path` i zwraca obiekt iterowalny z
+   * {@linkcode Deno.DirEntry}. Kolejność pozycji nie jest gwarantowana.
    *
    * ```ts
    * for (const dirEntry of Deno.readDirSync("/")) {
@@ -3447,26 +3712,28 @@ declare namespace Deno {
    * }
    * ```
    *
-   * Throws error if `path` is not a directory.
+   * Rzuca błąd, jeśli `path` nie jest katalogiem.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function readDirSync(path: string | URL): IteratorObject<DirEntry>;
 
-  /** Copies the contents and permissions of one file to another specified path,
-   * by default creating a new file if needed, else overwriting. Fails if target
-   * path is a directory or is unwritable.
+  /**
+   * Kopiuje zawartość i uprawnienia jednego pliku pod inną podaną ścieżkę;
+   * domyślnie w razie potrzeby tworzy nowy plik, a w przeciwnym razie go
+   * nadpisuje. Kończy się błędem, jeśli ścieżka docelowa jest katalogiem albo
+   * nie da się do niej zapisać.
    *
    * ```ts
    * await Deno.copyFile("from.txt", "to.txt");
    * ```
    *
-   * Requires `allow-read` permission on `fromPath`.
+   * Wymaga uprawnienia `allow-read` dla `fromPath`.
    *
-   * Requires `allow-write` permission on `toPath`.
+   * Wymaga uprawnienia `allow-write` dla `toPath`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3476,17 +3743,19 @@ declare namespace Deno {
     toPath: string | URL,
   ): Promise<void>;
 
-  /** Synchronously copies the contents and permissions of one file to another
-   * specified path, by default creating a new file if needed, else overwriting.
-   * Fails if target path is a directory or is unwritable.
+  /**
+   * Synchronicznie kopiuje zawartość i uprawnienia jednego pliku pod inną
+   * podaną ścieżkę; domyślnie w razie potrzeby tworzy nowy plik, a w przeciwnym
+   * razie go nadpisuje. Kończy się błędem, jeśli ścieżka docelowa jest
+   * katalogiem albo nie da się do niej zapisać.
    *
    * ```ts
    * Deno.copyFileSync("from.txt", "to.txt");
    * ```
    *
-   * Requires `allow-read` permission on `fromPath`.
+   * Wymaga uprawnienia `allow-read` dla `fromPath`.
    *
-   * Requires `allow-write` permission on `toPath`.
+   * Wymaga uprawnienia `allow-write` dla `toPath`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3496,42 +3765,45 @@ declare namespace Deno {
     toPath: string | URL,
   ): void;
 
-  /** Resolves to the full path destination of the named symbolic link.
+  /**
+   * Rozwiązuje się pełną ścieżką docelową podanego dowiązania symbolicznego.
    *
    * ```ts
    * await Deno.symlink("./test.txt", "./test_link.txt");
    * const target = await Deno.readLink("./test_link.txt"); // full path of ./test.txt
    * ```
    *
-   * Throws TypeError if called with a hard link.
+   * Rzuca TypeError przy wywołaniu z dowiązaniem twardym.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function readLink(path: string | URL): Promise<string>;
 
-  /** Synchronously returns the full path destination of the named symbolic
-   * link.
+  /**
+   * Synchronicznie zwraca pełną ścieżkę docelową podanego dowiązania
+   * symbolicznego.
    *
    * ```ts
    * Deno.symlinkSync("./test.txt", "./test_link.txt");
    * const target = Deno.readLinkSync("./test_link.txt"); // full path of ./test.txt
    * ```
    *
-   * Throws TypeError if called with a hard link.
+   * Rzuca TypeError przy wywołaniu z dowiązaniem twardym.
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function readLinkSync(path: string | URL): string;
 
-  /** Resolves to a {@linkcode Deno.FileInfo} for the specified `path`. If
-   * `path` is a symlink, information for the symlink will be returned instead
-   * of what it points to.
+  /**
+   * Rozwiązuje się obiektem {@linkcode Deno.FileInfo} dla podanej ścieżki
+   * `path`. Jeśli `path` jest dowiązaniem symbolicznym, zwracane są informacje
+   * o samym dowiązaniu, a nie o tym, na co wskazuje.
    *
    * ```ts
    * import { assert } from "jsr:@std/assert";
@@ -3539,16 +3811,17 @@ declare namespace Deno {
    * assert(fileInfo.isFile);
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function lstat(path: string | URL): Promise<FileInfo>;
 
-  /** Synchronously returns a {@linkcode Deno.FileInfo} for the specified
-   * `path`. If `path` is a symlink, information for the symlink will be
-   * returned instead of what it points to.
+  /**
+   * Synchronicznie zwraca {@linkcode Deno.FileInfo} dla podanej ścieżki `path`.
+   * Jeśli `path` jest dowiązaniem symbolicznym, zwracane są informacje o samym
+   * dowiązaniu, a nie o tym, na co wskazuje.
    *
    * ```ts
    * import { assert } from "jsr:@std/assert";
@@ -3556,15 +3829,16 @@ declare namespace Deno {
    * assert(fileInfo.isFile);
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function lstatSync(path: string | URL): FileInfo;
 
-  /** Resolves to a {@linkcode Deno.FileInfo} for the specified `path`. Will
-   * always follow symlinks.
+  /**
+   * Rozwiązuje się obiektem {@linkcode Deno.FileInfo} dla podanej ścieżki
+   * `path`. Zawsze podąża za dowiązaniami symbolicznymi.
    *
    * ```ts
    * import { assert } from "jsr:@std/assert";
@@ -3572,15 +3846,16 @@ declare namespace Deno {
    * assert(fileInfo.isFile);
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function stat(path: string | URL): Promise<FileInfo>;
 
-  /** Synchronously returns a {@linkcode Deno.FileInfo} for the specified
-   * `path`. Will always follow symlinks.
+  /**
+   * Synchronicznie zwraca {@linkcode Deno.FileInfo} dla podanej ścieżki `path`.
+   * Zawsze podąża za dowiązaniami symbolicznymi.
    *
    * ```ts
    * import { assert } from "jsr:@std/assert";
@@ -3588,45 +3863,54 @@ declare namespace Deno {
    * assert(fileInfo.isFile);
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
    */
   export function statSync(path: string | URL): FileInfo;
 
-  /** Options for writing to a file.
+  /**
+   * Opcje zapisu do pliku.
    *
    * @category File System
    */
   export interface WriteFileOptions {
-    /** If set to `true`, will append to a file instead of overwriting previous
-     * contents.
+    /**
+     * Przy `true` dane są dopisywane do pliku zamiast nadpisywać dotychczasową
+     * zawartość.
      *
-     * @default {false} */
+     * @default {false}
+     */
     append?: boolean;
-    /** Sets the option to allow creating a new file, if one doesn't already
-     * exist at the specified path.
+    /**
+     * Pozwala utworzyć nowy plik, jeśli pod podaną ścieżką jeszcze go nie ma.
      *
-     * @default {true} */
+     * @default {true}
+     */
     create?: boolean;
-    /** If set to `true`, no file, directory, or symlink is allowed to exist at
-     * the target location. When createNew is set to `true`, `create` is ignored.
+    /**
+     * Przy `true` w miejscu docelowym nie może istnieć żaden plik, katalog ani
+     * dowiązanie symboliczne. Gdy createNew ma wartość `true`, opcja `create`
+     * jest pomijana.
      *
-     * @default {false} */
+     * @default {false}
+     */
     createNew?: boolean;
-    /** Permissions always applied to file. */
+    /** Uprawnienia zawsze nadawane plikowi. */
     mode?: number;
-    /** An abort signal to allow cancellation of the file write operation.
+    /**
+     * Sygnał przerwania (abort signal), który pozwala anulować zapis pliku.
      *
-     * If the signal becomes aborted the write file operation will be stopped
-     * and the promise returned will be rejected with an {@linkcode AbortError}.
+     * Gdy sygnał zostanie przerwany, operacja zapisu pliku zostanie zatrzymana,
+     * a zwrócona obietnica odrzucona błędem {@linkcode AbortError}.
      */
     signal?: AbortSignal;
   }
 
-  /** Write `data` to the given `path`, by default creating a new file if
-   * needed, else overwriting.
+  /**
+   * Zapisuje `data` pod podaną ścieżką `path`; domyślnie w razie potrzeby
+   * tworzy nowy plik, a w przeciwnym razie go nadpisuje.
    *
    * ```ts
    * const encoder = new TextEncoder();
@@ -3637,8 +3921,8 @@ declare namespace Deno {
    * await Deno.writeFile("hello4.txt", data, { append: true });  // add data to the end of the file
    * ```
    *
-   * Requires `allow-write` permission, and `allow-read` if `options.create` is
-   * `false`.
+   * Wymaga uprawnienia `allow-write`, a gdy `options.create` ma wartość
+   * `false`, także `allow-read`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3649,8 +3933,9 @@ declare namespace Deno {
     options?: WriteFileOptions,
   ): Promise<void>;
 
-  /** Synchronously write `data` to the given `path`, by default creating a new
-   * file if needed, else overwriting.
+  /**
+   * Synchronicznie zapisuje `data` pod podaną ścieżką `path`; domyślnie w razie
+   * potrzeby tworzy nowy plik, a w przeciwnym razie go nadpisuje.
    *
    * ```ts
    * const encoder = new TextEncoder();
@@ -3661,8 +3946,8 @@ declare namespace Deno {
    * Deno.writeFileSync("hello4.txt", data, { append: true });  // add data to the end of the file
    * ```
    *
-   * Requires `allow-write` permission, and `allow-read` if `options.create` is
-   * `false`.
+   * Wymaga uprawnienia `allow-write`, a gdy `options.create` ma wartość
+   * `false`, także `allow-read`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3673,22 +3958,22 @@ declare namespace Deno {
     options?: WriteFileOptions,
   ): void;
 
-  /** Write string `data` to the given `path`, by default creating a new file if
-   * needed, else overwriting.
+  /**
+   * Zapisuje tekst `data` pod podaną ścieżką `path`; domyślnie w razie potrzeby
+   * tworzy nowy plik, a w przeciwnym razie go nadpisuje.
    *
    * ```ts
    * await Deno.writeTextFile("hello1.txt", "Hello world\n");  // overwrite "hello1.txt" or create it
    * ```
    *
-   * The data is written to the file and the file is closed, but this does not
-   * guarantee that the contents have been flushed from the operating system's
-   * buffers to the physical storage device. If you need such a durability
-   * guarantee (for example before signalling that a write has been committed),
-   * open the file with {@linkcode Deno.open} and call
-   * {@linkcode Deno.FsFile.sync} before closing it.
+   * Dane są zapisywane do pliku, a plik zamykany, ale nie gwarantuje to, że
+   * zawartość została przeniesiona z buforów systemu operacyjnego na fizyczny
+   * nośnik. Jeśli potrzebujesz takiej gwarancji trwałości (np. zanim zgłosisz,
+   * że zapis został zatwierdzony), otwórz plik przez {@linkcode Deno.open} i
+   * przed zamknięciem wywołaj {@linkcode Deno.FsFile.sync}.
    *
-   * Requires `allow-write` permission, and `allow-read` if `options.create` is
-   * `false`.
+   * Wymaga uprawnienia `allow-write`, a gdy `options.create` ma wartość
+   * `false`, także `allow-read`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3699,21 +3984,22 @@ declare namespace Deno {
     options?: WriteFileOptions,
   ): Promise<void>;
 
-  /** Synchronously write string `data` to the given `path`, by default creating
-   * a new file if needed, else overwriting.
+  /**
+   * Synchronicznie zapisuje tekst `data` pod podaną ścieżką `path`; domyślnie w
+   * razie potrzeby tworzy nowy plik, a w przeciwnym razie go nadpisuje.
    *
    * ```ts
    * Deno.writeTextFileSync("hello1.txt", "Hello world\n");  // overwrite "hello1.txt" or create it
    * ```
    *
-   * As with {@linkcode Deno.writeTextFile}, the data is written and the file is
-   * closed, but this does not guarantee the contents have been flushed from the
-   * operating system's buffers to the physical storage device. If you need such
-   * a durability guarantee, open the file with {@linkcode Deno.openSync} and
-   * call {@linkcode Deno.FsFile.syncSync} before closing it.
+   * Tak jak w {@linkcode Deno.writeTextFile}, dane są zapisywane, a plik
+   * zamykany, ale nie gwarantuje to, że zawartość została przeniesiona z
+   * buforów systemu operacyjnego na fizyczny nośnik. Jeśli potrzebujesz takiej
+   * gwarancji trwałości, otwórz plik przez {@linkcode Deno.openSync} i przed
+   * zamknięciem wywołaj {@linkcode Deno.FsFile.syncSync}.
    *
-   * Requires `allow-write` permission, and `allow-read` if `options.create` is
-   * `false`.
+   * Wymaga uprawnienia `allow-write`, a gdy `options.create` ma wartość
+   * `false`, także `allow-read`.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -3724,15 +4010,16 @@ declare namespace Deno {
     options?: WriteFileOptions,
   ): void;
 
-  /** Truncates (or extends) the specified file, to reach the specified `len`.
-   * If `len` is not specified then the entire file contents are truncated.
+  /**
+   * Obcina (albo wydłuża) podany plik do długości `len`. Jeśli nie podano
+   * `len`, cała zawartość pliku jest usuwana.
    *
-   * ### Truncate the entire file
+   * ### Obcięcie całego pliku
    * ```ts
    * await Deno.truncate("my_file.txt");
    * ```
    *
-   * ### Truncate part of the file
+   * ### Obcięcie części pliku
    *
    * ```ts
    * const file = await Deno.makeTempFile();
@@ -3742,24 +4029,24 @@ declare namespace Deno {
    * console.log(new TextDecoder().decode(data));  // "Hello W"
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
    */
   export function truncate(name: string, len?: number): Promise<void>;
 
-  /** Synchronously truncates (or extends) the specified file, to reach the
-   * specified `len`. If `len` is not specified then the entire file contents
-   * are truncated.
+  /**
+   * Synchronicznie obcina (albo wydłuża) podany plik do długości `len`. Jeśli
+   * nie podano `len`, cała zawartość pliku jest usuwana.
    *
-   * ### Truncate the entire file
+   * ### Obcięcie całego pliku
    *
    * ```ts
    * Deno.truncateSync("my_file.txt");
    * ```
    *
-   * ### Truncate part of the file
+   * ### Obcięcie części pliku
    *
    * ```ts
    * const file = Deno.makeTempFileSync();
@@ -3769,7 +4056,7 @@ declare namespace Deno {
    * console.log(new TextDecoder().decode(data));
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
@@ -3777,27 +4064,26 @@ declare namespace Deno {
   export function truncateSync(name: string, len?: number): void;
 
   /**
-   * Additional information for FsEvent objects with the "other" kind.
+   * Dodatkowe informacje dla obiektów FsEvent rodzaju "other".
    *
-   * - `"rescan"`: rescan notices indicate either a lapse in the events or a
-   *    change in the filesystem such that events received so far can no longer
-   *    be relied on to represent the state of the filesystem now. An
-   *    application that simply reacts to file changes may not care about this.
-   *    An application that keeps an in-memory representation of the filesystem
-   *    will need to care, and will need to refresh that representation directly
-   *    from the filesystem.
+   * - `"rescan"`: komunikat o ponownym skanowaniu oznacza albo lukę w
+   *   zdarzeniach, albo taką zmianę w systemie plików, że dotychczas otrzymanym
+   *   zdarzeniom nie można już ufać jako opisowi obecnego stanu systemu plików.
+   *   Aplikacji, która tylko reaguje na zmiany plików, może to nie obchodzić.
+   *   Aplikacja, która trzyma w pamięci obraz systemu plików, musi to
+   *   uwzględnić i odświeżyć ten obraz wprost z systemu plików.
    *
    * @category File System
    */
   export type FsEventFlag = "rescan";
 
   /**
-   * Represents a unique file system event yielded by a
-   * {@linkcode Deno.FsWatcher}.
+   * Pojedyncze zdarzenie systemu plików zwracane przez {@linkcode Deno.FsWatcher}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface FsEvent {
-    /** The kind/type of the file system event. */
+    /** Rodzaj (typ) zdarzenia systemu plików. */
     kind:
       | "any"
       | "access"
@@ -3806,40 +4092,40 @@ declare namespace Deno {
       | "rename"
       | "remove"
       | "other";
-    /** An array of paths that are associated with the file system event. */
+    /** Tablica ścieżek związanych ze zdarzeniem systemu plików. */
     paths: string[];
-    /** Any additional flags associated with the event. */
+    /** Dodatkowe flagi związane ze zdarzeniem. */
     flag?: FsEventFlag;
   }
 
   /**
-   * Returned by {@linkcode Deno.watchFs}. It is an async iterator yielding up
-   * system events. To stop watching the file system by calling `.close()`
-   * method.
+   * Zwracany przez {@linkcode Deno.watchFs}. To asynchroniczny iterator
+   * zwracający zdarzenia systemowe. Obserwowanie systemu plików kończy się
+   * wywołaniem metody `.close()`.
    *
    * @category File System
    */
   export interface FsWatcher extends AsyncIterable<FsEvent>, Disposable {
-    /** Stops watching the file system and closes the watcher resource. */
+    /** Kończy obserwowanie systemu plików i zamyka zasób obserwatora. */
     close(): void;
     /**
-     * Stops watching the file system and closes the watcher resource.
+     * Kończy obserwowanie systemu plików i zamyka zasób obserwatora.
      */
     return?(value?: any): Promise<IteratorResult<FsEvent>>;
     [Symbol.asyncIterator](): AsyncIterableIterator<FsEvent>;
   }
 
-  /** Watch for file system events against one or more `paths`, which can be
-   * files or directories. These paths must exist already. One user action (e.g.
-   * `touch test.file`) can generate multiple file system events. Likewise,
-   * one user action can result in multiple file paths in one event (e.g. `mv
-   * old_name.txt new_name.txt`).
+  /**
+   * Obserwuje zdarzenia systemu plików dla jednej lub wielu ścieżek `paths`,
+   * które mogą być plikami lub katalogami. Te ścieżki muszą już istnieć. Jedna
+   * czynność użytkownika (np. `touch test.file`) może wywołać kilka zdarzeń
+   * systemu plików. Podobnie jedna czynność może dać kilka ścieżek w jednym
+   * zdarzeniu (np. `mv old_name.txt new_name.txt`).
    *
-   * The recursive option is `true` by default and, for directories, will watch
-   * the specified directory and all sub directories.
+   * Opcja recursive ma domyślnie wartość `true` i dla katalogów obserwuje
+   * podany katalog oraz wszystkie podkatalogi.
    *
-   * Note that the exact ordering of the events can vary between operating
-   * systems.
+   * Dokładna kolejność zdarzeń może się różnić między systemami operacyjnymi.
    *
    * ```ts
    * const watcher = Deno.watchFs("/");
@@ -3849,18 +4135,18 @@ declare namespace Deno {
    * }
    * ```
    *
-   * The `ignore` option can be used to filter out events for one or more paths.
-   * A path matches when it is, or is contained within, an ignored path, so
-   * ignoring a directory ignores everything beneath it. Relative paths are
-   * resolved against the current working directory. Ignored paths still
-   * require `allow-read` permission, the same as the watched paths.
+   * Opcja `ignore` pozwala odfiltrować zdarzenia dla jednej lub wielu ścieżek.
+   * Ścieżka pasuje, gdy jest ścieżką pomijaną albo leży w jej wnętrzu, więc
+   * pominięcie katalogu pomija wszystko pod nim. Ścieżki względne są liczone od
+   * bieżącego katalogu roboczego. Ścieżki pomijane, tak jak obserwowane,
+   * wymagają uprawnienia `allow-read`.
    *
    * ```ts
    * // Watch the project but skip the `.git` directory and `build` output.
    * const watcher = Deno.watchFs(".", { ignore: [".git", "build"] });
    * ```
    *
-   * Call `watcher.close()` to stop watching.
+   * Wywołaj `watcher.close()`, żeby zakończyć obserwowanie.
    *
    * ```ts
    * const watcher = Deno.watchFs("/");
@@ -3874,7 +4160,7 @@ declare namespace Deno {
    * }
    * ```
    *
-   * Requires `allow-read` permission.
+   * Wymaga uprawnienia `allow-read`.
    *
    * @tags allow-read
    * @category File System
@@ -3884,10 +4170,13 @@ declare namespace Deno {
     options?: { recursive?: boolean; ignore?: string | string[] },
   ): FsWatcher;
 
-  /** Operating signals which can be listened for or sent to sub-processes. What
-   * signals and what their standard behaviors are OS dependent.
+  /**
+   * Sygnały systemu operacyjnego, na które można nasłuchiwać albo wysyłać je do
+   * podprocesów. To, jakie są sygnały i jak standardowo działają, zależy od
+   * systemu operacyjnego.
    *
-   * @category Runtime */
+   * @category Runtime
+   */
   export type Signal =
     | "SIGABRT"
     | "SIGALRM"
@@ -3926,7 +4215,8 @@ declare namespace Deno {
     | "SIGXCPU"
     | "SIGXFSZ";
 
-  /** Registers the given function as a listener of the given signal event.
+  /**
+   * Rejestruje podaną funkcję jako odbiorcę (listener) podanego sygnału.
    *
    * ```ts
    * Deno.addSignalListener(
@@ -3937,15 +4227,15 @@ declare namespace Deno {
    * );
    * ```
    *
-   * _Note_: On Windows only `"SIGINT"` (CTRL+C), `"SIGBREAK"` (CTRL+Break),
-   * `"SIGTERM"`, `"SIGQUIT"`, `"SIGHUP"`, and `"SIGWINCH"` are supported.
+   * _Uwaga_: na Windows obsługiwane są tylko `"SIGINT"` (CTRL+C), `"SIGBREAK"`
+   * (CTRL+Break), `"SIGTERM"`, `"SIGQUIT"`, `"SIGHUP"` i `"SIGWINCH"`.
    *
    * @category Runtime
    */
   export function addSignalListener(signal: Signal, handler: () => void): void;
 
-  /** Removes the given signal listener that has been registered with
-   * {@linkcode Deno.addSignalListener}.
+  /**
+   * Usuwa podanego odbiorcę sygnału zarejestrowanego przez {@linkcode Deno.addSignalListener}.
    *
    * ```ts
    * const listener = () => {
@@ -3955,8 +4245,8 @@ declare namespace Deno {
    * Deno.removeSignalListener("SIGTERM", listener);
    * ```
    *
-   * _Note_: On Windows only `"SIGINT"` (CTRL+C), `"SIGBREAK"` (CTRL+Break),
-   * `"SIGTERM"`, `"SIGQUIT"`, `"SIGHUP"`, and `"SIGWINCH"` are supported.
+   * _Uwaga_: na Windows obsługiwane są tylko `"SIGINT"` (CTRL+C), `"SIGBREAK"`
+   * (CTRL+Break), `"SIGTERM"`, `"SIGQUIT"`, `"SIGHUP"` i `"SIGWINCH"`.
    *
    * @category Runtime
    */
@@ -3965,18 +4255,20 @@ declare namespace Deno {
     handler: () => void,
   ): void;
 
-  /** Create a child process.
+  /**
+   * Tworzy proces potomny.
    *
-   * If any stdio options are not set to `"piped"`, accessing the corresponding
-   * field on the `Command` or its `CommandOutput` will throw a `TypeError`.
+   * Jeśli któraś z opcji stdio nie ma wartości `"piped"`, dostęp do
+   * odpowiadającego jej pola w `Command` lub jego `CommandOutput` rzuci
+   * `TypeError`.
    *
-   * If `stdin` is set to `"piped"`, the `stdin` {@linkcode WritableStream}
-   * needs to be closed manually.
+   * Jeśli `stdin` ma wartość `"piped"`, strumień `stdin` ({@linkcode WritableStream})
+   * trzeba zamknąć ręcznie.
    *
-   * `Command` acts as a builder. Each call to {@linkcode Command.spawn} or
-   * {@linkcode Command.output} will spawn a new subprocess.
+   * `Command` działa jak budowniczy (builder). Każde wywołanie {@linkcode Command.spawn}
+   * lub {@linkcode Command.output} uruchamia nowy podproces.
    *
-   * @example Spawn a subprocess and pipe the output to a file
+   * @example Uruchomienie podprocesu i przekierowanie jego wyjścia do pliku
    *
    * ```ts
    * const command = new Deno.Command(Deno.execPath(), {
@@ -3999,7 +4291,7 @@ declare namespace Deno {
    * const status = await child.status;
    * ```
    *
-   * @example Spawn a subprocess and collect its output
+   * @example Uruchomienie podprocesu i zebranie jego wyjścia
    *
    * ```ts
    * const command = new Deno.Command(Deno.execPath(), {
@@ -4014,7 +4306,7 @@ declare namespace Deno {
    * console.assert("world\n" === new TextDecoder().decode(stderr));
    * ```
    *
-   * @example Spawn a subprocess and collect its output synchronously
+   * @example Uruchomienie podprocesu i synchroniczne zebranie jego wyjścia
    *
    * ```ts
    * const command = new Deno.Command(Deno.execPath(), {
@@ -4035,34 +4327,35 @@ declare namespace Deno {
   export class Command {
     constructor(command: string | URL, options?: CommandOptions);
     /**
-     * Executes the {@linkcode Deno.Command}, waiting for it to finish and
-     * collecting all of its output.
+     * Wykonuje {@linkcode Deno.Command}, czeka na zakończenie i zbiera całe
+     * jego wyjście.
      *
-     * Will throw an error if `stdin: "piped"` is set.
+     * Rzuca błąd, jeśli ustawiono `stdin: "piped"`.
      *
-     * If options `stdout` or `stderr` are not set to `"piped"`, accessing the
-     * corresponding field on {@linkcode Deno.CommandOutput} will throw a `TypeError`.
+     * Jeśli opcje `stdout` lub `stderr` nie mają wartości `"piped"`, dostęp do
+     * odpowiadającego im pola w {@linkcode Deno.CommandOutput} rzuci
+     * `TypeError`.
      */
     output(): Promise<CommandOutput>;
     /**
-     * Synchronously executes the {@linkcode Deno.Command}, waiting for it to
-     * finish and collecting all of its output.
+     * Synchronicznie wykonuje {@linkcode Deno.Command}, czeka na zakończenie i
+     * zbiera całe jego wyjście.
      *
-     * Will throw an error if `stdin: "piped"` is set.
+     * Rzuca błąd, jeśli ustawiono `stdin: "piped"`.
      *
-     * If options `stdout` or `stderr` are not set to `"piped"`, accessing the
-     * corresponding field on {@linkcode Deno.CommandOutput} will throw a `TypeError`.
+     * Jeśli opcje `stdout` lub `stderr` nie mają wartości `"piped"`, dostęp do
+     * odpowiadającego im pola w {@linkcode Deno.CommandOutput} rzuci
+     * `TypeError`.
      */
     outputSync(): CommandOutput;
     /**
-     * Spawns a streamable subprocess, allowing to use the other methods.
+     * Uruchamia podproces ze strumieniami, co pozwala używać pozostałych metod.
      */
     spawn(): ChildProcess;
   }
 
   /**
-   * The interface for handling a child process returned from
-   * {@linkcode Deno.Command.spawn}.
+   * Interfejs do obsługi procesu potomnego zwracanego przez {@linkcode Deno.Command.spawn}.
    *
    * @category Subprocess
    */
@@ -4071,36 +4364,45 @@ declare namespace Deno {
     get stdout(): SubprocessReadableStream;
     get stderr(): SubprocessReadableStream;
     readonly pid: number;
-    /** A promise that resolves once the child process has exited, with its
-     * exit code and terminating signal (if any). The promise never rejects; if
-     * the process is still running the promise is pending. Accessing this
-     * property does not, on its own, prevent the Deno process from exiting -
-     * see {@linkcode ChildProcess.ref}. */
+    /**
+     * Obietnica, która rozwiązuje się po zakończeniu procesu potomnego, z jego
+     * kodem wyjścia i sygnałem kończącym (jeśli był). Obietnica nigdy nie jest
+     * odrzucana; dopóki proces działa, pozostaje w oczekiwaniu. Sam dostęp do
+     * tej właściwości nie powstrzymuje procesu Deno przed zakończeniem — zobacz
+     * {@linkcode ChildProcess.ref}.
+     */
     readonly status: Promise<CommandStatus>;
 
-    /** Waits for the child to exit completely, returning all its output and
-     * status. */
+    /**
+     * Czeka na całkowite zakończenie procesu potomnego i zwraca całe jego
+     * wyjście oraz status.
+     */
     output(): Promise<CommandOutput>;
-    /** Kills the process with given {@linkcode Deno.Signal} or numeric signal.
+    /**
+     * Zabija proces podanym sygnałem {@linkcode Deno.Signal} albo sygnałem
+     * liczbowym.
      *
-     * Defaults to `SIGTERM` if no signal is provided.
+     * Gdy nie podano sygnału, domyślnie używa `SIGTERM`.
      *
      * @param [signo="SIGTERM"]
      */
     kill(signo?: Signal | number): void;
 
-    /** Ensure that the status of the child process prevents the Deno process
-     * from exiting. */
+    /**
+     * Sprawia, że stan procesu potomnego powstrzymuje proces Deno przed
+     * zakończeniem.
+     */
     ref(): void;
-    /** Ensure that the status of the child process does not block the Deno
-     * process from exiting. */
+    /**
+     * Sprawia, że stan procesu potomnego nie blokuje zakończenia procesu Deno.
+     */
     unref(): void;
 
     [Symbol.asyncDispose](): Promise<void>;
   }
 
   /**
-   * The interface for stdout and stderr streams for child process returned from
+   * Interfejs strumieni stdout i stderr procesu potomnego zwracanego przez
    * {@linkcode Deno.Command.spawn}.
    *
    * @category Subprocess
@@ -4108,99 +4410,108 @@ declare namespace Deno {
   export interface SubprocessReadableStream
     extends ReadableStream<Uint8Array<ArrayBuffer>> {
     /**
-     * Reads the stream to completion. It returns a promise that resolves with
-     * an `ArrayBuffer`.
+     * Czyta strumień do końca. Zwraca obietnicę, która rozwiązuje się obiektem
+     * `ArrayBuffer`.
      */
     arrayBuffer(): Promise<ArrayBuffer>;
     /**
-     * Reads the stream to completion. It returns a promise that resolves with
-     * a `Uint8Array`.
+     * Czyta strumień do końca. Zwraca obietnicę, która rozwiązuje się obiektem
+     * `Uint8Array`.
      */
     bytes(): Promise<Uint8Array<ArrayBuffer>>;
     /**
-     * Reads the stream to completion. It returns a promise that resolves with
-     * the result of parsing the body text as JSON.
+     * Czyta strumień do końca. Zwraca obietnicę, która rozwiązuje się wynikiem
+     * parsowania treści jako JSON.
      */
     json(): Promise<any>;
     /**
-     * Reads the stream to completion. It returns a promise that resolves with
-     * a `USVString` (text).
+     * Czyta strumień do końca. Zwraca obietnicę, która rozwiązuje się tekstem
+     * `USVString`.
      */
     text(): Promise<string>;
   }
 
   /**
-   * Options which can be set when calling {@linkcode Deno.Command}.
+   * Opcje, które można ustawić przy wywołaniu {@linkcode Deno.Command}.
    *
    * @category Subprocess
    */
   export interface CommandOptions {
-    /** Arguments to pass to the process. */
+    /** Argumenty przekazywane do procesu. */
     args?: string[];
     /**
-     * The working directory of the process.
+     * Katalog roboczy procesu.
      *
-     * If not specified, the `cwd` of the parent process is used.
+     * Jeśli nie podano, używany jest `cwd` procesu nadrzędnego.
      */
     cwd?: string | URL;
     /**
-     * Clear environmental variables from parent process.
+     * Czyści zmienne środowiskowe odziedziczone z procesu nadrzędnego.
      *
-     * Doesn't guarantee that only `env` variables are present, as the OS may
-     * set environmental variables for processes.
+     * Nie gwarantuje, że obecne będą tylko zmienne z `env`, bo system
+     * operacyjny może sam ustawiać procesom zmienne środowiskowe.
      *
      * @default {false}
      */
     clearEnv?: boolean;
-    /** Environmental variables to pass to the subprocess. */
+    /** Zmienne środowiskowe przekazywane do podprocesu. */
     env?: Record<string, string>;
     /**
-     * Sets the child process’s user ID. This translates to a setuid call in the
-     * child process. Failure in the set uid call will cause the spawn to fail.
+     * Ustawia identyfikator użytkownika procesu potomnego. W procesie potomnym
+     * odpowiada to wywołaniu setuid. Niepowodzenie setuid powoduje
+     * niepowodzenie uruchomienia.
      */
     uid?: number;
-    /** Similar to `uid`, but sets the group ID of the child process. */
+    /** Podobnie jak `uid`, ale ustawia identyfikator grupy procesu potomnego. */
     gid?: number;
     /**
-     * An {@linkcode AbortSignal} that allows closing the process using the
-     * corresponding {@linkcode AbortController} by sending the process a
-     * SIGTERM signal.
+     * {@linkcode AbortSignal}, który pozwala zamknąć proces przez odpowiedni
+     * {@linkcode AbortController} — wysyła wtedy do procesu sygnał SIGTERM.
      *
-     * Not supported in {@linkcode Deno.Command.outputSync}.
+     * Nieobsługiwane w {@linkcode Deno.Command.outputSync}.
      */
     signal?: AbortSignal;
 
-    /** How `stdin` of the spawned process should be handled.
+    /**
+     * Jak obsłużyć `stdin` uruchomionego procesu.
      *
-     * Defaults to `"inherit"` for `output` & `outputSync`,
-     * and `"inherit"` for `spawn`. */
+     * Domyślnie `"inherit"` dla `output` i `outputSync` oraz `"inherit"` dla
+     * `spawn`.
+     */
     stdin?: "piped" | "inherit" | "null";
-    /** How `stdout` of the spawned process should be handled.
+    /**
+     * Jak obsłużyć `stdout` uruchomionego procesu.
      *
-     * Defaults to `"piped"` for `output` & `outputSync`,
-     * and `"inherit"` for `spawn`. */
+     * Domyślnie `"piped"` dla `output` i `outputSync` oraz `"inherit"` dla
+     * `spawn`.
+     */
     stdout?: "piped" | "inherit" | "null";
-    /** How `stderr` of the spawned process should be handled.
+    /**
+     * Jak obsłużyć `stderr` uruchomionego procesu.
      *
-     * Defaults to `"piped"` for `output` & `outputSync`,
-     * and `"inherit"` for `spawn`. */
+     * Domyślnie `"piped"` dla `output` i `outputSync` oraz `"inherit"` dla
+     * `spawn`.
+     */
     stderr?: "piped" | "inherit" | "null";
 
-    /** Skips quoting and escaping of the arguments on windows. This option
-     * is ignored on non-windows platforms.
+    /**
+     * Na Windows pomija cytowanie i escapowanie argumentów. Na innych
+     * platformach ta opcja jest pomijana.
      *
-     * @default {false} */
+     * @default {false}
+     */
     windowsRawArguments?: boolean;
 
-    /** Whether to detach the spawned process from the current process.
-     * This allows the spawned process to continue running after the current
-     * process exits.
+    /**
+     * Czy odłączyć uruchomiony proces od bieżącego procesu. Pozwala to
+     * uruchomionemu procesowi działać dalej po zakończeniu bieżącego.
      *
-     * Note: In order to allow the current process to exit, you need to ensure
-     * you call `unref()` on the child process.
+     * Uwaga: żeby bieżący proces mógł się zakończyć, trzeba wywołać `unref()`
+     * na procesie potomnym.
      *
-     * In addition, the stdio streams – if inherited or piped – may keep the
-     * current process from exiting until the streams are closed.
+     * Ponadto strumienie stdio — jeśli są dziedziczone albo idą przez potok —
+     * mogą powstrzymywać bieżący proces przed zakończeniem, dopóki nie zostaną
+     * zamknięte.
      *
      * @default {false}
      */
@@ -4211,38 +4522,40 @@ declare namespace Deno {
    * @category Subprocess
    */
   export interface CommandStatus {
-    /** If the child process exits with a 0 status code, `success` will be set
-     * to `true`, otherwise `false`. */
+    /**
+     * Jeśli proces potomny zakończy się kodem 0, `success` ma wartość `true`, w
+     * przeciwnym razie `false`.
+     */
     success: boolean;
-    /** The exit code of the child process. */
+    /** Kod wyjścia procesu potomnego. */
     code: number;
-    /** The signal associated with the child process. */
+    /** Sygnał związany z procesem potomnym. */
     signal: Signal | null;
   }
 
   /**
-   * The interface returned from calling {@linkcode Deno.Command.output} or
-   * {@linkcode Deno.Command.outputSync} which represents the result of spawning the
-   * child process.
+   * Interfejs zwracany przez {@linkcode Deno.Command.output} lub {@linkcode Deno.Command.outputSync};
+   * przedstawia wynik uruchomienia procesu potomnego.
    *
    * @category Subprocess
    */
   export interface CommandOutput extends CommandStatus {
-    /** The buffered output from the child process' `stdout`. */
+    /** Zbuforowane wyjście `stdout` procesu potomnego. */
     readonly stdout: Uint8Array<ArrayBuffer>;
-    /** The buffered output from the child process' `stderr`. */
+    /** Zbuforowane wyjście `stderr` procesu potomnego. */
     readonly stderr: Uint8Array<ArrayBuffer>;
   }
 
-  /** Spawns a new subprocess, returning a {@linkcode Deno.ChildProcess} handle.
+  /**
+   * Uruchamia nowy podproces i zwraca uchwyt {@linkcode Deno.ChildProcess}.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * This is a shorthand for `new Deno.Command(command, options).spawn()`.
+   * To skrót dla `new Deno.Command(command, options).spawn()`.
    *
-   * By default, `stdin`, `stdout`, and `stderr` are set to `"inherit"`.
+   * Domyślnie `stdin`, `stdout` i `stderr` mają wartość `"inherit"`.
    *
-   * @example Spawn a subprocess
+   * @example Uruchomienie podprocesu
    *
    * ```ts
    * const child = Deno.spawn(Deno.execPath(), {
@@ -4261,16 +4574,16 @@ declare namespace Deno {
     command: string | URL,
     options?: CommandOptions,
   ): ChildProcess;
-  /** Spawns a new subprocess with the given arguments, returning a
-   * {@linkcode Deno.ChildProcess} handle.
+  /**
+   * Uruchamia nowy podproces z podanymi argumentami i zwraca uchwyt {@linkcode Deno.ChildProcess}.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * This is a shorthand for `new Deno.Command(command, { ...options, args }).spawn()`.
+   * To skrót dla `new Deno.Command(command, { ...options, args }).spawn()`.
    *
-   * By default, `stdin`, `stdout`, and `stderr` are set to `"inherit"`.
+   * Domyślnie `stdin`, `stdout` i `stderr` mają wartość `"inherit"`.
    *
-   * @example Spawn a subprocess with args
+   * @example Uruchomienie podprocesu z argumentami
    *
    * ```ts
    * const child = Deno.spawn(Deno.execPath(), ["eval", "console.log('hello')"], {
@@ -4290,15 +4603,16 @@ declare namespace Deno {
     options?: Omit<CommandOptions, "args">,
   ): ChildProcess;
 
-  /** Spawns a subprocess, waits for it to finish, and returns the output.
+  /**
+   * Uruchamia podproces, czeka na jego zakończenie i zwraca wyjście.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * This is a shorthand for `new Deno.Command(command, options).output()`.
+   * To skrót dla `new Deno.Command(command, options).output()`.
    *
-   * Will throw an error if `stdin: "piped"` is set.
+   * Rzuca błąd, jeśli ustawiono `stdin: "piped"`.
    *
-   * @example Spawn and wait for output
+   * @example Uruchomienie i czekanie na wyjście
    *
    * ```ts
    * const { code, stdout, stderr } = await Deno.spawnAndWait(Deno.execPath(), {
@@ -4314,16 +4628,17 @@ declare namespace Deno {
     command: string | URL,
     options?: CommandOptions,
   ): Promise<CommandOutput>;
-  /** Spawns a subprocess with the given arguments, waits for it to finish,
-   * and returns the output.
+  /**
+   * Uruchamia podproces z podanymi argumentami, czeka na jego zakończenie i
+   * zwraca wyjście.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * This is a shorthand for `new Deno.Command(command, { ...options, args }).output()`.
+   * To skrót dla `new Deno.Command(command, { ...options, args }).output()`.
    *
-   * Will throw an error if `stdin: "piped"` is set.
+   * Rzuca błąd, jeśli ustawiono `stdin: "piped"`.
    *
-   * @example Spawn and wait with args
+   * @example Uruchomienie z argumentami i czekanie
    *
    * ```ts
    * const { code, stdout } = await Deno.spawnAndWait(
@@ -4342,16 +4657,17 @@ declare namespace Deno {
     options?: Omit<CommandOptions, "args">,
   ): Promise<CommandOutput>;
 
-  /** Synchronously spawns a subprocess, waits for it to finish, and returns
-   * the output.
+  /**
+   * Synchronicznie uruchamia podproces, czeka na jego zakończenie i zwraca
+   * wyjście.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * This is a shorthand for `new Deno.Command(command, options).outputSync()`.
+   * To skrót dla `new Deno.Command(command, options).outputSync()`.
    *
-   * Will throw an error if `stdin: "piped"` is set.
+   * Rzuca błąd, jeśli ustawiono `stdin: "piped"`.
    *
-   * @example Spawn and wait synchronously
+   * @example Synchroniczne uruchomienie i czekanie
    *
    * ```ts
    * const { code, stdout } = Deno.spawnAndWaitSync(Deno.execPath(), {
@@ -4367,17 +4683,17 @@ declare namespace Deno {
     command: string | URL,
     options?: CommandOptions,
   ): CommandOutput;
-  /** Synchronously spawns a subprocess with the given arguments, waits for it
-   * to finish, and returns the output.
+  /**
+   * Synchronicznie uruchamia podproces z podanymi argumentami, czeka na jego
+   * zakończenie i zwraca wyjście.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * This is a shorthand for
-   * `new Deno.Command(command, { ...options, args }).outputSync()`.
+   * To skrót dla `new Deno.Command(command, { ...options, args }).outputSync()`.
    *
-   * Will throw an error if `stdin: "piped"` is set.
+   * Rzuca błąd, jeśli ustawiono `stdin: "piped"`.
    *
-   * @example Spawn and wait synchronously with args
+   * @example Synchroniczne uruchomienie z argumentami i czekanie
    *
    * ```ts
    * const { code, stdout } = Deno.spawnAndWaitSync(
@@ -4396,61 +4712,89 @@ declare namespace Deno {
     options?: Omit<CommandOptions, "args">,
   ): CommandOutput;
 
-  /** Option which can be specified when performing {@linkcode Deno.inspect}.
+  /**
+   * Opcje, które można podać przy {@linkcode Deno.inspect}.
    *
-   * @category I/O */
+   * @category I/O
+   */
   export interface InspectOptions {
-    /** Stylize output with ANSI colors.
+    /**
+     * Koloruje wyjście kolorami ANSI.
      *
-     * @default {false} */
+     * @default {false}
+     */
     colors?: boolean;
-    /** Try to fit more than one entry of a collection on the same line.
+    /**
+     * Próbuje zmieścić więcej niż jeden element kolekcji w tym samym wierszu.
      *
-     * @default {true} */
+     * @default {true}
+     */
     compact?: boolean;
-    /** Traversal depth for nested objects.
+    /**
+     * Głębokość przechodzenia zagnieżdżonych obiektów.
      *
-     * @default {4} */
+     * @default {4}
+     */
     depth?: number;
-    /** The maximum length for an inspection to take up a single line.
+    /**
+     * Maksymalna długość, przy której wynik inspekcji mieści się w jednym
+     * wierszu.
      *
-     * @default {80} */
+     * @default {80}
+     */
     breakLength?: number;
-    /** Whether or not to escape sequences.
+    /**
+     * Czy escapować sekwencje.
      *
-     * @default {true} */
+     * @default {true}
+     */
     escapeSequences?: boolean;
-    /** The maximum number of iterable entries to print.
+    /**
+     * Maksymalna liczba wypisywanych elementów obiektu iterowalnego.
      *
-     * @default {100} */
+     * @default {100}
+     */
     iterableLimit?: number;
-    /** Show a Proxy's target and handler.
+    /**
+     * Pokazuje cel (target) i obsługę (handler) obiektu Proxy.
      *
-     * @default {false} */
+     * @default {false}
+     */
     showProxy?: boolean;
-    /** Sort Object, Set and Map entries by key.
+    /**
+     * Sortuje elementy Object, Set i Map według klucza.
      *
-     * @default {false} */
+     * @default {false}
+     */
     sorted?: boolean;
-    /** Add a trailing comma for multiline collections.
+    /**
+     * Dodaje przecinek po ostatnim elemencie w kolekcjach wielowierszowych.
      *
-     * @default {false} */
+     * @default {false}
+     */
     trailingComma?: boolean;
-    /** Evaluate the result of calling getters.
+    /**
+     * Oblicza wynik wywołania getterów.
      *
-     * @default {false} */
+     * @default {false}
+     */
     getters?: boolean;
-    /** Show an object's non-enumerable properties.
+    /**
+     * Pokazuje niewyliczalne (non-enumerable) właściwości obiektu.
      *
-     * @default {false} */
+     * @default {false}
+     */
     showHidden?: boolean;
-    /** The maximum length of a string before it is truncated with an
-     * ellipsis. */
+    /**
+     * Maksymalna długość tekstu, po której jest on ucinany i kończony
+     * wielokropkiem.
+     */
     strAbbreviateSize?: number;
   }
 
-  /** Converts the input into a string that has the same format as printed by
-   * `console.log()`.
+  /**
+   * Zamienia dane wejściowe na tekst w takim samym formacie, w jakim wypisuje
+   * je `console.log()`.
    *
    * ```ts
    * const obj = {
@@ -4461,9 +4805,9 @@ declare namespace Deno {
    * console.log(obj);  // prints same value as objAsString, e.g. { a: 10, b: "hello" }
    * ```
    *
-   * A custom inspect functions can be registered on objects, via the symbol
-   * `Symbol.for("Deno.customInspect")`, to control and customize the output
-   * of `inspect()` or when using `console` logging:
+   * Na obiektach można zarejestrować własną funkcję inspekcji przez symbol
+   * `Symbol.for("Deno.customInspect")`, żeby sterować wynikiem `inspect()` albo
+   * logowania przez `console`:
    *
    * ```ts
    * class A {
@@ -4478,7 +4822,7 @@ declare namespace Deno {
    * console.log(inStringFormat);  // prints "x=10, y=hello"
    * ```
    *
-   * A depth can be specified by using the `depth` option:
+   * Głębokość można podać opcją `depth`:
    *
    * ```ts
    * Deno.inspect({a: {b: {c: {d: 'hello'}}}}, {depth: 2}); // { a: { b: [Object] } }
@@ -4488,7 +4832,8 @@ declare namespace Deno {
    */
   export function inspect(value: unknown, options?: InspectOptions): string;
 
-  /** The name of a privileged feature which needs permission.
+  /**
+   * Nazwa uprzywilejowanej funkcji, która wymaga uprawnienia.
    *
    * @category Permissions
    */
@@ -4501,73 +4846,91 @@ declare namespace Deno {
     | "sys"
     | "ffi";
 
-  /** The current status of the permission:
+  /**
+   * Bieżący stan uprawnienia:
    *
-   * - `"granted"` - the permission has been granted.
-   * - `"denied"` - the permission has been explicitly denied.
-   * - `"prompt"` - the permission has not explicitly granted nor denied.
+   * - `"granted"` — uprawnienie zostało przyznane.
+   * - `"denied"` — uprawnienie zostało jawnie odmówione.
+   * - `"prompt"` — uprawnienie nie zostało jawnie ani przyznane, ani odmówione.
    *
    * @category Permissions
    */
   export type PermissionState = "granted" | "denied" | "prompt";
 
-  /** The permission descriptor for the `allow-run` and `deny-run` permissions, which controls
-   * access to what sub-processes can be executed by Deno. The option `command`
-   * allows scoping the permission to a specific executable.
+  /**
+   * Deskryptor uprawnień `allow-run` i `deny-run`, które określają, jakie
+   * podprocesy Deno może uruchamiać. Opcja `command` pozwala zawęzić
+   * uprawnienie do konkretnego pliku wykonywalnego.
    *
-   * **Warning, in practice, `allow-run` is effectively the same as `allow-all`
-   * in the sense that malicious code could execute any arbitrary code on the
-   * host.**
+   * **Uwaga: w praktyce `allow-run` jest w zasadzie równoważne `allow-all`, bo
+   * złośliwy kod mógłby wykonać na komputerze dowolny kod.**
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface RunPermissionDescriptor {
     name: "run";
-    /** An `allow-run` or `deny-run` permission can be scoped to a specific executable,
-     * which would be relative to the start-up CWD of the Deno CLI. */
+    /**
+     * Uprawnienie `allow-run` lub `deny-run` można zawęzić do konkretnego pliku
+     * wykonywalnego; ścieżka jest liczona względem katalogu roboczego (CWD) z
+     * chwili uruchomienia Deno CLI.
+     */
     command?: string | URL;
   }
 
-  /** The permission descriptor for the `allow-read` and `deny-read` permissions, which controls
-   * access to reading resources from the local host. The option `path` allows
-   * scoping the permission to a specific path (and if the path is a directory
-   * any sub paths).
+  /**
+   * Deskryptor uprawnień `allow-read` i `deny-read`, które określają dostęp do
+   * odczytu zasobów lokalnego komputera. Opcja `path` pozwala zawęzić
+   * uprawnienie do konkretnej ścieżki (a jeśli to katalog — także do wszystkich
+   * ścieżek w nim).
    *
-   * Permission granted under `allow-read` only allows runtime code to attempt
-   * to read, the underlying operating system may apply additional permissions.
+   * Uprawnienie `allow-read` pozwala tylko kodowi środowiska uruchomieniowego
+   * spróbować odczytu; system operacyjny może nałożyć własne, dodatkowe
+   * uprawnienia.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface ReadPermissionDescriptor {
     name: "read";
-    /** An `allow-read` or `deny-read` permission can be scoped to a specific path (and if
-     * the path is a directory, any sub paths). */
+    /**
+     * Uprawnienie `allow-read` lub `deny-read` można zawęzić do konkretnej
+     * ścieżki (a jeśli to katalog — także do wszystkich ścieżek w nim).
+     */
     path?: string | URL;
   }
 
-  /** The permission descriptor for the `allow-write` and `deny-write` permissions, which
-   * controls access to writing to resources from the local host. The option
-   * `path` allow scoping the permission to a specific path (and if the path is
-   * a directory any sub paths).
+  /**
+   * Deskryptor uprawnień `allow-write` i `deny-write`, które określają dostęp
+   * do zapisu zasobów lokalnego komputera. Opcja `path` pozwala zawęzić
+   * uprawnienie do konkretnej ścieżki (a jeśli to katalog — także do wszystkich
+   * ścieżek w nim).
    *
-   * Permission granted under `allow-write` only allows runtime code to attempt
-   * to write, the underlying operating system may apply additional permissions.
+   * Uprawnienie `allow-write` pozwala tylko kodowi środowiska uruchomieniowego
+   * spróbować zapisu; system operacyjny może nałożyć własne, dodatkowe
+   * uprawnienia.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface WritePermissionDescriptor {
     name: "write";
-    /** An `allow-write` or `deny-write` permission can be scoped to a specific path (and if
-     * the path is a directory, any sub paths). */
+    /**
+     * Uprawnienie `allow-write` lub `deny-write` można zawęzić do konkretnej
+     * ścieżki (a jeśli to katalog — także do wszystkich ścieżek w nim).
+     */
     path?: string | URL;
   }
 
-  /** The permission descriptor for the `allow-net` and `deny-net` permissions, which controls
-   * access to opening network ports and connecting to remote hosts via the
-   * network. The option `host` allows scoping the permission for outbound
-   * connection to a specific host and port.
+  /**
+   * Deskryptor uprawnień `allow-net` i `deny-net`, które określają dostęp do
+   * otwierania portów sieciowych i łączenia się przez sieć ze zdalnymi hostami.
+   * Opcja `host` pozwala zawęzić uprawnienie dla połączeń wychodzących do
+   * konkretnego hosta i portu.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface NetPermissionDescriptor {
     name: "net";
-    /** Optional host string of the form `"<hostname>[:<port>]"`. Examples:
+    /**
+     * Opcjonalny tekst z hostem w postaci `"<hostname>[:<port>]"`. Przykłady:
      *
      *      "github.com"
      *      "deno.land:8080"
@@ -4575,28 +4938,31 @@ declare namespace Deno {
     host?: string;
   }
 
-  /** The permission descriptor for the `allow-env` and `deny-env` permissions, which controls
-   * access to being able to read and write to the process environment variables
-   * as well as access other information about the environment. The option
-   * `variable` allows scoping the permission to a specific environment
-   * variable.
+  /**
+   * Deskryptor uprawnień `allow-env` i `deny-env`, które określają dostęp do
+   * odczytu i zapisu zmiennych środowiskowych procesu oraz do innych informacji
+   * o środowisku. Opcja `variable` pozwala zawęzić uprawnienie do konkretnej
+   * zmiennej środowiskowej.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface EnvPermissionDescriptor {
     name: "env";
-    /** Optional environment variable name (e.g. `PATH`). */
+    /** Opcjonalna nazwa zmiennej środowiskowej (np. `PATH`). */
     variable?: string;
   }
 
-  /** The permission descriptor for the `allow-sys` and `deny-sys` permissions, which controls
-   * access to sensitive host system information, which malicious code might
-   * attempt to exploit. The option `kind` allows scoping the permission to a
-   * specific piece of information.
+  /**
+   * Deskryptor uprawnień `allow-sys` i `deny-sys`, które określają dostęp do
+   * wrażliwych informacji o systemie komputera, które złośliwy kod mógłby
+   * próbować wykorzystać. Opcja `kind` pozwala zawęzić uprawnienie do
+   * konkretnej informacji.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface SysPermissionDescriptor {
     name: "sys";
-    /** The specific information to scope the permission to. */
+    /** Konkretna informacja, do której zawęża się uprawnienie. */
     kind?:
       | "loadavg"
       | "hostname"
@@ -4616,27 +4982,35 @@ declare namespace Deno {
       | "umask";
   }
 
-  /** The permission descriptor for the `allow-ffi` and `deny-ffi` permissions, which controls
-   * access to loading _foreign_ code and interfacing with it via the
-   * [Foreign Function Interface API](https://docs.deno.com/runtime/manual/runtime/ffi_api)
-   * available in Deno.  The option `path` allows scoping the permission to a
-   * specific path on the host.
+  /**
+   * Deskryptor uprawnień `allow-ffi` i `deny-ffi`, które określają dostęp do
+   * wczytywania kodu _obcego_ (natywnego) i współpracy z nim przez dostępne w
+   * Deno [API Foreign Function Interface](https://docs.deno.com/runtime/manual/runtime/ffi_api).
+   * Opcja `path` pozwala zawęzić uprawnienie do konkretnej ścieżki na
+   * komputerze.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface FfiPermissionDescriptor {
     name: "ffi";
-    /** Optional path on the local host to scope the permission to. */
+    /**
+     * Opcjonalna ścieżka na lokalnym komputerze, do której zawęża się
+     * uprawnienie.
+     */
     path?: string | URL;
   }
 
-  /** The permission descriptor for the `allow-import` and `deny-import` permissions, which controls
-   * access to importing from remote hosts via the network. The option `host` allows scoping the
-   * permission for outbound connection to a specific host and port.
+  /**
+   * Deskryptor uprawnień `allow-import` i `deny-import`, które określają dostęp
+   * do importowania ze zdalnych hostów przez sieć. Opcja `host` pozwala zawęzić
+   * uprawnienie dla połączeń wychodzących do konkretnego hosta i portu.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface ImportPermissionDescriptor {
     name: "import";
-    /** Optional host string of the form `"<hostname>[:<port>]"`. Examples:
+    /**
+     * Opcjonalny tekst z hostem w postaci `"<hostname>[:<port>]"`. Przykłady:
      *
      *      "github.com"
      *      "deno.land:8080"
@@ -4644,11 +5018,12 @@ declare namespace Deno {
     host?: string;
   }
 
-  /** Permission descriptors which define a permission and can be queried,
-   * requested, or revoked.
+  /**
+   * Deskryptory uprawnień, które określają uprawnienie i pozwalają je
+   * sprawdzić, zażądać go albo je odebrać.
    *
-   * View the specifics of the individual descriptors for more information about
-   * each permission kind.
+   * Szczegóły każdego rodzaju uprawnienia są opisane przy poszczególnych
+   * deskryptorach.
    *
    * @category Permissions
    */
@@ -4662,27 +5037,29 @@ declare namespace Deno {
     | FfiPermissionDescriptor
     | ImportPermissionDescriptor;
 
-  /** The interface which defines what event types are supported by
-   * {@linkcode PermissionStatus} instances.
+  /**
+   * Interfejs określający, jakie typy zdarzeń obsługują instancje {@linkcode PermissionStatus}.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export interface PermissionStatusEventMap {
     change: Event;
   }
 
-  /** An {@linkcode EventTarget} returned from the {@linkcode Deno.permissions}
-   * API which can provide updates to any state changes of the permission.
+  /**
+   * {@linkcode EventTarget} zwracany przez API {@linkcode Deno.permissions},
+   * który może powiadamiać o każdej zmianie stanu uprawnienia.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export class PermissionStatus extends EventTarget {
     // deno-lint-ignore no-explicit-any
     onchange: ((this: PermissionStatus, ev: Event) => any) | null;
     readonly state: PermissionState;
     /**
-     * Describes if permission is only granted partially, eg. an access
-     * might be granted to "/foo" directory, but denied for "/foo/bar".
-     * In such case this field will be set to `true` when querying for
-     * read permissions of "/foo" directory.
+     * Mówi, czy uprawnienie przyznano tylko częściowo, np. dostęp może być
+     * przyznany do katalogu "/foo", ale odmówiony dla "/foo/bar". Wtedy przy
+     * sprawdzaniu uprawnień odczytu katalogu "/foo" to pole ma wartość `true`.
      */
     readonly partial: boolean;
     addEventListener<K extends keyof PermissionStatusEventMap>(
@@ -4714,33 +5091,32 @@ declare namespace Deno {
   }
 
   /**
-   * Deno's permission management API.
+   * API Deno do zarządzania uprawnieniami.
    *
-   * The class which provides the interface for the {@linkcode Deno.permissions}
-   * global instance and is based on the web platform
-   * [Permissions API](https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API),
-   * though some proposed parts of the API which are useful in a server side
-   * runtime context were removed or abandoned in the web platform specification
-   * which is why it was chosen to locate it in the {@linkcode Deno} namespace
-   * instead.
+   * Klasa udostępniająca interfejs globalnej instancji {@linkcode Deno.permissions}.
+   * Opiera się na webowym [Permissions API](https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API),
+   * ale niektóre proponowane części tego API, przydatne po stronie serwera,
+   * zostały w specyfikacji platformy webowej usunięte lub porzucone — dlatego
+   * umieszczono je w przestrzeni nazw {@linkcode Deno}.
    *
-   * By default, if the `stdin`/`stdout` is TTY for the Deno CLI (meaning it can
-   * send and receive text), then the CLI will prompt the user to grant
-   * permission when an un-granted permission is requested. This behavior can
-   * be changed by using the `--no-prompt` command at startup. When prompting
-   * the CLI will request the narrowest permission possible, potentially making
-   * it annoying to the user. The permissions APIs allow the code author to
-   * request a wider set of permissions at one time in order to provide a better
-   * user experience.
+   * Domyślnie, jeśli `stdin`/`stdout` Deno CLI to terminal TTY (czyli może
+   * wysyłać i odbierać tekst), CLI pyta użytkownika o przyznanie uprawnienia,
+   * gdy kod zażąda nieprzyznanego uprawnienia. To zachowanie można zmienić przy
+   * starcie poleceniem `--no-prompt`. Pytając, CLI żąda możliwie najwęższego
+   * uprawnienia, co bywa uciążliwe dla użytkownika. API uprawnień pozwala
+   * autorowi kodu zażądać od razu szerszego zestawu uprawnień, żeby było
+   * wygodniej.
    *
-   * @category Permissions */
+   * @category Permissions
+   */
   export class Permissions {
-    /** Resolves to the current status of a permission.
+    /**
+     * Rozwiązuje się bieżącym stanem uprawnienia.
      *
-     * Note, if the permission is already granted, `request()` will not prompt
-     * the user again, therefore `query()` is only necessary if you are going
-     * to react differently existing permissions without wanting to modify them
-     * or prompt the user to modify them.
+     * Jeśli uprawnienie jest już przyznane, `request()` nie zapyta użytkownika
+     * ponownie, więc `query()` jest potrzebne tylko wtedy, gdy chcesz inaczej
+     * zareagować na istniejące uprawnienia, bez ich zmiany i bez proszenia
+     * użytkownika o zmianę.
      *
      * ```ts
      * const status = await Deno.permissions.query({ name: "read", path: "/etc" });
@@ -4749,12 +5125,13 @@ declare namespace Deno {
      */
     query(desc: PermissionDescriptor): Promise<PermissionStatus>;
 
-    /** Returns the current status of a permission.
+    /**
+     * Zwraca bieżący stan uprawnienia.
      *
-     * Note, if the permission is already granted, `request()` will not prompt
-     * the user again, therefore `querySync()` is only necessary if you are going
-     * to react differently existing permissions without wanting to modify them
-     * or prompt the user to modify them.
+     * Jeśli uprawnienie jest już przyznane, `request()` nie zapyta użytkownika
+     * ponownie, więc `querySync()` jest potrzebne tylko wtedy, gdy chcesz
+     * inaczej zareagować na istniejące uprawnienia, bez ich zmiany i bez
+     * proszenia użytkownika o zmianę.
      *
      * ```ts
      * const status = Deno.permissions.querySync({ name: "read", path: "/etc" });
@@ -4763,7 +5140,8 @@ declare namespace Deno {
      */
     querySync(desc: PermissionDescriptor): PermissionStatus;
 
-    /** Revokes a permission, and resolves to the state of the permission.
+    /**
+     * Odbiera uprawnienie i rozwiązuje się jego stanem.
      *
      * ```ts
      * import { assert } from "jsr:@std/assert";
@@ -4774,7 +5152,8 @@ declare namespace Deno {
      */
     revoke(desc: PermissionDescriptor): Promise<PermissionStatus>;
 
-    /** Revokes a permission, and returns the state of the permission.
+    /**
+     * Odbiera uprawnienie i zwraca jego stan.
      *
      * ```ts
      * import { assert } from "jsr:@std/assert";
@@ -4785,10 +5164,11 @@ declare namespace Deno {
      */
     revokeSync(desc: PermissionDescriptor): PermissionStatus;
 
-    /** Requests the permission, and resolves to the state of the permission.
+    /**
+     * Żąda uprawnienia i rozwiązuje się jego stanem.
      *
-     * If the permission is already granted, the user will not be prompted to
-     * grant the permission again.
+     * Jeśli uprawnienie jest już przyznane, użytkownik nie zostanie zapytany
+     * ponownie.
      *
      * ```ts
      * const status = await Deno.permissions.request({ name: "env" });
@@ -4801,10 +5181,11 @@ declare namespace Deno {
      */
     request(desc: PermissionDescriptor): Promise<PermissionStatus>;
 
-    /** Requests the permission, and returns the state of the permission.
+    /**
+     * Żąda uprawnienia i zwraca jego stan.
      *
-     * If the permission is already granted, the user will not be prompted to
-     * grant the permission again.
+     * Jeśli uprawnienie jest już przyznane, użytkownik nie zostanie zapytany
+     * ponownie.
      *
      * ```ts
      * const status = Deno.permissions.requestSync({ name: "env" });
@@ -4818,29 +5199,27 @@ declare namespace Deno {
     requestSync(desc: PermissionDescriptor): PermissionStatus;
   }
 
-  /** Deno's permission management API.
+  /**
+   * API Deno do zarządzania uprawnieniami.
    *
-   * It is a singleton instance of the {@linkcode Permissions} object and is
-   * based on the web platform
-   * [Permissions API](https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API),
-   * though some proposed parts of the API which are useful in a server side
-   * runtime context were removed or abandoned in the web platform specification
-   * which is why it was chosen to locate it in the {@linkcode Deno} namespace
-   * instead.
+   * To jedyna (singleton) instancja obiektu {@linkcode Permissions}. Opiera się
+   * na webowym [Permissions API](https://developer.mozilla.org/en-US/docs/Web/API/Permissions_API),
+   * ale niektóre proponowane części tego API, przydatne po stronie serwera,
+   * zostały w specyfikacji platformy webowej usunięte lub porzucone — dlatego
+   * umieszczono je w przestrzeni nazw {@linkcode Deno}.
    *
-   * By default, if the `stdin`/`stdout` is TTY for the Deno CLI (meaning it can
-   * send and receive text), then the CLI will prompt the user to grant
-   * permission when an un-granted permission is requested. This behavior can
-   * be changed by using the `--no-prompt` command at startup. When prompting
-   * the CLI will request the narrowest permission possible, potentially making
-   * it annoying to the user. The permissions APIs allow the code author to
-   * request a wider set of permissions at one time in order to provide a better
-   * user experience.
+   * Domyślnie, jeśli `stdin`/`stdout` Deno CLI to terminal TTY (czyli może
+   * wysyłać i odbierać tekst), CLI pyta użytkownika o przyznanie uprawnienia,
+   * gdy kod zażąda nieprzyznanego uprawnienia. To zachowanie można zmienić przy
+   * starcie poleceniem `--no-prompt`. Pytając, CLI żąda możliwie najwęższego
+   * uprawnienia, co bywa uciążliwe dla użytkownika. API uprawnień pozwala
+   * autorowi kodu zażądać od razu szerszego zestawu uprawnień, żeby było
+   * wygodniej.
    *
-   * Requesting already granted permissions will not prompt the user and will
-   * return that the permission was granted.
+   * Żądanie uprawnienia, które jest już przyznane, nie wywoła pytania do
+   * użytkownika i zwróci informację, że uprawnienie jest przyznane.
    *
-   * ### Querying
+   * ### Sprawdzanie
    *
    * ```ts
    * const status = await Deno.permissions.query({ name: "read", path: "/etc" });
@@ -4852,7 +5231,7 @@ declare namespace Deno {
    * console.log(status.state);
    * ```
    *
-   * ### Revoking
+   * ### Odbieranie
    *
    * ```ts
    * import { assert } from "jsr:@std/assert";
@@ -4868,7 +5247,7 @@ declare namespace Deno {
    * assert(status.state !== "granted")
    * ```
    *
-   * ### Requesting
+   * ### Żądanie
    *
    * ```ts
    * const status = await Deno.permissions.request({ name: "env" });
@@ -4892,26 +5271,32 @@ declare namespace Deno {
    */
   export const permissions: Permissions;
 
-  /** Information related to the build of the current Deno runtime.
+  /**
+   * Informacje o kompilacji (buildzie) bieżącego środowiska uruchomieniowego
+   * Deno.
    *
-   * Users are discouraged from code branching based on this information, as
-   * assumptions about what is available in what build environment might change
-   * over time. Developers should specifically sniff out the features they
-   * intend to use.
+   * Nie zaleca się rozgałęziania kodu na podstawie tych informacji, bo
+   * założenia o tym, co jest dostępne w danym środowisku kompilacji, mogą się z
+   * czasem zmienić. Programiści powinni wprost sprawdzać obecność funkcji,
+   * których zamierzają użyć.
    *
-   * The intended use for the information is for logging and debugging purposes.
+   * Te informacje są przeznaczone do logowania i debugowania.
    *
    * @category Runtime
    */
   export const build: {
-    /** The [LLVM](https://llvm.org/) target triple, which is the combination
-     * of `${arch}-${vendor}-${os}` and represent the specific build target that
-     * the current runtime was built for. */
+    /**
+     * Docelowa trójka [LLVM](https://llvm.org/), czyli połączenie
+     * `${arch}-${vendor}-${os}`, oznaczająca konkretny cel, dla którego
+     * zbudowano bieżące środowisko uruchomieniowe.
+     */
     target: string;
-    /** Instruction set architecture that the Deno CLI was built for. */
+    /** Architektura zestawu instrukcji, dla której zbudowano Deno CLI. */
     arch: "x86_64" | "aarch64";
-    /** The operating system that the Deno CLI was built for. `"darwin"` is
-     * also known as OSX or MacOS. */
+    /**
+     * System operacyjny, dla którego zbudowano Deno CLI. `"darwin"` to inaczej
+     * OSX lub macOS.
+     */
     os:
       | "darwin"
       | "linux"
@@ -4923,96 +5308,108 @@ declare namespace Deno {
       | "solaris"
       | "illumos";
     standalone: boolean;
-    /** The computer vendor that the Deno CLI was built for. */
+    /** Producent komputera, dla którego zbudowano Deno CLI. */
     vendor: string;
-    /** Optional environment flags that were set for this build of Deno CLI. */
+    /** Opcjonalne flagi środowiska ustawione dla tej kompilacji Deno CLI. */
     env?: string;
   };
 
-  /** Version information related to the current Deno CLI runtime environment.
+  /**
+   * Informacje o wersjach związane z bieżącym środowiskiem uruchomieniowym Deno
+   * CLI.
    *
-   * Users are discouraged from code branching based on this information, as
-   * assumptions about what is available in what build environment might change
-   * over time. Developers should specifically sniff out the features they
-   * intend to use.
+   * Nie zaleca się rozgałęziania kodu na podstawie tych informacji, bo
+   * założenia o tym, co jest dostępne w danym środowisku kompilacji, mogą się z
+   * czasem zmienić. Programiści powinni wprost sprawdzać obecność funkcji,
+   * których zamierzają użyć.
    *
-   * The intended use for the information is for logging and debugging purposes.
+   * Te informacje są przeznaczone do logowania i debugowania.
    *
    * @category Runtime
    */
   export const version: {
-    /** Deno CLI's version. For example: `"1.26.0"`. */
+    /** Wersja Deno CLI. Na przykład: `"1.26.0"`. */
     deno: string;
-    /** The V8 version used by Deno. For example: `"10.7.100.0"`.
+    /**
+     * Wersja V8 używana przez Deno. Na przykład: `"10.7.100.0"`.
      *
-     * V8 is the underlying JavaScript runtime platform that Deno is built on
-     * top of. */
+     * V8 to silnik JavaScript, na którym zbudowano Deno.
+     */
     v8: string;
-    /** The TypeScript version used by Deno. For example: `"4.8.3"`.
+    /**
+     * Wersja TypeScript używana przez Deno. Na przykład: `"4.8.3"`.
      *
-     * A version of the TypeScript type checker and language server is built-in
-     * to the Deno CLI. */
+     * Deno CLI ma wbudowaną wersję modułu sprawdzania typów TypeScript i
+     * serwera języka.
+     */
     typescript: string;
   };
 
-  /** Returns the script arguments to the program.
+  /**
+   * Zwraca argumenty skryptu przekazane do programu.
    *
-   * Give the following command line invocation of Deno:
+   * Dla takiego wywołania Deno z wiersza poleceń:
    *
    * ```sh
    * deno eval "console.log(Deno.args)" Sushi Maguro Hamachi
    * ```
    *
-   * Then `Deno.args` will contain:
+   * `Deno.args` będzie zawierać:
    *
    * ```ts
    * [ "Sushi", "Maguro", "Hamachi" ]
    * ```
    *
-   * If you are looking for a structured way to parse arguments, there is
-   * [`parseArgs()`](https://jsr.io/@std/cli/doc/parse-args/~/parseArgs) from
-   * the Deno Standard Library.
+   * Jeśli szukasz uporządkowanego sposobu parsowania argumentów, biblioteka
+   * standardowa Deno ma
+   * [`parseArgs()`](https://jsr.io/@std/cli/doc/parse-args/~/parseArgs).
    *
    * @category Runtime
    */
   export const args: string[];
 
-  /** The URL of the entrypoint module entered from the command-line. It
-   * requires read permission to the CWD.
+  /**
+   * Adres URL modułu wejściowego podanego w wierszu poleceń. Wymaga uprawnienia
+   * odczytu bieżącego katalogu (CWD).
    *
-   * Also see {@linkcode ImportMeta} for other related information.
+   * Inne powiązane informacje: {@linkcode ImportMeta}.
    *
    * @tags allow-read
    * @category Runtime
    */
   export const mainModule: string;
 
-  /** Options that can be used with {@linkcode symlink} and
-   * {@linkcode symlinkSync}.
+  /**
+   * Opcje, których można użyć z {@linkcode symlink} i {@linkcode symlinkSync}.
    *
-   * @category File System */
+   * @category File System
+   */
   export interface SymlinkOptions {
-    /** Specify the symbolic link type as file, directory or NTFS junction. This
-     * option only applies to Windows and is ignored on other operating systems. */
+    /**
+     * Określa typ dowiązania symbolicznego: plik, katalog albo złącze NTFS
+     * (junction). Ta opcja dotyczy tylko Windows; w innych systemach jest
+     * pomijana.
+     */
     type: "file" | "dir" | "junction";
   }
 
   /**
-   * Creates `newpath` as a symbolic link to `oldpath`.
+   * Tworzy `newpath` jako dowiązanie symboliczne do `oldpath`.
    *
-   * The `options.type` parameter can be set to `"file"`, `"dir"` or `"junction"`.
-   * This argument is only available on Windows and ignored on other platforms.
+   * Parametr `options.type` może mieć wartość `"file"`, `"dir"` lub
+   * `"junction"`. Ten argument jest dostępny tylko na Windows; na innych
+   * platformach jest pomijany.
    *
    * ```ts
    * await Deno.symlink("old/name", "new/name");
    * ```
    *
-   * Requires `allow-read` and `allow-write` permissions granted *without* a
-   * path scope (i.e. `--allow-read --allow-write`, not
-   * `--allow-read=./dir --allow-write=./dir`). A symlink's target may be a
-   * relative, absolute, or not-yet-existing path that is only resolved when the
-   * link is later traversed, so it cannot be checked against a path-scoped
-   * allow-list at creation time. Path-scoped grants are therefore rejected.
+   * Wymaga uprawnień `allow-read` i `allow-write` przyznanych *bez* zawężenia
+   * do ścieżki (czyli `--allow-read --allow-write`, a nie `--allow-read=./dir --allow-write=./dir`).
+   * Cel dowiązania może być ścieżką względną, bezwzględną albo jeszcze
+   * nieistniejącą, rozwiązywaną dopiero przy późniejszym przejściu przez
+   * dowiązanie, więc przy tworzeniu nie da się go sprawdzić z listą dozwolonych
+   * ścieżek. Dlatego uprawnienia zawężone do ścieżek są odrzucane.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -5024,21 +5421,22 @@ declare namespace Deno {
   ): Promise<void>;
 
   /**
-   * Creates `newpath` as a symbolic link to `oldpath`.
+   * Tworzy `newpath` jako dowiązanie symboliczne do `oldpath`.
    *
-   * The `options.type` parameter can be set to `"file"`, `"dir"` or `"junction"`.
-   * This argument is only available on Windows and ignored on other platforms.
+   * Parametr `options.type` może mieć wartość `"file"`, `"dir"` lub
+   * `"junction"`. Ten argument jest dostępny tylko na Windows; na innych
+   * platformach jest pomijany.
    *
    * ```ts
    * Deno.symlinkSync("old/name", "new/name");
    * ```
    *
-   * Requires `allow-read` and `allow-write` permissions granted *without* a
-   * path scope (i.e. `--allow-read --allow-write`, not
-   * `--allow-read=./dir --allow-write=./dir`). A symlink's target may be a
-   * relative, absolute, or not-yet-existing path that is only resolved when the
-   * link is later traversed, so it cannot be checked against a path-scoped
-   * allow-list at creation time. Path-scoped grants are therefore rejected.
+   * Wymaga uprawnień `allow-read` i `allow-write` przyznanych *bez* zawężenia
+   * do ścieżki (czyli `--allow-read --allow-write`, a nie `--allow-read=./dir --allow-write=./dir`).
+   * Cel dowiązania może być ścieżką względną, bezwzględną albo jeszcze
+   * nieistniejącą, rozwiązywaną dopiero przy późniejszym przejściu przez
+   * dowiązanie, więc przy tworzeniu nie da się go sprawdzić z listą dozwolonych
+   * ścieżek. Dlatego uprawnienia zawężone do ścieżek są odrzucane.
    *
    * @tags allow-read, allow-write
    * @category File System
@@ -5050,15 +5448,15 @@ declare namespace Deno {
   ): void;
 
   /**
-   * Synchronously changes the access (`atime`) and modification (`mtime`) times
-   * of a file system object referenced by `path`. Given times are either in
-   * seconds (UNIX epoch time) or as `Date` objects.
+   * Synchronicznie zmienia czas dostępu (`atime`) i modyfikacji (`mtime`)
+   * obiektu systemu plików wskazanego przez `path`. Czasy podaje się w
+   * sekundach (czas UNIX od epoki) albo jako obiekty `Date`.
    *
    * ```ts
    * Deno.utimeSync("myfile.txt", 1556495550, new Date());
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
@@ -5070,15 +5468,15 @@ declare namespace Deno {
   ): void;
 
   /**
-   * Changes the access (`atime`) and modification (`mtime`) times of a file
-   * system object referenced by `path`. Given times are either in seconds
-   * (UNIX epoch time) or as `Date` objects.
+   * Zmienia czas dostępu (`atime`) i modyfikacji (`mtime`) obiektu systemu
+   * plików wskazanego przez `path`. Czasy podaje się w sekundach (czas UNIX od
+   * epoki) albo jako obiekty `Date`.
    *
    * ```ts
    * await Deno.utime("myfile.txt", 1556495550, new Date());
    * ```
    *
-   * Requires `allow-write` permission.
+   * Wymaga uprawnienia `allow-write`.
    *
    * @tags allow-write
    * @category File System
@@ -5089,8 +5487,9 @@ declare namespace Deno {
     mtime: number | Date,
   ): Promise<void>;
 
-  /** Retrieve the process umask.  If `mask` is provided, sets the process umask.
-   * This call always returns what the umask was before the call.
+  /**
+   * Pobiera umask procesu. Jeśli podano `mask`, ustawia umask procesu. Zawsze
+   * zwraca wartość umask sprzed wywołania.
    *
    * ```ts
    * console.log(Deno.umask());  // e.g. 18 (0o022)
@@ -5098,52 +5497,63 @@ declare namespace Deno {
    * console.log(Deno.umask());  // e.g. 63 (0o077)
    * ```
    *
-   * Requires `allow-sys="umask"` permission.
+   * Wymaga uprawnienia `allow-sys="umask"`.
    *
-   * *Note*: This API is not implemented on Windows
+   * *Uwaga*: to API nie jest zaimplementowane na Windows.
    *
    * @tags allow-sys
    * @category File System
    */
   export function umask(mask?: number): number;
 
-  /** The object that is returned from a {@linkcode Deno.upgradeWebSocket}
-   * request.
+  /**
+   * Obiekt zwracany przez żądanie {@linkcode Deno.upgradeWebSocket}.
    *
-   * @category WebSockets */
+   * @category WebSockets
+   */
   export interface WebSocketUpgrade {
-    /** The response object that represents the HTTP response to the client,
-     * which should be used to the {@linkcode RequestEvent} `.respondWith()` for
-     * the upgrade to be successful. */
+    /**
+     * Obiekt odpowiedzi HTTP dla klienta; trzeba go przekazać do
+     * `.respondWith()` w {@linkcode RequestEvent}, żeby przejście na WebSocket
+     * się powiodło.
+     */
     response: Response;
-    /** The {@linkcode WebSocket} interface to communicate to the client via a
-     * web socket. */
+    /**
+     * Interfejs {@linkcode WebSocket} do komunikacji z klientem przez gniazdo
+     * webowe.
+     */
     socket: WebSocket;
   }
 
-  /** Options which can be set when performing a
-   * {@linkcode Deno.upgradeWebSocket} upgrade of a {@linkcode Request}
+  /**
+   * Opcje, które można ustawić przy przejściu (upgrade) żądania {@linkcode Request}
+   * na WebSocket przez {@linkcode Deno.upgradeWebSocket}
    *
-   * @category WebSockets */
+   * @category WebSockets
+   */
   export interface UpgradeWebSocketOptions {
-    /** Sets the `.protocol` property on the client side web socket to the
-     * value provided here, which should be one of the strings specified in the
-     * `protocols` parameter when requesting the web socket. This is intended
-     * for clients and servers to specify sub-protocols to use to communicate to
-     * each other. */
+    /**
+     * Ustawia właściwość `.protocol` gniazda webowego po stronie klienta na
+     * podaną tu wartość, która powinna być jednym z tekstów podanych w
+     * parametrze `protocols` przy żądaniu gniazda. Pozwala to klientom i
+     * serwerom określić podprotokoły, którymi będą się porozumiewać.
+     */
     protocol?: string;
-    /** If the client does not respond to this frame with a
-     * `pong` within the timeout specified, the connection is deemed
-     * unhealthy and is closed. The `close` and `error` event will be emitted.
+    /**
+     * Jeśli klient nie odpowie na tę ramkę ramką `pong` w podanym czasie,
+     * połączenie uznaje się za niesprawne i jest zamykane. Zostaną wyemitowane
+     * zdarzenia `close` i `error`.
      *
-     * The unit is seconds, with a default of 30.
-     * Set to `0` to disable timeouts. */
+     * Jednostką są sekundy, domyślnie 30. Ustaw `0`, żeby wyłączyć limity
+     * czasu.
+     */
     idleTimeout?: number;
-    /** A `node:net` `Socket` from a `node:http` server's `"upgrade"` event.
-     * When provided, the WebSocket upgrade is performed over this existing
-     * TCP connection instead of through `Deno.serve`'s built-in upgrade
-     * mechanism. The 101 Switching Protocols response is written
-     * automatically.
+    /**
+     * Gniazdo `Socket` z `node:net`, pochodzące ze zdarzenia `"upgrade"`
+     * serwera `node:http`. Gdy je podano, przejście na WebSocket odbywa się
+     * przez to istniejące połączenie TCP zamiast przez wbudowany mechanizm
+     * przejścia w `Deno.serve`. Odpowiedź 101 Switching Protocols jest
+     * zapisywana automatycznie.
      *
      * ```ts ignore
      * import http from "node:http";
@@ -5161,19 +5571,21 @@ declare namespace Deno {
      * ```
      */
     socket?: import("node:net").Socket;
-    /** Extra bytes already buffered by the HTTP parser that arrived with
-     * the upgrade request headers. This is the `head` `Buffer` from the
-     * `node:http` server's `"upgrade"` event and must be forwarded so
-     * those bytes are not lost. */
+    /**
+     * Dodatkowe bajty już zbuforowane przez parser HTTP, które przyszły razem z
+     * nagłówkami żądania przejścia. To `Buffer` `head` ze zdarzenia `"upgrade"`
+     * serwera `node:http`; trzeba go przekazać dalej, żeby te bajty nie
+     * zginęły.
+     */
     head?: Uint8Array;
   }
 
   /**
-   * Upgrade an incoming HTTP request to a WebSocket.
+   * Przełącza przychodzące żądanie HTTP na WebSocket.
    *
-   * Given a {@linkcode Request}, returns a pair of {@linkcode WebSocket} and
-   * {@linkcode Response} instances. The original request must be responded to
-   * with the returned response for the websocket upgrade to be successful.
+   * Dla podanego {@linkcode Request} zwraca parę instancji {@linkcode WebSocket}
+   * i {@linkcode Response}. Na pierwotne żądanie trzeba odpowiedzieć zwróconą
+   * odpowiedzią, żeby przejście na WebSocket się powiodło.
    *
    * ```ts
    * Deno.serve((req) => {
@@ -5193,11 +5605,12 @@ declare namespace Deno {
    * });
    * ```
    *
-   * If the request body is disturbed (read from) before the upgrade is
-   * completed, upgrading fails.
+   * Jeśli treść żądania zostanie naruszona (odczytana) przed zakończeniem
+   * przejścia, przejście się nie powiedzie.
    *
-   * This operation does not yet consume the request or open the websocket. This
-   * only happens once the returned response has been passed to `respondWith()`.
+   * Ta operacja jeszcze nie zużywa żądania ani nie otwiera gniazda webowego.
+   * Dzieje się to dopiero po przekazaniu zwróconej odpowiedzi do
+   * `respondWith()`.
    *
    * @category WebSockets
    */
@@ -5206,17 +5619,16 @@ declare namespace Deno {
     options?: UpgradeWebSocketOptions,
   ): WebSocketUpgrade;
 
-  /** Send a signal to process under given `pid`. The value and meaning of the
-   * `signal` to the process is operating system and process dependant.
-   * {@linkcode Signal} provides the most common signals. Default signal
-   * is `"SIGTERM"`.
+  /**
+   * Wysyła sygnał do procesu o podanym `pid`. Wartość i znaczenie sygnału
+   * `signal` zależą od systemu operacyjnego i procesu. {@linkcode Signal}
+   * zawiera najczęstsze sygnały. Domyślny sygnał to `"SIGTERM"`.
    *
-   * The term `kill` is adopted from the UNIX-like command line command `kill`
-   * which also signals processes.
+   * Nazwa `kill` pochodzi od uniksowego polecenia `kill`, które też wysyła
+   * sygnały do procesów.
    *
-   * If `pid` is negative, the signal will be sent to the process group
-   * identified by `pid`. An error will be thrown if a negative `pid` is used on
-   * Windows.
+   * Jeśli `pid` jest ujemny, sygnał zostanie wysłany do grupy procesów o
+   * identyfikatorze `pid`. Na Windows ujemny `pid` powoduje rzucenie błędu.
    *
    * ```ts
    * const command = new Deno.Command("sleep", { args: ["10000"] });
@@ -5225,19 +5637,19 @@ declare namespace Deno {
    * Deno.kill(child.pid, "SIGINT");
    * ```
    *
-   * As a special case, a signal of 0 can be used to test for the existence of a process.
+   * W szczególnym przypadku sygnał 0 służy do sprawdzenia, czy proces istnieje.
    *
-   * Requires `allow-run` permission.
+   * Wymaga uprawnienia `allow-run`.
    *
    * @tags allow-run
    * @category Subprocess
    */
   export function kill(pid: number, signo?: Signal | number): void;
 
-  /** The type of the resource record to resolve via DNS using
-   * {@linkcode Deno.resolveDns}.
+  /**
+   * Typ rekordu zasobu do rozwiązania przez DNS za pomocą {@linkcode Deno.resolveDns}.
    *
-   * Only the listed types are supported currently.
+   * Obecnie obsługiwane są tylko wymienione typy.
    *
    * @category Network
    */
@@ -5256,67 +5668,81 @@ declare namespace Deno {
     | "TXT";
 
   /**
-   * Options which can be set when using {@linkcode Deno.resolveDns}.
+   * Opcje, które można ustawić przy {@linkcode Deno.resolveDns}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface ResolveDnsOptions {
-    /** The name server to be used for lookups.
+    /**
+     * Serwer nazw używany do zapytań.
      *
-     * If not specified, defaults to the system configuration. For example
-     * `/etc/resolv.conf` on Unix-like systems. */
+     * Jeśli nie podano, używana jest konfiguracja systemu, np.
+     * `/etc/resolv.conf` w systemach uniksowych.
+     */
     nameServer?: {
-      /** The IP address of the name server. */
+      /** Adres IP serwera nazw. */
       ipAddr: string;
-      /** The port number the query will be sent to.
+      /**
+       * Numer portu, na który zostanie wysłane zapytanie.
        *
-       * @default {53} */
+       * @default {53}
+       */
       port?: number;
     };
     /**
-     * An abort signal to allow cancellation of the DNS resolution operation.
-     * If the signal becomes aborted the resolveDns operation will be stopped
-     * and the promise returned will be rejected with an AbortError.
+     * Sygnał przerwania (abort signal), który pozwala anulować rozwiązywanie
+     * DNS. Gdy sygnał zostanie przerwany, operacja resolveDns zostanie
+     * zatrzymana, a zwrócona obietnica odrzucona błędem AbortError.
      */
     signal?: AbortSignal;
   }
 
-  /** If {@linkcode Deno.resolveDns} is called with `"CAA"` record type
-   * specified, it will resolve with an array of objects with this interface.
+  /**
+   * Jeśli {@linkcode Deno.resolveDns} wywołano z typem rekordu `"CAA"`,
+   * rozwiąże się tablicą obiektów o tym interfejsie.
    *
    * @category Network
    */
   export interface CaaRecord {
-    /** If `true`, indicates that the corresponding property tag **must** be
-     * understood if the semantics of the CAA record are to be correctly
-     * interpreted by an issuer.
+    /**
+     * Przy `true` oznacza, że wystawca **musi** rozumieć dany znacznik
+     * właściwości, żeby poprawnie zinterpretować znaczenie rekordu CAA.
      *
-     * Issuers **must not** issue certificates for a domain if the relevant CAA
-     * Resource Record set contains unknown property tags that have `critical`
-     * set. */
+     * Wystawcy **nie mogą** wystawiać certyfikatów dla domeny, jeśli odpowiedni
+     * zestaw rekordów CAA zawiera nieznane znaczniki właściwości z ustawionym
+     * `critical`.
+     */
     critical: boolean;
-    /** An string that represents the identifier of the property represented by
-     * the record. */
+    /**
+     * Tekst z identyfikatorem właściwości opisywanej przez rekord.
+     */
     tag: string;
-    /** The value associated with the tag. */
+    /** Wartość związana ze znacznikiem. */
     value: string;
   }
 
-  /** If {@linkcode Deno.resolveDns} is called with `"MX"` record type
-   * specified, it will return an array of objects with this interface.
+  /**
+   * Jeśli {@linkcode Deno.resolveDns} wywołano z typem rekordu `"MX"`, zwróci
+   * tablicę obiektów o tym interfejsie.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface MxRecord {
-    /** A priority value, which is a relative value compared to the other
-     * preferences of MX records for the domain. */
+    /**
+     * Priorytet — wartość względna, porównywana z pozostałymi preferencjami
+     * rekordów MX domeny.
+     */
     preference: number;
-    /** The server that mail should be delivered to. */
+    /** Serwer, do którego ma być dostarczana poczta. */
     exchange: string;
   }
 
-  /** If {@linkcode Deno.resolveDns} is called with `"NAPTR"` record type
-   * specified, it will return an array of objects with this interface.
+  /**
+   * Jeśli {@linkcode Deno.resolveDns} wywołano z typem rekordu `"NAPTR"`,
+   * zwróci tablicę obiektów o tym interfejsie.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface NaptrRecord {
     order: number;
     preference: number;
@@ -5326,10 +5752,12 @@ declare namespace Deno {
     replacement: string;
   }
 
-  /** If {@linkcode Deno.resolveDns} is called with `"SOA"` record type
-   * specified, it will return an array of objects with this interface.
+  /**
+   * Jeśli {@linkcode Deno.resolveDns} wywołano z typem rekordu `"SOA"`, zwróci
+   * tablicę obiektów o tym interfejsie.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface SoaRecord {
     mname: string;
     rname: string;
@@ -5340,8 +5768,9 @@ declare namespace Deno {
     minimum: number;
   }
 
-  /** If {@linkcode Deno.resolveDns} is called with `"SRV"` record type
-   * specified, it will return an array of objects with this interface.
+  /**
+   * Jeśli {@linkcode Deno.resolveDns} wywołano z typem rekordu `"SRV"`, zwróci
+   * tablicę obiektów o tym interfejsie.
    *
    * @category Network
    */
@@ -5353,18 +5782,18 @@ declare namespace Deno {
   }
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"A"`, `"AAAA"`, `"ANAME"`, `"CNAME"`, `"NS"` and `"PTR"` record types
-   * resolve to an array of strings.
+   * Typy rekordów `"A"`, `"AAAA"`, `"ANAME"`, `"CNAME"`, `"NS"` i `"PTR"`
+   * rozwiązują się tablicą tekstów.
    *
    * ```ts
    * const a = await Deno.resolveDns("example.com", "A");
@@ -5376,7 +5805,7 @@ declare namespace Deno {
    * // ["2606:2800:21f:cb07:6820:80da:af6b:8b2c"]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5388,25 +5817,24 @@ declare namespace Deno {
   ): Promise<string[]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"CAA"` record type resolves to an array of
-   * {@linkcode Deno.CaaRecord} objects.
+   * Typ rekordu `"CAA"` rozwiązuje się tablicą obiektów {@linkcode Deno.CaaRecord}.
    *
    * ```ts
    * const caa = await Deno.resolveDns("example.com", "CAA");
    * // [{ critical: false, tag: "issue", value: "letsencrypt.org" }]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5418,25 +5846,24 @@ declare namespace Deno {
   ): Promise<CaaRecord[]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"MX"` record type resolves to an array of
-   * {@linkcode Deno.MxRecord} objects.
+   * Typ rekordu `"MX"` rozwiązuje się tablicą obiektów {@linkcode Deno.MxRecord}.
    *
    * ```ts
    * const mx = await Deno.resolveDns("example.com", "MX");
    * // [{ preference: 10, exchange: "mail.example.com" }]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5448,18 +5875,17 @@ declare namespace Deno {
   ): Promise<MxRecord[]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"NAPTR"` record type resolves to an array of
-   * {@linkcode Deno.NaptrRecord} objects.
+   * Typ rekordu `"NAPTR"` rozwiązuje się tablicą obiektów {@linkcode Deno.NaptrRecord}.
    *
    * ```ts
    * const naptr = await Deno.resolveDns("example.com", "NAPTR");
@@ -5473,7 +5899,7 @@ declare namespace Deno {
    * // }]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5485,18 +5911,17 @@ declare namespace Deno {
   ): Promise<NaptrRecord[]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"SOA"` record type resolves to an array of
-   * {@linkcode Deno.SoaRecord} objects.
+   * Typ rekordu `"SOA"` rozwiązuje się tablicą obiektów {@linkcode Deno.SoaRecord}.
    *
    * ```ts
    * const soa = await Deno.resolveDns("example.com", "SOA");
@@ -5511,7 +5936,7 @@ declare namespace Deno {
    * // }]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5523,25 +5948,24 @@ declare namespace Deno {
   ): Promise<SoaRecord[]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"SRV"` record type resolves to an array of
-   * {@linkcode Deno.SrvRecord} objects.
+   * Typ rekordu `"SRV"` rozwiązuje się tablicą obiektów {@linkcode Deno.SrvRecord}.
    *
    * ```ts
    * const srv = await Deno.resolveDns("_sip._tcp.example.com", "SRV");
    * // [{ priority: 10, weight: 5, port: 5060, target: "sip.example.com" }]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5553,25 +5977,25 @@ declare namespace Deno {
   ): Promise<SrvRecord[]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * The `"TXT"` record type resolves to an array of string arrays, since a
-   * single TXT record can be split into multiple character strings.
+   * Typ rekordu `"TXT"` rozwiązuje się tablicą tablic tekstów, bo jeden rekord
+   * TXT może być podzielony na kilka ciągów znaków.
    *
    * ```ts
    * const txt = await Deno.resolveDns("example.com", "TXT");
    * // [["v=spf1 include:_spf.example.com ~all"]]
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5583,20 +6007,20 @@ declare namespace Deno {
   ): Promise<string[][]>;
 
   /**
-   * Performs DNS resolution against the given query, returning resolved
-   * records.
+   * Wykonuje rozwiązywanie DNS dla podanego zapytania i zwraca rozwiązane
+   * rekordy.
    *
-   * Fails in the cases such as:
+   * Kończy się błędem m.in. gdy:
    *
-   * - the query is in invalid format.
-   * - the options have an invalid parameter. For example `nameServer.port` is
-   *   beyond the range of 16-bit unsigned integer.
-   * - the request timed out.
+   * - zapytanie ma niepoprawny format;
+   * - opcje mają niepoprawny parametr, np. `nameServer.port` wykracza poza
+   *   zakres 16-bitowej liczby całkowitej bez znaku;
+   * - przekroczono czas oczekiwania na odpowiedź.
    *
-   * This overload is selected when the record type is only known at runtime. The
-   * shape of each resolved record depends on the {@linkcode Deno.RecordType}
-   * that was requested - see the more specific overloads above for the exact
-   * return type of each record type.
+   * To przeciążenie jest wybierane, gdy typ rekordu jest znany dopiero w czasie
+   * działania. Kształt każdego rozwiązanego rekordu zależy od żądanego
+   * {@linkcode Deno.RecordType} — dokładny typ zwracany dla każdego typu
+   * rekordu podają bardziej szczegółowe przeciążenia powyżej.
    *
    * ```ts
    * const recordType: Deno.RecordType = "A";
@@ -5605,7 +6029,7 @@ declare namespace Deno {
    * });
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -5625,27 +6049,30 @@ declare namespace Deno {
   >;
 
   /**
-   * Make the timer of the given `id` block the event loop from finishing.
+   * Sprawia, że licznik czasu (timer) o podanym `id` blokuje zakończenie pętli
+   * zdarzeń.
    *
    * @category Runtime
    */
   export function refTimer(id: number | NodeJS.Timeout): void;
 
   /**
-   * Make the timer of the given `id` not block the event loop from finishing.
+   * Sprawia, że licznik czasu (timer) o podanym `id` nie blokuje zakończenia
+   * pętli zdarzeń.
    *
    * @category Runtime
    */
   export function unrefTimer(id: number | NodeJS.Timeout): void;
 
   /**
-   * Returns the user id of the process on POSIX platforms. Returns null on Windows.
+   * Na platformach POSIX zwraca identyfikator użytkownika procesu. Na Windows
+   * zwraca null.
    *
    * ```ts
    * console.log(Deno.uid());
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
    * @tags allow-sys
    * @category Runtime
@@ -5653,50 +6080,55 @@ declare namespace Deno {
   export function uid(): number | null;
 
   /**
-   * Returns the group id of the process on POSIX platforms. Returns null on windows.
+   * Na platformach POSIX zwraca identyfikator grupy procesu. Na Windows zwraca
+   * null.
    *
    * ```ts
    * console.log(Deno.gid());
    * ```
    *
-   * Requires `allow-sys` permission.
+   * Wymaga uprawnienia `allow-sys`.
    *
    * @tags allow-sys
    * @category Runtime
    */
   export function gid(): number | null;
 
-  /** Additional information for an HTTP request and its connection.
+  /**
+   * Dodatkowe informacje o żądaniu HTTP i jego połączeniu.
    *
    * @category HTTP Server
    */
   export interface ServeHandlerInfo<Addr extends Deno.Addr = Deno.Addr> {
-    /** The remote address of the connection. */
+    /** Zdalny adres połączenia. */
     remoteAddr: Addr;
-    /** A promise that settles when the request has been fully handled and the
-     * response has been sent.
+    /**
+     * Obietnica, która się rozstrzyga, gdy żądanie zostało w pełni obsłużone, a
+     * odpowiedź wysłana.
      *
-     * It resolves once the response (including its body) has been completely
-     * delivered to the client. It **rejects** with a
-     * {@linkcode Deno.errors.Interrupted} error if the response could not be
-     * sent successfully — for example when the client
-     * disconnects before the response body has been fully written. Attach a
-     * `.catch()` (or wrap an `await` in `try`/`catch`) if you need to observe
-     * these failures. */
+     * Rozwiązuje się, gdy odpowiedź (razem z treścią) została w całości
+     * dostarczona klientowi. Jest **odrzucana** błędem {@linkcode Deno.errors.Interrupted},
+     * jeśli odpowiedzi nie udało się wysłać — np. gdy klient rozłączy się,
+     * zanim treść odpowiedzi zostanie w całości zapisana. Jeśli chcesz
+     * wychwycić te błędy, dodaj `.catch()` (albo obejmij `await` blokiem
+     * `try`/`catch`).
+     */
     completed: Promise<void>;
   }
 
-  /** A handler for HTTP requests. Consumes a request and returns a response.
+  /**
+   * Funkcja obsługi (handler) żądań HTTP. Przyjmuje żądanie i zwraca odpowiedź.
    *
-   * The `request` argument is a standard Web platform {@linkcode Request}, and
-   * the handler must return a standard Web platform {@linkcode Response} (or a
-   * promise resolving to one). These are the same `Request` and `Response`
-   * classes available as globals in Deno and in browsers, so the body, headers,
-   * URL, and method can all be read from the incoming `Request`.
+   * Argument `request` to standardowy {@linkcode Request} platformy webowej, a
+   * funkcja obsługi musi zwrócić standardowy {@linkcode Response} platformy
+   * webowej (albo obietnicę, która się nim rozwiąże). To te same klasy
+   * `Request` i `Response`, które są dostępne globalnie w Deno i w
+   * przeglądarkach, więc z przychodzącego `Request` można odczytać treść,
+   * nagłówki, URL i metodę.
    *
-   * If a handler throws, the server calling the handler will assume the impact
-   * of the error is isolated to the individual request. It will catch the error
-   * and if necessary will close the underlying connection.
+   * Jeśli funkcja obsługi rzuci błąd, wywołujący ją serwer uzna, że skutki
+   * błędu dotyczą tylko tego jednego żądania. Przechwyci błąd i w razie
+   * potrzeby zamknie połączenie.
    *
    * @category HTTP Server
    */
@@ -5705,10 +6137,11 @@ declare namespace Deno {
     info: ServeHandlerInfo<Addr>,
   ) => Response | Promise<Response>;
 
-  /** Interface that module run with `deno serve` subcommand must conform to.
+  /**
+   * Interfejs, który musi spełniać moduł uruchamiany podpoleceniem `deno serve`.
    *
-   * To ensure your code is type-checked properly, make sure to add `satisfies Deno.ServeDefaultExport`
-   * to the `export default { ... }` like so:
+   * Żeby typy kodu były poprawnie sprawdzane, dodaj `satisfies Deno.ServeDefaultExport`
+   * do `export default { ... }`, tak jak tu:
    *
    * ```ts
    * export default {
@@ -5721,40 +6154,43 @@ declare namespace Deno {
    * @category HTTP Server
    */
   export interface ServeDefaultExport {
-    /** A handler for HTTP requests. Consumes a request and returns a response.
+    /**
+     * Funkcja obsługi (handler) żądań HTTP. Przyjmuje żądanie i zwraca
+     * odpowiedź.
      *
-     * If a handler throws, the server calling the handler will assume the impact
-     * of the error is isolated to the individual request. It will catch the error
-     * and if necessary will close the underlying connection.
+     * Jeśli funkcja obsługi rzuci błąd, wywołujący ją serwer uzna, że skutki
+     * błędu dotyczą tylko tego jednego żądania. Przechwyci błąd i w razie
+     * potrzeby zamknie połączenie.
      *
      * @category HTTP Server
      */
     fetch: ServeHandler;
     /**
-     * The callback which is called when the server starts listening.
+     * Funkcja zwrotna (callback) wywoływana, gdy serwer zaczyna nasłuchiwać.
      *
      * @category HTTP Server
      */
     onListen?: (localAddr: Deno.Addr) => void;
   }
 
-  /** Options which can be set when calling {@linkcode Deno.serve}.
+  /**
+   * Opcje, które można ustawić przy wywołaniu {@linkcode Deno.serve}.
    *
    * @category HTTP Server
    */
   export interface ServeOptions<Addr extends Deno.Addr = Deno.Addr> {
-    /** An {@linkcode AbortSignal} to close the server and all connections. */
+    /** {@linkcode AbortSignal} do zamknięcia serwera i wszystkich połączeń. */
     signal?: AbortSignal;
 
-    /** The handler to invoke when route handlers throw an error. */
+    /** Funkcja obsługi wywoływana, gdy funkcje obsługi tras rzucą błąd. */
     onError?: (error: unknown) => Response | Promise<Response>;
 
-    /** The callback which is called when the server starts listening. */
+    /** Funkcja zwrotna (callback) wywoływana, gdy serwer zaczyna nasłuchiwać. */
     onListen?: (localAddr: Addr) => void;
 
     /**
-     * Whether to automatically compress response bodies when the client accepts
-     * a supported encoding and the response is compressible.
+     * Czy automatycznie kompresować treść odpowiedzi, gdy klient akceptuje
+     * obsługiwane kodowanie, a odpowiedź da się skompresować.
      *
      * @default {false}
      */
@@ -5762,78 +6198,84 @@ declare namespace Deno {
   }
 
   /**
-   * Options that can be passed to `Deno.serve` to create a server listening on
-   * a TCP port.
+   * Opcje, które można przekazać do `Deno.serve`, żeby utworzyć serwer
+   * nasłuchujący na porcie TCP.
    *
    * @category HTTP Server
    */
   export interface ServeTcpOptions extends ServeOptions<Deno.NetAddr> {
-    /** The transport to use. */
+    /** Używany transport. */
     transport?: "tcp";
 
-    /** The port to listen on.
+    /**
+     * Port, na którym serwer nasłuchuje.
      *
-     * Set to `0` to listen on any available port.
+     * Ustaw `0`, żeby nasłuchiwać na dowolnym wolnym porcie.
      *
-     * @default {8000} */
+     * @default {8000}
+     */
     port?: number;
 
-    /** A literal IP address or host name that can be resolved to an IP address.
+    /**
+     * Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP.
      *
-     * __Note about `0.0.0.0`__ While listening `0.0.0.0` works on all platforms,
-     * the browsers on Windows don't work with the address `0.0.0.0`.
-     * You should show the message like `server running on localhost:8080` instead of
-     * `server running on 0.0.0.0:8080` if your program supports Windows.
+     * __Uwaga o `0.0.0.0`__ Nasłuchiwanie na `0.0.0.0` działa na wszystkich
+     * platformach, ale przeglądarki na Windows nie działają z adresem
+     * `0.0.0.0`. Jeśli program obsługuje Windows, pokazuj komunikat w stylu
+     * `server running on localhost:8080` zamiast `server running on 0.0.0.0:8080`.
      *
-     * @default {"0.0.0.0"} */
+     * @default {"0.0.0.0"}
+     */
     hostname?: string;
 
-    /** Sets `SO_REUSEPORT` on POSIX systems. */
+    /** Ustawia `SO_REUSEPORT` w systemach POSIX. */
     reusePort?: boolean;
 
-    /** Maximum number of pending connections in the listen queue.
+    /**
+     * Maksymalna liczba oczekujących połączeń w kolejce nasłuchu.
      *
-     * This parameter controls how many incoming connections can be queued by the
-     * operating system while waiting for the application to accept them. If more
-     * connections arrive when the queue is full, they will be refused.
+     * Ten parametr określa, ile połączeń przychodzących system operacyjny może
+     * trzymać w kolejce, czekając, aż aplikacja je przyjmie. Połączenia, które
+     * przyjdą przy pełnej kolejce, zostaną odrzucone.
      *
-     * The kernel may adjust this value (e.g., rounding up to the next power of 2
-     * plus 1). Different operating systems have different maximum limits.
+     * Jądro systemu może zmienić tę wartość (np. zaokrąglić w górę do następnej
+     * potęgi 2 plus 1). Różne systemy operacyjne mają różne limity maksymalne.
      *
-     * @default {511} */
+     * @default {511}
+     */
     tcpBacklog?: number;
   }
 
   /**
-   * Options that can be passed to `Deno.serve` to create a server listening on
-   * a Unix domain socket.
+   * Opcje, które można przekazać do `Deno.serve`, żeby utworzyć serwer
+   * nasłuchujący na gnieździe domeny Unix.
    *
    * @category HTTP Server
    */
   export interface ServeUnixOptions extends ServeOptions<Deno.UnixAddr> {
-    /** The transport to use. */
+    /** Używany transport. */
     transport?: "unix";
 
-    /** The unix domain socket path to listen on. */
+    /** Ścieżka gniazda domeny Unix, na którym serwer nasłuchuje. */
     path: string;
   }
 
   /**
-   * Options that can be passed to `Deno.serve` to create a server listening on
-   * a VSOCK socket.
+   * Opcje, które można przekazać do `Deno.serve`, żeby utworzyć serwer
+   * nasłuchujący na gnieździe VSOCK.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @category HTTP Server
    */
   export interface ServeVsockOptions extends ServeOptions<Deno.VsockAddr> {
-    /** The transport to use. */
+    /** Używany transport. */
     transport?: "vsock";
 
-    /** The context identifier to use. */
+    /** Używany identyfikator kontekstu (cid). */
     cid: number;
 
-    /** The port to use. */
+    /** Używany port. */
     port: number;
   }
 
@@ -5841,44 +6283,48 @@ declare namespace Deno {
    * @category HTTP Server
    */
   export interface ServeInit<Addr extends Deno.Addr = Deno.Addr> {
-    /** The handler to invoke to process each incoming request. */
+    /** Funkcja obsługi wywoływana dla każdego przychodzącego żądania. */
     handler: ServeHandler<Addr>;
   }
 
-  /** An instance of the server created using `Deno.serve()` API.
+  /**
+   * Instancja serwera utworzonego przez API `Deno.serve()`.
    *
    * @category HTTP Server
    */
   export interface HttpServer<Addr extends Deno.Addr = Deno.Addr>
     extends AsyncDisposable {
-    /** A promise that resolves once server finishes - eg. when aborted using
-     * the signal passed to {@linkcode ServeOptions.signal}.
+    /**
+     * Obietnica, która rozwiązuje się po zakończeniu pracy serwera — np. po
+     * przerwaniu sygnałem przekazanym w {@linkcode ServeOptions.signal}.
      */
     finished: Promise<void>;
 
-    /** The local address this server is listening on. */
+    /** Lokalny adres, na którym nasłuchuje ten serwer. */
     addr: Addr;
 
     /**
-     * Make the server block the event loop from finishing.
+     * Sprawia, że serwer blokuje zakończenie pętli zdarzeń.
      *
-     * Note: the server blocks the event loop from finishing by default.
-     * This method is only meaningful after `.unref()` is called.
+     * Uwaga: domyślnie serwer blokuje zakończenie pętli zdarzeń. Ta metoda ma
+     * sens dopiero po wywołaniu `.unref()`.
      */
     ref(): void;
 
-    /** Make the server not block the event loop from finishing. */
+    /** Sprawia, że serwer nie blokuje zakończenia pętli zdarzeń. */
     unref(): void;
 
-    /** Gracefully close the server. No more new connections will be accepted,
-     * while pending requests will be allowed to finish.
+    /**
+     * Łagodnie zamyka serwer. Nowe połączenia nie będą już przyjmowane, a
+     * trwające żądania mogą się dokończyć.
      */
     shutdown(): Promise<void>;
   }
 
-  /** Serves HTTP requests with the given handler.
+  /**
+   * Obsługuje żądania HTTP podaną funkcją obsługi.
    *
-   * The below example serves with the port `8000` on hostname `"127.0.0.1"`.
+   * Poniższy przykład działa na porcie `8000` i hoście `"127.0.0.1"`.
    *
    * ```ts
    * Deno.serve((_req) => new Response("Hello, world"));
@@ -5889,9 +6335,10 @@ declare namespace Deno {
   export function serve(
     handler: ServeHandler<Deno.NetAddr>,
   ): HttpServer<Deno.NetAddr>;
-  /** Serves HTTP requests with the given option bag and handler.
+  /**
+   * Obsługuje żądania HTTP z podanym zestawem opcji i funkcją obsługi.
    *
-   * You can specify the socket path with `path` option.
+   * Ścieżkę gniazda podaje się opcją `path`.
    *
    * ```ts
    * Deno.serve(
@@ -5900,10 +6347,10 @@ declare namespace Deno {
    * );
    * ```
    *
-   * You can stop the server with an {@linkcode AbortSignal}. The abort signal
-   * needs to be passed as the `signal` option in the options bag. The server
-   * aborts when the abort signal is aborted. To wait for the server to close,
-   * await the promise returned from the `Deno.serve` API.
+   * Serwer można zatrzymać przez {@linkcode AbortSignal}. Sygnał przerwania
+   * trzeba przekazać jako opcję `signal` w zestawie opcji. Serwer kończy pracę,
+   * gdy sygnał zostanie przerwany. Żeby poczekać na zamknięcie serwera,
+   * poczekaj (await) na obietnicę zwróconą przez API `Deno.serve`.
    *
    * ```ts
    * const ac = new AbortController();
@@ -5918,9 +6365,8 @@ declare namespace Deno {
    * ac.abort();
    * ```
    *
-   * By default `Deno.serve` prints the message
-   * `Listening on path/to/socket` on listening. If you like to
-   * change this behavior, you can specify a custom `onListen` callback.
+   * Domyślnie przy starcie nasłuchu `Deno.serve` wypisuje komunikat `Listening on path/to/socket`.
+   * Jeśli chcesz to zmienić, podaj własną funkcję zwrotną `onListen`.
    *
    * ```ts
    * Deno.serve({
@@ -5938,13 +6384,16 @@ declare namespace Deno {
     options: ServeUnixOptions,
     handler: ServeHandler<Deno.UnixAddr>,
   ): HttpServer<Deno.UnixAddr>;
-  /** Serves HTTP requests with the given option bag and handler.
+  /**
+   * Obsługuje żądania HTTP z podanym zestawem opcji i funkcją obsługi.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * You can specify an object with the cid and port options for the VSOCK interface.
+   * Dla interfejsu VSOCK można podać obiekt z opcjami cid i port.
    *
-   * The VSOCK address family facilitates communication between virtual machines and the host they are running on: https://man7.org/linux/man-pages/man7/vsock.7.html
+   * Rodzina adresów VSOCK służy do komunikacji między maszynami wirtualnymi a
+   * komputerem gospodarzem, na którym działają:
+   * https://man7.org/linux/man-pages/man7/vsock.7.html
    *
    * ```ts
    * Deno.serve(
@@ -5953,10 +6402,10 @@ declare namespace Deno {
    * );
    * ```
    *
-   * You can stop the server with an {@linkcode AbortSignal}. The abort signal
-   * needs to be passed as the `signal` option in the options bag. The server
-   * aborts when the abort signal is aborted. To wait for the server to close,
-   * await the promise returned from the `Deno.serve` API.
+   * Serwer można zatrzymać przez {@linkcode AbortSignal}. Sygnał przerwania
+   * trzeba przekazać jako opcję `signal` w zestawie opcji. Serwer kończy pracę,
+   * gdy sygnał zostanie przerwany. Żeby poczekać na zamknięcie serwera,
+   * poczekaj (await) na obietnicę zwróconą przez API `Deno.serve`.
    *
    * ```ts
    * const ac = new AbortController();
@@ -5971,9 +6420,8 @@ declare namespace Deno {
    * ac.abort();
    * ```
    *
-   * By default `Deno.serve` prints the message `Listening on cid:port`.
-   * If you want to change this behavior, you can specify a custom `onListen`
-   * callback.
+   * Domyślnie `Deno.serve` wypisuje komunikat `Listening on cid:port`. Jeśli
+   * chcesz to zmienić, podaj własną funkcję zwrotną `onListen`.
    *
    * ```ts
    * Deno.serve({
@@ -5992,13 +6440,14 @@ declare namespace Deno {
     options: ServeVsockOptions,
     handler: ServeHandler<Deno.VsockAddr>,
   ): HttpServer<Deno.VsockAddr>;
-  /** Serves HTTP requests with the given option bag and handler.
+  /**
+   * Obsługuje żądania HTTP z podanym zestawem opcji i funkcją obsługi.
    *
-   * You can specify an object with a port and hostname option, which is the
-   * address to listen on. The default is port `8000` on hostname `"0.0.0.0"`.
+   * Można podać obiekt z opcjami port i hostname, czyli adresem nasłuchu.
+   * Domyślnie to port `8000` na hoście `"0.0.0.0"`.
    *
-   * You can change the address to listen on using the `hostname` and `port`
-   * options. The below example serves on port `3000` and hostname `"127.0.0.1"`.
+   * Adres nasłuchu zmienia się opcjami `hostname` i `port`. Poniższy przykład
+   * działa na porcie `3000` i hoście `"127.0.0.1"`.
    *
    * ```ts
    * Deno.serve(
@@ -6007,10 +6456,10 @@ declare namespace Deno {
    * );
    * ```
    *
-   * You can stop the server with an {@linkcode AbortSignal}. The abort signal
-   * needs to be passed as the `signal` option in the options bag. The server
-   * aborts when the abort signal is aborted. To wait for the server to close,
-   * await the promise returned from the `Deno.serve` API.
+   * Serwer można zatrzymać przez {@linkcode AbortSignal}. Sygnał przerwania
+   * trzeba przekazać jako opcję `signal` w zestawie opcji. Serwer kończy pracę,
+   * gdy sygnał zostanie przerwany. Żeby poczekać na zamknięcie serwera,
+   * poczekaj (await) na obietnicę zwróconą przez API `Deno.serve`.
    *
    * ```ts
    * const ac = new AbortController();
@@ -6025,9 +6474,8 @@ declare namespace Deno {
    * ac.abort();
    * ```
    *
-   * By default `Deno.serve` prints the message
-   * `Listening on http://<hostname>:<port>/` on listening. If you like to
-   * change this behavior, you can specify a custom `onListen` callback.
+   * Domyślnie przy starcie nasłuchu `Deno.serve` wypisuje komunikat `Listening on http://<hostname>:<port>/`.
+   * Jeśli chcesz to zmienić, podaj własną funkcję zwrotną `onListen`.
    *
    * ```ts
    * Deno.serve({
@@ -6038,7 +6486,7 @@ declare namespace Deno {
    * }, (_req) => new Response("Hello, world"));
    * ```
    *
-   * To enable TLS you must specify the `key` and `cert` options.
+   * Żeby włączyć TLS, trzeba podać opcje `key` i `cert`.
    *
    * ```ts
    * const cert = "-----BEGIN CERTIFICATE-----\n...\n-----END CERTIFICATE-----\n";
@@ -6052,10 +6500,11 @@ declare namespace Deno {
     options: ServeTcpOptions | (ServeTcpOptions & TlsCertifiedKeyPem),
     handler: ServeHandler<Deno.NetAddr>,
   ): HttpServer<Deno.NetAddr>;
-  /** Serves HTTP requests with the given option bag.
+  /**
+   * Obsługuje żądania HTTP z podanym zestawem opcji.
    *
-   * You can specify an object with the path option, which is the
-   * unix domain socket to listen on.
+   * Można podać obiekt z opcją path, czyli gniazdem domeny Unix, na którym
+   * serwer ma nasłuchiwać.
    *
    * ```ts
    * const ac = new AbortController();
@@ -6079,13 +6528,16 @@ declare namespace Deno {
   export function serve(
     options: ServeUnixOptions & ServeInit<Deno.UnixAddr>,
   ): HttpServer<Deno.UnixAddr>;
-  /** Serves HTTP requests with the given option bag.
+  /**
+   * Obsługuje żądania HTTP z podanym zestawem opcji.
    *
-   * The VSOCK address family facilitates communication between virtual machines and the host they are running on: https://man7.org/linux/man-pages/man7/vsock.7.html
+   * Rodzina adresów VSOCK służy do komunikacji między maszynami wirtualnymi a
+   * komputerem gospodarzem, na którym działają:
+   * https://man7.org/linux/man-pages/man7/vsock.7.html
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * You can specify an object with the cid and port options for the VSOCK interface.
+   * Dla interfejsu VSOCK można podać obiekt z opcjami cid i port.
    *
    * ```ts
    * const ac = new AbortController();
@@ -6110,10 +6562,11 @@ declare namespace Deno {
   export function serve(
     options: ServeVsockOptions & ServeInit<Deno.VsockAddr>,
   ): HttpServer<Deno.VsockAddr>;
-  /** Serves HTTP requests with the given option bag.
+  /**
+   * Obsługuje żądania HTTP z podanym zestawem opcji.
    *
-   * You can specify an object with a port and hostname option, which is the
-   * address to listen on. The default is port `8000` on hostname `"0.0.0.0"`.
+   * Można podać obiekt z opcjami port i hostname, czyli adresem nasłuchu.
+   * Domyślnie to port `8000` na hoście `"0.0.0.0"`.
    *
    * ```ts
    * const ac = new AbortController();
@@ -6141,7 +6594,9 @@ declare namespace Deno {
       & ServeInit<Deno.NetAddr>,
   ): HttpServer<Deno.NetAddr>;
 
-  /** All plain number types for interfacing with foreign functions.
+  /**
+   * Wszystkie zwykłe typy liczbowe do współpracy z funkcjami obcymi
+   * (natywnymi).
    *
    * @category FFI
    */
@@ -6155,43 +6610,50 @@ declare namespace Deno {
     | "f32"
     | "f64";
 
-  /** All BigInt number types for interfacing with foreign functions.
+  /**
+   * Wszystkie typy liczbowe BigInt do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
   export type NativeBigIntType = "u64" | "i64" | "usize" | "isize";
 
-  /** The native boolean type for interfacing to foreign functions.
+  /**
+   * Natywny typ logiczny (boolean) do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
   export type NativeBooleanType = "bool";
 
-  /** The native pointer type for interfacing to foreign functions.
+  /**
+   * Natywny typ wskaźnika do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
   export type NativePointerType = "pointer";
 
-  /** The native buffer type for interfacing to foreign functions.
+  /**
+   * Natywny typ bufora do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
   export type NativeBufferType = "buffer";
 
-  /** The native function type for interfacing with foreign functions.
+  /**
+   * Natywny typ funkcji do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
   export type NativeFunctionType = "function";
 
-  /** The native void type for interfacing with foreign functions.
+  /**
+   * Natywny typ void do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
   export type NativeVoidType = "void";
 
-  /** The native struct type for interfacing with foreign functions.
+  /**
+   * Natywny typ struktury (struct) do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
@@ -6243,7 +6705,8 @@ declare namespace Deno {
       [brand]: T;
     };
 
-  /** All supported types for interfacing with foreign functions.
+  /**
+   * Wszystkie obsługiwane typy do współpracy z funkcjami obcymi.
    *
    * @category FFI
    */
@@ -6260,8 +6723,9 @@ declare namespace Deno {
    */
   export type NativeResultType = NativeType | NativeVoidType;
 
-  /** Type conversion for foreign symbol parameters and unsafe callback return
-   * types.
+  /**
+   * Przekształcenie typów dla parametrów symboli obcych i typów zwracanych
+   * przez niebezpieczne funkcje zwrotne.
    *
    * @category FFI
    */
@@ -6285,7 +6749,9 @@ declare namespace Deno {
     : T extends NativeBufferType ? AllowSharedBufferSource | null
     : never;
 
-  /** Type conversion for unsafe callback return types.
+  /**
+   * Przekształcenie typów dla typów zwracanych przez niebezpieczne funkcje
+   * zwrotne.
    *
    * @category FFI
    */
@@ -6311,7 +6777,8 @@ declare namespace Deno {
     : T extends NativeVoidType ? void
     : never;
 
-  /** A utility type for conversion of parameter types of foreign functions.
+  /**
+   * Typ pomocniczy do przekształcania typów parametrów funkcji obcych.
    *
    * @category FFI
    */
@@ -6324,8 +6791,9 @@ declare namespace Deno {
         }
       : never;
 
-  /** Type conversion for foreign symbol return types and unsafe callback
-   * parameters.
+  /**
+   * Przekształcenie typów dla typów zwracanych przez symbole obce i parametrów
+   * niebezpiecznych funkcji zwrotnych.
    *
    * @category FFI
    */
@@ -6349,7 +6817,8 @@ declare namespace Deno {
       : PointerValue
     : never;
 
-  /** Type conversion for foreign symbol return types.
+  /**
+   * Przekształcenie typów dla typów zwracanych przez symbole obce.
    *
    * @category FFI
    */
@@ -6387,8 +6856,8 @@ declare namespace Deno {
         }
       : never;
 
-  /** The interface for a foreign function as defined by its parameter and result
-   * types.
+  /**
+   * Interfejs funkcji obcej, określony przez typy jej parametrów i wyniku.
    *
    * @category FFI
    */
@@ -6397,39 +6866,48 @@ declare namespace Deno {
     Result extends NativeResultType = NativeResultType,
     NonBlocking extends boolean = boolean,
   > {
-    /** Name of the symbol.
+    /**
+     * Nazwa symbolu.
      *
-     * Defaults to the key name in symbols object. */
+     * Domyślnie nazwa klucza w obiekcie symbols.
+     */
     name?: string;
-    /** The parameters of the foreign function. */
+    /** Parametry funkcji obcej. */
     parameters: Parameters;
-    /** The result (return value) of the foreign function. */
+    /** Wynik (wartość zwracana) funkcji obcej. */
     result: Result;
-    /** When `true`, function calls will run on a dedicated blocking thread and
-     * will return a `Promise` resolving to the `result`. */
+    /**
+     * Przy `true` wywołania funkcji działają w osobnym wątku blokującym i
+     * zwracają `Promise`, który rozwiązuje się wartością `result`.
+     */
     nonblocking?: NonBlocking;
-    /** When `true`, dlopen will not fail if the symbol is not found.
-     * Instead, the symbol will be set to `null`.
+    /**
+     * Przy `true` dlopen nie zakończy się błędem, gdy symbol nie zostanie
+     * znaleziony. Zamiast tego symbol dostanie wartość `null`.
      *
-     * @default {false} */
+     * @default {false}
+     */
     optional?: boolean;
   }
 
   /** @category FFI
    */
   export interface ForeignStatic<Type extends NativeType = NativeType> {
-    /** Name of the symbol, defaults to the key name in symbols object. */
+    /** Nazwa symbolu; domyślnie nazwa klucza w obiekcie symbols. */
     name?: string;
-    /** The type of the foreign static value. */
+    /** Typ obcej wartości statycznej. */
     type: Type;
-    /** When `true`, dlopen will not fail if the symbol is not found.
-     * Instead, the symbol will be set to `null`.
+    /**
+     * Przy `true` dlopen nie zakończy się błędem, gdy symbol nie zostanie
+     * znaleziony. Zamiast tego symbol dostanie wartość `null`.
      *
-     * @default {false} */
+     * @default {false}
+     */
     optional?: boolean;
   }
 
-  /** A foreign library interface descriptor.
+  /**
+   * Deskryptor interfejsu biblioteki obcej.
    *
    * @category FFI
    */
@@ -6437,7 +6915,8 @@ declare namespace Deno {
     [name: string]: ForeignFunction | ForeignStatic;
   }
 
-  /** A utility type that infers a foreign symbol.
+  /**
+   * Typ pomocniczy, który wyprowadza (inferuje) symbol obcy.
    *
    * @category FFI
    */
@@ -6466,7 +6945,8 @@ declare namespace Deno {
     T,
   > = IsAsync extends true ? Promise<T> : T;
 
-  /** A utility type that infers a foreign library interface.
+  /**
+   * Typ pomocniczy, który wyprowadza (inferuje) interfejs biblioteki obcej.
    *
    * @category FFI
    */
@@ -6477,16 +6957,14 @@ declare namespace Deno {
         : StaticForeignSymbol<T[K]>;
     };
 
-  /** A non-null pointer, represented as an object
-   * at runtime. The object's prototype is `null`
-   * and cannot be changed. The object cannot be
-   * assigned to either and is thus entirely read-only.
+  /**
+   * Niepusty (non-null) wskaźnik, w czasie działania przedstawiony jako obiekt.
+   * Prototyp obiektu to `null` i nie można go zmienić. Do obiektu nie można też
+   * nic przypisać, więc jest całkowicie tylko do odczytu.
    *
-   * To interact with memory through a pointer use the
-   * {@linkcode UnsafePointerView} class. To create a
-   * pointer from an address or the get the address of
-   * a pointer use the static methods of the
-   * {@linkcode UnsafePointer} class.
+   * Do pracy z pamięcią przez wskaźnik służy klasa {@linkcode UnsafePointerView}.
+   * Żeby utworzyć wskaźnik z adresu albo pobrać adres wskaźnika, użyj
+   * statycznych metod klasy {@linkcode UnsafePointer}.
    *
    * @category FFI
    */
@@ -6494,39 +6972,45 @@ declare namespace Deno {
     [brand]: T;
   }
 
-  /** Pointers are represented either with a {@linkcode PointerObject}
-   * object or a `null` if the pointer is null.
+  /**
+   * Wskaźniki są przedstawiane obiektem {@linkcode PointerObject} albo
+   * wartością `null`, jeśli wskaźnik jest pusty.
    *
    * @category FFI
    */
   export type PointerValue<T = unknown> = null | PointerObject<T>;
 
-  /** A collection of static functions for interacting with pointer objects.
+  /**
+   * Zbiór funkcji statycznych do pracy z obiektami wskaźników.
    *
    * @category FFI
    */
   export class UnsafePointer {
-    /** Create a pointer from a numeric value. This one is <i>really</i> dangerous! */
+    /**
+     * Tworzy wskaźnik z wartości liczbowej. To jest <i>naprawdę</i>
+     * niebezpieczne!
+     */
     static create<T = unknown>(value: bigint): PointerValue<T>;
-    /** Returns `true` if the two pointers point to the same address. */
+    /** Zwraca `true`, jeśli oba wskaźniki wskazują ten sam adres. */
     static equals<T = unknown>(a: PointerValue<T>, b: PointerValue<T>): boolean;
-    /** Return the direct memory pointer to the typed array in memory. */
+    /** Zwraca bezpośredni wskaźnik pamięci do tablicy typowanej. */
     static of<T = unknown>(
       value: Deno.UnsafeCallback | AllowSharedBufferSource,
     ): PointerValue<T>;
-    /** Return a new pointer offset from the original by `offset` bytes. */
+    /** Zwraca nowy wskaźnik przesunięty względem pierwotnego o `offset` bajtów. */
     static offset<T = unknown>(
       value: PointerObject,
       offset: number,
     ): PointerValue<T>;
-    /** Get the numeric value of a pointer */
+    /** Pobiera wartość liczbową wskaźnika */
     static value(value: PointerValue): bigint;
   }
 
-  /** An unsafe pointer view to a memory location as specified by the `pointer`
-   * value. The `UnsafePointerView` API follows the standard built in interface
-   * {@linkcode DataView} for accessing the underlying types at an memory
-   * location (numbers, strings and raw bytes).
+  /**
+   * Niebezpieczny widok na miejsce w pamięci wskazane wartością `pointer`. API
+   * `UnsafePointerView` naśladuje standardowy wbudowany interfejs {@linkcode DataView}
+   * do odczytu typów w danym miejscu pamięci (liczb, tekstów i surowych
+   * bajtów).
    *
    * @category FFI
    */
@@ -6535,73 +7019,112 @@ declare namespace Deno {
 
     pointer: PointerObject;
 
-    /** Gets a boolean at the specified byte offset from the pointer. */
+    /**
+     * Pobiera wartość logiczną spod podanego przesunięcia (w bajtach) od
+     * wskaźnika.
+     */
     getBool(offset?: number): boolean;
-    /** Gets an unsigned 8-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 8-bitową liczbę całkowitą bez znaku spod podanego przesunięcia (w
+     * bajtach) od wskaźnika.
+     */
     getUint8(offset?: number): number;
-    /** Gets a signed 8-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 8-bitową liczbę całkowitą ze znakiem spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getInt8(offset?: number): number;
-    /** Gets an unsigned 16-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 16-bitową liczbę całkowitą bez znaku spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getUint16(offset?: number): number;
-    /** Gets a signed 16-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 16-bitową liczbę całkowitą ze znakiem spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getInt16(offset?: number): number;
-    /** Gets an unsigned 32-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 32-bitową liczbę całkowitą bez znaku spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getUint32(offset?: number): number;
-    /** Gets a signed 32-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 32-bitową liczbę całkowitą ze znakiem spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getInt32(offset?: number): number;
-    /** Gets an unsigned 64-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 64-bitową liczbę całkowitą bez znaku spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getBigUint64(offset?: number): bigint;
-    /** Gets a signed 64-bit integer at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 64-bitową liczbę całkowitą ze znakiem spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getBigInt64(offset?: number): bigint;
-    /** Gets a signed 32-bit float at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 32-bitową liczbę zmiennoprzecinkową ze znakiem spod podanego
+     * przesunięcia (w bajtach) od wskaźnika.
+     */
     getFloat32(offset?: number): number;
-    /** Gets a signed 64-bit float at the specified byte offset from the
-     * pointer. */
+    /**
+     * Pobiera 64-bitową liczbę zmiennoprzecinkową ze znakiem spod podanego
+     * przesunięcia (w bajtach) od wskaźnika.
+     */
     getFloat64(offset?: number): number;
-    /** Gets a pointer at the specified byte offset from the pointer */
+    /** Pobiera wskaźnik spod podanego przesunięcia (w bajtach) od wskaźnika */
     getPointer<T = unknown>(offset?: number): PointerValue<T>;
-    /** Gets a UTF-8 encoded string at the specified byte offset until 0 byte.
+    /**
+     * Pobiera tekst w kodowaniu UTF-8 od podanego przesunięcia (w bajtach) aż
+     * do bajtu 0.
      *
-     * Returned string doesn't include U+0000 character.
+     * Zwrócony tekst nie zawiera znaku U+0000.
      *
-     * Invalid UTF-8 characters are replaced with U+FFFD character in the returned string. */
+     * Niepoprawne znaki UTF-8 są w zwróconym tekście zastępowane znakiem
+     * U+FFFD.
+     */
     getCString(offset?: number): string;
-    /** Gets a UTF-8 encoded string at the specified byte offset from the specified pointer until 0 byte.
+    /**
+     * Pobiera tekst w kodowaniu UTF-8 od podanego przesunięcia (w bajtach)
+     * względem podanego wskaźnika aż do bajtu 0.
      *
-     * Returned string doesn't include U+0000 character.
+     * Zwrócony tekst nie zawiera znaku U+0000.
      *
-     * Invalid UTF-8 characters are replaced with U+FFFD character in the returned string. */
+     * Niepoprawne znaki UTF-8 są w zwróconym tekście zastępowane znakiem
+     * U+FFFD.
+     */
     static getCString(pointer: PointerObject, offset?: number): string;
-    /** Gets an `ArrayBuffer` of length `byteLength` at the specified byte
-     * offset from the pointer. */
+    /**
+     * Pobiera `ArrayBuffer` o długości `byteLength` spod podanego przesunięcia
+     * (w bajtach) od wskaźnika.
+     */
     getArrayBuffer(byteLength: number, offset?: number): ArrayBuffer;
-    /** Gets an `ArrayBuffer` of length `byteLength` at the specified byte
-     * offset from the specified pointer. */
+    /**
+     * Pobiera `ArrayBuffer` o długości `byteLength` spod podanego przesunięcia
+     * (w bajtach) od podanego wskaźnika.
+     */
     static getArrayBuffer(
       pointer: PointerObject,
       byteLength: number,
       offset?: number,
     ): ArrayBuffer;
-    /** Copies the memory of the pointer into a typed array.
+    /**
+     * Kopiuje pamięć spod wskaźnika do tablicy typowanej.
      *
-     * Length is determined from the typed array's `byteLength`.
+     * Długość wynika z `byteLength` tablicy typowanej.
      *
-     * Also takes optional byte offset from the pointer. */
+     * Przyjmuje też opcjonalne przesunięcie (w bajtach) od wskaźnika.
+     */
     copyInto(destination: AllowSharedBufferSource, offset?: number): void;
-    /** Copies the memory of the specified pointer into a typed array.
+    /**
+     * Kopiuje pamięć spod podanego wskaźnika do tablicy typowanej.
      *
-     * Length is determined from the typed array's `byteLength`.
+     * Długość wynika z `byteLength` tablicy typowanej.
      *
-     * Also takes optional byte offset from the pointer. */
+     * Przyjmuje też opcjonalne przesunięcie (w bajtach) od wskaźnika.
+     */
     static copyInto(
       pointer: PointerObject,
       destination: AllowSharedBufferSource,
@@ -6609,15 +7132,16 @@ declare namespace Deno {
     ): void;
   }
 
-  /** An unsafe pointer to a function, for calling functions that are not present
-   * as symbols.
+  /**
+   * Niebezpieczny wskaźnik do funkcji, służący do wywoływania funkcji, które
+   * nie są dostępne jako symbole.
    *
    * @category FFI
    */
   export class UnsafeFnPointer<const Fn extends ForeignFunction> {
-    /** The pointer to the function. */
+    /** Wskaźnik do funkcji. */
     pointer: PointerObject<Fn>;
-    /** The definition of the function. */
+    /** Definicja funkcji. */
     definition: Fn;
 
     constructor(
@@ -6625,11 +7149,12 @@ declare namespace Deno {
       definition: Fn,
     );
 
-    /** Call the foreign function. */
+    /** Wywołuje funkcję obcą. */
     call: FromForeignFunction<Fn>;
   }
 
-  /** Definition of a unsafe callback function.
+  /**
+   * Definicja niebezpiecznej funkcji zwrotnej.
    *
    * @category FFI
    */
@@ -6637,13 +7162,14 @@ declare namespace Deno {
     Parameters extends readonly NativeType[] = readonly NativeType[],
     Result extends NativeResultType = NativeResultType,
   > {
-    /** The parameters of the callbacks. */
+    /** Parametry funkcji zwrotnych. */
     parameters: Parameters;
-    /** The current result of the callback. */
+    /** Bieżący wynik funkcji zwrotnej. */
     result: Result;
   }
 
-  /** An unsafe callback function.
+  /**
+   * Niebezpieczna funkcja zwrotna.
    *
    * @category FFI
    */
@@ -6655,24 +7181,25 @@ declare namespace Deno {
       ...args: FromNativeParameterTypes<Parameters>
     ) => ToNativeResultType<Result>;
 
-  /** An unsafe function pointer for passing JavaScript functions as C function
-   * pointers to foreign function calls.
+  /**
+   * Niebezpieczny wskaźnik do funkcji, służący do przekazywania funkcji
+   * JavaScript jako wskaźników do funkcji C w wywołaniach funkcji obcych.
    *
-   * The function pointer remains valid until the `close()` method is called.
+   * Wskaźnik do funkcji pozostaje ważny do wywołania metody `close()`.
    *
-   * All `UnsafeCallback` are always thread safe in that they can be called from
-   * foreign threads without crashing. However, they do not wake up the Deno event
-   * loop by default.
+   * Wszystkie `UnsafeCallback` są zawsze bezpieczne wątkowo w tym sensie, że
+   * można je wywoływać z obcych wątków bez awarii. Domyślnie jednak nie budzą
+   * pętli zdarzeń Deno.
    *
-   * If a callback is to be called from foreign threads, use the `threadSafe()`
-   * static constructor or explicitly call `ref()` to have the callback wake up
-   * the Deno event loop when called from foreign threads. This also stops
-   * Deno's process from exiting while the callback still exists and is not
-   * unref'ed.
+   * Jeśli funkcja zwrotna ma być wywoływana z obcych wątków, użyj statycznego
+   * konstruktora `threadSafe()` albo jawnie wywołaj `ref()`, żeby funkcja
+   * zwrotna budziła pętlę zdarzeń Deno przy wywołaniu z obcych wątków. To także
+   * powstrzymuje proces Deno przed zakończeniem, dopóki funkcja zwrotna
+   * istnieje i nie wywołano na niej unref.
    *
-   * Use `deref()` to then allow Deno's process to exit. Calling `deref()` on
-   * a ref'ed callback does not stop it from waking up the Deno event loop when
-   * called from foreign threads.
+   * Potem użyj `deref()`, żeby pozwolić procesowi Deno się zakończyć. Wywołanie
+   * `deref()` na funkcji zwrotnej z wykonanym ref nie powstrzymuje jej przed
+   * budzeniem pętli zdarzeń Deno przy wywołaniu z obcych wątków.
    *
    * @category FFI
    */
@@ -6688,22 +7215,22 @@ declare namespace Deno {
       >,
     );
 
-    /** The pointer to the unsafe callback. */
+    /** Wskaźnik do niebezpiecznej funkcji zwrotnej. */
     readonly pointer: PointerObject<Definition>;
-    /** The definition of the unsafe callback. */
+    /** Definicja niebezpiecznej funkcji zwrotnej. */
     readonly definition: Definition;
-    /** The callback function. */
+    /** Funkcja zwrotna. */
     readonly callback: UnsafeCallbackFunction<
       Definition["parameters"],
       Definition["result"]
     >;
 
     /**
-     * Creates an {@linkcode UnsafeCallback} and calls `ref()` once to allow it to
-     * wake up the Deno event loop when called from foreign threads.
+     * Tworzy {@linkcode UnsafeCallback} i raz wywołuje `ref()`, żeby mogła
+     * budzić pętlę zdarzeń Deno przy wywołaniu z obcych wątków.
      *
-     * This also stops Deno's process from exiting while the callback still
-     * exists and is not unref'ed.
+     * To także powstrzymuje proces Deno przed zakończeniem, dopóki funkcja
+     * zwrotna istnieje i nie wywołano na niej unref.
      */
     static threadSafe<
       Definition extends UnsafeCallbackDefinition = UnsafeCallbackDefinition,
@@ -6716,70 +7243,71 @@ declare namespace Deno {
     ): UnsafeCallback<Definition>;
 
     /**
-     * Increments the callback's reference counting and returns the new
-     * reference count.
+     * Zwiększa licznik odwołań funkcji zwrotnej i zwraca jego nową wartość.
      *
-     * After `ref()` has been called, the callback always wakes up the
-     * Deno event loop when called from foreign threads.
+     * Po wywołaniu `ref()` funkcja zwrotna zawsze budzi pętlę zdarzeń Deno przy
+     * wywołaniu z obcych wątków.
      *
-     * If the callback's reference count is non-zero, it keeps Deno's
-     * process from exiting.
+     * Jeśli licznik odwołań funkcji zwrotnej jest niezerowy, powstrzymuje ona
+     * proces Deno przed zakończeniem.
      */
     ref(): number;
 
     /**
-     * Decrements the callback's reference counting and returns the new
-     * reference count.
+     * Zmniejsza licznik odwołań funkcji zwrotnej i zwraca jego nową wartość.
      *
-     * Calling `unref()` does not stop a callback from waking up the Deno
-     * event loop when called from foreign threads.
+     * Wywołanie `unref()` nie powstrzymuje funkcji zwrotnej przed budzeniem
+     * pętli zdarzeń Deno przy wywołaniu z obcych wątków.
      *
-     * If the callback's reference counter is zero, it no longer keeps
-     * Deno's process from exiting.
+     * Jeśli licznik odwołań funkcji zwrotnej jest zerowy, nie powstrzymuje ona
+     * już procesu Deno przed zakończeniem.
      */
     unref(): number;
 
     /**
-     * Removes the C function pointer associated with this instance.
+     * Usuwa wskaźnik do funkcji C związany z tą instancją.
      *
-     * Continuing to use the instance or the C function pointer after closing
-     * the `UnsafeCallback` will lead to errors and crashes.
+     * Dalsze używanie instancji albo wskaźnika do funkcji C po zamknięciu
+     * `UnsafeCallback` prowadzi do błędów i awarii.
      *
-     * Calling this method sets the callback's reference counting to zero,
-     * stops the callback from waking up the Deno event loop when called from
-     * foreign threads and no longer keeps Deno's process from exiting.
+     * Wywołanie tej metody zeruje licznik odwołań funkcji zwrotnej, sprawia, że
+     * przestaje ona budzić pętlę zdarzeń Deno przy wywołaniu z obcych wątków, i
+     * nie powstrzymuje już procesu Deno przed zakończeniem.
      */
     close(): void;
   }
 
-  /** A dynamic library resource.  Use {@linkcode Deno.dlopen} to load a dynamic
-   * library and return this interface.
+  /**
+   * Zasób biblioteki dynamicznej. Użyj {@linkcode Deno.dlopen}, żeby wczytać
+   * bibliotekę dynamiczną i dostać ten interfejs.
    *
    * @category FFI
    */
   export interface DynamicLibrary<S extends ForeignLibraryInterface> {
-    /** All of the registered library along with functions for calling them. */
+    /** Wszystkie zarejestrowane biblioteki razem z funkcjami do ich wywoływania. */
     symbols: StaticForeignLibraryInterface<S>;
-    /** Removes the pointers associated with the library symbols.
+    /**
+     * Usuwa wskaźniki związane z symbolami biblioteki.
      *
-     * Continuing to use symbols that are part of the library will lead to
-     * errors and crashes.
+     * Dalsze używanie symboli należących do biblioteki prowadzi do błędów i
+     * awarii.
      *
-     * Calling this method will also immediately set any references to zero and
-     * will no longer keep Deno's process from exiting.
+     * Wywołanie tej metody od razu zeruje też wszystkie odwołania i biblioteka
+     * nie powstrzymuje już procesu Deno przed zakończeniem.
      */
     close(): void;
   }
 
-  /** Opens an external dynamic library and registers symbols, making foreign
-   * functions available to be called.
+  /**
+   * Otwiera zewnętrzną bibliotekę dynamiczną i rejestruje symbole,
+   * udostępniając funkcje obce do wywołania.
    *
-   * Requires `allow-ffi` permission. Loading foreign dynamic libraries can in
-   * theory bypass all of the sandbox permissions. While it is a separate
-   * permission users should acknowledge in practice that is effectively the
-   * same as running with the `allow-all` permission.
+   * Wymaga uprawnienia `allow-ffi`. Wczytywanie obcych bibliotek dynamicznych
+   * teoretycznie pozwala obejść wszystkie uprawnienia piaskownicy. Choć to
+   * osobne uprawnienie, użytkownicy powinni przyjąć, że w praktyce jest ono
+   * równoważne uruchomieniu z uprawnieniem `allow-all`.
    *
-   * @example Given a C library which exports a foreign function named `add()`
+   * @example Dla biblioteki C, która eksportuje funkcję obcą o nazwie `add()`
    *
    * ```ts
    * // Determine library extension based on
@@ -6821,8 +7349,8 @@ declare namespace Deno {
   ): DynamicLibrary<S>;
 
   /**
-   * A custom `HttpClient` for use with {@linkcode fetch} function. This is
-   * designed to allow custom certificates or proxies to be used with `fetch()`.
+   * Własny `HttpClient` do użycia z funkcją {@linkcode fetch}. Pozwala używać w
+   * `fetch()` własnych certyfikatów lub serwerów proxy.
    *
    * @example ```ts
    * const caCert = await Deno.readTextFile("./ca.pem");
@@ -6833,125 +7361,140 @@ declare namespace Deno {
    * @category Fetch
    */
   export class HttpClient implements Disposable {
-    /** Close the HTTP client. */
+    /** Zamyka klienta HTTP. */
     close(): void;
 
     [Symbol.dispose](): void;
   }
 
   /**
-   * The options used when creating a {@linkcode Deno.HttpClient}.
+   * Opcje używane przy tworzeniu {@linkcode Deno.HttpClient}.
    *
    * @category Fetch
    */
   export interface CreateHttpClientOptions {
-    /** A list of root certificates that will be used in addition to the
-     * default root certificates to verify the peer's certificate.
+    /**
+     * Lista certyfikatów głównych, używanych oprócz domyślnych certyfikatów
+     * głównych do weryfikacji certyfikatu drugiej strony.
      *
-     * Must be in PEM format. */
+     * Muszą być w formacie PEM.
+     */
     caCerts?: string[];
-    /** An alternative transport (a proxy) to use for new connections. */
+    /** Inny transport (proxy) używany dla nowych połączeń. */
     proxy?: Proxy;
-    /** Sets the maximum number of idle connections per host allowed in the pool. */
+    /**
+     * Ustawia maksymalną liczbę bezczynnych połączeń na host dozwolonych w
+     * puli.
+     */
     poolMaxIdlePerHost?: number;
-    /** Set an optional timeout for idle sockets being kept-alive.
-     * Set to false to disable the timeout. */
+    /**
+     * Ustawia opcjonalny limit czasu dla bezczynnych gniazd utrzymywanych przy
+     * życiu (keep-alive). Ustaw false, żeby wyłączyć limit.
+     */
     poolIdleTimeout?: number | false;
     /**
-     * Whether HTTP/1.1 is allowed or not.
+     * Czy HTTP/1.1 jest dozwolone.
      *
      * @default {true}
      */
     http1?: boolean;
-    /** Whether HTTP/2 is allowed or not.
+    /**
+     * Czy HTTP/2 jest dozwolone.
      *
      * @default {true}
      */
     http2?: boolean;
-    /** Whether setting the host header is allowed or not.
+    /**
+     * Czy ustawianie nagłówka host jest dozwolone.
      *
      * @default {false}
      */
     allowHost?: boolean;
-    /** Sets the local address where the socket will connect from. */
+    /** Ustawia lokalny adres, z którego gniazdo będzie się łączyć. */
     localAddress?: string;
-    /** Sets the max HTTP/2 header list size (in bytes) that the client will
-     * accept. This maps to the `SETTINGS_MAX_HEADER_LIST_SIZE` HTTP/2 setting.
+    /**
+     * Ustawia maksymalny rozmiar listy nagłówków HTTP/2 (w bajtach), który
+     * klient przyjmie. Odpowiada ustawieniu HTTP/2
+     * `SETTINGS_MAX_HEADER_LIST_SIZE`.
      *
-     * If not set, the default value from the underlying HTTP library is used. */
+     * Jeśli nie ustawiono, używana jest wartość domyślna biblioteki HTTP, na
+     * której to działa.
+     */
     http2MaxHeaderListSize?: number;
   }
 
   /**
-   * The definition for alternative transports (or proxies) in
-   * {@linkcode Deno.CreateHttpClientOptions}.
+   * Definicja innych transportów (lub serwerów proxy) w {@linkcode Deno.CreateHttpClientOptions}.
    *
-   * Supported proxies:
-   *  - HTTP/HTTPS proxy: this uses passthrough to tunnel HTTP requests, or HTTP
-   *    CONNECT to tunnel HTTPS requests through a different server.
-   *  - SOCKS5 proxy: this uses the SOCKS5 protocol to tunnel TCP connections
-   *    through a different server.
-   *  - TCP socket: this sends all requests to a specified TCP socket.
-   *  - Unix domain socket: this sends all requests to a local Unix domain
-   *    socket rather than a TCP socket. *Not supported on Windows.*
-   *  - Vsock socket: this sends all requests to a local vsock socket.
-   *    *Only supported on Linux and macOS.*
+   * Obsługiwane serwery proxy:
+   * - proxy HTTP/HTTPS: tuneluje żądania HTTP przez przekazywanie (passthrough)
+   *   albo żądania HTTPS przez HTTP CONNECT do innego serwera.
+   * - proxy SOCKS5: tuneluje połączenia TCP przez inny serwer protokołem
+   *   SOCKS5.
+   * - gniazdo TCP: wysyła wszystkie żądania do podanego gniazda TCP.
+   * - gniazdo domeny Unix: wysyła wszystkie żądania do lokalnego gniazda domeny
+   *   Unix zamiast do gniazda TCP. *Nieobsługiwane na Windows.*
+   * - gniazdo vsock: wysyła wszystkie żądania do lokalnego gniazda vsock.
+   *   *Obsługiwane tylko na Linuksie i macOS.*
    *
    * @category Fetch
    */
   export type Proxy = {
     transport?: "http" | "https" | "socks5";
     /**
-     * The string URL of the proxy server to use.
+     * Adres URL (tekst) używanego serwera proxy.
      *
-     * For `http` and `https` transports, the URL must start with `http://` or
-     * `https://` respectively, or be a plain hostname.
+     * Dla transportów `http` i `https` adres musi zaczynać się odpowiednio od
+     * `http://` lub `https://` albo być samą nazwą hosta.
      *
-     * For `socks` transport, the URL must start with `socks5://` or
+     * Dla transportu `socks` adres musi zaczynać się od `socks5://` lub
      * `socks5h://`.
      */
     url: string;
-    /** The basic auth credentials to be used against the proxy server. */
+    /** Dane logowania basic auth do serwera proxy. */
     basicAuth?: BasicAuth;
   } | {
     transport: "tcp";
-    /** The hostname of the TCP server to connect to. */
+    /** Nazwa hosta serwera TCP, z którym trzeba się połączyć. */
     hostname: string;
-    /** The port of the TCP server to connect to. */
+    /** Port serwera TCP, z którym trzeba się połączyć. */
     port: number;
   } | {
     transport: "unix";
-    /** The path to the unix domain socket to use. */
+    /** Ścieżka używanego gniazda domeny Unix. */
     path: string;
   } | {
     transport: "vsock";
-    /** The CID (Context Identifier) of the vsock to connect to. */
+    /**
+     * CID (identyfikator kontekstu) gniazda vsock, z którym trzeba się
+     * połączyć.
+     */
     cid: number;
-    /** The port of the vsock to connect to. */
+    /** Port gniazda vsock, z którym trzeba się połączyć. */
     port: number;
   };
 
   /**
-   * Basic authentication credentials to be used with a {@linkcode Deno.Proxy}
-   * server when specifying {@linkcode Deno.CreateHttpClientOptions}.
+   * Dane logowania basic auth do serwera {@linkcode Deno.Proxy}, podawane w
+   * {@linkcode Deno.CreateHttpClientOptions}.
    *
    * @category Fetch
    */
   export interface BasicAuth {
-    /** The username to be used against the proxy server. */
+    /** Nazwa użytkownika do serwera proxy. */
     username: string;
-    /** The password to be used against the proxy server. */
+    /** Hasło do serwera proxy. */
     password: string;
   }
 
-  /** Create a custom HttpClient to use with {@linkcode fetch}. This is an
-   * extension of the web platform Fetch API which allows Deno to use custom
-   * TLS CA certificates and connect via a proxy while using `fetch()`.
+  /**
+   * Tworzy własnego klienta HttpClient do użycia z {@linkcode fetch}. To
+   * rozszerzenie webowego Fetch API, które pozwala Deno używać w `fetch()`
+   * własnych certyfikatów CA dla TLS i łączyć się przez proxy.
    *
-   * The `cert` and `key` options can be used to specify a client certificate
-   * and key to use when connecting to a server that requires client
-   * authentication (mutual TLS or mTLS). The `cert` and `key` options must be
-   * provided in PEM format.
+   * Opcje `cert` i `key` pozwalają podać certyfikat i klucz klienta do łączenia
+   * się z serwerem, który wymaga uwierzytelnienia klienta (wzajemny TLS, mTLS).
+   * Opcje `cert` i `key` trzeba podać w formacie PEM.
    *
    * @example ```ts
    * const caCert = await Deno.readTextFile("./ca.pem");
@@ -6982,26 +7525,25 @@ declare namespace Deno {
   ): HttpClient;
 
   /**
-   * APIs for working with the OpenTelemetry observability framework. Deno can
-   * export traces, metrics, and logs to OpenTelemetry compatible backends via
-   * the OTLP protocol.
+   * API do pracy z frameworkiem obserwowalności OpenTelemetry. Deno może
+   * eksportować ślady (traces), metryki i logi do zgodnych z OpenTelemetry
+   * systemów odbiorczych przez protokół OTLP.
    *
-   * Deno automatically instruments the runtime with OpenTelemetry traces and
-   * metrics. This data is exported via OTLP to OpenTelemetry compatible
-   * backends. User logs from the `console` API are exported as OpenTelemetry
-   * logs via OTLP.
+   * Deno samo instrumentuje środowisko uruchomieniowe śladami i metrykami
+   * OpenTelemetry. Te dane są eksportowane przez OTLP do zgodnych z
+   * OpenTelemetry systemów odbiorczych. Logi użytkownika z API `console` są
+   * eksportowane przez OTLP jako logi OpenTelemetry.
    *
-   * User code can also create custom traces, metrics, and logs using the
-   * OpenTelemetry API. This is done using the official OpenTelemetry package
-   * for JavaScript:
+   * Kod użytkownika może też tworzyć własne ślady, metryki i logi przez API
+   * OpenTelemetry. Służy do tego oficjalny pakiet OpenTelemetry dla JavaScript:
    * [`npm:@opentelemetry/api`](https://opentelemetry.io/docs/languages/js/).
-   * Deno integrates with this package to provide tracing, metrics, and trace
-   * context propagation between native Deno APIs (like `Deno.serve` or `fetch`)
-   * and custom user code. Deno automatically registers the providers with the
-   * OpenTelemetry API, so users can start creating custom traces, metrics, and
-   * logs without any additional setup.
+   * Deno współpracuje z tym pakietem, zapewniając śledzenie, metryki i
+   * przekazywanie kontekstu śladów między natywnymi API Deno (np. `Deno.serve`
+   * czy `fetch`) a własnym kodem użytkownika. Deno samo rejestruje dostawców
+   * (providers) w API OpenTelemetry, więc można od razu tworzyć własne ślady,
+   * metryki i logi bez dodatkowej konfiguracji.
    *
-   * @example Using OpenTelemetry API to create custom traces
+   * @example Tworzenie własnych śladów przez API OpenTelemetry
    * ```ts,ignore
    * import { trace } from "npm:@opentelemetry/api@1";
    *
@@ -7026,11 +7568,11 @@ declare namespace Deno {
    */
   export namespace telemetry {
     /**
-     * A TracerProvider compatible with OpenTelemetry.js
+     * TracerProvider zgodny z OpenTelemetry.js
      * https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_api.TracerProvider.html
      *
-     * This is a singleton object that implements the OpenTelemetry
-     * TracerProvider interface.
+     * To obiekt-singleton, który implementuje interfejs TracerProvider z
+     * OpenTelemetry.
      *
      * @category Telemetry
      */
@@ -7038,11 +7580,11 @@ declare namespace Deno {
     export const tracerProvider: any;
 
     /**
-     * A ContextManager compatible with OpenTelemetry.js
+     * ContextManager zgodny z OpenTelemetry.js
      * https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_api.ContextManager.html
      *
-     * This is a singleton object that implements the OpenTelemetry
-     * ContextManager interface.
+     * To obiekt-singleton, który implementuje interfejs ContextManager z
+     * OpenTelemetry.
      *
      * @category Telemetry
      */
@@ -7050,21 +7592,21 @@ declare namespace Deno {
     export const contextManager: any;
 
     /**
-     * A MeterProvider compatible with OpenTelemetry.js
+     * MeterProvider zgodny z OpenTelemetry.js
      * https://open-telemetry.github.io/opentelemetry-js/interfaces/_opentelemetry_api.MeterProvider.html
      *
-     * This is a singleton object that implements the OpenTelemetry
-     * MeterProvider interface.
+     * To obiekt-singleton, który implementuje interfejs MeterProvider z
+     * OpenTelemetry.
      *
      * @category Telemetry
      */
     // deno-lint-ignore no-explicit-any
     export const meterProvider: any;
 
-    export {}; // only export exports
+    export {}; // eksportuj tylko to, co jawnie wyeksportowano
   }
 
-  export {}; // only export exports
+  export {}; // eksportuj tylko to, co jawnie wyeksportowano
 }
 
 // Copyright 2018-2026 the Deno authors. MIT license.
@@ -7073,9 +7615,9 @@ declare namespace Deno {
 
 
 /**
- * The Console interface provides methods for logging information to the console,
- * as well as other utility methods for debugging and inspecting code.
- * Methods include logging, debugging, and timing functionality.
+ * Interfejs Console udostępnia metody do wypisywania informacji na konsolę oraz
+ * inne metody pomocnicze do debugowania i badania kodu. Obejmuje logowanie,
+ * debugowanie i mierzenie czasu.
  * @see https://developer.mozilla.org/en-US/docs/Web/API/console
  *
  * @category I/O
@@ -7083,9 +7625,9 @@ declare namespace Deno {
 
 interface Console {
   /**
-   * Tests that an expression is true. If not, logs an error message
-   * @param condition The expression to test for truthiness
-   * @param data Additional arguments to be printed if the assertion fails
+   * Sprawdza, czy wyrażenie jest prawdziwe. Jeśli nie, wypisuje komunikat błędu
+   * @param condition Wyrażenie sprawdzane pod kątem prawdziwości
+   * @param data Dodatkowe argumenty wypisywane, gdy asercja się nie powiedzie
    * @example
    * ```ts
    * console.assert(1 === 1, "This won't show");
@@ -7095,7 +7637,7 @@ interface Console {
   assert(condition?: boolean, ...data: any[]): void;
 
   /**
-   * Clears the console if the environment allows it
+   * Czyści konsolę, jeśli środowisko na to pozwala
    * @example
    * ```ts
    * console.clear();
@@ -7104,8 +7646,9 @@ interface Console {
   clear(): void;
 
   /**
-   * Maintains an internal counter for a given label, incrementing it each time the method is called
-   * @param label The label to count. Defaults to 'default'
+   * Prowadzi wewnętrzny licznik dla podanej etykiety i zwiększa go przy każdym
+   * wywołaniu metody
+   * @param label Etykieta do liczenia. Domyślnie 'default'
    * @example
    * ```ts
    * console.count('myCounter');
@@ -7115,8 +7658,8 @@ interface Console {
   count(label?: string): void;
 
   /**
-   * Resets the counter for a given label
-   * @param label The label to reset. Defaults to 'default'
+   * Zeruje licznik dla podanej etykiety
+   * @param label Etykieta do wyzerowania. Domyślnie 'default'
    * @example
    * ```ts
    * console.count('myCounter');
@@ -7126,8 +7669,8 @@ interface Console {
   countReset(label?: string): void;
 
   /**
-   * Outputs a debugging message to the console
-   * @param data Values to be printed to the console
+   * Wypisuje na konsolę komunikat debugowania
+   * @param data Wartości do wypisania na konsolę
    * @example
    * ```ts
    * console.debug('Debug message', { detail: 'some data' });
@@ -7136,9 +7679,9 @@ interface Console {
   debug(...data: any[]): void;
 
   /**
-   * Displays a list of the properties of a specified object
-   * @param item Object to display
-   * @param options Formatting options
+   * Wyświetla listę właściwości podanego obiektu
+   * @param item Obiekt do wyświetlenia
+   * @param options Opcje formatowania
    * @example
    * ```ts
    * console.dir({ name: 'object', value: 42 }, { depth: 1 });
@@ -7152,10 +7695,9 @@ interface Console {
   dirxml(...data: any[]): void;
 
   /**
-   * Outputs an error message to the console.
-   * This method routes the output to stderr,
-   * unlike other console methods that route to stdout.
-   * @param data Values to be printed to the console
+   * Wypisuje na konsolę komunikat błędu. Ta metoda kieruje wyjście do stderr, w
+   * odróżnieniu od innych metod konsoli, które kierują je do stdout.
+   * @param data Wartości do wypisania na konsolę
    * @example
    * ```ts
    * console.error('Error occurred:', new Error('Something went wrong'));
@@ -7164,8 +7706,8 @@ interface Console {
   error(...data: any[]): void;
 
   /**
-   * Creates a new inline group in the console, indenting subsequent console messages
-   * @param data Labels for the group
+   * Tworzy na konsoli nową grupę wierszy i wcina kolejne komunikaty konsoli
+   * @param data Etykiety grupy
    * @example
    * ```ts
    * console.group('Group 1');
@@ -7176,8 +7718,8 @@ interface Console {
   group(...data: any[]): void;
 
   /**
-   * Creates a new inline group in the console that is initially collapsed
-   * @param data Labels for the group
+   * Tworzy na konsoli nową grupę wierszy, początkowo zwiniętą
+   * @param data Etykiety grupy
    * @example
    * ```ts
    * console.groupCollapsed('Details');
@@ -7188,7 +7730,7 @@ interface Console {
   groupCollapsed(...data: any[]): void;
 
   /**
-   * Exits the current inline group in the console
+   * Kończy bieżącą grupę wierszy na konsoli
    * @example
    * ```ts
    * console.group('Group');
@@ -7199,8 +7741,8 @@ interface Console {
   groupEnd(): void;
 
   /**
-   * Outputs an informational message to the console
-   * @param data Values to be printed to the console
+   * Wypisuje na konsolę komunikat informacyjny
+   * @param data Wartości do wypisania na konsolę
    * @example
    * ```ts
    * console.info('Application started', { version: '1.0.0' });
@@ -7209,8 +7751,8 @@ interface Console {
   info(...data: any[]): void;
 
   /**
-   * Outputs a message to the console
-   * @param data Values to be printed to the console
+   * Wypisuje komunikat na konsolę
+   * @param data Wartości do wypisania na konsolę
    * @example
    * ```ts
    * console.log('Hello', 'World', 123);
@@ -7219,9 +7761,9 @@ interface Console {
   log(...data: any[]): void;
 
   /**
-   * Displays tabular data as a table
-   * @param tabularData Data to be displayed in table format
-   * @param properties Array of property names to be displayed
+   * Wyświetla dane tabelaryczne jako tabelę
+   * @param tabularData Dane do wyświetlenia w postaci tabeli
+   * @param properties Tablica nazw właściwości do wyświetlenia
    * @example
    * ```ts
    * console.table([
@@ -7233,8 +7775,8 @@ interface Console {
   table(tabularData?: any, properties?: string[]): void;
 
   /**
-   * Starts a timer you can use to track how long an operation takes
-   * @param label Timer label. Defaults to 'default'
+   * Uruchamia licznik czasu do mierzenia, jak długo trwa operacja
+   * @param label Etykieta licznika. Domyślnie 'default'
    * @example
    * ```ts
    * console.time('operation');
@@ -7245,8 +7787,8 @@ interface Console {
   time(label?: string): void;
 
   /**
-   * Stops a timer that was previously started
-   * @param label Timer label to stop. Defaults to 'default'
+   * Zatrzymuje wcześniej uruchomiony licznik czasu
+   * @param label Etykieta licznika do zatrzymania. Domyślnie 'default'
    * @example
    * ```ts
    * console.time('operation');
@@ -7257,9 +7799,9 @@ interface Console {
   timeEnd(label?: string): void;
 
   /**
-   * Logs the current value of a timer that was previously started
-   * @param label Timer label
-   * @param data Additional data to log
+   * Wypisuje bieżącą wartość wcześniej uruchomionego licznika czasu
+   * @param label Etykieta licznika
+   * @param data Dodatkowe dane do wypisania
    * @example
    * ```ts
    * console.time('process');
@@ -7270,8 +7812,8 @@ interface Console {
   timeLog(label?: string, ...data: any[]): void;
 
   /**
-   * Outputs a stack trace to the console
-   * @param data Values to be printed to the console
+   * Wypisuje na konsolę ślad stosu
+   * @param data Wartości do wypisania na konsolę
    * @example
    * ```ts
    * console.trace('Trace message');
@@ -7280,8 +7822,8 @@ interface Console {
   trace(...data: any[]): void;
 
   /**
-   * Outputs a warning message to the console
-   * @param data Values to be printed to the console
+   * Wypisuje na konsolę ostrzeżenie
+   * @param data Wartości do wypisania na konsolę
    * @example
    * ```ts
    * console.warn('Deprecated feature used');
@@ -7290,8 +7832,8 @@ interface Console {
   warn(...data: any[]): void;
 
   /**
-   * Adds a marker to the DevTools Performance panel
-   * @param label Label for the timestamp
+   * Dodaje znacznik w panelu Performance narzędzi DevTools
+   * @param label Etykieta znacznika czasu
    * @example
    * ```ts
    * console.timeStamp('Navigation Start');
@@ -7300,8 +7842,8 @@ interface Console {
   timeStamp(label?: string): void;
 
   /**
-   * Starts recording a performance profile
-   * @param label Profile label
+   * Zaczyna nagrywanie profilu wydajności
+   * @param label Etykieta profilu
    * @example
    * ```ts
    * console.profile('Performance Profile');
@@ -7312,8 +7854,8 @@ interface Console {
   profile(label?: string): void;
 
   /**
-   * Stops recording a performance profile
-   * @param label Profile label to stop
+   * Kończy nagrywanie profilu wydajności
+   * @param label Etykieta profilu do zatrzymania
    * @example
    * ```ts
    * console.profile('Performance Profile');
@@ -7330,7 +7872,8 @@ interface Console {
 
 
 /**
- * Iterator for the URLSearchParams class, used to iterate over key-value pairs in search parameters.
+ * Iterator klasy URLSearchParams, służący do przechodzenia po parach
+ * klucz–wartość w parametrach zapytania.
  *
  * @example
  * ```ts
@@ -7350,18 +7893,20 @@ interface URLSearchParamsIterator<T>
 }
 
 /**
- * URLSearchParams provides methods for working with the query string of a URL.
+ * URLSearchParams udostępnia metody do pracy z częścią zapytania (query string)
+ * adresu URL.
  *
- * Use this interface to:
- * - Parse query parameters from URLs
- * - Build and modify query strings
- * - Handle form data (when used with FormData)
- * - Safely encode/decode URL parameter values
+ * Ten interfejs służy do:
+ * - parsowania parametrów zapytania z adresów URL
+ * - budowania i modyfikowania tekstów zapytań
+ * - obsługi danych formularzy (razem z FormData)
+ * - bezpiecznego kodowania i dekodowania wartości parametrów URL
  *
  * @category URL
  */
 interface URLSearchParams {
-  /** Appends a specified key/value pair as a new search parameter.
+  /**
+   * Dodaje podaną parę klucz–wartość jako nowy parametr zapytania.
    *
    * ```ts
    * let searchParams = new URLSearchParams();
@@ -7371,8 +7916,9 @@ interface URLSearchParams {
    */
   append(name: string, value: string): void;
 
-  /** Deletes search parameters that match a name, and optional value,
-   * from the list of all search parameters.
+  /**
+   * Usuwa z listy wszystkich parametrów zapytania te, które pasują do nazwy i
+   * opcjonalnej wartości.
    *
    * ```ts
    * let searchParams = new URLSearchParams([['name', 'value']]);
@@ -7382,8 +7928,9 @@ interface URLSearchParams {
    */
   delete(name: string, value?: string): void;
 
-  /** Returns all the values associated with a given search parameter
-   * as an array.
+  /**
+   * Zwraca jako tablicę wszystkie wartości związane z podanym parametrem
+   * zapytania.
    *
    * ```ts
    * searchParams.getAll('name');
@@ -7391,7 +7938,8 @@ interface URLSearchParams {
    */
   getAll(name: string): string[];
 
-  /** Returns the first value associated to the given search parameter.
+  /**
+   * Zwraca pierwszą wartość związaną z podanym parametrem zapytania.
    *
    * ```ts
    * searchParams.get('name');
@@ -7399,8 +7947,9 @@ interface URLSearchParams {
    */
   get(name: string): string | null;
 
-  /** Returns a boolean value indicating if a given parameter,
-   * or parameter and value pair, exists.
+  /**
+   * Zwraca wartość logiczną mówiącą, czy istnieje podany parametr albo para
+   * parametr–wartość.
    *
    * ```ts
    * searchParams.has('name');
@@ -7409,10 +7958,10 @@ interface URLSearchParams {
    */
   has(name: string, value?: string): boolean;
 
-  /** Sets the value associated with a given search parameter to the
-   * given value. If there were several matching values, this method
-   * deletes the others. If the search parameter doesn't exist, this
-   * method creates it.
+  /**
+   * Ustawia wartość podanego parametru zapytania. Jeśli było kilka pasujących
+   * wartości, ta metoda usuwa pozostałe. Jeśli parametr nie istnieje, ta metoda
+   * go tworzy.
    *
    * ```ts
    * searchParams.set('name', 'value');
@@ -7420,9 +7969,9 @@ interface URLSearchParams {
    */
   set(name: string, value: string): void;
 
-  /** Sort all key/value pairs contained in this object in place and
-   * return undefined. The sort order is according to Unicode code
-   * points of the keys.
+  /**
+   * Sortuje w miejscu wszystkie pary klucz–wartość tego obiektu i zwraca
+   * undefined. Kolejność sortowania wynika z punktów kodowych Unicode kluczy.
    *
    * ```ts
    * searchParams.sort();
@@ -7430,9 +7979,10 @@ interface URLSearchParams {
    */
   sort(): void;
 
-  /** Calls a function for each element contained in this object in
-   * place and return undefined. Optionally accepts an object to use
-   * as this when executing callback as second argument.
+  /**
+   * Wywołuje funkcję dla każdego elementu tego obiektu w miejscu i zwraca
+   * undefined. Jako drugi argument może przyjąć obiekt używany jako this przy
+   * wywołaniu funkcji zwrotnej.
    *
    * ```ts
    * const params = new URLSearchParams([["a", "b"], ["c", "d"]]);
@@ -7446,8 +7996,8 @@ interface URLSearchParams {
     thisArg?: any,
   ): void;
 
-  /** Returns an iterator allowing to go through all keys contained
-   * in this object.
+  /**
+   * Zwraca iterator pozwalający przejść po wszystkich kluczach tego obiektu.
    *
    * ```ts
    * const params = new URLSearchParams([["a", "b"], ["c", "d"]]);
@@ -7458,8 +8008,8 @@ interface URLSearchParams {
    */
   keys(): URLSearchParamsIterator<string>;
 
-  /** Returns an iterator allowing to go through all values contained
-   * in this object.
+  /**
+   * Zwraca iterator pozwalający przejść po wszystkich wartościach tego obiektu.
    *
    * ```ts
    * const params = new URLSearchParams([["a", "b"], ["c", "d"]]);
@@ -7470,8 +8020,9 @@ interface URLSearchParams {
    */
   values(): URLSearchParamsIterator<string>;
 
-  /** Returns an iterator allowing to go through all key/value
-   * pairs contained in this object.
+  /**
+   * Zwraca iterator pozwalający przejść po wszystkich parach klucz–wartość tego
+   * obiektu.
    *
    * ```ts
    * const params = new URLSearchParams([["a", "b"], ["c", "d"]]);
@@ -7482,8 +8033,9 @@ interface URLSearchParams {
    */
   entries(): URLSearchParamsIterator<[string, string]>;
 
-  /** Returns an iterator allowing to go through all key/value
-   * pairs contained in this object.
+  /**
+   * Zwraca iterator pozwalający przejść po wszystkich parach klucz–wartość tego
+   * obiektu.
    *
    * ```ts
    * const params = new URLSearchParams([["a", "b"], ["c", "d"]]);
@@ -7494,7 +8046,8 @@ interface URLSearchParams {
    */
   [Symbol.iterator](): URLSearchParamsIterator<[string, string]>;
 
-  /** Returns a query string suitable for use in a URL.
+  /**
+   * Zwraca tekst zapytania nadający się do użycia w adresie URL.
    *
    * ```ts
    * searchParams.toString();
@@ -7502,7 +8055,8 @@ interface URLSearchParams {
    */
   toString(): string;
 
-  /** Contains the number of search parameters
+  /**
+   * Liczba parametrów zapytania
    *
    * ```ts
    * searchParams.size
@@ -7511,10 +8065,11 @@ interface URLSearchParams {
   readonly size: number;
 }
 
-/** The URLSearchParams interface defines utility methods to work with the
- * query string of a URL. An object implementing URLSearchParams can directly
- * be used in a `for...of` structure to iterate over key/value pairs in the
- * same order as they appear in the query string.
+/**
+ * Interfejs URLSearchParams określa metody pomocnicze do pracy z częścią
+ * zapytania adresu URL. Obiektu implementującego URLSearchParams można użyć
+ * wprost w pętli `for...of`, żeby przejść po parach klucz–wartość w tej samej
+ * kolejności, w jakiej występują w zapytaniu.
  *
  * @see https://developer.mozilla.org/docs/Web/API/URLSearchParams
  *
@@ -7523,12 +8078,12 @@ interface URLSearchParams {
 declare var URLSearchParams: {
   readonly prototype: URLSearchParams;
   /**
-   * Creates a new URLSearchParams object for parsing query strings.
+   * Tworzy nowy obiekt URLSearchParams do parsowania tekstów zapytań.
    *
-   * URLSearchParams is Deno's built-in query string parser, providing a standard
-   * way to parse, manipulate, and stringify URL query parameters. Instead of manually
-   * parsing query strings with regex or string operations, use this API for robust
-   * handling of URL query parameters.
+   * URLSearchParams to wbudowany w Deno parser zapytań, dający standardowy
+   * sposób parsowania, zmieniania i zamiany na tekst parametrów zapytania URL.
+   * Zamiast ręcznie parsować zapytania wyrażeniami regularnymi lub operacjami
+   * na tekście, użyj tego API do niezawodnej obsługi parametrów zapytania URL.
    *
    * @example
    * ```ts
@@ -7569,12 +8124,14 @@ declare var URLSearchParams: {
   ): URLSearchParams;
 };
 
-/** The URL interface represents an object providing static methods used for
- * creating, parsing, and manipulating URLs in Deno.
+/**
+ * Interfejs URL to obiekt z metodami statycznymi do tworzenia, parsowania i
+ * zmieniania adresów URL w Deno.
  *
- * Use the URL API for safely parsing, constructing, normalizing, and encoding URLs.
- * This is the preferred way to work with URLs in Deno rather than manual string
- * manipulation which can lead to errors and security issues.
+ * Używaj API URL do bezpiecznego parsowania, budowania, normalizowania i
+ * kodowania adresów URL. To zalecany w Deno sposób pracy z adresami URL zamiast
+ * ręcznych operacji na tekście, które mogą prowadzić do błędów i problemów z
+ * bezpieczeństwem.
  *
  * @see https://developer.mozilla.org/docs/Web/API/URL
  *
@@ -7582,8 +8139,9 @@ declare var URLSearchParams: {
  */
 interface URL {
   /**
-   * The hash property of the URL interface is a string that starts with a `#` and is followed by the fragment identifier of the URL.
-   * It returns an empty string if the URL does not contain a fragment identifier.
+   * Właściwość hash interfejsu URL to tekst zaczynający się od `#`, po którym
+   * jest identyfikator fragmentu adresu URL. Jeśli adres nie zawiera
+   * identyfikatora fragmentu, zwraca pusty tekst.
    *
    * @example
    * ```ts
@@ -7599,7 +8157,9 @@ interface URL {
   hash: string;
 
   /**
-   * The `host` property of the URL interface is a string that includes the {@linkcode URL.hostname} and the {@linkcode URL.port} if one is specified in the URL includes by including a `:` followed by the port number.
+   * Właściwość `host` interfejsu URL to tekst zawierający {@linkcode URL.hostname}
+   * oraz — jeśli adres go podaje — {@linkcode URL.port}, dołączony jako `:` i
+   * numer portu.
    *
    * @example
    * ```ts
@@ -7615,7 +8175,8 @@ interface URL {
   host: string;
 
   /**
-   * The `hostname` property of the URL interface is a string that represents the fully qualified domain name of the URL.
+   * Właściwość `hostname` interfejsu URL to tekst z pełną nazwą domeny (FQDN)
+   * adresu URL.
    *
    * @example
    * ```ts
@@ -7628,7 +8189,7 @@ interface URL {
   hostname: string;
 
   /**
-   * The `href` property of the URL interface is a string that represents the complete URL.
+   * Właściwość `href` interfejsu URL to tekst z całym adresem URL.
    *
    * @example
    * ```ts
@@ -7641,7 +8202,7 @@ interface URL {
   href: string;
 
   /**
-   * The `toString()` method of the URL interface returns a string containing the complete URL.
+   * Metoda `toString()` interfejsu URL zwraca tekst z całym adresem URL.
    *
    * @example
    * ```ts
@@ -7654,7 +8215,8 @@ interface URL {
   toString(): string;
 
   /**
-   * The `origin` property of the URL interface is a string that represents the origin of the URL, that is the {@linkcode URL.protocol}, {@linkcode URL.host}, and {@linkcode URL.port}.
+   * Właściwość `origin` interfejsu URL to tekst z pochodzeniem (origin) adresu
+   * URL, czyli {@linkcode URL.protocol}, {@linkcode URL.host} i {@linkcode URL.port}.
    *
    * @example
    * ```ts
@@ -7670,7 +8232,8 @@ interface URL {
   readonly origin: string;
 
   /**
-   * The `password` property of the URL interface is a string that represents the password specified in the URL.
+   * Właściwość `password` interfejsu URL to tekst z hasłem podanym w adresie
+   * URL.
    *
    * @example
    * ```ts
@@ -7683,7 +8246,7 @@ interface URL {
   password: string;
 
   /**
-   * The `pathname` property of the URL interface is a string that represents the path of the URL.
+   * Właściwość `pathname` interfejsu URL to tekst ze ścieżką adresu URL.
    *
    * @example
    * ```ts
@@ -7699,7 +8262,8 @@ interface URL {
   pathname: string;
 
   /**
-   * The `port` property of the URL interface is a string that represents the port of the URL if an explicit port has been specified in the URL.
+   * Właściwość `port` interfejsu URL to tekst z portem adresu URL, jeśli w
+   * adresie jawnie podano port.
    *
    * @example
    * ```ts
@@ -7715,7 +8279,8 @@ interface URL {
   port: string;
 
   /**
-   * The `protocol` property of the URL interface is a string that represents the protocol scheme of the URL and includes a trailing `:`.
+   * Właściwość `protocol` interfejsu URL to tekst ze schematem protokołu adresu
+   * URL, zakończony znakiem `:`.
    *
    * @example
    * ```ts
@@ -7728,8 +8293,10 @@ interface URL {
   protocol: string;
 
   /**
-   * The `search` property of the URL interface is a string that represents the search string, or the query string, of the URL.
-   * This includes the `?` character and the but excludes identifiers within the represented resource such as the {@linkcode URL.hash}. More granular control can be found using {@linkcode URL.searchParams} property.
+   * Właściwość `search` interfejsu URL to tekst z częścią wyszukiwania, czyli
+   * zapytaniem (query string), adresu URL. Zawiera znak `?`, ale nie zawiera
+   * identyfikatorów wewnątrz wskazanego zasobu, takich jak {@linkcode URL.hash}.
+   * Dokładniejszą kontrolę daje właściwość {@linkcode URL.searchParams}.
    *
    * @example
    * ```ts
@@ -7745,15 +8312,15 @@ interface URL {
   search: string;
 
   /**
-   * The `searchParams` property of the URL interface provides a direct interface to
-   * query parameters through a {@linkcode URLSearchParams} object.
+   * Właściwość `searchParams` interfejsu URL daje bezpośredni dostęp do
+   * parametrów zapytania przez obiekt {@linkcode URLSearchParams}.
    *
-   * This property offers a convenient way to:
-   * - Parse URL query parameters
-   * - Manipulate query strings
-   * - Add, modify, or delete URL parameters
-   * - Work with form data in a URL-encoded format
-   * - Handle query string encoding/decoding automatically
+   * Ta właściwość pozwala wygodnie:
+   * - parsować parametry zapytania URL
+   * - zmieniać teksty zapytań
+   * - dodawać, zmieniać lub usuwać parametry URL
+   * - pracować z danymi formularzy w formacie URL-encoded
+   * - automatycznie kodować i dekodować zapytania
    *
    * @example
    * ```ts
@@ -7786,7 +8353,8 @@ interface URL {
   readonly searchParams: URLSearchParams;
 
   /**
-   * The `username` property of the URL interface is a string that represents the username of the URL.
+   * Właściwość `username` interfejsu URL to tekst z nazwą użytkownika adresu
+   * URL.
    *
    * @example
    * ```ts
@@ -7799,7 +8367,7 @@ interface URL {
   username: string;
 
   /**
-   * The `toJSON()` method of the URL interface returns a JSON representation of the URL.
+   * Metoda `toJSON()` interfejsu URL zwraca adres URL w postaci JSON.
    *
    * @example
    * ```ts
@@ -7812,8 +8380,9 @@ interface URL {
   toJSON(): string;
 }
 
-/** The URL interface represents an object providing static methods used for
- * creating, parsing, and manipulating URLs.
+/**
+ * Interfejs URL to obiekt z metodami statycznymi do tworzenia, parsowania i
+ * zmieniania adresów URL.
  *
  * @see https://developer.mozilla.org/docs/Web/API/URL
  *
@@ -7822,12 +8391,14 @@ interface URL {
 declare var URL: {
   readonly prototype: URL;
   /**
-   * Creates a new URL object by parsing the specified URL string with an optional base URL.
-   * Throws a TypeError If the URL is invalid or if a relative URL is provided without a base.
+   * Tworzy nowy obiekt URL, parsując podany tekst adresu z opcjonalnym adresem
+   * bazowym. Rzuca TypeError, jeśli adres jest niepoprawny albo podano adres
+   * względny bez adresu bazowego.
    *
-   * Use this to parse and validate URLs safely. Use this instead of string
-   * manipulation to ensure correct URL handling, proper encoding, and protection against
-   * security issues like path traversal attacks.
+   * Służy do bezpiecznego parsowania i sprawdzania adresów URL. Używaj tego
+   * zamiast operacji na tekście, żeby zapewnić poprawną obsługę adresów,
+   * właściwe kodowanie i ochronę przed problemami bezpieczeństwa, takimi jak
+   * ataki przechodzenia po ścieżkach (path traversal).
    *
    * @example
    * ```ts
@@ -7857,7 +8428,7 @@ declare var URL: {
   new (url: string | URL, base?: string | URL): URL;
 
   /**
-   * Parses a URL string or URL object and returns a URL object.
+   * Parsuje tekst adresu URL albo obiekt URL i zwraca obiekt URL.
    *
    * @example
    * ```ts
@@ -7880,7 +8451,8 @@ declare var URL: {
   parse(url: string | URL, base?: string | URL): URL | null;
 
   /**
-   * Returns a boolean value indicating if a URL string is valid and can be parsed.
+   * Zwraca wartość logiczną mówiącą, czy tekst adresu URL jest poprawny i da
+   * się go sparsować.
    *
    * @example
    * ```ts
@@ -7898,15 +8470,17 @@ declare var URL: {
   canParse(url: string | URL, base?: string | URL): boolean;
 
   /**
-   * Creates a unique, temporary URL that represents a given Blob, File, or MediaSource object.
+   * Tworzy unikalny, tymczasowy adres URL, który przedstawia podany obiekt
+   * Blob, File lub MediaSource.
    *
-   * This method is particularly useful for:
-   * - Creating URLs for dynamically generated content
-   * - Working with blobs in a browser context
-   * - Creating workers from dynamically generated code
-   * - Setting up temporary URL references for file downloads
+   * Ta metoda szczególnie przydaje się do:
+   * - tworzenia adresów URL dla treści generowanych dynamicznie
+   * - pracy z obiektami blob w kontekście przeglądarki
+   * - tworzenia wątków roboczych (workers) z kodu generowanego dynamicznie
+   * - tworzenia tymczasowych odwołań URL do pobierania plików
    *
-   * Note: Always call URL.revokeObjectURL() when you're done using the URL to prevent memory leaks.
+   * Uwaga: po zakończeniu używania adresu zawsze wywołuj URL.revokeObjectURL(),
+   * żeby uniknąć wycieków pamięci.
    *
    * @example
    * ```ts
@@ -7937,16 +8511,20 @@ declare var URL: {
   createObjectURL(blob: Blob): string;
 
   /**
-   * Revokes a previously created object URL, freeing the memory associated with it.
+   * Unieważnia wcześniej utworzony adres URL obiektu i zwalnia związaną z nim
+   * pamięć.
    *
-   * Important for memory management in applications that create dynamic URLs.
-   * Once an object URL is revoked:
-   * - It can no longer be used to fetch the content it referenced
-   * - The browser/runtime is allowed to release the memory or resources associated with it
-   * - Workers created via the URL will continue to run, but the URL becomes invalid for new creations
+   * Ważne dla zarządzania pamięcią w aplikacjach, które tworzą dynamiczne
+   * adresy URL. Po unieważnieniu adresu URL obiektu:
+   * - nie można już przez niego pobrać treści, na którą wskazywał
+   * - przeglądarka lub środowisko uruchomieniowe może zwolnić związaną z nim
+   *   pamięć lub zasoby
+   * - wątki robocze utworzone przez ten adres działają dalej, ale adres nie
+   *   nadaje się już do tworzenia nowych
    *
-   * For security and performance in Deno applications, always revoke object URLs as soon as
-   * they're no longer needed, especially when processing large files or generating many URLs.
+   * Ze względu na bezpieczeństwo i wydajność aplikacji Deno zawsze unieważniaj
+   * adresy URL obiektów, gdy tylko przestaną być potrzebne, zwłaszcza przy
+   * przetwarzaniu dużych plików lub tworzeniu wielu adresów.
    *
    * @see https://developer.mozilla.org/docs/Web/API/URL/revokeObjectURL_static
    */
@@ -7975,40 +8553,41 @@ interface URLPatternComponentResult {
   groups: Record<string, string | undefined>;
 }
 
-/** `URLPatternResult` is the object returned from `URLPattern.exec`.
+/**
+ * `URLPatternResult` to obiekt zwracany przez `URLPattern.exec`.
  *
  * @category URL
  */
 interface URLPatternResult {
-  /** The inputs provided when matching. */
+  /** Dane wejściowe podane przy dopasowaniu. */
   inputs: [URLPatternInit] | [URLPatternInit, string];
 
-  /** The matched result for the `protocol` matcher. */
+  /** Wynik dopasowania dla wzorca `protocol`. */
   protocol: URLPatternComponentResult;
-  /** The matched result for the `username` matcher. */
+  /** Wynik dopasowania dla wzorca `username`. */
   username: URLPatternComponentResult;
-  /** The matched result for the `password` matcher. */
+  /** Wynik dopasowania dla wzorca `password`. */
   password: URLPatternComponentResult;
-  /** The matched result for the `hostname` matcher. */
+  /** Wynik dopasowania dla wzorca `hostname`. */
   hostname: URLPatternComponentResult;
-  /** The matched result for the `port` matcher. */
+  /** Wynik dopasowania dla wzorca `port`. */
   port: URLPatternComponentResult;
-  /** The matched result for the `pathname` matcher. */
+  /** Wynik dopasowania dla wzorca `pathname`. */
   pathname: URLPatternComponentResult;
-  /** The matched result for the `search` matcher. */
+  /** Wynik dopasowania dla wzorca `search`. */
   search: URLPatternComponentResult;
-  /** The matched result for the `hash` matcher. */
+  /** Wynik dopasowania dla wzorca `hash`. */
   hash: URLPatternComponentResult;
 }
 
 /**
- * Options for the {@linkcode URLPattern} constructor.
+ * Opcje konstruktora {@linkcode URLPattern}.
  *
  * @category URL
  */
 interface URLPatternOptions {
   /**
-   * Enables case-insensitive matching.
+   * Włącza dopasowanie bez rozróżniania wielkości liter.
    *
    * @default {false}
    */
@@ -8016,18 +8595,19 @@ interface URLPatternOptions {
 }
 
 /**
- * The URLPattern API provides a web platform primitive for matching URLs based
- * on a convenient pattern syntax.
+ * API URLPattern to podstawowy element platformy webowej do dopasowywania
+ * adresów URL według wygodnej składni wzorców.
  *
- * Common use cases for URLPattern include:
- * - Building routers for web applications
- * - Pattern-matching URLs for middleware
- * - Extracting parameters from URL paths
- * - URL-based feature toggles
- * - Routing in serverless and edge functions
+ * Typowe zastosowania URLPattern:
+ * - budowanie routerów aplikacji webowych
+ * - dopasowywanie adresów URL w warstwach pośrednich (middleware)
+ * - wyciąganie parametrów ze ścieżek URL
+ * - przełączanie funkcji zależnie od adresu URL
+ * - routing w funkcjach serverless i edge
  *
- * The syntax is based on path-to-regexp, supporting wildcards, named capture groups,
- * regular groups, and group modifiers - similar to Express.js route patterns.
+ * Składnia opiera się na path-to-regexp i obsługuje symbole wieloznaczne,
+ * nazwane grupy przechwytujące, zwykłe grupy i modyfikatory grup — podobnie jak
+ * wzorce tras w Express.js.
  *
  * @example
  * ```ts
@@ -8077,11 +8657,11 @@ interface URLPatternOptions {
  */
 interface URLPattern {
   /**
-   * Test if the given input matches the stored pattern.
+   * Sprawdza, czy podane dane wejściowe pasują do zapisanego wzorca.
    *
-   * The input can either be provided as an absolute URL string with an optional base,
-   * relative URL string with a required base, or as individual components
-   * in the form of an `URLPatternInit` object.
+   * Dane wejściowe można podać jako bezwzględny adres URL (tekst) z opcjonalnym
+   * adresem bazowym, względny adres URL (tekst) z wymaganym adresem bazowym
+   * albo jako osobne składowe w postaci obiektu `URLPatternInit`.
    *
    * ```ts
    * const pattern = new URLPattern("https://example.com/books/:id");
@@ -8099,11 +8679,11 @@ interface URLPattern {
   test(input: URLPatternInput, baseURL?: string): boolean;
 
   /**
-   * Match the given input against the stored pattern.
+   * Dopasowuje podane dane wejściowe do zapisanego wzorca.
    *
-   * The input can either be provided as an absolute URL string with an optional base,
-   * relative URL string with a required base, or as individual components
-   * in the form of an `URLPatternInit` object.
+   * Dane wejściowe można podać jako bezwzględny adres URL (tekst) z opcjonalnym
+   * adresem bazowym, względny adres URL (tekst) z wymaganym adresem bazowym
+   * albo jako osobne składowe w postaci obiektu `URLPatternInit`.
    *
    * ```ts
    * const pattern = new URLPattern("https://example.com/books/:id");
@@ -8123,33 +8703,33 @@ interface URLPattern {
    */
   exec(input: URLPatternInput, baseURL?: string): URLPatternResult | null;
 
-  /** The pattern string for the `protocol`. */
+  /** Tekst wzorca dla `protocol`. */
   readonly protocol: string;
-  /** The pattern string for the `username`. */
+  /** Tekst wzorca dla `username`. */
   readonly username: string;
-  /** The pattern string for the `password`. */
+  /** Tekst wzorca dla `password`. */
   readonly password: string;
-  /** The pattern string for the `hostname`. */
+  /** Tekst wzorca dla `hostname`. */
   readonly hostname: string;
-  /** The pattern string for the `port`. */
+  /** Tekst wzorca dla `port`. */
   readonly port: string;
-  /** The pattern string for the `pathname`. */
+  /** Tekst wzorca dla `pathname`. */
   readonly pathname: string;
-  /** The pattern string for the `search`. */
+  /** Tekst wzorca dla `search`. */
   readonly search: string;
-  /** The pattern string for the `hash`. */
+  /** Tekst wzorca dla `hash`. */
   readonly hash: string;
 
-  /** Whether or not any of the specified groups use regexp groups. */
+  /** Czy któraś z podanych grup używa grup wyrażeń regularnych. */
   readonly hasRegExpGroups: boolean;
 }
 
 /**
- * The URLPattern API provides a web platform primitive for matching URLs based
- * on a convenient pattern syntax.
+ * API URLPattern to podstawowy element platformy webowej do dopasowywania
+ * adresów URL według wygodnej składni wzorców.
  *
- * The syntax is based on path-to-regexp. Wildcards, named capture groups,
- * regular groups, and group modifiers are all supported.
+ * Składnia opiera się na path-to-regexp. Obsługiwane są symbole wieloznaczne,
+ * nazwane grupy przechwytujące, zwykłe grupy i modyfikatory grup.
  *
  * ```ts
  * // Specify the pattern as structured data.
@@ -8222,11 +8802,13 @@ interface DOMException extends Error {
   readonly DATA_CLONE_ERR: 25;
 }
 
-/** The constructor object for {@linkcode DOMException}, used to construct an
- * exception describing an abnormal event raised by a web API. It also exposes
- * the legacy numeric error code constants (e.g. `ABORT_ERR`).
+/**
+ * Obiekt konstruktora {@linkcode DOMException}, służący do tworzenia wyjątku
+ * opisującego nietypowe zdarzenie zgłoszone przez API webowe. Udostępnia też
+ * starsze stałe liczbowych kodów błędów (np. `ABORT_ERR`).
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var DOMException: {
   readonly prototype: DOMException;
   new (message?: string, name?: string): DOMException;
@@ -8264,7 +8846,7 @@ interface QuotaExceededErrorOptions {
 }
 
 /**
- * Represents an error when a quota has been exceeded.
+ * Błąd przekroczenia limitu (quota).
  *
  * @category Platform
  */
@@ -8273,10 +8855,12 @@ interface QuotaExceededError extends DOMException {
   readonly requested: number | null;
 }
 
-/** The constructor object for {@linkcode QuotaExceededError}, used to construct
- * an error thrown when an operation would exceed an enforced quota.
+/**
+ * Obiekt konstruktora {@linkcode QuotaExceededError}, służący do tworzenia
+ * błędu rzucanego, gdy operacja przekroczyłaby narzucony limit.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var QuotaExceededError: {
   readonly prototype: QuotaExceededError;
   new (
@@ -8292,67 +8876,91 @@ interface EventInit {
   composed?: boolean;
 }
 
-/** An event which takes place in the DOM.
+/**
+ * Zdarzenie, które zachodzi w DOM.
  *
  * @category Events
  */
 interface Event {
-  /** Returns true or false depending on how event was initialized. True if
-   * event goes through its target's ancestors in reverse tree order, and
-   * false otherwise. */
+  /**
+   * Zwraca true lub false zależnie od tego, jak zainicjowano zdarzenie. True,
+   * jeśli zdarzenie przechodzi przez przodków swojego celu w odwrotnej
+   * kolejności drzewa, w przeciwnym razie false.
+   */
   readonly bubbles: boolean;
   /** @deprecated */
   cancelBubble: boolean;
-  /** Returns true or false depending on how event was initialized. Its return
-   * value does not always carry meaning, but true can indicate that part of the
-   * operation during which event was dispatched, can be canceled by invoking
-   * the preventDefault() method. */
+  /**
+   * Zwraca true lub false zależnie od tego, jak zainicjowano zdarzenie.
+   * Zwracana wartość nie zawsze ma znaczenie, ale true może oznaczać, że część
+   * operacji, podczas której wysłano zdarzenie, da się anulować przez wywołanie
+   * metody preventDefault().
+   */
   readonly cancelable: boolean;
-  /** Returns true or false depending on how event was initialized. True if
-   * event invokes listeners past a ShadowRoot node that is the root of its
-   * target, and false otherwise. */
+  /**
+   * Zwraca true lub false zależnie od tego, jak zainicjowano zdarzenie. True,
+   * jeśli zdarzenie wywołuje odbiorców poza węzłem ShadowRoot, który jest
+   * korzeniem jego celu, w przeciwnym razie false.
+   */
   readonly composed: boolean;
-  /** Returns the object whose event listener's callback is currently being
-   * invoked. */
+  /**
+   * Zwraca obiekt, którego funkcja zwrotna odbiorcy zdarzenia jest właśnie
+   * wywoływana.
+   */
   readonly currentTarget: EventTarget | null;
-  /** Returns true if preventDefault() was invoked successfully to indicate
-   * cancellation, and false otherwise. */
+  /**
+   * Zwraca true, jeśli preventDefault() wywołano skutecznie, sygnalizując
+   * anulowanie, w przeciwnym razie false.
+   */
   readonly defaultPrevented: boolean;
-  /** Returns the event's phase, which is one of NONE, CAPTURING_PHASE,
-   * AT_TARGET, and BUBBLING_PHASE. */
+  /**
+   * Zwraca fazę zdarzenia: jedną z NONE, CAPTURING_PHASE, AT_TARGET i
+   * BUBBLING_PHASE.
+   */
   readonly eventPhase: number;
-  /** Returns true if event was dispatched by the user agent, and false
-   * otherwise. */
+  /**
+   * Zwraca true, jeśli zdarzenie wysłał agent użytkownika (user agent), w
+   * przeciwnym razie false.
+   */
   readonly isTrusted: boolean;
   /** @deprecated */
   returnValue: boolean;
   /** @deprecated */
   readonly srcElement: EventTarget | null;
-  /** Returns the object to which event is dispatched (its target). */
+  /** Zwraca obiekt, do którego wysłano zdarzenie (jego cel). */
   readonly target: EventTarget | null;
-  /** Returns the event's timestamp as the number of milliseconds measured
-   * relative to the time origin. */
+  /**
+   * Zwraca znacznik czasu zdarzenia jako liczbę milisekund liczoną względem
+   * początku czasu (time origin).
+   */
   readonly timeStamp: number;
-  /** Returns the type of event, e.g. "click", "hashchange", or "submit". */
+  /** Zwraca typ zdarzenia, np. "click", "hashchange" lub "submit". */
   readonly type: string;
-  /** Returns the invocation target objects of event's path (objects on which
-   * listeners will be invoked), except for any nodes in shadow trees of which
-   * the shadow root's mode is "closed" that are not reachable from event's
-   * currentTarget. */
+  /**
+   * Zwraca obiekty docelowe wywołania na ścieżce zdarzenia (obiekty, na których
+   * zostaną wywołani odbiorcy), z wyjątkiem węzłów w drzewach shadow, których
+   * korzeń shadow ma tryb "closed" i które nie są osiągalne z currentTarget
+   * zdarzenia.
+   */
   composedPath(): EventTarget[];
   /** @deprecated */
   initEvent(type: string, bubbles?: boolean, cancelable?: boolean): void;
-  /** If invoked when the cancelable attribute value is true, and while
-   * executing a listener for the event with passive set to false, signals to
-   * the operation that caused event to be dispatched that it needs to be
-   * canceled. */
+  /**
+   * Wywołana, gdy atrybut cancelable ma wartość true i podczas wykonywania
+   * odbiorcy zdarzenia z passive ustawionym na false, sygnalizuje operacji,
+   * która spowodowała wysłanie zdarzenia, że trzeba ją anulować.
+   */
   preventDefault(): void;
-  /** Invoking this method prevents event from reaching any registered event
-   * listeners after the current one finishes running and, when dispatched in a
-   * tree, also prevents event from reaching any other objects. */
+  /**
+   * Wywołanie tej metody sprawia, że zdarzenie nie dotrze do żadnego
+   * zarejestrowanego odbiorcy po zakończeniu bieżącego, a przy wysyłaniu w
+   * drzewie nie dotrze też do żadnych innych obiektów.
+   */
   stopImmediatePropagation(): void;
-  /** When dispatched in a tree, invoking this method prevents event from
-   * reaching any objects other than the current object. */
+  /**
+   * Przy wysyłaniu w drzewie wywołanie tej metody sprawia, że zdarzenie nie
+   * dotrze do żadnych obiektów poza bieżącym.
+   */
   stopPropagation(): void;
   readonly NONE: 0;
   readonly CAPTURING_PHASE: 1;
@@ -8360,7 +8968,8 @@ interface Event {
   readonly BUBBLING_PHASE: 3;
 }
 
-/** An event which takes place in the DOM.
+/**
+ * Zdarzenie, które zachodzi w DOM.
  *
  * @category Events
  */
@@ -8374,46 +8983,50 @@ declare var Event: {
 };
 
 /**
- * EventTarget is a DOM interface implemented by objects that can receive events
- * and may have listeners for them.
+ * EventTarget to interfejs DOM implementowany przez obiekty, które mogą
+ * odbierać zdarzenia i mieć dla nich odbiorców.
  *
  * @category Events
  */
 interface EventTarget {
-  /** Appends an event listener for events whose type attribute value is type.
-   * The callback argument sets the callback that will be invoked when the event
-   * is dispatched.
+  /**
+   * Dodaje odbiorcę zdarzeń, których atrybut type ma wartość type. Argument
+   * callback ustawia funkcję zwrotną wywoływaną przy wysłaniu zdarzenia.
    *
-   * The options argument sets listener-specific options. For compatibility this
-   * can be a boolean, in which case the method behaves exactly as if the value
-   * was specified as options's capture.
+   * Argument options ustawia opcje danego odbiorcy. Dla zgodności może to być
+   * wartość logiczna — wtedy metoda działa dokładnie tak, jakby podano ją jako
+   * capture w options.
    *
-   * When set to true, options's capture prevents callback from being invoked
-   * when the event's eventPhase attribute value is BUBBLING_PHASE. When false
-   * (or not present), callback will not be invoked when event's eventPhase
-   * attribute value is CAPTURING_PHASE. Either way, callback will be invoked if
-   * event's eventPhase attribute value is AT_TARGET.
+   * Przy true capture w options sprawia, że callback nie jest wywoływany, gdy
+   * atrybut eventPhase zdarzenia ma wartość BUBBLING_PHASE. Przy false (albo
+   * gdy go brak) callback nie jest wywoływany, gdy atrybut eventPhase zdarzenia
+   * ma wartość CAPTURING_PHASE. W obu przypadkach callback jest wywoływany, gdy
+   * atrybut eventPhase zdarzenia ma wartość AT_TARGET.
    *
-   * When set to true, options's passive indicates that the callback will not
-   * cancel the event by invoking preventDefault(). This is used to enable
-   * performance optimizations described in § 2.8 Observing event listeners.
+   * Przy true passive w options oznacza, że funkcja zwrotna nie anuluje
+   * zdarzenia przez wywołanie preventDefault(). Pozwala to na optymalizacje
+   * wydajności opisane w § 2.8 Observing event listeners.
    *
-   * When set to true, options's once indicates that the callback will only be
-   * invoked once after which the event listener will be removed.
+   * Przy true once w options oznacza, że funkcja zwrotna zostanie wywołana
+   * tylko raz, po czym odbiorca zdarzenia zostanie usunięty.
    *
-   * The event listener is appended to target's event listener list and is not
-   * appended if it has the same type, callback, and capture. */
+   * Odbiorca zdarzenia jest dodawany do listy odbiorców celu; nie jest
+   * dodawany, jeśli ma ten sam type, callback i capture co już istniejący.
+   */
   addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject | null,
     options?: boolean | AddEventListenerOptions,
   ): void;
-  /** Dispatches a synthetic event to event target and returns true if either
-   * event's cancelable attribute value is false or its preventDefault() method
-   * was not invoked, and false otherwise. */
+  /**
+   * Wysyła syntetyczne zdarzenie do celu zdarzenia i zwraca true, jeśli atrybut
+   * cancelable zdarzenia ma wartość false albo nie wywołano jego metody
+   * preventDefault(); w przeciwnym razie false.
+   */
   dispatchEvent(event: Event): boolean;
-  /** Removes the event listener in target's event listener list with the same
-   * type, callback, and options. */
+  /**
+   * Usuwa z listy odbiorców celu odbiorcę o tym samym type, callback i options.
+   */
   removeEventListener(
     type: string,
     callback: EventListenerOrEventListenerObject | null,
@@ -8422,8 +9035,8 @@ interface EventTarget {
 }
 
 /**
- * EventTarget is a DOM interface implemented by objects that can receive events
- * and may have listeners for them.
+ * EventTarget to interfejs DOM implementowany przez obiekty, które mogą
+ * odbierać zdarzenia i mieć dla nich odbiorców.
  *
  * @category Events
  */
@@ -8435,11 +9048,11 @@ declare var EventTarget: {
 /** @category Events */
 interface EventListener {
   /**
-   * The `EventListener` interface represents a callback function to be called
-   * whenever an event of a specific type occurs on a target object.
+   * Interfejs `EventListener` to funkcja zwrotna wywoływana za każdym razem,
+   * gdy na obiekcie docelowym zajdzie zdarzenie danego typu.
    *
-   * This is a basic event listener, represented by a simple function
-   * that receives an Event object as its only parameter.
+   * To podstawowy odbiorca zdarzeń w postaci prostej funkcji, która dostaje
+   * obiekt Event jako jedyny parametr.
    *
    * @example
    * ```ts
@@ -8470,12 +9083,12 @@ interface EventListener {
 }
 
 /**
- * The `EventListenerObject` interface represents an object that can handle events
- * dispatched by an `EventTarget` object.
+ * Interfejs `EventListenerObject` to obiekt, który potrafi obsługiwać zdarzenia
+ * wysyłane przez obiekt `EventTarget`.
  *
- * This interface provides an alternative to using a function as an event listener.
- * When implementing an object with this interface, the `handleEvent()` method
- * will be called when the event is triggered.
+ * Ten interfejs jest alternatywą dla funkcji jako odbiorcy zdarzeń. Gdy obiekt
+ * implementuje ten interfejs, przy wystąpieniu zdarzenia wywoływana jest jego
+ * metoda `handleEvent()`.
  *
  * @example
  * ```ts
@@ -8514,10 +9127,10 @@ type EventListenerOrEventListenerObject =
   | EventListenerObject;
 
 /**
- * Options for configuring an event listener via `addEventListener`.
+ * Opcje konfiguracji odbiorcy zdarzeń przez `addEventListener`.
  *
- * This interface extends `EventListenerOptions` and provides additional configuration
- * options to control event listener behavior.
+ * Ten interfejs rozszerza `EventListenerOptions` i daje dodatkowe opcje
+ * sterujące zachowaniem odbiorcy zdarzeń.
  *
  * @example
  * ```ts
@@ -8528,23 +9141,24 @@ type EventListenerOrEventListenerObject =
  * });
  * ```
  *
- * @category Events */
+ * @category Events
+ */
 interface AddEventListenerOptions extends EventListenerOptions {
   /**
-   * When set to true, the listener will automatically be removed after it has been invoked once.
+   * Przy true odbiorca zostanie automatycznie usunięty po pierwszym wywołaniu.
    */
   once?: boolean;
 
   /**
-   * When set to true, indicates that the listener will never call `preventDefault()`.
-   * This provides a performance optimization opportunity for event processing.
-   * If a passive listener attempts to call `preventDefault()`, the call will be ignored
-   * and a warning may be generated.
+   * Przy true oznacza, że odbiorca nigdy nie wywoła `preventDefault()`. Daje to
+   * możliwość optymalizacji wydajności przetwarzania zdarzeń. Jeśli odbiorca
+   * pasywny spróbuje wywołać `preventDefault()`, wywołanie zostanie pominięte i
+   * może pojawić się ostrzeżenie.
    */
   passive?: boolean;
 
   /**
-   * An `AbortSignal` that can be used to remove the event listener when aborted.
+   * `AbortSignal`, który po przerwaniu może usunąć odbiorcę zdarzeń.
    *
    * @example
    * ```ts
@@ -8570,9 +9184,10 @@ interface ProgressEventInit extends EventInit {
   total?: number;
 }
 
-/** Events measuring progress of an underlying process, like an HTTP request
- * (for an XMLHttpRequest, or the loading of the underlying resource of an
- * <img>, <audio>, <video>, <style> or <link>).
+/**
+ * Zdarzenia mierzące postęp jakiegoś procesu, np. żądania HTTP (dla
+ * XMLHttpRequest albo wczytywania zasobu dla <img>, <audio>, <video>, <style>
+ * lub <link>).
  *
  * @category Events
  */
@@ -8583,9 +9198,10 @@ interface ProgressEvent<T extends EventTarget = EventTarget> extends Event {
   readonly total: number;
 }
 
-/** Events measuring progress of an underlying process, like an HTTP request
- * (for an XMLHttpRequest, or the loading of the underlying resource of an
- * <img>, <audio>, <video>, <style> or <link>).
+/**
+ * Zdarzenia mierzące postęp jakiegoś procesu, np. żądania HTTP (dla
+ * XMLHttpRequest albo wczytywania zasobu dla <img>, <audio>, <video>, <style>
+ * lub <link>).
  *
  * @category Events
  */
@@ -8594,7 +9210,8 @@ declare var ProgressEvent: {
   new (type: string, eventInitDict?: ProgressEventInit): ProgressEvent;
 };
 
-/** Decodes a string of data which has been encoded using base-64 encoding.
+/**
+ * Dekoduje tekst danych zakodowanych w base-64.
  *
  * ```
  * console.log(atob("aGVsbG8gd29ybGQ=")); // outputs 'hello world'
@@ -8604,7 +9221,8 @@ declare var ProgressEvent: {
  */
 declare function atob(s: string): string;
 
-/** Creates a base-64 ASCII encoded string from the input string.
+/**
+ * Tworzy z tekstu wejściowego tekst ASCII zakodowany w base-64.
  *
  * ```
  * console.log(btoa("hello world"));  // outputs "aGVsbG8gd29ybGQ="
@@ -8626,8 +9244,8 @@ interface TextDecodeOptions {
 }
 
 /**
- * Represents a decoder for a specific text encoding, allowing you to convert
- * binary data into a string given the encoding.
+ * Dekoder dla konkretnego kodowania tekstu, pozwalający zamienić dane binarne
+ * na tekst w danym kodowaniu.
  *
  * @example
  * ```ts
@@ -8640,17 +9258,20 @@ interface TextDecodeOptions {
  * @category Encoding
  */
 interface TextDecoder extends TextDecoderCommon {
-  /** Turns binary data, often in the form of a Uint8Array, into a string given
-   * the encoding.
+  /**
+   * Zamienia dane binarne, często w postaci Uint8Array, na tekst w danym
+   * kodowaniu.
    */
   decode(input?: AllowSharedBufferSource, options?: TextDecodeOptions): string;
 }
 
-/** The constructor object for {@linkcode TextDecoder}, used to create a decoder
- * for a given text encoding (UTF-8 by default) that turns byte streams into
- * strings.
+/**
+ * Obiekt konstruktora {@linkcode TextDecoder}, służący do tworzenia dekodera
+ * dla danego kodowania tekstu (domyślnie UTF-8), który zamienia strumienie
+ * bajtów na teksty.
  *
- * @category Encoding */
+ * @category Encoding
+ */
 declare var TextDecoder: {
   readonly prototype: TextDecoder;
   new (label?: string, options?: TextDecoderOptions): TextDecoder;
@@ -8658,11 +9279,11 @@ declare var TextDecoder: {
 
 /** @category Encoding */
 interface TextDecoderCommon {
-  /** Returns encoding's name, lowercased. */
+  /** Zwraca nazwę kodowania małymi literami. */
   readonly encoding: string;
-  /** Returns true if error mode is "fatal", otherwise false. */
+  /** Zwraca true, jeśli tryb błędów to "fatal", w przeciwnym razie false. */
   readonly fatal: boolean;
-  /** Returns the value of ignore BOM. */
+  /** Zwraca wartość ustawienia ignorowania BOM. */
   readonly ignoreBOM: boolean;
 }
 
@@ -8673,8 +9294,8 @@ interface TextEncoderEncodeIntoResult {
 }
 
 /**
- * Allows you to convert a string into binary data (in the form of a Uint8Array)
- * given the encoding.
+ * Pozwala zamienić tekst na dane binarne (w postaci Uint8Array) w danym
+ * kodowaniu.
  *
  * @example
  * ```ts
@@ -8687,20 +9308,22 @@ interface TextEncoderEncodeIntoResult {
  * @category Encoding
  */
 interface TextEncoder extends TextEncoderCommon {
-  /** Turns a string into binary data (in the form of a Uint8Array) using UTF-8 encoding. */
+  /** Zamienia tekst na dane binarne (w postaci Uint8Array) w kodowaniu UTF-8. */
   encode(input?: string): Uint8Array<ArrayBuffer>;
 
-  /** Encodes a string into the destination Uint8Array and returns the result of the encoding. */
+  /** Koduje tekst do docelowej tablicy Uint8Array i zwraca wynik kodowania. */
   encodeInto(
     input: string,
     dest: Uint8Array<ArrayBufferLike>,
   ): TextEncoderEncodeIntoResult;
 }
 
-/** The constructor object for {@linkcode TextEncoder}, used to create an
- * encoder that turns strings into UTF-8 encoded bytes.
+/**
+ * Obiekt konstruktora {@linkcode TextEncoder}, służący do tworzenia kodera,
+ * który zamienia teksty na bajty w kodowaniu UTF-8.
  *
- * @category Encoding */
+ * @category Encoding
+ */
 declare var TextEncoder: {
   readonly prototype: TextEncoder;
   new (): TextEncoder;
@@ -8708,7 +9331,7 @@ declare var TextEncoder: {
 
 /** @category Encoding */
 interface TextEncoderCommon {
-  /** Returns "utf-8". */
+  /** Zwraca "utf-8". */
   readonly encoding: string;
 }
 
@@ -8718,10 +9341,13 @@ interface TextDecoderStream extends GenericTransformStream, TextDecoderCommon {
   readonly writable: WritableStream<AllowSharedBufferSource>;
 }
 
-/** The constructor object for {@linkcode TextDecoderStream}, used to create a
- * transform stream that decodes a stream of bytes into a stream of strings.
+/**
+ * Obiekt konstruktora {@linkcode TextDecoderStream}, służący do tworzenia
+ * strumienia przekształcającego, który dekoduje strumień bajtów na strumień
+ * tekstów.
  *
- * @category Encoding */
+ * @category Encoding
+ */
 declare var TextDecoderStream: {
   readonly prototype: TextDecoderStream;
   new (label?: string, options?: TextDecoderOptions): TextDecoderStream;
@@ -8733,31 +9359,38 @@ interface TextEncoderStream extends GenericTransformStream, TextEncoderCommon {
   readonly writable: WritableStream<string>;
 }
 
-/** The constructor object for {@linkcode TextEncoderStream}, used to create a
- * transform stream that encodes a stream of strings into a stream of UTF-8
- * bytes.
+/**
+ * Obiekt konstruktora {@linkcode TextEncoderStream}, służący do tworzenia
+ * strumienia przekształcającego, który koduje strumień tekstów na strumień
+ * bajtów UTF-8.
  *
- * @category Encoding */
+ * @category Encoding
+ */
 declare var TextEncoderStream: {
   readonly prototype: TextEncoderStream;
   new (): TextEncoderStream;
 };
 
-/** A controller object that allows you to abort one or more DOM requests as and
- * when desired.
+/**
+ * Obiekt sterujący, który pozwala w dowolnej chwili przerwać jedno lub więcej
+ * żądań DOM.
  *
  * @category Platform
  */
 interface AbortController {
-  /** Returns the AbortSignal object associated with this object. */
+  /** Zwraca obiekt AbortSignal związany z tym obiektem. */
   readonly signal: AbortSignal;
-  /** Invoking this method will set this object's AbortSignal's aborted flag and
-   * signal to any observers that the associated activity is to be aborted. */
+  /**
+   * Wywołanie tej metody ustawia flagę aborted obiektu AbortSignal tego obiektu
+   * i sygnalizuje wszystkim obserwatorom, że związana z nim czynność ma zostać
+   * przerwana.
+   */
   abort(reason?: any): void;
 }
 
-/** A controller object that allows you to abort one or more DOM requests as and
- * when desired.
+/**
+ * Obiekt sterujący, który pozwala w dowolnej chwili przerwać jedno lub więcej
+ * żądań DOM.
  *
  * @category Platform
  */
@@ -8771,14 +9404,17 @@ interface AbortSignalEventMap {
   abort: Event;
 }
 
-/** A signal object that allows you to communicate with a DOM request (such as a
- * Fetch) and abort it if required via an AbortController object.
+/**
+ * Obiekt sygnału, który pozwala komunikować się z żądaniem DOM (np. Fetch) i w
+ * razie potrzeby przerwać je przez obiekt AbortController.
  *
  * @category Platform
  */
 interface AbortSignal extends EventTarget {
-  /** Returns true if this AbortSignal's AbortController has signaled to abort,
-   * and false otherwise. */
+  /**
+   * Zwraca true, jeśli AbortController tego AbortSignal zasygnalizował
+   * przerwanie, w przeciwnym razie false.
+   */
   readonly aborted: boolean;
   readonly reason: any;
   onabort: ((this: AbortSignal, ev: Event) => any) | null;
@@ -8803,18 +9439,22 @@ interface AbortSignal extends EventTarget {
     options?: boolean | EventListenerOptions,
   ): void;
 
-  /** Throws this AbortSignal's abort reason, if its AbortController has
-   * signaled to abort; otherwise, does nothing. */
+  /**
+   * Rzuca powód przerwania tego AbortSignal, jeśli jego AbortController
+   * zasygnalizował przerwanie; w przeciwnym razie nic nie robi.
+   */
   throwIfAborted(): void;
 }
 
-/** The constructor object for {@linkcode AbortSignal}.
+/**
+ * Obiekt konstruktora {@linkcode AbortSignal}.
  *
- * `AbortSignal` instances are obtained from an `AbortController` or via the
- * static `abort`, `timeout`, and `any` factory methods rather than constructed
- * directly, so calling the constructor throws.
+ * Instancje `AbortSignal` uzyskuje się z `AbortController` albo przez statyczne
+ * metody fabryczne `abort`, `timeout` i `any`, a nie przez bezpośrednie
+ * tworzenie, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var AbortSignal: {
   readonly prototype: AbortSignal;
   new (): never;
@@ -8833,9 +9473,10 @@ interface FileReaderEventMap {
   "progress": ProgressEvent<FileReader>;
 }
 
-/** Lets web applications asynchronously read the contents of files (or raw data
- * buffers) stored on the user's computer, using File or Blob objects to specify
- * the file or data to read.
+/**
+ * Pozwala aplikacjom webowym asynchronicznie czytać zawartość plików (lub
+ * surowych buforów danych) zapisanych na komputerze użytkownika; plik lub dane
+ * do odczytu wskazuje się obiektami File lub Blob.
  *
  * @category File
  */
@@ -8885,11 +9526,13 @@ interface FileReader extends EventTarget {
   ): void;
 }
 
-/** The constructor object for {@linkcode FileReader}, used to create a reader
- * that asynchronously reads the contents of a {@linkcode Blob} or
- * {@linkcode File} into memory.
+/**
+ * Obiekt konstruktora {@linkcode FileReader}, służący do tworzenia czytnika,
+ * który asynchronicznie wczytuje do pamięci zawartość {@linkcode Blob} lub
+ * {@linkcode File}.
  *
- * @category File */
+ * @category File
+ */
 declare var FileReader: {
   readonly prototype: FileReader;
   new (): FileReader;
@@ -8910,10 +9553,11 @@ interface BlobPropertyBag {
   endings?: EndingType;
 }
 
-/** A file-like object of immutable, raw data. Blobs represent data that isn't
- * necessarily in a JavaScript-native format. The File interface is based on
- * Blob, inheriting blob functionality and expanding it to support files on the
- * user's system.
+/**
+ * Obiekt podobny do pliku z niezmiennymi, surowymi danymi. Obiekty Blob
+ * przechowują dane, które nie muszą być w formacie natywnym dla JavaScript.
+ * Interfejs File opiera się na Blob, dziedziczy jego funkcje i rozszerza je o
+ * obsługę plików w systemie użytkownika.
  *
  * @category File
  */
@@ -8925,15 +9569,18 @@ interface Blob {
   slice(start?: number, end?: number, contentType?: string): Blob;
   stream(): ReadableStream<Uint8Array<ArrayBuffer>>;
   text(): Promise<string>;
-  /** Returns a `ReadableStream<string>` that streams the blob's data decoded
-   * as UTF-8 text. */
+  /**
+   * Zwraca `ReadableStream<string>`, który strumieniuje dane obiektu blob
+   * zdekodowane jako tekst UTF-8.
+   */
   textStream(): ReadableStream<string>;
 }
 
-/** A file-like object of immutable, raw data. Blobs represent data that isn't
- * necessarily in a JavaScript-native format. The File interface is based on
- * Blob, inheriting blob functionality and expanding it to support files on the
- * user's system.
+/**
+ * Obiekt podobny do pliku z niezmiennymi, surowymi danymi. Obiekty Blob
+ * przechowują dane, które nie muszą być w formacie natywnym dla JavaScript.
+ * Interfejs File opiera się na Blob, dziedziczy jego funkcje i rozszerza je o
+ * obsługę plików w systemie użytkownika.
  *
  * @category File
  */
@@ -8947,8 +9594,9 @@ interface FilePropertyBag extends BlobPropertyBag {
   lastModified?: number;
 }
 
-/** Provides information about files and allows JavaScript in a web page to
- * access their content.
+/**
+ * Dostarcza informacji o plikach i pozwala kodowi JavaScript na stronie
+ * internetowej odczytać ich zawartość.
  *
  * @category File
  */
@@ -8958,8 +9606,9 @@ interface File extends Blob {
   readonly webkitRelativePath: string;
 }
 
-/** Provides information about files and allows JavaScript in a web page to
- * access their content.
+/**
+ * Dostarcza informacji o plikach i pozwala kodowi JavaScript na stronie
+ * internetowej odczytać ich zawartość.
  *
  * @category File
  */
@@ -9008,11 +9657,13 @@ interface ReadableStreamDefaultReader<R = any>
   releaseLock(): void;
 }
 
-/** The constructor object for {@linkcode ReadableStreamDefaultReader}, used to
- * create a default reader locked to the given {@linkcode ReadableStream}. Most
- * code obtains one via {@linkcode ReadableStream.getReader} instead.
+/**
+ * Obiekt konstruktora {@linkcode ReadableStreamDefaultReader}, służący do
+ * tworzenia domyślnego czytnika zablokowanego na podanym {@linkcode ReadableStream}.
+ * Zwykle uzyskuje się go raczej przez {@linkcode ReadableStream.getReader}.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ReadableStreamDefaultReader: {
   readonly prototype: ReadableStreamDefaultReader;
   new <R = any>(stream: ReadableStream<R>): ReadableStreamDefaultReader<R>;
@@ -9032,11 +9683,14 @@ interface ReadableStreamBYOBReader extends ReadableStreamGenericReader {
   releaseLock(): void;
 }
 
-/** The constructor object for {@linkcode ReadableStreamBYOBReader}, used to
- * create a "bring your own buffer" reader locked to the given byte stream. Most
- * code obtains one via `ReadableStream.getReader({ mode: "byob" })` instead.
+/**
+ * Obiekt konstruktora {@linkcode ReadableStreamBYOBReader}, służący do
+ * tworzenia czytnika „przynieś własny bufor” (BYOB) zablokowanego na podanym
+ * strumieniu bajtów. Zwykle uzyskuje się go raczej przez
+ * `ReadableStream.getReader({ mode: "byob" })`.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ReadableStreamBYOBReader: {
   readonly prototype: ReadableStreamBYOBReader;
   new (
@@ -9051,12 +9705,14 @@ interface ReadableStreamBYOBRequest {
   respondWithNewView(view: ArrayBufferView): void;
 }
 
-/** The constructor object for {@linkcode ReadableStreamBYOBRequest}.
+/**
+ * Obiekt konstruktora {@linkcode ReadableStreamBYOBRequest}.
  *
- * Instances are provided to a byte stream's controller rather than constructed
- * directly, so calling the constructor throws.
+ * Instancje są dostarczane kontrolerowi strumienia bajtów, a nie tworzone
+ * bezpośrednio, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ReadableStreamBYOBRequest: {
   readonly prototype: ReadableStreamBYOBRequest;
   new (): never;
@@ -9125,13 +9781,14 @@ interface ReadableStreamDefaultController<R = any> {
   error(e?: any): void;
 }
 
-/** The constructor object for {@linkcode ReadableStreamDefaultController}.
+/**
+ * Obiekt konstruktora {@linkcode ReadableStreamDefaultController}.
  *
- * Instances are passed to a {@linkcode ReadableStream}'s underlying source
- * callbacks rather than constructed directly, so calling the constructor
- * throws.
+ * Instancje są przekazywane do funkcji zwrotnych źródła danych {@linkcode ReadableStream},
+ * a nie tworzone bezpośrednio, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ReadableStreamDefaultController: {
   readonly prototype: ReadableStreamDefaultController;
   new (): never;
@@ -9146,13 +9803,15 @@ interface ReadableByteStreamController {
   error(e?: any): void;
 }
 
-/** The constructor object for {@linkcode ReadableByteStreamController}.
+/**
+ * Obiekt konstruktora {@linkcode ReadableByteStreamController}.
  *
- * Instances are passed to a byte-oriented {@linkcode ReadableStream}'s
- * underlying source callbacks rather than constructed directly, so calling the
- * constructor throws.
+ * Instancje są przekazywane do funkcji zwrotnych źródła danych bajtowego
+ * {@linkcode ReadableStream}, a nie tworzone bezpośrednio, więc wywołanie
+ * konstruktora rzuca błąd.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ReadableByteStreamController: {
   readonly prototype: ReadableByteStreamController;
   new (): never;
@@ -9177,8 +9836,9 @@ interface QueuingStrategy<T = any> {
   size?: QueuingStrategySize<T>;
 }
 
-/** This Streams API interface provides a built-in byte length queuing strategy
- * that can be used when constructing streams.
+/**
+ * Ten interfejs Streams API daje wbudowaną strategię kolejkowania według
+ * długości w bajtach, której można użyć przy tworzeniu strumieni.
  *
  * @category Streams
  */
@@ -9187,11 +9847,13 @@ interface CountQueuingStrategy extends QueuingStrategy {
   readonly size: QueuingStrategySize;
 }
 
-/** The constructor object for {@linkcode CountQueuingStrategy}, used to create a
- * queuing strategy that counts each chunk as a single unit toward the stream's
- * high water mark.
+/**
+ * Obiekt konstruktora {@linkcode CountQueuingStrategy}, służący do tworzenia
+ * strategii kolejkowania, która liczy każdą porcję jako jedną jednostkę wobec
+ * progu wypełnienia (high water mark) strumienia.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var CountQueuingStrategy: {
   readonly prototype: CountQueuingStrategy;
   new (init: QueuingStrategyInit): CountQueuingStrategy;
@@ -9203,11 +9865,13 @@ interface ByteLengthQueuingStrategy extends QueuingStrategy<ArrayBufferView> {
   readonly size: QueuingStrategySize<ArrayBufferView>;
 }
 
-/** The constructor object for {@linkcode ByteLengthQueuingStrategy}, used to
- * create a queuing strategy that measures each chunk by its `byteLength` toward
- * the stream's high water mark.
+/**
+ * Obiekt konstruktora {@linkcode ByteLengthQueuingStrategy}, służący do
+ * tworzenia strategii kolejkowania, która mierzy każdą porcję jej `byteLength`
+ * wobec progu wypełnienia (high water mark) strumienia.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ByteLengthQueuingStrategy: {
   readonly prototype: ByteLengthQueuingStrategy;
   new (init: QueuingStrategyInit): ByteLengthQueuingStrategy;
@@ -9218,9 +9882,9 @@ interface QueuingStrategyInit {
   highWaterMark: number;
 }
 
-/** This Streams API interface represents a readable stream of byte data. The
- * Fetch API offers a concrete instance of a ReadableStream through the body
- * property of a Response object.
+/**
+ * Ten interfejs Streams API to strumień danych bajtowych do odczytu. Fetch API
+ * daje konkretną instancję ReadableStream we właściwości body obiektu Response.
  *
  * @category Streams
  */
@@ -9245,11 +9909,13 @@ interface ReadableStream<R = any> {
   ): AsyncIterableIterator<R>;
 }
 
-/** The constructor object for {@linkcode ReadableStream}, used to create a
- * readable stream from an underlying source describing how data is enqueued and
- * consumed.
+/**
+ * Obiekt konstruktora {@linkcode ReadableStream}, służący do tworzenia
+ * strumienia do odczytu ze źródła danych, które opisuje, jak dane są dodawane
+ * do kolejki i pobierane.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var ReadableStream: {
   readonly prototype: ReadableStream;
   new (
@@ -9311,9 +9977,10 @@ interface UnderlyingSinkAbortCallback {
   (reason?: any): void | PromiseLike<void>;
 }
 
-/** This Streams API interface provides a standard abstraction for writing
- * streaming data to a destination, known as a sink. This object comes with
- * built-in backpressure and queuing.
+/**
+ * Ten interfejs Streams API daje standardową abstrakcję zapisu danych
+ * strumieniowych do miejsca docelowego, zwanego ujściem (sink). Ma wbudowane
+ * przeciwciśnienie (backpressure) i kolejkowanie.
  *
  * @category Streams
  */
@@ -9324,11 +9991,13 @@ interface WritableStream<W = any> {
   getWriter(): WritableStreamDefaultWriter<W>;
 }
 
-/** The constructor object for {@linkcode WritableStream}, used to create a
- * writable stream from an underlying sink describing how written chunks are
- * handled.
+/**
+ * Obiekt konstruktora {@linkcode WritableStream}, służący do tworzenia
+ * strumienia do zapisu z ujścia (sink), które opisuje, jak obsługiwać
+ * zapisywane porcje.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var WritableStream: {
   readonly prototype: WritableStream;
   new <W = any>(
@@ -9337,10 +10006,10 @@ declare var WritableStream: {
   ): WritableStream<W>;
 };
 
-/** This Streams API interface represents a controller allowing control of a
- * WritableStream's state. When constructing a WritableStream, the underlying
- * sink is given a corresponding WritableStreamDefaultController instance to
- * manipulate.
+/**
+ * Ten interfejs Streams API to kontroler, który pozwala sterować stanem
+ * WritableStream. Przy tworzeniu WritableStream ujście (sink) dostaje
+ * odpowiadającą mu instancję WritableStreamDefaultController do sterowania.
  *
  * @category Streams
  */
@@ -9349,22 +10018,24 @@ interface WritableStreamDefaultController {
   error(e?: any): void;
 }
 
-/** The constructor object for {@linkcode WritableStreamDefaultController}.
+/**
+ * Obiekt konstruktora {@linkcode WritableStreamDefaultController}.
  *
- * Instances are passed to a {@linkcode WritableStream}'s underlying sink
- * callbacks rather than constructed directly, so calling the constructor
- * throws.
+ * Instancje są przekazywane do funkcji zwrotnych ujścia (sink) {@linkcode WritableStream},
+ * a nie tworzone bezpośrednio, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var WritableStreamDefaultController: {
   readonly prototype: WritableStreamDefaultController;
   new (): never;
 };
 
-/** This Streams API interface is the object returned by
- * WritableStream.getWriter() and once created locks the < writer to the
- * WritableStream ensuring that no other streams can write to the underlying
- * sink.
+/**
+ * Ten interfejs Streams API to obiekt zwracany przez
+ * WritableStream.getWriter(); po utworzeniu blokuje zapisującego na
+ * WritableStream, dzięki czemu żaden inny strumień nie może pisać do ujścia
+ * (sink).
  *
  * @category Streams
  */
@@ -9378,11 +10049,13 @@ interface WritableStreamDefaultWriter<W = any> {
   write(chunk?: W): Promise<void>;
 }
 
-/** The constructor object for {@linkcode WritableStreamDefaultWriter}, used to
- * create a writer locked to the given {@linkcode WritableStream}. Most code
- * obtains one via {@linkcode WritableStream.getWriter} instead.
+/**
+ * Obiekt konstruktora {@linkcode WritableStreamDefaultWriter}, służący do
+ * tworzenia zapisującego zablokowanego na podanym {@linkcode WritableStream}.
+ * Zwykle uzyskuje się go raczej przez {@linkcode WritableStream.getWriter}.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var WritableStreamDefaultWriter: {
   readonly prototype: WritableStreamDefaultWriter;
   new <W = any>(stream: WritableStream<W>): WritableStreamDefaultWriter<W>;
@@ -9394,11 +10067,14 @@ interface TransformStream<I = any, O = any> {
   readonly writable: WritableStream<I>;
 }
 
-/** The constructor object for {@linkcode TransformStream}, used to create a
- * transform stream from a transformer describing how chunks read from its
- * writable side are transformed before appearing on its readable side.
+/**
+ * Obiekt konstruktora {@linkcode TransformStream}, służący do tworzenia
+ * strumienia przekształcającego z obiektu przekształcającego (transformer),
+ * który opisuje, jak porcje odczytane ze strony do zapisu są przekształcane,
+ * zanim pojawią się po stronie do odczytu.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var TransformStream: {
   readonly prototype: TransformStream;
   new <I = any, O = any>(
@@ -9416,12 +10092,15 @@ interface TransformStreamDefaultController<O = any> {
   terminate(): void;
 }
 
-/** The constructor object for {@linkcode TransformStreamDefaultController}.
+/**
+ * Obiekt konstruktora {@linkcode TransformStreamDefaultController}.
  *
- * Instances are passed to a {@linkcode TransformStream}'s transformer callbacks
- * rather than constructed directly, so calling the constructor throws.
+ * Instancje są przekazywane do funkcji zwrotnych obiektu przekształcającego
+ * {@linkcode TransformStream}, a nie tworzone bezpośrednio, więc wywołanie
+ * konstruktora rzuca błąd.
  *
- * @category Streams */
+ * @category Streams
+ */
 declare var TransformStreamDefaultController: {
   readonly prototype: TransformStreamDefaultController;
   new (): never;
@@ -9481,20 +10160,21 @@ interface MessageEventInit<T = any> extends EventInit {
 /** @category Events */
 interface MessageEvent<T = any> extends Event {
   /**
-   * Returns the data of the message.
+   * Zwraca dane wiadomości.
    */
   readonly data: T;
   /**
-   * Returns the origin of the message, for server-sent events.
+   * Zwraca pochodzenie (origin) wiadomości — dla zdarzeń server-sent events.
    */
   readonly origin: string;
   /**
-   * Returns the last event ID string, for server-sent events.
+   * Zwraca tekst identyfikatora ostatniego zdarzenia — dla zdarzeń server-sent
+   * events.
    */
   readonly lastEventId: string;
   readonly source: MessageEventSource | null;
   /**
-   * Returns transferred ports.
+   * Zwraca przekazane porty.
    */
   readonly ports: ReadonlyArray<MessagePort>;
   /** @deprecated */
@@ -9510,11 +10190,13 @@ interface MessageEvent<T = any> extends Event {
   ): void;
 }
 
-/** The constructor object for {@linkcode MessageEvent}, used to construct an
- * event carrying a message, such as those dispatched for `BroadcastChannel`,
- * `MessagePort`, and `Worker` messaging.
+/**
+ * Obiekt konstruktora {@linkcode MessageEvent}, służący do tworzenia zdarzenia
+ * niosącego wiadomość, np. takich, jakie są wysyłane przy komunikacji przez
+ * `BroadcastChannel`, `MessagePort` i `Worker`.
  *
- * @category Events */
+ * @category Events
+ */
 declare var MessageEvent: {
   readonly prototype: MessageEvent;
   new <T>(type: string, eventInitDict?: MessageEventInit<T>): MessageEvent<T>;
@@ -9529,27 +10211,27 @@ type Transferable =
   | TransformStream;
 
 /**
- * Options that control structured serialization operations such as
- * `structuredClone(value, options)` and `MessagePort.postMessage(message, options)`.
+ * Opcje sterujące operacjami serializacji strukturalnej, takimi jak
+ * `structuredClone(value, options)` i `MessagePort.postMessage(message, options)`.
  *
- * The optional `transfer` array lists {@link Transferable} objects whose
- * underlying resources should be moved (transferred) to the receiving side
- * instead of being cloned. After a successful transfer:
+ * Opcjonalna tablica `transfer` wymienia obiekty {@link Transferable}, których
+ * zasoby mają zostać przeniesione (przekazane) na stronę odbierającą, a nie
+ * sklonowane. Po udanym przekazaniu:
  *
- * - For an `ArrayBuffer`, the original buffer becomes neutered (its
- *   `byteLength` is set to `0`).
- * - For a `MessagePort`, the port becomes unusable on the sending side and
- *   future events will arrive only on the transferred port at the receiver.
+ * - `ArrayBuffer` — pierwotny bufor zostaje unieważniony (jego `byteLength`
+ *   dostaje wartość `0`).
+ * - `MessagePort` — port staje się bezużyteczny po stronie wysyłającej, a
+ *   kolejne zdarzenia docierają już tylko do przekazanego portu u odbiorcy.
  *
- * Validation rules:
- * - Each transferable may appear only once in the `transfer` list.
- * - A `MessagePort` cannot be listed together with its counterpart port from
- *   the same `MessageChannel` in the same transfer operation.
- * - Duplicate or otherwise invalid entries will cause a `DataCloneError`
- *   `DOMException` to be thrown.
+ * Zasady poprawności:
+ * - Każdy obiekt przekazywalny może wystąpić na liście `transfer` tylko raz.
+ * - `MessagePort` nie może być na liście razem ze swoim portem z pary z tego
+ *   samego `MessageChannel` w tej samej operacji przekazania.
+ * - Powtórzone lub inne niepoprawne pozycje powodują rzucenie `DOMException`
+ *   `DataCloneError`.
  *
- * Transferring improves performance for large binary data and allows moving
- * communication endpoints without copying.
+ * Przekazywanie przyspiesza pracę z dużymi danymi binarnymi i pozwala przenosić
+ * punkty końcowe komunikacji bez kopiowania.
  *
  * @example
  * ```ts
@@ -9564,13 +10246,17 @@ type Transferable =
  * @category Platform
  */
 interface StructuredSerializeOptions {
-  /** List of transferable objects whose ownership is moved instead of cloned. */
+  /**
+   * Lista obiektów przekazywalnych, których własność jest przenoszona zamiast
+   * klonowania.
+   */
   transfer?: Transferable[];
 }
 
-/** The MessageChannel interface of the Channel Messaging API allows us to
- * create a new message channel and send data through it via its two MessagePort
- * properties.
+/**
+ * Interfejs MessageChannel z Channel Messaging API pozwala utworzyć nowy kanał
+ * wiadomości i wysyłać przez niego dane za pomocą jego dwóch właściwości
+ * MessagePort.
  *
  * @category Messaging
  */
@@ -9579,9 +10265,10 @@ interface MessageChannel {
   readonly port2: MessagePort;
 }
 
-/** The MessageChannel interface of the Channel Messaging API allows us to
- * create a new message channel and send data through it via its two MessagePort
- * properties.
+/**
+ * Interfejs MessageChannel z Channel Messaging API pozwala utworzyć nowy kanał
+ * wiadomości i wysyłać przez niego dane za pomocą jego dwóch właściwości
+ * MessagePort.
  *
  * @category Messaging
  */
@@ -9596,9 +10283,10 @@ interface MessagePortEventMap {
   "messageerror": MessageEvent;
 }
 
-/** The MessagePort interface of the Channel Messaging API represents one of the
- * two ports of a MessageChannel, allowing messages to be sent from one port and
- * listening out for them arriving at the other.
+/**
+ * Interfejs MessagePort z Channel Messaging API to jeden z dwóch portów
+ * MessageChannel; pozwala wysyłać wiadomości z jednego portu i nasłuchiwać ich
+ * nadejścia na drugim.
  *
  * @category Messaging
  */
@@ -9606,22 +10294,22 @@ interface MessagePort extends EventTarget {
   onmessage: ((this: MessagePort, ev: MessageEvent) => any) | null;
   onmessageerror: ((this: MessagePort, ev: MessageEvent) => any) | null;
   /**
-   * Disconnects the port, so that it is no longer active.
+   * Odłącza port, tak że przestaje być aktywny.
    */
   close(): void;
   /**
-   * Posts a message through the channel. Objects listed in transfer are
-   * transferred, not just cloned, meaning that they are no longer usable on the
-   * sending side.
+   * Wysyła wiadomość przez kanał. Obiekty wymienione w transfer są
+   * przekazywane, a nie tylko klonowane, czyli przestają być używalne po
+   * stronie wysyłającej.
    *
-   * Throws a "DataCloneError" DOMException if transfer contains duplicate
-   * objects or port, or if message could not be cloned.
+   * Rzuca DOMException "DataCloneError", jeśli transfer zawiera powtórzone
+   * obiekty lub port, albo jeśli wiadomości nie da się sklonować.
    */
   postMessage(message: any, transfer: Transferable[]): void;
   postMessage(message: any, options?: StructuredSerializeOptions): void;
   /**
-   * Begins dispatching messages received on the port. This is implicitly called
-   * when assigning a value to `this.onmessage`.
+   * Zaczyna wysyłać wiadomości odebrane na porcie. Jest wywoływana niejawnie
+   * przy przypisaniu wartości do `this.onmessage`.
    */
   start(): void;
   addEventListener<K extends keyof MessagePortEventMap>(
@@ -9646,9 +10334,10 @@ interface MessagePort extends EventTarget {
   ): void;
 }
 
-/** The MessagePort interface of the Channel Messaging API represents one of the
- * two ports of a MessageChannel, allowing messages to be sent from one port and
- * listening out for them arriving at the other.
+/**
+ * Interfejs MessagePort z Channel Messaging API to jeden z dwóch portów
+ * MessageChannel; pozwala wysyłać wiadomości z jednego portu i nasłuchiwać ich
+ * nadejścia na drugim.
  *
  * @category Messaging
  */
@@ -9658,15 +10347,14 @@ declare var MessagePort: {
 };
 
 /**
- * Creates a deep copy of a given value using the structured clone algorithm.
+ * Tworzy głęboką kopię podanej wartości algorytmem klonowania strukturalnego.
  *
- * Unlike a shallow copy, a deep copy does not hold the same references as the
- * source object, meaning its properties can be changed without affecting the
- * source. For more details, see
- * [MDN](https://developer.mozilla.org/en-US/docs/Glossary/Deep_copy).
+ * W odróżnieniu od płytkiej kopii głęboka kopia nie zawiera tych samych odwołań
+ * co obiekt źródłowy, więc jej właściwości można zmieniać bez wpływu na źródło.
+ * Więcej: [MDN](https://developer.mozilla.org/en-US/docs/Glossary/Deep_copy).
  *
- * Throws a `DataCloneError` if any part of the input value is not
- * serializable.
+ * Rzuca `DataCloneError`, jeśli którejś części wartości wejściowej nie da się
+ * zserializować.
  *
  * @example
  * ```ts
@@ -9690,7 +10378,7 @@ declare function structuredClone<T = any>(
 ): T;
 
 /**
- * An API for compressing a stream of data.
+ * API do kompresji strumienia danych.
  *
  * @example
  * ```ts
@@ -9710,7 +10398,7 @@ interface CompressionStream extends GenericTransformStream {
 type CompressionFormat = "deflate" | "deflate-raw" | "gzip" | "brotli";
 
 /**
- * An API for compressing a stream of data.
+ * API do kompresji strumienia danych.
  *
  * @example
  * ```ts
@@ -9724,17 +10412,16 @@ type CompressionFormat = "deflate" | "deflate-raw" | "gzip" | "brotli";
 declare var CompressionStream: {
   readonly prototype: CompressionStream;
   /**
-   * Creates a new `CompressionStream` object which compresses a stream of
-   * data.
+   * Tworzy nowy obiekt `CompressionStream`, który kompresuje strumień danych.
    *
-   * Throws a `TypeError` if the format passed to the constructor is not
-   * supported.
+   * Rzuca `TypeError`, jeśli format przekazany do konstruktora nie jest
+   * obsługiwany.
    */
   new (format: CompressionFormat): CompressionStream;
 };
 
 /**
- * An API for decompressing a stream of data.
+ * API do dekompresji strumienia danych.
  *
  * @example
  * ```ts
@@ -9754,7 +10441,7 @@ interface DecompressionStream extends GenericTransformStream {
 }
 
 /**
- * An API for decompressing a stream of data.
+ * API do dekompresji strumienia danych.
  *
  * @example
  * ```ts
@@ -9771,29 +10458,30 @@ interface DecompressionStream extends GenericTransformStream {
 declare var DecompressionStream: {
   readonly prototype: DecompressionStream;
   /**
-   * Creates a new `DecompressionStream` object which decompresses a stream of
-   * data.
+   * Tworzy nowy obiekt `DecompressionStream`, który dekompresuje strumień
+   * danych.
    *
-   * Throws a `TypeError` if the format passed to the constructor is not
-   * supported.
+   * Rzuca `TypeError`, jeśli format przekazany do konstruktora nie jest
+   * obsługiwany.
    */
   new (format: CompressionFormat): DecompressionStream;
 };
 
-/** Dispatch an uncaught exception. Similar to a synchronous version of:
+/**
+ * Zgłasza nieprzechwycony wyjątek. Działa podobnie jak synchroniczna wersja:
  * ```ts
  * setTimeout(() => { throw error; }, 0);
  * ```
- * The error can not be caught with a `try/catch` block. An error event will
- * be dispatched to the global scope. You can prevent the error from being
- * reported to the console with `Event.prototype.preventDefault()`:
+ * Tego błędu nie da się przechwycić blokiem `try/catch`. Do zakresu globalnego
+ * zostanie wysłane zdarzenie błędu. Wypisaniu błędu na konsolę można zapobiec
+ * przez `Event.prototype.preventDefault()`:
  * ```ts
  * addEventListener("error", (event) => {
  *   event.preventDefault();
  * });
  * reportError(new Error("foo")); // Will not be reported.
  * ```
- * In Deno, this error will terminate the process if not intercepted like above.
+ * W Deno ten błąd zakończy proces, jeśli nie zostanie przechwycony jak wyżej.
  *
  * @category Platform
  */
@@ -9827,11 +10515,13 @@ interface ImageData {
   readonly colorSpace: PredefinedColorSpace;
 }
 
-/** The constructor object for {@linkcode ImageData}, used to create an object
- * holding the raw pixel data of a rectangular image region, either zero-filled
- * for the given dimensions or wrapping an existing pixel array.
+/**
+ * Obiekt konstruktora {@linkcode ImageData}, służący do tworzenia obiektu z
+ * surowymi danymi pikseli prostokątnego obszaru obrazu — wypełnionego zerami
+ * dla podanych wymiarów albo opartego na istniejącej tablicy pikseli.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var ImageData: {
   readonly prototype: ImageData;
   new (sw: number, sh: number, settings?: ImageDataSettings): ImageData;
@@ -9877,122 +10567,164 @@ interface WebTransportSendStreamOptions {
 }
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport)
  * @category Platform
  */
 interface WebTransport {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/closed) */
+  /** [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/closed) */
   readonly closed: Promise<WebTransportCloseInfo>;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/datagrams) */
+  /** [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/datagrams) */
   readonly datagrams: WebTransportDatagramDuplexStream;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/incomingBidirectionalStreams) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/incomingBidirectionalStreams)
+   */
   readonly incomingBidirectionalStreams: ReadableStream<
     WebTransportBidirectionalStream
   >;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/incomingUnidirectionalStreams) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/incomingUnidirectionalStreams)
+   */
   readonly incomingUnidirectionalStreams: ReadableStream<
     WebTransportReceiveStream
   >;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/ready) */
+  /** [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/ready) */
   readonly ready: Promise<void>;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/close) */
+  /** [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/close) */
   close(closeInfo?: WebTransportCloseInfo): void;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/createBidirectionalStream) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/createBidirectionalStream)
+   */
   createBidirectionalStream(
     options?: WebTransportSendStreamOptions,
   ): Promise<WebTransportBidirectionalStream>;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/createUnidirectionalStream) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/createUnidirectionalStream)
+   */
   createUnidirectionalStream(
     options?: WebTransportSendStreamOptions,
   ): Promise<WebTransportSendStream>;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransport/createSendGroup) */
+  /** [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransport/createSendGroup) */
   createSendGroup(): WebTransportSendGroup;
 }
 
-/** The constructor object for {@linkcode WebTransport}, used to open a new
- * WebTransport session to the server at the given `url`.
+/**
+ * Obiekt konstruktora {@linkcode WebTransport}, służący do otwarcia nowej sesji
+ * WebTransport z serwerem pod podanym `url`.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransport: {
   prototype: WebTransport;
   new (url: string | URL, options?: WebTransportOptions): WebTransport;
 };
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream)
  * @category Platform
  */
 interface WebTransportBidirectionalStream {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream/readable) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream/readable)
+   */
   readonly readable: WebTransportReceiveStream;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream/writable) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportBidirectionalStream/writable)
+   */
   readonly writable: WebTransportSendStream;
 }
 
-/** The constructor object for {@linkcode WebTransportBidirectionalStream}.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportBidirectionalStream}.
  *
- * Instances are obtained from a {@linkcode WebTransport} session rather than
- * constructed directly.
+ * Instancje uzyskuje się z sesji {@linkcode WebTransport}, a nie przez
+ * bezpośrednie tworzenie.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportBidirectionalStream: {
   prototype: WebTransportBidirectionalStream;
   new (): WebTransportBidirectionalStream;
 };
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream)
  * @category Platform
  */
 interface WebTransportDatagramDuplexStream {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/incomingHighWaterMark) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/incomingHighWaterMark)
+   */
   incomingHighWaterMark: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/incomingMaxAge) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/incomingMaxAge)
+   */
   incomingMaxAge: number | null;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/maxDatagramSize) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/maxDatagramSize)
+   */
   readonly maxDatagramSize: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingHighWaterMark) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingHighWaterMark)
+   */
   outgoingHighWaterMark: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingMaxAge) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/outgoingMaxAge)
+   */
   outgoingMaxAge: number | null;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/readable) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/readable)
+   */
   readonly readable: WebTransportReceiveStream;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/writable) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportDatagramDuplexStream/writable)
+   */
   readonly writable: WebTransportSendStream;
 }
 
-/** The constructor object for {@linkcode WebTransportDatagramDuplexStream}.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportDatagramDuplexStream}.
  *
- * The datagram duplex stream is obtained from
- * {@linkcode WebTransport.datagrams} rather than constructed directly.
+ * Dwukierunkowy strumień datagramów uzyskuje się z {@linkcode WebTransport.datagrams},
+ * a nie przez bezpośrednie tworzenie.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportDatagramDuplexStream: {
   prototype: WebTransportDatagramDuplexStream;
   new (): WebTransportDatagramDuplexStream;
 };
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream)
  * @category Platform
  */
 interface WebTransportSendStream extends WritableStream<Uint8Array> {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/sendOrder) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/sendOrder)
+   */
   sendOrder: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/sendGroup) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/sendGroup)
+   */
   sendGroup?: WebTransportSendGroup;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/getStats) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/getStats)
+   */
   getStats(): Promise<WebTransportSendStreamStats>;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/getWriter) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendStream/getWriter)
+   */
   getWriter(): WebTransportWriter;
 }
 
-/** The constructor object for {@linkcode WebTransportSendStream}.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportSendStream}.
  *
- * Instances are obtained from a {@linkcode WebTransport} session rather than
- * constructed directly.
+ * Instancje uzyskuje się z sesji {@linkcode WebTransport}, a nie przez
+ * bezpośrednie tworzenie.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportSendStream: {
   prototype: WebTransportSendStream;
   new (): WebTransportSendStream;
@@ -10006,40 +10738,48 @@ interface WebTransportSendStreamStats {
 }
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportWriter)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportWriter)
  * @category Platform
  */
 interface WebTransportWriter extends WritableStreamDefaultWriter<Uint8Array> {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportWriter/atomicWrite) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportWriter/atomicWrite)
+   */
   atomicWrite(chunk: any): Promise<undefined>;
 }
 
-/** The constructor object for {@linkcode WebTransportWriter}.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportWriter}.
  *
- * Instances are obtained from a {@linkcode WebTransportSendStream} rather than
- * constructed directly.
+ * Instancje uzyskuje się z {@linkcode WebTransportSendStream}, a nie przez
+ * bezpośrednie tworzenie.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportWriter: {
   prototype: WebTransportWriter;
   new (): WebTransportWriter;
 };
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream)
  * @category Platform
  */
 interface WebTransportReceiveStream extends ReadableStream<Uint8Array> {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream/getStats) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportReceiveStream/getStats)
+   */
   getStats(): Promise<WebTransportReceiveStreamStats>;
 }
 
-/** The constructor object for {@linkcode WebTransportReceiveStream}.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportReceiveStream}.
  *
- * Instances are obtained from a {@linkcode WebTransport} session rather than
- * constructed directly.
+ * Instancje uzyskuje się z sesji {@linkcode WebTransport}, a nie przez
+ * bezpośrednie tworzenie.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportReceiveStream: {
   prototype: WebTransportReceiveStream;
   new (): WebTransportReceiveStream;
@@ -10052,41 +10792,49 @@ interface WebTransportReceiveStreamStats {
 }
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup)
  * @category Platform
  */
 interface WebTransportSendGroup {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup/getStats) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportSendGroup/getStats)
+   */
   getStats(): Promise<WebTransportSendStreamStats>;
 }
 
-/** The constructor object for {@linkcode WebTransportSendGroup}.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportSendGroup}.
  *
- * Instances are obtained from a {@linkcode WebTransport} session rather than
- * constructed directly.
+ * Instancje uzyskuje się z sesji {@linkcode WebTransport}, a nie przez
+ * bezpośrednie tworzenie.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportSendGroup: {
   prototype: WebTransportSendGroup;
   new (): WebTransportSendGroup;
 };
 
 /**
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportError)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportError)
  * @category Platform
  */
 interface WebTransportError extends DOMException {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportError/source) */
+  /** [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportError/source) */
   readonly source: WebTransportErrorSource;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/WebTransportError/streamErrorCode) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/WebTransportError/streamErrorCode)
+   */
   readonly streamErrorCode: number | null;
 }
 
-/** The constructor object for {@linkcode WebTransportError}, used to construct
- * an error describing a failure of a {@linkcode WebTransport} session or one of
- * its streams.
+/**
+ * Obiekt konstruktora {@linkcode WebTransportError}, służący do tworzenia błędu
+ * opisującego awarię sesji {@linkcode WebTransport} albo jednego z jej
+ * strumieni.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var WebTransportError: {
   prototype: WebTransportError;
   new (message?: string, options?: WebTransportErrorOptions): WebTransportError;
@@ -10136,7 +10884,9 @@ interface DOMMatrixInit extends DOMMatrix2DInit {
 }
 
 /**
- * The **`DOMMatrix`** interface represents 4×4 matrices, suitable for 2D and 3D operations including rotation and translation. It is a mutable version of the DOMMatrixReadOnly interface. The interface is available inside web workers.
+ * Interfejs **`DOMMatrix`** to macierz 4×4, nadająca się do operacji 2D i 3D,
+ * m.in. obrotu i przesunięcia. To zmienna (mutable) wersja interfejsu
+ * DOMMatrixReadOnly. Interfejs jest dostępny w wątkach roboczych (web workers).
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix)
  *
@@ -10151,72 +10901,129 @@ interface DOMMatrixInit extends DOMMatrix2DInit {
  * @experimental
  */
 interface DOMMatrix extends DOMMatrixReadOnly {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   a: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   b: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   c: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   d: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   e: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   f: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m11: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m12: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m13: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m14: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m21: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m22: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m23: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m24: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m31: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m32: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m33: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m34: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m41: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m42: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m43: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix#instance_properties)
+   */
   m44: number;
   /**
-   * The **`invertSelf()`** method of the DOMMatrix interface inverts the original matrix. If the matrix cannot be inverted, the new matrix's components are all set to NaN and its is2D property is set to false.
+   * Metoda **`invertSelf()`** interfejsu DOMMatrix odwraca pierwotną macierz.
+   * Jeśli macierzy nie da się odwrócić, wszystkie składowe nowej macierzy
+   * dostają wartość NaN, a jej właściwość is2D wartość false.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/invertSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/invertSelf)
    */
   invertSelf(): DOMMatrix;
   /**
-   * The **`multiplySelf()`** method of the DOMMatrix interface multiplies a matrix by the otherMatrix parameter, computing the dot product of the original matrix and the specified matrix: A⋅B. If no matrix is specified as the multiplier, the matrix is multiplied by a matrix in which every element is 0 except the bottom-right corner and the element immediately above and to its left: m33 and m34. These have the default value of 1.
+   * Metoda **`multiplySelf()`** interfejsu DOMMatrix mnoży macierz przez
+   * parametr otherMatrix, obliczając iloczyn macierzy pierwotnej i podanej:
+   * A⋅B. Jeśli nie podano macierzy jako mnożnika, macierz jest mnożona przez
+   * macierz, w której każdy element to 0 poza prawym dolnym rogiem i elementem
+   * tuż nad nim po lewej: m33 i m34. Mają one domyślną wartość 1.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/multiplySelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/multiplySelf)
    */
   multiplySelf(other?: DOMMatrixInit): DOMMatrix;
   /**
-   * The **`preMultiplySelf()`** method of the DOMMatrix interface modifies the matrix by pre-multiplying it with the specified DOMMatrix. This is equivalent to the dot product B⋅A, where matrix A is the source matrix and B is the matrix given as an input to the method. If no matrix is specified as the multiplier, the matrix is multiplied by a matrix in which every element is 0 except the bottom-right corner and the element immediately above and to its left: m33 and m34. These have the default value of 1.
+   * Metoda **`preMultiplySelf()`** interfejsu DOMMatrix zmienia macierz, mnożąc
+   * ją lewostronnie przez podaną DOMMatrix. Odpowiada to iloczynowi B⋅A, gdzie
+   * A to macierz źródłowa, a B to macierz podana metodzie. Jeśli nie podano
+   * macierzy jako mnożnika, macierz jest mnożona przez macierz, w której każdy
+   * element to 0 poza prawym dolnym rogiem i elementem tuż nad nim po lewej:
+   * m33 i m34. Mają one domyślną wartość 1.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/preMultiplySelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/preMultiplySelf)
    */
   preMultiplySelf(other?: DOMMatrixInit): DOMMatrix;
   /**
-   * The **`rotateAxisAngleSelf()`** method of the DOMMatrix interface is a transformation method that rotates the source matrix by the given vector and angle, returning the altered matrix.
+   * Metoda **`rotateAxisAngleSelf()`** interfejsu DOMMatrix to metoda
+   * przekształcenia, która obraca macierz źródłową o podany wektor i kąt i
+   * zwraca zmienioną macierz.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/rotateAxisAngleSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/rotateAxisAngleSelf)
    */
   rotateAxisAngleSelf(
     x?: number,
@@ -10225,21 +11032,30 @@ interface DOMMatrix extends DOMMatrixReadOnly {
     angle?: number,
   ): DOMMatrix;
   /**
-   * The **`rotateFromVectorSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix by rotating the matrix by the angle between the specified vector and (1, 0). The rotation angle is determined by the angle between the vector (1,0)T and (x,y)T in the clockwise direction, or (+/-)arctan(y/x). If x and y are both 0, the angle is specified as 0, and the matrix is not altered.
+   * Metoda **`rotateFromVectorSelf()`** interfejsu DOMMatrix to zmieniająca
+   * macierz metoda przekształcenia, która obraca macierz o kąt między podanym
+   * wektorem a (1, 0). Kąt obrotu to kąt między wektorem (1,0)T a (x,y)T
+   * mierzony zgodnie z ruchem wskazówek zegara, czyli (+/-)arctan(y/x). Jeśli x
+   * i y są oba równe 0, kąt przyjmuje się jako 0, a macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/rotateFromVectorSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/rotateFromVectorSelf)
    */
   rotateFromVectorSelf(x?: number, y?: number): DOMMatrix;
   /**
-   * The **`rotateSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix. It rotates the source matrix around each of its axes by the specified number of degrees and returns the rotated matrix.
+   * Metoda **`rotateSelf()`** interfejsu DOMMatrix to zmieniająca macierz
+   * metoda przekształcenia. Obraca macierz źródłową wokół każdej z jej osi o
+   * podaną liczbę stopni i zwraca obróconą macierz.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/rotateSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/rotateSelf)
    */
   rotateSelf(rotX?: number, rotY?: number, rotZ?: number): DOMMatrix;
   /**
-   * The **`scale3dSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix by applying a specified scaling factor to all three axes, centered on the given origin, with a default origin of (0, 0, 0), returning the 3D-scaled matrix.
+   * Metoda **`scale3dSelf()`** interfejsu DOMMatrix to zmieniająca macierz
+   * metoda przekształcenia, która stosuje podany współczynnik skali do
+   * wszystkich trzech osi, ze środkiem w podanym punkcie początkowym (domyślnie
+   * (0, 0, 0)), i zwraca macierz przeskalowaną w 3D.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/scale3dSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/scale3dSelf)
    */
   scale3dSelf(
     scale?: number,
@@ -10248,9 +11064,12 @@ interface DOMMatrix extends DOMMatrixReadOnly {
     originZ?: number,
   ): DOMMatrix;
   /**
-   * The **`scaleSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix by applying a specified scaling factor, centered on the given origin, with a default origin of (0, 0), returning the scaled matrix.
+   * Metoda **`scaleSelf()`** interfejsu DOMMatrix to zmieniająca macierz metoda
+   * przekształcenia, która stosuje podany współczynnik skali ze środkiem w
+   * podanym punkcie początkowym (domyślnie (0, 0)) i zwraca przeskalowaną
+   * macierz.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/scaleSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/scaleSelf)
    */
   scaleSelf(
     scaleX?: number,
@@ -10261,33 +11080,43 @@ interface DOMMatrix extends DOMMatrixReadOnly {
     originZ?: number,
   ): DOMMatrix;
   /**
-   * The **`setMatrixValue()`** method of the DOMMatrix interface replaces the contents of the matrix with the matrix described by the specified transform or transforms, returning itself.
+   * Metoda **`setMatrixValue()`** interfejsu DOMMatrix zastępuje zawartość
+   * macierzy macierzą opisaną podanym przekształceniem lub przekształceniami i
+   * zwraca samą siebie.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/setMatrixValue)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/setMatrixValue)
    */
   setMatrixValue(transformList: string): DOMMatrix;
   /**
-   * The **`skewXSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix. It skews the source matrix by applying the specified skew transformation along the X-axis and returns the skewed matrix.
+   * Metoda **`skewXSelf()`** interfejsu DOMMatrix to zmieniająca macierz metoda
+   * przekształcenia. Pochyla macierz źródłową, stosując podane pochylenie
+   * wzdłuż osi X, i zwraca pochyloną macierz.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/skewXSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/skewXSelf)
    */
   skewXSelf(sx?: number): DOMMatrix;
   /**
-   * The **`skewYSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix. It skews the source matrix by applying the specified skew transformation along the Y-axis and returns the skewed matrix.
+   * Metoda **`skewYSelf()`** interfejsu DOMMatrix to zmieniająca macierz metoda
+   * przekształcenia. Pochyla macierz źródłową, stosując podane pochylenie
+   * wzdłuż osi Y, i zwraca pochyloną macierz.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/skewYSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/skewYSelf)
    */
   skewYSelf(sy?: number): DOMMatrix;
   /**
-   * The **`translateSelf()`** method of the DOMMatrix interface is a mutable transformation method that modifies a matrix. It applies the specified vectors and returns the updated matrix. The default vector is [0, 0, 0].
+   * Metoda **`translateSelf()`** interfejsu DOMMatrix to zmieniająca macierz
+   * metoda przekształcenia. Stosuje podane wektory i zwraca zmienioną macierz.
+   * Domyślny wektor to [0, 0, 0].
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/translateSelf)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/translateSelf)
    */
   translateSelf(tx?: number, ty?: number, tz?: number): DOMMatrix;
 }
 
 /**
- * The **`DOMMatrix`** interface represents 4×4 matrices, suitable for 2D and 3D operations including rotation and translation. It is a mutable version of the DOMMatrixReadOnly interface. The interface is available inside web workers.
+ * Interfejs **`DOMMatrix`** to macierz 4×4, nadająca się do operacji 2D i 3D,
+ * m.in. obrotu i przesunięcia. To zmienna (mutable) wersja interfejsu
+ * DOMMatrixReadOnly. Interfejs jest dostępny w wątkach roboczych (web workers).
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix)
  *
@@ -10305,27 +11134,35 @@ declare var DOMMatrix: {
   prototype: DOMMatrix;
   new (init?: string | number[]): DOMMatrix;
   /**
-   * The **`fromFloat32Array()`** static method of the DOMMatrix interface creates a new DOMMatrix object given an array of single-precision (32-bit) floating-point values.
+   * Statyczna metoda **`fromFloat32Array()`** interfejsu DOMMatrix tworzy nowy
+   * obiekt DOMMatrix z tablicy liczb zmiennoprzecinkowych pojedynczej precyzji
+   * (32-bitowych).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromFloat32Array_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromFloat32Array_static)
    */
   fromFloat32Array(array32: Float32Array<ArrayBuffer>): DOMMatrix;
   /**
-   * The **`fromFloat64Array()`** static method of the DOMMatrix interface creates a new DOMMatrix object given an array of double-precision (64-bit) floating-point values.
+   * Statyczna metoda **`fromFloat64Array()`** interfejsu DOMMatrix tworzy nowy
+   * obiekt DOMMatrix z tablicy liczb zmiennoprzecinkowych podwójnej precyzji
+   * (64-bitowych).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromFloat64Array_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromFloat64Array_static)
    */
   fromFloat64Array(array64: Float64Array<ArrayBuffer>): DOMMatrix;
   /**
-   * The **`fromMatrix()`** static method of the DOMMatrix interface creates a new DOMMatrix object given an existing matrix or an object which provides the values for its properties.
+   * Statyczna metoda **`fromMatrix()`** interfejsu DOMMatrix tworzy nowy obiekt
+   * DOMMatrix z istniejącej macierzy albo z obiektu, który podaje wartości jej
+   * właściwości.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromMatrix_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrix/fromMatrix_static)
    */
   fromMatrix(other?: DOMMatrixInit): DOMMatrix;
 };
 
 /**
- * The **`DOMMatrixReadOnly`** interface represents a read-only 4×4 matrix, suitable for 2D and 3D operations. The DOMMatrix interface — which is based upon DOMMatrixReadOnly—adds mutability, allowing you to alter the matrix after creating it.
+ * Interfejs **`DOMMatrixReadOnly`** to macierz 4×4 tylko do odczytu, nadająca
+ * się do operacji 2D i 3D. Interfejs DOMMatrix — oparty na DOMMatrixReadOnly —
+ * dodaje możliwość zmian, czyli pozwala zmieniać macierz po jej utworzeniu.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly)
  *
@@ -10340,96 +11177,162 @@ declare var DOMMatrix: {
  * @experimental
  */
 interface DOMMatrixReadOnly {
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly a: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly b: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly c: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly d: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly e: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly f: number;
   /**
-   * The readonly **`is2D`** property of the DOMMatrixReadOnly interface is a Boolean flag that is true when the matrix is 2D. The value is true if the matrix was initialized as a 2D matrix and only 2D transformation operations were applied. Otherwise, the matrix is defined in 3D, and is2D is false.
+   * Właściwość tylko do odczytu **`is2D`** interfejsu DOMMatrixReadOnly to
+   * flaga logiczna, która ma wartość true, gdy macierz jest 2D. Jest true,
+   * jeśli macierz zainicjowano jako macierz 2D i stosowano do niej tylko
+   * przekształcenia 2D. W przeciwnym razie macierz jest określona w 3D, a is2D
+   * ma wartość false.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/is2D)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/is2D)
    */
   readonly is2D: boolean;
   /**
-   * The readonly **`isIdentity`** property of the DOMMatrixReadOnly interface is a Boolean whose value is true if the matrix is the identity matrix.
+   * Właściwość tylko do odczytu **`isIdentity`** interfejsu DOMMatrixReadOnly
+   * to wartość logiczna równa true, jeśli macierz jest macierzą jednostkową.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/isIdentity)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/isIdentity)
    */
   readonly isIdentity: boolean;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m11: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m12: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m13: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m14: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m21: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m22: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m23: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m24: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m31: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m32: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m33: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m34: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m41: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m42: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m43: number;
-  /** [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties) */
+  /**
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly#instance_properties)
+   */
   readonly m44: number;
   /**
-   * The **`flipX()`** method of the DOMMatrixReadOnly interface creates a new matrix being the result of the original matrix flipped about the x-axis. This is equivalent to multiplying the matrix by DOMMatrix(-1, 0, 0, 1, 0, 0). The original matrix is not modified.
+   * Metoda **`flipX()`** interfejsu DOMMatrixReadOnly tworzy nową macierz,
+   * będącą wynikiem odbicia pierwotnej macierzy względem osi x. Odpowiada to
+   * pomnożeniu macierzy przez DOMMatrix(-1, 0, 0, 1, 0, 0). Pierwotna macierz
+   * się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/flipX)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/flipX)
    */
   flipX(): DOMMatrix;
   /**
-   * The **`flipY()`** method of the DOMMatrixReadOnly interface creates a new matrix being the result of the original matrix flipped about the y-axis. This is equivalent to multiplying the matrix by DOMMatrix(1, 0, 0, -1, 0, 0). The original matrix is not modified.
+   * Metoda **`flipY()`** interfejsu DOMMatrixReadOnly tworzy nową macierz,
+   * będącą wynikiem odbicia pierwotnej macierzy względem osi y. Odpowiada to
+   * pomnożeniu macierzy przez DOMMatrix(1, 0, 0, -1, 0, 0). Pierwotna macierz
+   * się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/flipY)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/flipY)
    */
   flipY(): DOMMatrix;
   /**
-   * The **`inverse()`** method of the DOMMatrixReadOnly interface creates a new matrix which is the inverse of the original matrix. If the matrix cannot be inverted, the new matrix's components are all set to NaN and its is2D property is set to false. The original matrix is not changed.
+   * Metoda **`inverse()`** interfejsu DOMMatrixReadOnly tworzy nową macierz,
+   * odwrotną do pierwotnej. Jeśli macierzy nie da się odwrócić, wszystkie
+   * składowe nowej macierzy dostają wartość NaN, a jej właściwość is2D wartość
+   * false. Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/inverse)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/inverse)
    */
   inverse(): DOMMatrix;
   /**
-   * The **`multiply()`** method of the DOMMatrixReadOnly interface creates and returns a new matrix which is the dot product of the matrix and the otherMatrix parameter. If otherMatrix is omitted, the matrix is multiplied by a matrix in which every element is 0 except the bottom-right corner and the element immediately above and to its left: m33 and m34. These have the default value of 1. The original matrix is not modified.
+   * Metoda **`multiply()`** interfejsu DOMMatrixReadOnly tworzy i zwraca nową
+   * macierz, będącą iloczynem macierzy i parametru otherMatrix. Jeśli pominięto
+   * otherMatrix, macierz jest mnożona przez macierz, w której każdy element to
+   * 0 poza prawym dolnym rogiem i elementem tuż nad nim po lewej: m33 i m34.
+   * Mają one domyślną wartość 1. Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/multiply)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/multiply)
    */
   multiply(other?: DOMMatrixInit): DOMMatrix;
   /**
-   * The **`rotate()`** method of the DOMMatrixReadOnly interface returns a new DOMMatrix created by rotating the source matrix around each of its axes by the specified number of degrees. The original matrix is not altered.
+   * Metoda **`rotate()`** interfejsu DOMMatrixReadOnly zwraca nową DOMMatrix,
+   * powstałą przez obrót macierzy źródłowej wokół każdej z jej osi o podaną
+   * liczbę stopni. Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/rotate)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/rotate)
    */
   rotate(rotX?: number, rotY?: number, rotZ?: number): DOMMatrix;
   /**
-   * The **`rotateAxisAngle()`** method of the DOMMatrixReadOnly interface returns a new DOMMatrix created by rotating the source matrix by the given vector and angle. The original matrix is not altered.
+   * Metoda **`rotateAxisAngle()`** interfejsu DOMMatrixReadOnly zwraca nową
+   * DOMMatrix, powstałą przez obrót macierzy źródłowej o podany wektor i kąt.
+   * Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/rotateAxisAngle)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/rotateAxisAngle)
    */
   rotateAxisAngle(
     x?: number,
@@ -10438,15 +11341,21 @@ interface DOMMatrixReadOnly {
     angle?: number,
   ): DOMMatrix;
   /**
-   * The **`rotateFromVector()`** method of the DOMMatrixReadOnly interface is returns a new DOMMatrix created by rotating the source matrix by the angle between the specified vector and (1, 0). The rotation angle is determined by the angle between the vector (1,0)T and (x,y)T in the clockwise direction, or (+/-)arctan(y/x). If x and y are both 0, the angle is specified as 0. The original matrix is not altered.
+   * Metoda **`rotateFromVector()`** interfejsu DOMMatrixReadOnly zwraca nową
+   * DOMMatrix, powstałą przez obrót macierzy źródłowej o kąt między podanym
+   * wektorem a (1, 0). Kąt obrotu to kąt między wektorem (1,0)T a (x,y)T
+   * mierzony zgodnie z ruchem wskazówek zegara, czyli (+/-)arctan(y/x). Jeśli x
+   * i y są oba równe 0, kąt przyjmuje się jako 0. Pierwotna macierz się nie
+   * zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/rotateFromVector)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/rotateFromVector)
    */
   rotateFromVector(x?: number, y?: number): DOMMatrix;
   /**
-   * The **`scale()`** method of the DOMMatrixReadOnly interface creates a new matrix being the result of the original matrix with a scale transform applied.
+   * Metoda **`scale()`** interfejsu DOMMatrixReadOnly tworzy nową macierz,
+   * będącą wynikiem zastosowania do pierwotnej macierzy przekształcenia skali.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/scale)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/scale)
    */
   scale(
     scaleX?: number,
@@ -10457,9 +11366,13 @@ interface DOMMatrixReadOnly {
     originZ?: number,
   ): DOMMatrix;
   /**
-   * The **`scale3d()`** method of the DOMMatrixReadOnly interface creates a new matrix which is the result of a 3D scale transform being applied to the matrix. It returns a new DOMMatrix created by scaling the source 3d matrix by the given scale factor centered on the origin point specified by the origin parameters, with a default origin of (0, 0, 0). The original matrix is not modified.
+   * Metoda **`scale3d()`** interfejsu DOMMatrixReadOnly tworzy nową macierz,
+   * będącą wynikiem zastosowania do macierzy przekształcenia skali 3D. Zwraca
+   * nową DOMMatrix, powstałą przez przeskalowanie źródłowej macierzy 3D podanym
+   * współczynnikiem ze środkiem w punkcie podanym parametrami origin (domyślnie
+   * (0, 0, 0)). Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/scale3d)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/scale3d)
    */
   scale3d(
     scale?: number,
@@ -10470,52 +11383,74 @@ interface DOMMatrixReadOnly {
   /** @deprecated */
   scaleNonUniform(scaleX?: number, scaleY?: number): DOMMatrix;
   /**
-   * The **`skewX()`** method of the DOMMatrixReadOnly interface returns a new DOMMatrix created by applying the specified skew transformation to the source matrix along its x-axis. The original matrix is not modified.
+   * Metoda **`skewX()`** interfejsu DOMMatrixReadOnly zwraca nową DOMMatrix,
+   * powstałą przez zastosowanie do macierzy źródłowej podanego pochylenia
+   * wzdłuż jej osi x. Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/skewX)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/skewX)
    */
   skewX(sx?: number): DOMMatrix;
   /**
-   * The **`skewY()`** method of the DOMMatrixReadOnly interface returns a new DOMMatrix created by applying the specified skew transformation to the source matrix along its y-axis. The original matrix is not modified.
+   * Metoda **`skewY()`** interfejsu DOMMatrixReadOnly zwraca nową DOMMatrix,
+   * powstałą przez zastosowanie do macierzy źródłowej podanego pochylenia
+   * wzdłuż jej osi y. Pierwotna macierz się nie zmienia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/skewY)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/skewY)
    */
   skewY(sy?: number): DOMMatrix;
   /**
-   * The **`toFloat32Array()`** method of the DOMMatrixReadOnly interface returns a new Float32Array containing all 16 elements (m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44) which comprise the matrix. The elements are stored into the array as single-precision floating-point numbers in column-major (colexographical access, or "colex") order. (In other words, down the first column from top to bottom, then the second column, and so forth.)
+   * Metoda **`toFloat32Array()`** interfejsu DOMMatrixReadOnly zwraca nową
+   * tablicę Float32Array ze wszystkimi 16 elementami macierzy (m11, m12, m13,
+   * m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44). Elementy
+   * są zapisywane w tablicy jako liczby zmiennoprzecinkowe pojedynczej precyzji
+   * w kolejności kolumnowej (column-major, „colex”). (Czyli w dół pierwszej
+   * kolumny od góry do dołu, potem druga kolumna itd.)
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toFloat32Array)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toFloat32Array)
    */
   toFloat32Array(): Float32Array<ArrayBuffer>;
   /**
-   * The **`toFloat64Array()`** method of the DOMMatrixReadOnly interface returns a new Float64Array containing all 16 elements (m11, m12, m13, m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44) which comprise the matrix. The elements are stored into the array as double-precision floating-point numbers in column-major (colexographical access, or "colex") order. (In other words, down the first column from top to bottom, then the second column, and so forth.)
+   * Metoda **`toFloat64Array()`** interfejsu DOMMatrixReadOnly zwraca nową
+   * tablicę Float64Array ze wszystkimi 16 elementami macierzy (m11, m12, m13,
+   * m14, m21, m22, m23, m24, m31, m32, m33, m34, m41, m42, m43, m44). Elementy
+   * są zapisywane w tablicy jako liczby zmiennoprzecinkowe podwójnej precyzji w
+   * kolejności kolumnowej (column-major, „colex”). (Czyli w dół pierwszej
+   * kolumny od góry do dołu, potem druga kolumna itd.)
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toFloat64Array)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toFloat64Array)
    */
   toFloat64Array(): Float64Array<ArrayBuffer>;
   /**
-   * The **`toJSON()`** method of the DOMMatrixReadOnly interface creates and returns a JSON object. The JSON object includes the 2D matrix elements a through f, the 16 elements of the 4X4 3D matrix, m[1-4][1-4], the boolean is2D property, and the boolean isIdentity property.
+   * Metoda **`toJSON()`** interfejsu DOMMatrixReadOnly tworzy i zwraca obiekt
+   * JSON. Obiekt zawiera elementy macierzy 2D od a do f, 16 elementów macierzy
+   * 3D 4X4, m[1-4][1-4], logiczną właściwość is2D i logiczną właściwość
+   * isIdentity.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toJSON)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/toJSON)
    */
   toJSON(): any;
   /**
-   * The **`transformPoint`** method of the DOMMatrixReadOnly interface creates a new DOMPoint object, transforming a specified point by the matrix. Neither the matrix nor the original point are altered.
+   * Metoda **`transformPoint`** interfejsu DOMMatrixReadOnly tworzy nowy obiekt
+   * DOMPoint, przekształcając podany punkt macierzą. Ani macierz, ani pierwotny
+   * punkt się nie zmieniają.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/transformPoint)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/transformPoint)
    */
   transformPoint(point?: DOMPointInit): DOMPoint;
   /**
-   * The **`translate()`** method of the DOMMatrixReadOnly interface creates a new matrix being the result of the original matrix with a translation applied.
+   * Metoda **`translate()`** interfejsu DOMMatrixReadOnly tworzy nową macierz,
+   * będącą wynikiem zastosowania do pierwotnej macierzy przesunięcia.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/translate)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/translate)
    */
   translate(tx?: number, ty?: number, tz?: number): DOMMatrix;
   toString(): string;
 }
 
 /**
- * The **`DOMMatrixReadOnly`** interface represents a read-only 4×4 matrix, suitable for 2D and 3D operations. The DOMMatrix interface — which is based upon DOMMatrixReadOnly—adds mutability, allowing you to alter the matrix after creating it.
+ * Interfejs **`DOMMatrixReadOnly`** to macierz 4×4 tylko do odczytu, nadająca
+ * się do operacji 2D i 3D. Interfejs DOMMatrix — oparty na DOMMatrixReadOnly —
+ * dodaje możliwość zmian, czyli pozwala zmieniać macierz po jej utworzeniu.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly)
  *
@@ -10533,21 +11468,27 @@ declare var DOMMatrixReadOnly: {
   prototype: DOMMatrixReadOnly;
   new (init?: string | number[]): DOMMatrixReadOnly;
   /**
-   * The **`fromFloat32Array()`** static method of the DOMMatrixReadOnly interface creates a new DOMMatrixReadOnly object given an array of single-precision (32-bit) floating-point values.
+   * Statyczna metoda **`fromFloat32Array()`** interfejsu DOMMatrixReadOnly
+   * tworzy nowy obiekt DOMMatrixReadOnly z tablicy liczb zmiennoprzecinkowych
+   * pojedynczej precyzji (32-bitowych).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromFloat32Array_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromFloat32Array_static)
    */
   fromFloat32Array(array32: Float32Array<ArrayBuffer>): DOMMatrixReadOnly;
   /**
-   * The **`fromFloat64Array()`** static method of the DOMMatrixReadOnly interface creates a new DOMMatrixReadOnly object given an array of double-precision (64-bit) floating-point values.
+   * Statyczna metoda **`fromFloat64Array()`** interfejsu DOMMatrixReadOnly
+   * tworzy nowy obiekt DOMMatrixReadOnly z tablicy liczb zmiennoprzecinkowych
+   * podwójnej precyzji (64-bitowych).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromFloat64Array_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromFloat64Array_static)
    */
   fromFloat64Array(array64: Float64Array<ArrayBuffer>): DOMMatrixReadOnly;
   /**
-   * The **`fromMatrix()`** static method of the DOMMatrixReadOnly interface creates a new DOMMatrixReadOnly object given an existing matrix or an object which provides the values for its properties.
+   * Statyczna metoda **`fromMatrix()`** interfejsu DOMMatrixReadOnly tworzy
+   * nowy obiekt DOMMatrixReadOnly z istniejącej macierzy albo z obiektu, który
+   * podaje wartości jej właściwości.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromMatrix_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMMatrixReadOnly/fromMatrix_static)
    */
   fromMatrix(other?: DOMMatrixInit): DOMMatrixReadOnly;
 };
@@ -10564,7 +11505,10 @@ interface DOMPointInit {
 }
 
 /**
- * A **`DOMPoint`** object represents a 2D or 3D point in a coordinate system; it includes values for the coordinates in up to three dimensions, as well as an optional perspective value. DOMPoint is based on DOMPointReadOnly but allows its properties' values to be changed.
+ * Obiekt **`DOMPoint`** to punkt 2D lub 3D w układzie współrzędnych; zawiera
+ * współrzędne w maksymalnie trzech wymiarach oraz opcjonalną wartość
+ * perspektywy. DOMPoint opiera się na DOMPointReadOnly, ale pozwala zmieniać
+ * wartości swoich właściwości.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint)
  *
@@ -10573,33 +11517,40 @@ interface DOMPointInit {
  */
 interface DOMPoint extends DOMPointReadOnly {
   /**
-   * The DOMPoint interface's **`w`** property holds the point's perspective value, w, for a point in space.
+   * Właściwość **`w`** interfejsu DOMPoint przechowuje wartość perspektywy w
+   * punktu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/w)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint/w)
    */
   w: number;
   /**
-   * The DOMPoint interface's **`x`** property holds the horizontal coordinate, x, for a point in space.
+   * Właściwość **`x`** interfejsu DOMPoint przechowuje współrzędną poziomą x
+   * punktu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/x)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint/x)
    */
   x: number;
   /**
-   * The DOMPoint interface's **`y`** property holds the vertical coordinate, y, for a point in space.
+   * Właściwość **`y`** interfejsu DOMPoint przechowuje współrzędną pionową y
+   * punktu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/y)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint/y)
    */
   y: number;
   /**
-   * The DOMPoint interface's **`z`** property specifies the depth coordinate of a point in space.
+   * Właściwość **`z`** interfejsu DOMPoint określa współrzędną głębokości
+   * punktu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/z)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint/z)
    */
   z: number;
 }
 
 /**
- * A **`DOMPoint`** object represents a 2D or 3D point in a coordinate system; it includes values for the coordinates in up to three dimensions, as well as an optional perspective value. DOMPoint is based on DOMPointReadOnly but allows its properties' values to be changed.
+ * Obiekt **`DOMPoint`** to punkt 2D lub 3D w układzie współrzędnych; zawiera
+ * współrzędne w maksymalnie trzech wymiarach oraz opcjonalną wartość
+ * perspektywy. DOMPoint opiera się na DOMPointReadOnly, ale pozwala zmieniać
+ * wartości swoich właściwości.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint)
  *
@@ -10610,15 +11561,17 @@ declare var DOMPoint: {
   prototype: DOMPoint;
   new (x?: number, y?: number, z?: number, w?: number): DOMPoint;
   /**
-   * The **`fromPoint()`** static method of the DOMPoint interface creates and returns a new mutable DOMPoint object given a source point.
+   * Statyczna metoda **`fromPoint()`** interfejsu DOMPoint tworzy i zwraca
+   * nowy, zmienny obiekt DOMPoint z podanego punktu źródłowego.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPoint/fromPoint_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPoint/fromPoint_static)
    */
   fromPoint(other?: DOMPointInit): DOMPoint;
 };
 
 /**
- * The **`DOMPointReadOnly`** interface specifies the coordinate and perspective fields used by DOMPoint to define a 2D or 3D point in a coordinate system.
+ * Interfejs **`DOMPointReadOnly`** określa pola współrzędnych i perspektywy,
+ * których DOMPoint używa do opisu punktu 2D lub 3D w układzie współrzędnych.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly)
  *
@@ -10627,45 +11580,55 @@ declare var DOMPoint: {
  */
 interface DOMPointReadOnly {
   /**
-   * The DOMPointReadOnly interface's **`w`** property holds the point's perspective value, w, for a read-only point in space.
+   * Właściwość **`w`** interfejsu DOMPointReadOnly przechowuje wartość
+   * perspektywy w punktu tylko do odczytu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/w)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/w)
    */
   readonly w: number;
   /**
-   * The DOMPointReadOnly interface's **`x`** property holds the horizontal coordinate, x, for a read-only point in space. This property cannot be changed by JavaScript code in this read-only version of the DOMPoint object.
+   * Właściwość **`x`** interfejsu DOMPointReadOnly przechowuje współrzędną
+   * poziomą x punktu tylko do odczytu w przestrzeni. W tej wersji obiektu
+   * DOMPoint tylko do odczytu kod JavaScript nie może zmienić tej właściwości.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/x)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/x)
    */
   readonly x: number;
   /**
-   * The DOMPointReadOnl**`y`** interface's y property holds the vertical coordinate, y, for a read-only point in space.
+   * Właściwość **`y`** interfejsu DOMPointReadOnly przechowuje współrzędną
+   * pionową y punktu tylko do odczytu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/y)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/y)
    */
   readonly y: number;
   /**
-   * The DOMPointReadOnly interface's **`z`** property holds the depth coordinate, z, for a read-only point in space.
+   * Właściwość **`z`** interfejsu DOMPointReadOnly przechowuje współrzędną
+   * głębokości z punktu tylko do odczytu w przestrzeni.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/z)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/z)
    */
   readonly z: number;
   /**
-   * The **`matrixTransform()`** method of the DOMPointReadOnly interface applies a matrix transform specified as an object to the DOMPointReadOnly object, creating and returning a new DOMPointReadOnly object. Neither the matrix nor the point are altered.
+   * Metoda **`matrixTransform()`** interfejsu DOMPointReadOnly stosuje do
+   * obiektu DOMPointReadOnly przekształcenie macierzowe podane jako obiekt,
+   * tworząc i zwracając nowy obiekt DOMPointReadOnly. Ani macierz, ani punkt
+   * się nie zmieniają.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/matrixTransform)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/matrixTransform)
    */
   matrixTransform(matrix?: DOMMatrixInit): DOMPoint;
   /**
-   * The DOMPointReadOnly method **`toJSON()`** returns an object giving the JSON form of the point object.
+   * Metoda **`toJSON()`** interfejsu DOMPointReadOnly zwraca obiekt z postacią
+   * JSON obiektu punktu.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/toJSON)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/toJSON)
    */
   toJSON(): any;
 }
 
 /**
- * The **`DOMPointReadOnly`** interface specifies the coordinate and perspective fields used by DOMPoint to define a 2D or 3D point in a coordinate system.
+ * Interfejs **`DOMPointReadOnly`** określa pola współrzędnych i perspektywy,
+ * których DOMPoint używa do opisu punktu 2D lub 3D w układzie współrzędnych.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly)
  *
@@ -10676,9 +11639,10 @@ declare var DOMPointReadOnly: {
   prototype: DOMPointReadOnly;
   new (x?: number, y?: number, z?: number, w?: number): DOMPointReadOnly;
   /**
-   * The static DOMPointReadOnly method **`fromPoint()`** creates and returns a new DOMPointReadOnly object given a source point.
+   * Statyczna metoda **`fromPoint()`** interfejsu DOMPointReadOnly tworzy i
+   * zwraca nowy obiekt DOMPointReadOnly z podanego punktu źródłowego.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/fromPoint_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMPointReadOnly/fromPoint_static)
    */
   fromPoint(other?: DOMPointInit): DOMPointReadOnly;
 };
@@ -10695,7 +11659,11 @@ interface DOMQuadInit {
 }
 
 /**
- * A **`DOMQuad`** is a collection of four DOMPoints defining the corners of an arbitrary quadrilateral. Returning DOMQuads lets getBoxQuads() return accurate information even when arbitrary 2D or 3D transforms are present. It has a handy bounds attribute returning a DOMRectReadOnly for those cases where you just want an axis-aligned bounding rectangle.
+ * **`DOMQuad`** to zbiór czterech obiektów DOMPoint wyznaczających narożniki
+ * dowolnego czworokąta. Zwracanie obiektów DOMQuad pozwala getBoxQuads()
+ * podawać dokładne informacje nawet przy dowolnych przekształceniach 2D lub 3D.
+ * Ma wygodny atrybut bounds, zwracający DOMRectReadOnly w przypadkach, gdy
+ * potrzebny jest tylko prostokąt ograniczający równoległy do osi.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad)
  *
@@ -10704,45 +11672,59 @@ interface DOMQuadInit {
  */
 interface DOMQuad {
   /**
-   * The DOMQuad interface's **`p1`** property holds the DOMPoint object that represents one of the four corners of the DOMQuad. When created from DOMQuad.fromRect(), it is the point (x, y).
+   * Właściwość **`p1`** interfejsu DOMQuad przechowuje obiekt DOMPoint, który
+   * jest jednym z czterech narożników DOMQuad. Przy tworzeniu przez
+   * DOMQuad.fromRect() to punkt (x, y).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/p1)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/p1)
    */
   readonly p1: DOMPoint;
   /**
-   * The DOMQuad interface's **`p2`** property holds the DOMPoint object that represents one of the four corners of the DOMQuad. When created from DOMQuad.fromRect(), it is the point (x + width, y).
+   * Właściwość **`p2`** interfejsu DOMQuad przechowuje obiekt DOMPoint, który
+   * jest jednym z czterech narożników DOMQuad. Przy tworzeniu przez
+   * DOMQuad.fromRect() to punkt (x + width, y).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/p2)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/p2)
    */
   readonly p2: DOMPoint;
   /**
-   * The DOMQuad interface's **`p3`** property holds the DOMPoint object that represents one of the four corners of the DOMQuad. When created from DOMQuad.fromRect(), it is the point (x + width, y + height).
+   * Właściwość **`p3`** interfejsu DOMQuad przechowuje obiekt DOMPoint, który
+   * jest jednym z czterech narożników DOMQuad. Przy tworzeniu przez
+   * DOMQuad.fromRect() to punkt (x + width, y + height).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/p3)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/p3)
    */
   readonly p3: DOMPoint;
   /**
-   * The DOMQuad interface's **`p4`** property holds the DOMPoint object that represents one of the four corners of the DOMQuad. When created from DOMQuad.fromRect(), it is the point (x, y + height).
+   * Właściwość **`p4`** interfejsu DOMQuad przechowuje obiekt DOMPoint, który
+   * jest jednym z czterech narożników DOMQuad. Przy tworzeniu przez
+   * DOMQuad.fromRect() to punkt (x, y + height).
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/p4)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/p4)
    */
   readonly p4: DOMPoint;
   /**
-   * The DOMQuad method **`getBounds()`** returns a DOMRect object representing the smallest rectangle that fully contains the DOMQuad object.
+   * Metoda **`getBounds()`** interfejsu DOMQuad zwraca obiekt DOMRect z
+   * najmniejszym prostokątem, który w całości zawiera obiekt DOMQuad.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/getBounds)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/getBounds)
    */
   getBounds(): DOMRect;
   /**
-   * The DOMQuad method **`toJSON()`** returns a JSON representation of the DOMQuad object.
+   * Metoda **`toJSON()`** interfejsu DOMQuad zwraca obiekt DOMQuad w postaci
+   * JSON.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/toJSON)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/toJSON)
    */
   toJSON(): any;
 }
 
 /**
- * A **`DOMQuad`** is a collection of four DOMPoints defining the corners of an arbitrary quadrilateral. Returning DOMQuads lets getBoxQuads() return accurate information even when arbitrary 2D or 3D transforms are present. It has a handy bounds attribute returning a DOMRectReadOnly for those cases where you just want an axis-aligned bounding rectangle.
+ * **`DOMQuad`** to zbiór czterech obiektów DOMPoint wyznaczających narożniki
+ * dowolnego czworokąta. Zwracanie obiektów DOMQuad pozwala getBoxQuads()
+ * podawać dokładne informacje nawet przy dowolnych przekształceniach 2D lub 3D.
+ * Ma wygodny atrybut bounds, zwracający DOMRectReadOnly w przypadkach, gdy
+ * potrzebny jest tylko prostokąt ograniczający równoległy do osi.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad)
  *
@@ -10758,15 +11740,19 @@ declare var DOMQuad: {
     p4?: DOMPointInit,
   ): DOMQuad;
   /**
-   * The **`fromQuad()`** static method of the DOMQuad interface returns a new DOMQuad object based on the provided set of coordinates in the shape of another DOMQuad object.
+   * Statyczna metoda **`fromQuad()`** interfejsu DOMQuad zwraca nowy obiekt
+   * DOMQuad na podstawie podanego zestawu współrzędnych w postaci innego
+   * obiektu DOMQuad.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/fromQuad_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/fromQuad_static)
    */
   fromQuad(other?: DOMQuadInit): DOMQuad;
   /**
-   * The **`fromRect()`** static method of the DOMQuad interface returns a new DOMQuad object based on the provided set of coordinates in the shape of a DOMRect object.
+   * Statyczna metoda **`fromRect()`** interfejsu DOMQuad zwraca nowy obiekt
+   * DOMQuad na podstawie podanego zestawu współrzędnych w postaci obiektu
+   * DOMRect.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMQuad/fromRect_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMQuad/fromRect_static)
    */
   fromRect(other?: DOMRectInit): DOMQuad;
 };
@@ -10783,7 +11769,7 @@ interface DOMRectInit {
 }
 
 /**
- * A **`DOMRect`** describes the size and position of a rectangle.
+ * **`DOMRect`** opisuje rozmiar i położenie prostokąta.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMRect)
  *
@@ -10792,33 +11778,39 @@ interface DOMRectInit {
  */
 interface DOMRect extends DOMRectReadOnly {
   /**
-   * The **`height`** property of the DOMRect interface represents the height of the rectangle. The value can be negative.
+   * Właściwość **`height`** interfejsu DOMRect to wysokość prostokąta. Wartość
+   * może być ujemna.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/height)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRect/height)
    */
   height: number;
   /**
-   * The **`width`** property of the DOMRect interface represents the width of the rectangle. The value can be negative.
+   * Właściwość **`width`** interfejsu DOMRect to szerokość prostokąta. Wartość
+   * może być ujemna.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/width)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRect/width)
    */
   width: number;
   /**
-   * The **`x`** property of the DOMRect interface represents the x-coordinate of the rectangle, which is the horizontal distance between the viewport's left edge and the rectangle's origin.
+   * Właściwość **`x`** interfejsu DOMRect to współrzędna x prostokąta, czyli
+   * odległość pozioma między lewą krawędzią obszaru widoku a punktem
+   * początkowym prostokąta.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/x)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRect/x)
    */
   x: number;
   /**
-   * The **`y`** property of the DOMRect interface represents the y-coordinate of the rectangle, which is the vertical distance between the viewport's top edge and the rectangle's origin.
+   * Właściwość **`y`** interfejsu DOMRect to współrzędna y prostokąta, czyli
+   * odległość pionowa między górną krawędzią obszaru widoku a punktem
+   * początkowym prostokąta.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/y)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRect/y)
    */
   y: number;
 }
 
 /**
- * A **`DOMRect`** describes the size and position of a rectangle.
+ * **`DOMRect`** opisuje rozmiar i położenie prostokąta.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMRect)
  *
@@ -10829,15 +11821,17 @@ declare var DOMRect: {
   prototype: DOMRect;
   new (x?: number, y?: number, width?: number, height?: number): DOMRect;
   /**
-   * The **`fromRect()`** static method of the DOMRect object creates a new DOMRect object with a given location and dimensions.
+   * Statyczna metoda **`fromRect()`** obiektu DOMRect tworzy nowy obiekt
+   * DOMRect o podanym położeniu i wymiarach.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRect/fromRect_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRect/fromRect_static)
    */
   fromRect(other?: DOMRectInit): DOMRect;
 };
 
 /**
- * The **`DOMRectReadOnly`** interface specifies the standard properties (also used by DOMRect) to define a rectangle whose properties are immutable.
+ * Interfejs **`DOMRectReadOnly`** określa standardowe właściwości (używane też
+ * przez DOMRect) opisujące prostokąt o niezmiennych właściwościach.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly)
  *
@@ -10846,63 +11840,77 @@ declare var DOMRect: {
  */
 interface DOMRectReadOnly {
   /**
-   * The **`bottom`** read-only property of the DOMRectReadOnly interface returns the bottom coordinate value of the DOMRect. (Has the same value as y + height, or y if height is negative.)
+   * Właściwość tylko do odczytu **`bottom`** interfejsu DOMRectReadOnly zwraca
+   * współrzędną dolnej krawędzi DOMRect. (Ma tę samą wartość co y + height albo
+   * y, gdy height jest ujemne.)
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/bottom)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/bottom)
    */
   readonly bottom: number;
   /**
-   * The **`height`** read-only property of the DOMRectReadOnly interface represents the height of the DOMRect.
+   * Właściwość tylko do odczytu **`height`** interfejsu DOMRectReadOnly to
+   * wysokość DOMRect.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/height)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/height)
    */
   readonly height: number;
   /**
-   * The **`left`** read-only property of the DOMRectReadOnly interface returns the left coordinate value of the DOMRect. (Has the same value as x, or x + width if width is negative.)
+   * Właściwość tylko do odczytu **`left`** interfejsu DOMRectReadOnly zwraca
+   * współrzędną lewej krawędzi DOMRect. (Ma tę samą wartość co x albo x +
+   * width, gdy width jest ujemne.)
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/left)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/left)
    */
   readonly left: number;
   /**
-   * The **`right`** read-only property of the DOMRectReadOnly interface returns the right coordinate value of the DOMRect. (Has the same value as x + width, or x if width is negative.)
+   * Właściwość tylko do odczytu **`right`** interfejsu DOMRectReadOnly zwraca
+   * współrzędną prawej krawędzi DOMRect. (Ma tę samą wartość co x + width albo
+   * x, gdy width jest ujemne.)
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/right)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/right)
    */
   readonly right: number;
   /**
-   * The **`top`** read-only property of the DOMRectReadOnly interface returns the top coordinate value of the DOMRect. (Has the same value as y, or y + height if height is negative.)
+   * Właściwość tylko do odczytu **`top`** interfejsu DOMRectReadOnly zwraca
+   * współrzędną górnej krawędzi DOMRect. (Ma tę samą wartość co y albo y +
+   * height, gdy height jest ujemne.)
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/top)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/top)
    */
   readonly top: number;
   /**
-   * The **`width`** read-only property of the DOMRectReadOnly interface represents the width of the DOMRect.
+   * Właściwość tylko do odczytu **`width`** interfejsu DOMRectReadOnly to
+   * szerokość DOMRect.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/width)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/width)
    */
   readonly width: number;
   /**
-   * The **`x`** read-only property of the DOMRectReadOnly interface represents the x coordinate of the DOMRect's origin.
+   * Właściwość tylko do odczytu **`x`** interfejsu DOMRectReadOnly to
+   * współrzędna x punktu początkowego DOMRect.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/x)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/x)
    */
   readonly x: number;
   /**
-   * The **`y`** read-only property of the DOMRectReadOnly interface represents the y coordinate of the DOMRect's origin.
+   * Właściwość tylko do odczytu **`y`** interfejsu DOMRectReadOnly to
+   * współrzędna y punktu początkowego DOMRect.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/y)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/y)
    */
   readonly y: number;
   /**
-   * The DOMRectReadOnly method **`toJSON()`** returns a JSON representation of the DOMRectReadOnly object.
+   * Metoda **`toJSON()`** interfejsu DOMRectReadOnly zwraca obiekt
+   * DOMRectReadOnly w postaci JSON.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/toJSON)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/toJSON)
    */
   toJSON(): any;
 }
 
 /**
- * The **`DOMRectReadOnly`** interface specifies the standard properties (also used by DOMRect) to define a rectangle whose properties are immutable.
+ * Interfejs **`DOMRectReadOnly`** określa standardowe właściwości (używane też
+ * przez DOMRect) opisujące prostokąt o niezmiennych właściwościach.
  *
  * [MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly)
  *
@@ -10918,9 +11926,10 @@ declare var DOMRectReadOnly: {
     height?: number,
   ): DOMRectReadOnly;
   /**
-   * The **`fromRect()`** static method of the DOMRectReadOnly object creates a new DOMRectReadOnly object with a given location and dimensions.
+   * Statyczna metoda **`fromRect()`** obiektu DOMRectReadOnly tworzy nowy
+   * obiekt DOMRectReadOnly o podanym położeniu i wymiarach.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/fromRect_static)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/DOMRectReadOnly/fromRect_static)
    */
   fromRect(other?: DOMRectInit): DOMRectReadOnly;
 };
@@ -10945,10 +11954,11 @@ interface DomIterable<K, V> {
 /** @category Fetch */
 type FormDataEntryValue = File | string;
 
-/** Provides a way to easily construct a set of key/value pairs representing
- * form fields and their values, which can then be easily sent using the
- * XMLHttpRequest.send() method. It uses the same format a form would use if the
- * encoding type were set to "multipart/form-data".
+/**
+ * Pozwala łatwo zbudować zestaw par klucz–wartość, opisujących pola formularza
+ * i ich wartości, które potem można łatwo wysłać metodą XMLHttpRequest.send().
+ * Używa tego samego formatu, którego użyłby formularz z typem kodowania
+ * ustawionym na "multipart/form-data".
  *
  * @category Fetch
  */
@@ -10961,10 +11971,11 @@ interface FormData extends DomIterable<string, FormDataEntryValue> {
   set(name: string, value: string | Blob, fileName?: string): void;
 }
 
-/** Provides a way to construct a set of key/value pairs representing form
- * fields and their values, which can then be sent using the {@linkcode fetch}
- * API. It uses the same format a form would use if the encoding type were set
- * to `"multipart/form-data"`.
+/**
+ * Pozwala zbudować zestaw par klucz–wartość, opisujących pola formularza i ich
+ * wartości, które potem można wysłać przez API {@linkcode fetch}. Używa tego
+ * samego formatu, którego użyłby formularz z typem kodowania ustawionym na
+ * `"multipart/form-data"`.
  *
  * @see https://developer.mozilla.org/docs/Web/API/FormData
  *
@@ -10977,86 +11988,100 @@ declare var FormData: {
 
 /** @category Fetch */
 interface Body {
-  /** A simple getter used to expose a `ReadableStream` of the body contents. */
+  /** Prosty getter udostępniający `ReadableStream` z zawartością treści (body). */
   readonly body: ReadableStream<Uint8Array<ArrayBuffer>> | null;
-  /** Stores a `Boolean` that declares whether the body has been used in a
-   * response yet.
+  /**
+   * Przechowuje `Boolean` mówiący, czy treść (body) została już użyta w
+   * odpowiedzi.
    */
   readonly bodyUsed: boolean;
-  /** Takes a `Response` stream and reads it to completion. It returns a promise
-   * that resolves with an `ArrayBuffer`.
+  /**
+   * Bierze strumień `Response` i czyta go do końca. Zwraca obietnicę, która
+   * rozwiązuje się obiektem `ArrayBuffer`.
    */
   arrayBuffer(): Promise<ArrayBuffer>;
-  /** Takes a `Response` stream and reads it to completion. It returns a promise
-   * that resolves with a `Blob`.
+  /**
+   * Bierze strumień `Response` i czyta go do końca. Zwraca obietnicę, która
+   * rozwiązuje się obiektem `Blob`.
    */
   blob(): Promise<Blob>;
-  /** Takes a `Response` stream and reads it to completion. It returns a promise
-   * that resolves with a `Uint8Array`.
+  /**
+   * Bierze strumień `Response` i czyta go do końca. Zwraca obietnicę, która
+   * rozwiązuje się obiektem `Uint8Array`.
    */
   bytes(): Promise<Uint8Array<ArrayBuffer>>;
-  /** Takes a `Response` stream and reads it to completion. It returns a promise
-   * that resolves with a `FormData` object.
+  /**
+   * Bierze strumień `Response` i czyta go do końca. Zwraca obietnicę, która
+   * rozwiązuje się obiektem `FormData`.
    */
   formData(): Promise<FormData>;
-  /** Takes a `Response` stream and reads it to completion. It returns a promise
-   * that resolves with the result of parsing the body text as JSON.
+  /**
+   * Bierze strumień `Response` i czyta go do końca. Zwraca obietnicę, która
+   * rozwiązuje się wynikiem parsowania treści jako JSON.
    */
   json(): Promise<any>;
-  /** Takes a `Response` stream and reads it to completion. It returns a promise
-   * that resolves with a `USVString` (text).
+  /**
+   * Bierze strumień `Response` i czyta go do końca. Zwraca obietnicę, która
+   * rozwiązuje się tekstem `USVString`.
    */
   text(): Promise<string>;
-  /** Takes a `Response` body stream and returns a `ReadableStream<string>`
-   * that streams the body decoded as UTF-8 text. */
+  /**
+   * Bierze strumień treści (body) `Response` i zwraca `ReadableStream<string>`,
+   * który strumieniuje treść zdekodowaną jako tekst UTF-8.
+   */
   textStream(): ReadableStream<string>;
 }
 
 /** @category Fetch */
 type HeadersInit = Iterable<string[]> | Record<string, string>;
 
-/** This Fetch API interface allows you to perform various actions on HTTP
- * request and response headers. These actions include retrieving, setting,
- * adding to, and removing. A Headers object has an associated header list,
- * which is initially empty and consists of zero or more name and value pairs.
- * You can add to this using methods like append() (see Examples). In all
- * methods of this interface, header names are matched by case-insensitive byte
- * sequence.
+/**
+ * Ten interfejs Fetch API pozwala wykonywać różne czynności na nagłówkach żądań
+ * i odpowiedzi HTTP: odczyt, ustawianie, dodawanie i usuwanie. Obiekt Headers
+ * ma związaną listę nagłówków, początkowo pustą, złożoną z zera lub więcej par
+ * nazwa–wartość. Można do niej dodawać metodami takimi jak append() (zobacz
+ * przykłady). We wszystkich metodach tego interfejsu nazwy nagłówków są
+ * porównywane jako ciągi bajtów bez rozróżniania wielkości liter.
  *
  * @category Fetch
  */
 interface Headers extends DomIterable<string, string> {
-  /** Appends a new value onto an existing header inside a `Headers` object, or
-   * adds the header if it does not already exist.
+  /**
+   * Dopisuje nową wartość do istniejącego nagłówka w obiekcie `Headers` albo
+   * dodaje nagłówek, jeśli jeszcze go nie ma.
    */
   append(name: string, value: string): void;
-  /** Deletes a header from a `Headers` object. */
+  /** Usuwa nagłówek z obiektu `Headers`. */
   delete(name: string): void;
-  /** Returns a `ByteString` sequence of all the values of a header within a
-   * `Headers` object with a given name.
+  /**
+   * Zwraca ciąg `ByteString` ze wszystkimi wartościami nagłówka o podanej
+   * nazwie w obiekcie `Headers`.
    */
   get(name: string): string | null;
-  /** Returns a boolean stating whether a `Headers` object contains a certain
-   * header.
+  /**
+   * Zwraca wartość logiczną mówiącą, czy obiekt `Headers` zawiera dany
+   * nagłówek.
    */
   has(name: string): boolean;
-  /** Sets a new value for an existing header inside a Headers object, or adds
-   * the header if it does not already exist.
+  /**
+   * Ustawia nową wartość istniejącego nagłówka w obiekcie Headers albo dodaje
+   * nagłówek, jeśli jeszcze go nie ma.
    */
   set(name: string, value: string): void;
-  /** Returns an array containing the values of all `Set-Cookie` headers
-   * associated with a response.
+  /**
+   * Zwraca tablicę z wartościami wszystkich nagłówków `Set-Cookie` związanych z
+   * odpowiedzią.
    */
   getSetCookie(): string[];
 }
 
-/** This Fetch API interface allows you to perform various actions on HTTP
- * request and response headers. These actions include retrieving, setting,
- * adding to, and removing. A Headers object has an associated header list,
- * which is initially empty and consists of zero or more name and value pairs.
- * You can add to this using methods like append() (see Examples). In all
- * methods of this interface, header names are matched by case-insensitive byte
- * sequence.
+/**
+ * Ten interfejs Fetch API pozwala wykonywać różne czynności na nagłówkach żądań
+ * i odpowiedzi HTTP: odczyt, ustawianie, dodawanie i usuwanie. Obiekt Headers
+ * ma związaną listę nagłówków, początkowo pustą, złożoną z zera lub więcej par
+ * nazwa–wartość. Można do niej dodawać metodami takimi jak append() (zobacz
+ * przykłady). We wszystkich metodach tego interfejsu nazwy nagłówków są
+ * porównywane jako ciągi bajtów bez rozróżniania wielkości liter.
  *
  * @category Fetch
  */
@@ -11128,165 +12153,164 @@ type RequestDestination =
 /** @category Fetch */
 interface RequestInit {
   /**
-   * A BodyInit object or null to set request's body.
+   * Obiekt BodyInit albo null, ustawiający treść (body) żądania.
    */
   body?: BodyInit | null;
   /**
-   * A string indicating how the request will interact with the browser's cache
-   * to set request's cache.
+   * Tekst określający, jak żądanie będzie korzystać z pamięci podręcznej
+   * (cache) przeglądarki; ustawia cache żądania.
    */
   cache?: RequestCache;
   /**
-   * A string indicating whether credentials will be sent with the request
-   * always, never, or only when sent to a same-origin URL. Sets request's
-   * credentials.
+   * Tekst określający, czy dane uwierzytelniające mają być wysyłane z żądaniem
+   * zawsze, nigdy, czy tylko do adresów URL tego samego pochodzenia
+   * (same-origin). Ustawia credentials żądania.
    */
   credentials?: RequestCredentials;
   /**
-   * A Headers object, an object literal, or an array of two-item arrays to set
-   * request's headers.
+   * Obiekt Headers, literał obiektu albo tablica dwuelementowych tablic,
+   * ustawiające nagłówki żądania.
    */
   headers?: HeadersInit;
   /**
-   * A cryptographic hash of the resource to be fetched by request. Sets
-   * request's integrity.
+   * Skrót kryptograficzny (hash) zasobu pobieranego żądaniem. Ustawia integrity
+   * żądania.
    */
   integrity?: string;
   /**
-   * A boolean to set request's keepalive.
+   * Wartość logiczna ustawiająca keepalive żądania.
    */
   keepalive?: boolean;
   /**
-   * A string to set request's method.
+   * Tekst ustawiający metodę żądania.
    */
   method?: string;
   /**
-   * A string to indicate whether the request will use CORS, or will be
-   * restricted to same-origin URLs. Sets request's mode.
+   * Tekst określający, czy żądanie użyje CORS, czy będzie ograniczone do
+   * adresów URL tego samego pochodzenia. Ustawia mode żądania.
    */
   mode?: RequestMode;
   /**
-   * A string indicating the relative priority of the request. Sets request's
-   * priority.
+   * Tekst określający względny priorytet żądania. Ustawia priority żądania.
    */
   priority?: RequestPriority;
   /**
-   * A string indicating whether request follows redirects, results in an error
-   * upon encountering a redirect, or returns the redirect (in an opaque
-   * fashion). Sets request's redirect.
+   * Tekst określający, czy żądanie podąża za przekierowaniami, kończy się
+   * błędem po napotkaniu przekierowania, czy zwraca przekierowanie (w sposób
+   * nieprzezroczysty). Ustawia redirect żądania.
    */
   redirect?: RequestRedirect;
   /**
-   * A string whose value is a same-origin URL, "about:client", or the empty
-   * string, to set request's referrer.
+   * Tekst — adres URL tego samego pochodzenia, "about:client" albo pusty tekst
+   * — ustawiający referrer żądania.
    */
   referrer?: string;
   /**
-   * A referrer policy to set request's referrerPolicy.
+   * Polityka referrera ustawiająca referrerPolicy żądania.
    */
   referrerPolicy?: ReferrerPolicy;
   /**
-   * An AbortSignal to set request's signal.
+   * AbortSignal ustawiający signal żądania.
    */
   signal?: AbortSignal | null;
   /**
-   * Can only be null. Used to disassociate request from any Window.
+   * Może mieć tylko wartość null. Służy do odłączenia żądania od jakiegokolwiek
+   * obiektu Window.
    */
   window?: any;
 }
 
-/** This Fetch API interface represents a resource request.
+/**
+ * Ten interfejs Fetch API to żądanie zasobu.
  *
  * @category Fetch
  */
 interface Request extends Body {
   /**
-   * Returns the cache mode associated with request, which is a string
-   * indicating how the request will interact with the browser's cache when
-   * fetching.
+   * Zwraca tryb pamięci podręcznej żądania — tekst określający, jak żądanie
+   * przy pobieraniu korzysta z pamięci podręcznej przeglądarki.
    */
   readonly cache: RequestCache;
   /**
-   * Returns the credentials mode associated with request, which is a string
-   * indicating whether credentials will be sent with the request always, never,
-   * or only when sent to a same-origin URL.
+   * Zwraca tryb danych uwierzytelniających żądania — tekst określający, czy
+   * dane uwierzytelniające są wysyłane z żądaniem zawsze, nigdy, czy tylko do
+   * adresów URL tego samego pochodzenia.
    */
   readonly credentials: RequestCredentials;
   /**
-   * Returns the kind of resource requested by request, e.g., "document" or "script".
+   * Zwraca rodzaj zasobu, o który prosi żądanie, np. "document" lub "script".
    */
   readonly destination: RequestDestination;
   /**
-   * Returns a Headers object consisting of the headers associated with request.
-   * Note that headers added in the network layer by the user agent will not be
-   * accounted for in this object, e.g., the "Host" header.
+   * Zwraca obiekt Headers z nagłówkami żądania. Nagłówki dodane w warstwie
+   * sieciowej przez agenta użytkownika, np. nagłówek "Host", nie są
+   * uwzględnione w tym obiekcie.
    */
   readonly headers: Headers;
   /**
-   * Returns request's subresource integrity metadata, which is a cryptographic
-   * hash of the resource being fetched. Its value consists of multiple hashes
-   * separated by whitespace. [SRI]
+   * Zwraca metadane integralności podzasobu (subresource integrity) żądania,
+   * czyli skrót kryptograficzny pobieranego zasobu. Wartość to kilka skrótów
+   * rozdzielonych białymi znakami. [SRI]
    */
   readonly integrity: string;
   /**
-   * Returns a boolean indicating whether or not request is for a history
-   * navigation (a.k.a. back-forward navigation).
+   * Zwraca wartość logiczną mówiącą, czy żądanie dotyczy nawigacji po historii
+   * (czyli nawigacji wstecz/naprzód).
    */
   readonly isHistoryNavigation: boolean;
   /**
-   * Returns a boolean indicating whether or not request is for a reload
-   * navigation, e.g. a refresh triggered via the browser's reload control or
-   * by calling location.reload().
+   * Zwraca wartość logiczną mówiącą, czy żądanie dotyczy nawigacji
+   * przeładowania, np. odświeżenia przyciskiem przeładowania w przeglądarce
+   * albo przez wywołanie location.reload().
    */
   readonly isReloadNavigation: boolean;
   /**
-   * Returns a boolean indicating whether or not request can outlive the global
-   * in which it was created.
+   * Zwraca wartość logiczną mówiącą, czy żądanie może przetrwać obiekt
+   * globalny, w którym je utworzono.
    */
   readonly keepalive: boolean;
   /**
-   * Returns request's HTTP method, which is "GET" by default.
+   * Zwraca metodę HTTP żądania; domyślnie "GET".
    */
   readonly method: string;
   /**
-   * Returns the mode associated with request, which is a string indicating
-   * whether the request will use CORS, or will be restricted to same-origin
-   * URLs.
+   * Zwraca tryb żądania — tekst określający, czy żądanie użyje CORS, czy będzie
+   * ograniczone do adresów URL tego samego pochodzenia.
    */
   readonly mode: RequestMode;
   /**
-   * Returns the redirect mode associated with request, which is a string
-   * indicating how redirects for the request will be handled during fetching. A
-   * request will follow redirects by default.
+   * Zwraca tryb przekierowań żądania — tekst określający, jak przy pobieraniu
+   * będą obsługiwane przekierowania. Domyślnie żądanie podąża za
+   * przekierowaniami.
    */
   readonly redirect: RequestRedirect;
   /**
-   * Returns the referrer of request. Its value can be a same-origin URL if
-   * explicitly set in init, the empty string to indicate no referrer, and
-   * "about:client" when defaulting to the global's default. This is used during
-   * fetching to determine the value of the `Referer` header of the request
-   * being made.
+   * Zwraca referrer żądania. Może to być adres URL tego samego pochodzenia,
+   * jeśli jawnie ustawiono go w init, pusty tekst oznaczający brak referrera
+   * albo "about:client", gdy przyjęto wartość domyślną obiektu globalnego.
+   * Służy przy pobieraniu do ustalenia wartości nagłówka `Referer` wysyłanego
+   * żądania.
    */
   readonly referrer: string;
   /**
-   * Returns the referrer policy associated with request. This is used during
-   * fetching to compute the value of the request's referrer.
+   * Zwraca politykę referrera żądania. Służy przy pobieraniu do obliczenia
+   * wartości referrera żądania.
    */
   readonly referrerPolicy: ReferrerPolicy;
   /**
-   * Returns the signal associated with request, which is an AbortSignal object
-   * indicating whether or not request has been aborted, and its abort event
-   * handler.
+   * Zwraca sygnał żądania — obiekt AbortSignal mówiący, czy żądanie zostało
+   * przerwane, wraz z obsługą jego zdarzenia abort.
    */
   readonly signal: AbortSignal;
   /**
-   * Returns the URL of request as a string.
+   * Zwraca adres URL żądania jako tekst.
    */
   readonly url: string;
   clone(): Request;
 }
 
-/** This Fetch API interface represents a resource request.
+/**
+ * Ten interfejs Fetch API to żądanie zasobu.
  *
  * @category Fetch
  */
@@ -11311,7 +12335,8 @@ type ResponseType =
   | "opaque"
   | "opaqueredirect";
 
-/** This Fetch API interface represents the response to a request.
+/**
+ * Ten interfejs Fetch API to odpowiedź na żądanie.
  *
  * @category Fetch
  */
@@ -11326,7 +12351,8 @@ interface Response extends Body {
   clone(): Response;
 }
 
-/** This Fetch API interface represents the response to a request.
+/**
+ * Ten interfejs Fetch API to odpowiedź na żądanie.
  *
  * @category Fetch
  */
@@ -11338,8 +12364,10 @@ declare var Response: {
   redirect(url: string | URL, status?: number): Response;
 };
 
-/** Fetch a resource from the network. It returns a `Promise` that resolves to the
- * `Response` to that `Request`, whether it is successful or not.
+/**
+ * Pobiera zasób z sieci. Zwraca `Promise`, który rozwiązuje się obiektem
+ * `Response` będącym odpowiedzią na to `Request` — niezależnie od tego, czy się
+ * powiodło.
  *
  * ```ts
  * const response = await fetch("http://my.json.host/data.json");
@@ -11373,10 +12401,10 @@ interface EventSourceEventMap {
   "open": Event;
 }
 
-/** Represents a connection to a server that sends
- * [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events),
- * receiving updates pushed by the server as a stream of `message` events over a
- * persistent HTTP connection that automatically reconnects when interrupted.
+/**
+ * Połączenie z serwerem, który wysyła [zdarzenia server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events);
+ * odbiera aktualizacje wypychane przez serwer jako strumień zdarzeń `message`
+ * przez trwałe połączenie HTTP, które po przerwaniu samo się odnawia.
  *
  * @category Fetch
  */
@@ -11385,19 +12413,23 @@ interface EventSource extends EventTarget {
   onmessage: ((this: EventSource, ev: MessageEvent) => any) | null;
   onopen: ((this: EventSource, ev: Event) => any) | null;
   /**
-   * Returns the state of this EventSource object's connection. It can have the values described below.
+   * Zwraca stan połączenia tego obiektu EventSource. Może mieć wartości opisane
+   * niżej.
    */
   readonly readyState: number;
   /**
-   * Returns the URL providing the event stream.
+   * Zwraca adres URL dostarczający strumień zdarzeń.
    */
   readonly url: string;
   /**
-   * Returns true if the credentials mode for connection requests to the URL providing the event stream is set to "include", and false otherwise.
+   * Zwraca true, jeśli tryb danych uwierzytelniających dla żądań połączenia do
+   * adresu URL dostarczającego strumień zdarzeń ma wartość "include", w
+   * przeciwnym razie false.
    */
   readonly withCredentials: boolean;
   /**
-   * Aborts any instances of the fetch algorithm started for this EventSource object, and sets the readyState attribute to CLOSED.
+   * Przerywa wszystkie uruchomione dla tego obiektu EventSource instancje
+   * algorytmu pobierania i ustawia atrybut readyState na CLOSED.
    */
   close(): void;
   readonly CONNECTING: 0;
@@ -11435,10 +12467,11 @@ interface EventSource extends EventTarget {
   ): void;
 }
 
-/** The `EventSource` interface is a web content's interface to server-sent
- * events. An `EventSource` instance opens a persistent connection to an HTTP
- * server, which sends events in `text/event-stream` format. The connection
- * remains open until closed by calling {@linkcode EventSource.close}.
+/**
+ * Interfejs `EventSource` to interfejs treści webowych do zdarzeń server-sent
+ * events. Instancja `EventSource` otwiera trwałe połączenie z serwerem HTTP,
+ * który wysyła zdarzenia w formacie `text/event-stream`. Połączenie pozostaje
+ * otwarte do zamknięcia przez wywołanie {@linkcode EventSource.close}.
  *
  * @see https://developer.mozilla.org/docs/Web/API/EventSource
  *
@@ -11474,7 +12507,7 @@ declare class GPUSupportedLimits {
   readonly maxTextureDimension3D: number;
   readonly maxTextureArrayLayers: number;
   readonly maxBindGroups: number;
-  // TODO(@crowlKats): support max_bind_groups_plus_vertex_buffers
+  // TODO(@crowlKats): obsłużyć max_bind_groups_plus_vertex_buffers
   readonly maxBindGroupsPlusVertexBuffers: number;
   readonly maxBindingsPerBindGroup: number;
   readonly maxDynamicUniformBuffersPerPipelineLayout: number;
@@ -11492,7 +12525,7 @@ declare class GPUSupportedLimits {
   readonly maxBufferSize: number;
   readonly maxVertexAttributes: number;
   readonly maxVertexBufferArrayStride: number;
-  // TODO(@crowlKats): support max_inter_stage_shader_variables
+  // TODO(@crowlKats): obsłużyć max_inter_stage_shader_variables
   readonly maxInterStageShaderVariables: number;
   readonly maxColorAttachments: number;
   readonly maxColorAttachmentBytesPerSample: number;
@@ -11534,7 +12567,8 @@ declare class GPUAdapterInfo {
 }
 
 /**
- * The entry point to WebGPU in Deno, accessed via the global navigator.gpu property.
+ * Punkt wejścia do WebGPU w Deno, dostępny przez globalną właściwość
+ * navigator.gpu.
  *
  * @example
  * ```ts
@@ -11581,7 +12615,7 @@ interface GPURequestAdapterOptions {
 type GPUPowerPreference = "low-power" | "high-performance";
 
 /**
- * Represents a physical GPU device that can be used to create a logical GPU device.
+ * Fizyczne urządzenie GPU, z którego można utworzyć logiczne urządzenie GPU.
  *
  * @example
  * ```ts
@@ -11647,7 +12681,7 @@ type GPUFeatureName =
   | "float32-filterable"
   | "dual-source-blending"
   | "subgroups"
-  // extended from spec
+  // rozszerzenie względem specyfikacji
   | "texture-format-16-bit-norm"
   | "texture-compression-astc-hdr"
   | "texture-adapter-specific-format-features"
@@ -11679,7 +12713,7 @@ type GPUFeatureName =
   | "shader-early-depth-test";
 
 /**
- * The primary interface for interacting with a WebGPU device.
+ * Główny interfejs do pracy z urządzeniem WebGPU.
  *
  * @example
  * ```ts
@@ -11753,7 +12787,7 @@ declare class GPUDevice extends EventTarget implements GPUObjectBase {
 }
 
 /**
- * Represents a block of memory allocated on the GPU.
+ * Blok pamięci przydzielony na GPU.
  *
  * @example
  * ```ts
@@ -11839,7 +12873,7 @@ declare class GPUMapMode {
 }
 
 /**
- * Represents a texture (image) in GPU memory.
+ * Tekstura (obraz) w pamięci GPU.
  *
  * @example
  * ```ts
@@ -12214,17 +13248,19 @@ declare class GPUCompilationInfo {
 }
 
 /**
- * The **`GPUPipelineError`** interface of the WebGPU API describes a pipeline failure.
- * Available only in secure contexts.
+ * Interfejs **`GPUPipelineError`** z WebGPU API opisuje błąd potoku (pipeline).
+ * Dostępny tylko w bezpiecznych kontekstach.
  *
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUPipelineError)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/GPUPipelineError)
  * @category GPU
  */
 interface GPUPipelineError extends DOMException {
   /**
-   * The **`reason`** read-only property of the GPUPipelineError interface defines the reason the pipeline creation failed in a machine-readable way.
+   * Właściwość tylko do odczytu **`reason`** interfejsu GPUPipelineError podaje
+   * w postaci czytelnej dla maszyny powód, dla którego utworzenie potoku się
+   * nie powiodło.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUPipelineError/reason)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/GPUPipelineError/reason)
    */
   readonly reason: "validation" | "internal";
 }
@@ -12241,7 +13277,8 @@ interface GPUPipelineErrorInit {
 }
 
 /**
- * Represents a compiled shader module that can be used to create graphics or compute pipelines.
+ * Skompilowany moduł shadera, z którego można tworzyć potoki graficzne lub
+ * obliczeniowe.
  *
  * @example
  * ```ts
@@ -12274,8 +13311,8 @@ declare class GPUShaderModule implements GPUObjectBase {
   label: string;
 
   /**
-   * Returns compilation messages for this shader module,
-   * which can include errors, warnings and info messages.
+   * Zwraca komunikaty kompilacji tego modułu shadera; mogą to być błędy,
+   * ostrzeżenia i komunikaty informacyjne.
    */
   getCompilationInfo(): Promise<GPUCompilationInfo>;
 }
@@ -12543,7 +13580,7 @@ declare class GPUCommandBuffer implements GPUObjectBase {
 interface GPUCommandBufferDescriptor extends GPUObjectDescriptorBase {}
 
 /**
- * Used to record GPU commands for later execution by the GPU.
+ * Służy do zapisywania poleceń GPU do późniejszego wykonania przez GPU.
  *
  * @example
  * ```ts
@@ -12958,7 +13995,7 @@ interface GPURenderBundleEncoderDescriptor extends GPURenderPassLayout {
 }
 
 /**
- * Represents a queue to submit commands to the GPU.
+ * Kolejka do wysyłania poleceń do GPU.
  *
  * @example
  * ```ts
@@ -13051,18 +14088,20 @@ interface GPUDeviceLostInfo {
 }
 
 /**
- * The **`GPUError`** interface of the WebGPU API is the base interface for errors surfaced by GPUDevice.popErrorScope and the GPUDevice.uncapturederror_event event.
- * Available only in secure contexts.
+ * Interfejs **`GPUError`** z WebGPU API to interfejs bazowy błędów zgłaszanych
+ * przez GPUDevice.popErrorScope i zdarzenie GPUDevice.uncapturederror_event.
+ * Dostępny tylko w bezpiecznych kontekstach.
  *
- * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUError)
+ * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/GPUError)
  * @category GPU
  */
 interface GPUError {
   /**
-   * The **`message`** read-only property of the A string.
-   * The **`message`** read-only property of the GPUError interface provides a human-readable message that explains why the error occurred.
+   * Właściwość tylko do odczytu **`message`** — tekst.
+   * Właściwość tylko do odczytu **`message`** interfejsu GPUError podaje
+   * czytelny dla człowieka komunikat wyjaśniający, dlaczego wystąpił błąd.
    *
-   * [MDN Reference](https://developer.mozilla.org/docs/Web/API/GPUError/message)
+   * [Dokumentacja MDN](https://developer.mozilla.org/docs/Web/API/GPUError/message)
    */
   readonly message: string;
 }
@@ -13155,7 +14194,7 @@ type GPUExtent3D = number[] | GPUExtent3DDict;
 
 
 /**
- * Configuration options for a `WebSocket` "close" event.
+ * Opcje konfiguracji zdarzenia "close" obiektu `WebSocket`.
  *
  * @example
  * ```ts
@@ -13178,10 +14217,11 @@ interface CloseEventInit extends EventInit {
 }
 
 /**
- * The `CloseEvent` interface represents an event that occurs when a `WebSocket` connection is closed.
+ * Interfejs `CloseEvent` to zdarzenie, które zachodzi, gdy połączenie
+ * `WebSocket` zostaje zamknięte.
  *
- * This event is sent to the client when the connection is closed, providing information about
- * why the connection was closed through the `code`, `reason`, and `wasClean` properties.
+ * To zdarzenie jest wysyłane do klienta po zamknięciu połączenia; właściwości
+ * `code`, `reason` i `wasClean` mówią, dlaczego połączenie zamknięto.
  *
  * @example
  * ```ts
@@ -13202,21 +14242,21 @@ interface CloseEventInit extends EventInit {
  */
 interface CloseEvent extends Event {
   /**
-   * Returns the WebSocket connection close code provided by the server.
+   * Zwraca kod zamknięcia połączenia WebSocket podany przez serwer.
    */
   readonly code: number;
   /**
-   * Returns the WebSocket connection close reason provided by the server.
+   * Zwraca powód zamknięcia połączenia WebSocket podany przez serwer.
    */
   readonly reason: string;
   /**
-   * Returns true if the connection closed cleanly; false otherwise.
+   * Zwraca true, jeśli połączenie zamknięto czysto, w przeciwnym razie false.
    */
   readonly wasClean: boolean;
 }
 
 /**
- * Constructor interface for creating `CloseEvent` instances.
+ * Interfejs konstruktora do tworzenia instancji `CloseEvent`.
  *
  * @example
  * ```ts
@@ -13240,8 +14280,9 @@ declare var CloseEvent: {
 };
 
 /**
- * Interface mapping `WebSocket` event names to their corresponding event types.
- * Used for strongly typed event handling with `addEventListener` and `removeEventListener`.
+ * Interfejs przypisujący nazwom zdarzeń `WebSocket` odpowiadające im typy
+ * zdarzeń. Służy do silnie typowanej obsługi zdarzeń przez `addEventListener` i
+ * `removeEventListener`.
  *
  * @example
  * ```ts
@@ -13267,11 +14308,10 @@ interface WebSocketEventMap {
 }
 
 /**
- * Provides the API for creating and managing a WebSocket connection to a
- * server, as well as for sending and receiving data on the connection.
+ * API do tworzenia połączenia WebSocket z serwerem i zarządzania nim oraz do
+ * wysyłania i odbierania danych przez to połączenie.
  *
- * If you are looking to create a WebSocket server, please take a look at
- * `Deno.upgradeWebSocket()`.
+ * Jeśli chcesz utworzyć serwer WebSocket, zobacz `Deno.upgradeWebSocket()`.
  *
  * @example
  * ```ts
@@ -13303,9 +14343,11 @@ interface WebSocketEventMap {
  */
 interface WebSocket extends EventTarget {
   /**
-   * Returns a string that indicates how binary data from the WebSocket object is exposed to scripts:
+   * Zwraca tekst określający, w jakiej postaci dane binarne z obiektu WebSocket
+   * są udostępniane skryptom:
    *
-   * Can be set, to change how binary data is returned. The default is "blob".
+   * Można go ustawić, żeby zmienić postać zwracanych danych binarnych.
+   * Domyślnie "blob".
    *
    * ```ts
    * const ws = new WebSocket("ws://localhost:8080");
@@ -13314,9 +14356,12 @@ interface WebSocket extends EventTarget {
    */
   binaryType: BinaryType;
   /**
-   * Returns the number of bytes of application data (UTF-8 text and binary data) that have been queued using send() but not yet been transmitted to the network.
+   * Zwraca liczbę bajtów danych aplikacji (tekstu UTF-8 i danych binarnych),
+   * które dodano do kolejki przez send(), ale jeszcze nie wysłano do sieci.
    *
-   * If the WebSocket connection is closed, this attribute's value will only increase with each call to the send() method. (The number does not reset to zero once the connection closes.)
+   * Jeśli połączenie WebSocket jest zamknięte, wartość tego atrybutu tylko
+   * rośnie z każdym wywołaniem metody send(). (Liczba nie wraca do zera po
+   * zamknięciu połączenia.)
    *
    * ```ts
    * const ws = new WebSocket("ws://localhost:8080");
@@ -13326,19 +14371,22 @@ interface WebSocket extends EventTarget {
    */
   readonly bufferedAmount: number;
   /**
-   * Returns the extensions selected by the server, if any.
+   * Zwraca rozszerzenia wybrane przez serwer, jeśli są.
    *
-   * WebSocket extensions add optional features negotiated during the handshake via
-   * the `Sec-WebSocket-Extensions` header.
+   * Rozszerzenia WebSocket dodają opcjonalne funkcje, uzgadniane przy
+   * nawiązywaniu połączenia (handshake) przez nagłówek
+   * `Sec-WebSocket-Extensions`.
    *
-   * At the time of writing, there are two registered extensions:
+   * W chwili pisania zarejestrowane są dwa rozszerzenia:
    *
-   * - [`permessage-deflate`](https://www.rfc-editor.org/rfc/rfc7692.html): Enables per-message compression using DEFLATE.
-   * - [`bbf-usp-protocol`](https://usp.technology/): Used by the Broadband Forum's User Services Platform (USP).
+   * - [`permessage-deflate`](https://www.rfc-editor.org/rfc/rfc7692.html):
+   *   włącza kompresję każdej wiadomości algorytmem DEFLATE.
+   * - [`bbf-usp-protocol`](https://usp.technology/): używane przez User
+   *   Services Platform (USP) organizacji Broadband Forum.
    *
-   * See the full list at [IANA WebSocket Extensions](https://www.iana.org/assignments/websocket/websocket.xml#extension-name).
+   * Pełna lista: [IANA WebSocket Extensions](https://www.iana.org/assignments/websocket/websocket.xml#extension-name).
    *
-   * Example:
+   * Przykład:
    *
    * ```ts
    * const ws = new WebSocket("ws://localhost:8080");
@@ -13351,23 +14399,26 @@ interface WebSocket extends EventTarget {
   onmessage: ((this: WebSocket, ev: MessageEvent) => any) | null;
   onopen: ((this: WebSocket, ev: Event) => any) | null;
   /**
-   * Returns the subprotocol selected by the server, if any. It can be used in conjunction with the array form of the constructor's second argument to perform subprotocol negotiation.
+   * Zwraca podprotokół wybrany przez serwer, jeśli jest. Razem z tablicową
+   * postacią drugiego argumentu konstruktora pozwala uzgodnić podprotokół.
    */
   readonly protocol: string;
   /**
-   * Returns the state of the WebSocket object's connection. It can have the values described below.
+   * Zwraca stan połączenia obiektu WebSocket. Może mieć wartości opisane niżej.
    */
   readonly readyState: number;
   /**
-   * Returns the URL that was used to establish the WebSocket connection.
+   * Zwraca adres URL użyty do nawiązania połączenia WebSocket.
    */
   readonly url: string;
   /**
-   * Closes the WebSocket connection, optionally using code as the WebSocket connection close code and reason as the WebSocket connection close reason.
+   * Zamyka połączenie WebSocket, opcjonalnie z code jako kodem zamknięcia i
+   * reason jako powodem zamknięcia połączenia WebSocket.
    */
   close(code?: number, reason?: string): void;
   /**
-   * Transmits data using the WebSocket connection. data can be a string, a Blob, an ArrayBuffer, or an ArrayBufferView.
+   * Wysyła dane przez połączenie WebSocket. data może być tekstem, Blob,
+   * ArrayBuffer lub ArrayBufferView.
    */
   send(data: string | ArrayBufferLike | Blob | ArrayBufferView): void;
   readonly CLOSED: number;
@@ -13397,10 +14448,10 @@ interface WebSocket extends EventTarget {
 }
 
 /**
- * Constructor interface for creating `WebSocket` instances.
+ * Interfejs konstruktora do tworzenia instancji `WebSocket`.
  *
- * The `WebSocket` constructor creates and returns a new `WebSocket` object
- * that represents a connection to a `WebSocket` server.
+ * Konstruktor `WebSocket` tworzy i zwraca nowy obiekt `WebSocket`, który jest
+ * połączeniem z serwerem `WebSocket`.
  *
  * @example
  * ```ts
@@ -13441,24 +14492,26 @@ declare var WebSocket: {
 };
 
 /**
- * Options for a WebSocket instance.
- * This feature is non-standard.
+ * Opcje instancji WebSocket. To funkcja niestandardowa.
  *
  * @category WebSockets
  */
 interface WebSocketOptions {
   /**
-   * The sub-protocol(s) that the client would like to use, in order of preference.
+   * Podprotokół lub podprotokoły, których klient chce używać, w kolejności
+   * preferencji.
    */
   protocols?: string | string[];
   /**
-   * A Headers object, an object literal, or an array of two-item arrays to set handshake's headers.
-   * This feature is non-standard.
+   * Obiekt Headers, literał obiektu albo tablica dwuelementowych tablic,
+   * ustawiające nagłówki nawiązywania połączenia (handshake). To funkcja
+   * niestandardowa.
    */
   headers?: HeadersInit;
   /**
-   * An `HttpClient` instance to use when creating the WebSocket connection.
-   * This is useful when you need to connect through a proxy or customize TLS settings.
+   * Instancja `HttpClient` używana przy tworzeniu połączenia WebSocket.
+   * Przydaje się, gdy trzeba połączyć się przez proxy albo dostosować
+   * ustawienia TLS.
    *
    * ```ts
    * const client = Deno.createHttpClient({
@@ -13477,10 +14530,10 @@ interface WebSocketOptions {
 }
 
 /**
- * Specifies the type of binary data being received over a `WebSocket` connection.
+ * Określa typ danych binarnych odbieranych przez połączenie `WebSocket`.
  *
- * - `"blob"`: Binary data is returned as `Blob` objects
- * - `"arraybuffer"`: Binary data is returned as `ArrayBuffer` objects
+ * - `"blob"`: dane binarne są zwracane jako obiekty `Blob`
+ * - `"arraybuffer"`: dane binarne są zwracane jako obiekty `ArrayBuffer`
  *
  * @example
  * ```ts
@@ -13514,46 +14567,54 @@ type BinaryType = "arraybuffer" | "blob";
 // deno-lint-ignore-file no-explicit-any no-var
 
 
-/** This Web Storage API interface provides access to a particular domain's
- * session or local storage. It allows, for example, the addition, modification,
- * or deletion of stored data items.
+/**
+ * Ten interfejs Web Storage API daje dostęp do pamięci sesji lub pamięci
+ * lokalnej (session/local storage) danej domeny. Pozwala np. dodawać, zmieniać
+ * lub usuwać zapisane elementy danych.
  *
  * @category Storage
  */
 interface Storage {
   /**
-   * Returns the number of key/value pairs currently present in the list associated with the object.
+   * Zwraca liczbę par klucz–wartość obecnych w liście związanej z obiektem.
    */
   readonly length: number;
   /**
-   * Empties the list associated with the object of all key/value pairs, if there are any.
+   * Usuwa z listy związanej z obiektem wszystkie pary klucz–wartość, jeśli
+   * jakieś są.
    */
   clear(): void;
   /**
-   * Returns the current value associated with the given key, or null if the given key does not exist in the list associated with the object.
+   * Zwraca bieżącą wartość związaną z podanym kluczem albo null, jeśli takiego
+   * klucza nie ma w liście związanej z obiektem.
    */
   getItem(key: string): string | null;
   /**
-   * Returns the name of the nth key in the list, or null if n is greater than or equal to the number of key/value pairs in the object.
+   * Zwraca nazwę n-tego klucza z listy albo null, jeśli n jest większe lub
+   * równe liczbie par klucz–wartość w obiekcie.
    */
   key(index: number): string | null;
   /**
-   * Removes the key/value pair with the given key from the list associated with the object, if a key/value pair with the given key exists.
+   * Usuwa z listy związanej z obiektem parę klucz–wartość o podanym kluczu,
+   * jeśli taka para istnieje.
    */
   removeItem(key: string): void;
   /**
-   * Sets the value of the pair identified by key to value, creating a new key/value pair if none existed for key previously.
+   * Ustawia wartość pary o kluczu key na value; jeśli wcześniej nie było pary
+   * dla tego klucza, tworzy nową parę klucz–wartość.
    *
-   * Throws a "QuotaExceededError" DOMException exception if the new value couldn't be set. (Setting could fail if, e.g., the user has disabled storage for the site, or if the quota has been exceeded.)
+   * Rzuca DOMException "QuotaExceededError", jeśli nie udało się ustawić nowej
+   * wartości. (Ustawienie może się nie udać np. gdy użytkownik wyłączył pamięć
+   * dla tej witryny albo przekroczono limit.)
    */
   setItem(key: string, value: string): void;
   [name: string]: any;
 }
 
-/** This Web Storage API interface provides access to a particular domain's
- * session or local storage. Instances of this interface are not constructable
- * and are accessed through the {@linkcode localStorage} and
- * {@linkcode sessionStorage} globals.
+/**
+ * Ten interfejs Web Storage API daje dostęp do pamięci sesji lub pamięci
+ * lokalnej danej domeny. Instancji tego interfejsu nie da się tworzyć; dostęp
+ * do nich jest przez globalne {@linkcode localStorage} i {@linkcode sessionStorage}.
  *
  * @see https://developer.mozilla.org/docs/Web/API/Storage
  *
@@ -13570,78 +14631,80 @@ declare var Storage: {
 
 
 /**
- * Specifies whether the image should be decoded using color space conversion.
- * Either none or default (default). The value default indicates that
- * implementation-specific behavior is used.
+ * Określa, czy przy dekodowaniu obrazu stosować konwersję przestrzeni barw.
+ * Wartość none albo default (domyślnie). Wartość default oznacza zachowanie
+ * zależne od implementacji.
  *
  * @category Canvas
  */
 type ColorSpaceConversion = "default" | "none";
 
 /**
- * Specifies how the bitmap image should be oriented.
+ * Określa orientację obrazu bitmapy.
  *
  * @category Canvas
  */
 type ImageOrientation = "flipY" | "from-image" | "none";
 
 /**
- * Specifies whether the bitmap's color channels should be premultiplied by
- * the alpha channel.
+ * Określa, czy kanały barw bitmapy mają być wstępnie przemnożone przez kanał
+ * alfa.
  *
  * @category Canvas
  */
 type PremultiplyAlpha = "default" | "none" | "premultiply";
 
 /**
- * Specifies the algorithm to be used for resizing the input to match the
- * output dimensions. One of `pixelated`, `low` (default), `medium`, or `high`.
+ * Określa algorytm zmiany rozmiaru danych wejściowych do wymiarów wyjściowych.
+ * Jedna z wartości `pixelated`, `low` (domyślnie), `medium` lub `high`.
  *
  * @category Canvas
  */
 type ResizeQuality = "high" | "low" | "medium" | "pixelated";
 
 /**
- * The `ImageBitmapSource` type represents an image data source that can be
- * used to create an `ImageBitmap`.
+ * Typ `ImageBitmapSource` to źródło danych obrazu, z którego można utworzyć
+ * `ImageBitmap`.
  *
- * @category Canvas */
+ * @category Canvas
+ */
 type ImageBitmapSource = Blob | ImageData | ImageBitmap;
 
 /**
- * The options of {@linkcode createImageBitmap}.
+ * Opcje {@linkcode createImageBitmap}.
  *
- * @category Canvas */
+ * @category Canvas
+ */
 interface ImageBitmapOptions {
   /**
-   * Specifies whether the image should be decoded using color space
-   * conversion. Either none or default (default). The value default
-   * indicates that implementation-specific behavior is used.
+   * Określa, czy przy dekodowaniu obrazu stosować konwersję przestrzeni barw.
+   * Wartość none albo default (domyślnie). Wartość default oznacza zachowanie
+   * zależne od implementacji.
    */
   colorSpaceConversion?: ColorSpaceConversion;
-  /** Specifies how the bitmap image should be oriented. */
+  /** Określa orientację obrazu bitmapy. */
   imageOrientation?: ImageOrientation;
   /**
-   * Specifies whether the bitmap's color channels should be premultiplied
-   * by the alpha channel. One of none, premultiply, or default (default).
+   * Określa, czy kanały barw bitmapy mają być wstępnie przemnożone przez kanał
+   * alfa. Jedna z wartości none, premultiply lub default (domyślnie).
    */
   premultiplyAlpha?: PremultiplyAlpha;
-  /** The output height. */
+  /** Wysokość wyjściowa. */
   resizeHeight?: number;
   /**
-   * Specifies the algorithm to be used for resizing the input to match the
-   * output dimensions. One of pixelated, low (default), medium, or high.
+   * Określa algorytm zmiany rozmiaru danych wejściowych do wymiarów
+   * wyjściowych. Jedna z wartości pixelated, low (domyślnie), medium lub high.
    */
   resizeQuality?: ResizeQuality;
-  /** The output width. */
+  /** Szerokość wyjściowa. */
   resizeWidth?: number;
 }
 
 /**
- * Create a new {@linkcode ImageBitmap} object from a given source.
+ * Tworzy nowy obiekt {@linkcode ImageBitmap} z podanego źródła.
  *
- * @param image The image to create an {@linkcode ImageBitmap} from.
- * @param options The options for creating the {@linkcode ImageBitmap}.
+ * @param image Obraz, z którego ma powstać {@linkcode ImageBitmap}.
+ * @param options Opcje tworzenia {@linkcode ImageBitmap}.
  *
  * @category Canvas
  *
@@ -13678,19 +14741,17 @@ declare function createImageBitmap(
   options?: ImageBitmapOptions,
 ): Promise<ImageBitmap>;
 /**
- * Create a new {@linkcode ImageBitmap} object from a given source, cropping
- * to the specified rectangle.
+ * Tworzy nowy obiekt {@linkcode ImageBitmap} z podanego źródła, przycinając go
+ * do podanego prostokąta.
  *
- * @param image The image to create an {@linkcode ImageBitmap} from.
- * @param sx The x coordinate of the top-left corner of the sub-rectangle from
- *           which the {@linkcode ImageBitmap} will be cropped.
- * @param sy The y coordinate of the top-left corner of the sub-rectangle from
- *           which the {@linkcode ImageBitmap} will be cropped.
- * @param sw The width of the sub-rectangle from which the
- *           {@linkcode ImageBitmap} will be cropped.
- * @param sh The height of the sub-rectangle from which the
- *           {@linkcode ImageBitmap} will be cropped.
- * @param options The options for creating the {@linkcode ImageBitmap}.
+ * @param image Obraz, z którego ma powstać {@linkcode ImageBitmap}.
+ * @param sx Współrzędna x lewego górnego narożnika prostokąta, z którego
+ * zostanie wycięty {@linkcode ImageBitmap}.
+ * @param sy Współrzędna y lewego górnego narożnika prostokąta, z którego
+ * zostanie wycięty {@linkcode ImageBitmap}.
+ * @param sw Szerokość prostokąta, z którego zostanie wycięty {@linkcode ImageBitmap}.
+ * @param sh Wysokość prostokąta, z którego zostanie wycięty {@linkcode ImageBitmap}.
+ * @param options Opcje tworzenia {@linkcode ImageBitmap}.
  *
  * @category Canvas
  *
@@ -13716,7 +14777,8 @@ declare function createImageBitmap(
  *   console.error("Failed to create ImageBitmap:", error);
  * }
  * ```
- * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
+ * @see
+ * https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
  */
 declare function createImageBitmap(
   image: ImageBitmapSource,
@@ -13728,27 +14790,28 @@ declare function createImageBitmap(
 ): Promise<ImageBitmap>;
 
 /**
- * `ImageBitmap` interface represents a bitmap image which can be drawn to a canvas.
+ * Interfejs `ImageBitmap` to obraz bitmapowy, który można narysować na płótnie
+ * (canvas).
  *
  * @category Canvas
  */
 interface ImageBitmap {
   /**
-   * The height of the bitmap.
+   * Wysokość bitmapy.
    */
   readonly height: number;
   /**
-   * The width of the bitmap.
+   * Szerokość bitmapy.
    */
   readonly width: number;
   /**
-   * Releases imageBitmap's resources.
+   * Zwalnia zasoby imageBitmap.
    */
   close(): void;
 }
 
 /**
- * `ImageBitmap` represents a bitmap image which can be drawn to a canvas.
+ * `ImageBitmap` to obraz bitmapowy, który można narysować na płótnie (canvas).
  *
  * @category Canvas
  */
@@ -13789,17 +14852,19 @@ interface GPUCanvasConfiguration {
   colorSpace?: "srgb" | "display-p3";
   alphaMode?: GPUCanvasAlphaMode;
 
-  // extended from spec
+  // rozszerzenie względem specyfikacji
   presentMode?: GPUPresentMode;
 }
 
-/** The rendering context that presents WebGPU-rendered images on an
- * {@linkcode OffscreenCanvas}. Obtained from
- * {@linkcode OffscreenCanvas.getContext} with the `"webgpu"` context id.
+/**
+ * Kontekst renderowania, który wyświetla obrazy renderowane przez WebGPU na
+ * {@linkcode OffscreenCanvas}. Uzyskuje się go przez {@linkcode OffscreenCanvas.getContext}
+ * z identyfikatorem kontekstu `"webgpu"`.
  *
- * @category Canvas */
+ * @category Canvas
+ */
 interface GPUCanvasContext {
-  /** The canvas that this context is bound to. */
+  /** Płótno, z którym związany jest ten kontekst. */
   readonly canvas: OffscreenCanvas;
 
   configure(configuration: GPUCanvasConfiguration): undefined;
@@ -13807,60 +14872,64 @@ interface GPUCanvasContext {
   unconfigure(): undefined;
   getCurrentTexture(): GPUTexture;
 }
-/** The constructor object for {@linkcode GPUCanvasContext}.
+/**
+ * Obiekt konstruktora {@linkcode GPUCanvasContext}.
  *
- * A `GPUCanvasContext` is obtained from
- * {@linkcode OffscreenCanvas.getContext} with the `"webgpu"` context id rather
- * than constructed directly.
+ * `GPUCanvasContext` uzyskuje się przez {@linkcode OffscreenCanvas.getContext}
+ * z identyfikatorem kontekstu `"webgpu"`, a nie przez bezpośrednie tworzenie.
  *
- * @category Canvas */
+ * @category Canvas
+ */
 declare var GPUCanvasContext: {
   prototype: GPUCanvasContext;
 };
 
-/** A rendering context that displays the contents of an {@linkcode ImageBitmap}
- * on an {@linkcode OffscreenCanvas}. Obtained from
- * {@linkcode OffscreenCanvas.getContext} with the `"bitmaprenderer"` context
- * id.
+/**
+ * Kontekst renderowania, który wyświetla zawartość {@linkcode ImageBitmap} na
+ * {@linkcode OffscreenCanvas}. Uzyskuje się go przez {@linkcode OffscreenCanvas.getContext}
+ * z identyfikatorem kontekstu `"bitmaprenderer"`.
  *
- * @category Canvas */
+ * @category Canvas
+ */
 interface ImageBitmapRenderingContext {
-  /** The canvas that this context is bound to. */
+  /** Płótno, z którym związany jest ten kontekst. */
   readonly canvas: OffscreenCanvas;
 
   transferFromImageBitmap(bitmap: ImageBitmap | null): undefined;
 }
-/** The constructor object for {@linkcode ImageBitmapRenderingContext}.
+/**
+ * Obiekt konstruktora {@linkcode ImageBitmapRenderingContext}.
  *
- * An `ImageBitmapRenderingContext` is obtained from
- * {@linkcode OffscreenCanvas.getContext} with the `"bitmaprenderer"` context id
- * rather than constructed directly.
+ * `ImageBitmapRenderingContext` uzyskuje się przez {@linkcode OffscreenCanvas.getContext}
+ * z identyfikatorem kontekstu `"bitmaprenderer"`, a nie przez bezpośrednie
+ * tworzenie.
  *
- * @category Canvas */
+ * @category Canvas
+ */
 declare var ImageBitmapRenderingContext: {
   prototype: ImageBitmapRenderingContext;
 };
 
-/** A canvas that can be rendered to off the main thread and without being
- * attached to the DOM. It exposes drawing contexts via
- * {@linkcode OffscreenCanvas.getContext} and can produce a {@linkcode Blob} or
- * {@linkcode ImageBitmap} from its contents.
+/**
+ * Płótno, na którym można renderować poza głównym wątkiem i bez podłączania do
+ * DOM. Udostępnia konteksty rysowania przez {@linkcode OffscreenCanvas.getContext}
+ * i potrafi utworzyć ze swojej zawartości {@linkcode Blob} lub {@linkcode ImageBitmap}.
  *
  * @category Canvas
  * @see https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
  */
 interface OffscreenCanvas extends EventTarget {
-  /** The height of the canvas. */
+  /** Wysokość płótna. */
   height: number;
-  /** The width of the canvas. */
+  /** Szerokość płótna. */
   width: number;
 
-  /** Create a Blob object representing the image contained in the canvas. */
+  /** Tworzy obiekt Blob z obrazem zawartym na płótnie. */
   convertToBlob(options?: ImageEncodeOptions): Promise<Blob>;
 
   /**
-   * Get a drawing context for the canvas.
-   * If this was previously called, it will return the same context.
+   * Pobiera kontekst rysowania płótna. Jeśli wywołano to już wcześniej, zwraca
+   * ten sam kontekst.
    */
   getContext(
     contextId: "bitmaprenderer",
@@ -13871,22 +14940,23 @@ interface OffscreenCanvas extends EventTarget {
     contextId: OffscreenRenderingContextId,
     options?: any,
   ): OffscreenRenderingContext | null;
-  // Spec also defines "2d", "webgl", and "webgl2" context ids; Deno does
-  // not implement those and getContext returns null for them.
+  // Specyfikacja określa też identyfikatory kontekstu "2d", "webgl" i "webgl2";
+  // Deno ich nie implementuje i getContext zwraca dla nich null.
   getContext(
     contextId: "2d" | "webgl" | "webgl2",
     options?: any,
   ): null;
 
   /**
-   * Create an ImageBitmap object representing the image contained in the canvas.
+   * Tworzy obiekt ImageBitmap z obrazem zawartym na płótnie.
    */
   transferToImageBitmap(): ImageBitmap;
 }
 
-/** The constructor object for {@linkcode OffscreenCanvas}, used to create a new
- * offscreen canvas with the given `width` and `height` that can be rendered to
- * without being attached to the DOM.
+/**
+ * Obiekt konstruktora {@linkcode OffscreenCanvas}, służący do tworzenia nowego
+ * płótna pozaekranowego o podanych `width` i `height`, na którym można
+ * renderować bez podłączania do DOM.
  *
  * @category Canvas
  * @see https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
@@ -13901,13 +14971,14 @@ declare var OffscreenCanvas: {
 // deno-lint-ignore-file no-var
 
 
-/** The global instance of {@linkcode Crypto} that provides access to the Web
- * Crypto API, including cryptographically secure random number generation via
- * {@linkcode Crypto.getRandomValues}, random UUID generation via
- * {@linkcode Crypto.randomUUID}, and the low-level primitives exposed by
- * {@linkcode SubtleCrypto} through {@linkcode Crypto.subtle}.
+/**
+ * Globalna instancja {@linkcode Crypto}, dająca dostęp do Web Crypto API:
+ * kryptograficznie bezpiecznego generowania liczb losowych przez {@linkcode Crypto.getRandomValues},
+ * generowania losowych UUID przez {@linkcode Crypto.randomUUID} oraz
+ * niskopoziomowych operacji {@linkcode SubtleCrypto} przez {@linkcode Crypto.subtle}.
  *
- * @category Crypto */
+ * @category Crypto
+ */
 declare var crypto: Crypto;
 
 /** @category Crypto */
@@ -14108,8 +15179,8 @@ interface AesKeyAlgorithm extends KeyAlgorithm {
   length: number;
 }
 
-/** The CryptoKey dictionary of the Web Crypto API represents a cryptographic
- * key.
+/**
+ * Słownik CryptoKey z Web Crypto API to klucz kryptograficzny.
  *
  * @category Crypto
  */
@@ -14120,20 +15191,23 @@ interface CryptoKey {
   readonly usages: KeyUsage[];
 }
 
-/** The constructor object for {@linkcode CryptoKey}.
+/**
+ * Obiekt konstruktora {@linkcode CryptoKey}.
  *
- * `CryptoKey` instances cannot be created directly; they are produced by
- * {@linkcode SubtleCrypto} methods such as `generateKey`, `importKey`, and
- * `deriveKey`, so calling the constructor throws.
+ * Instancji `CryptoKey` nie da się tworzyć bezpośrednio; powstają przez metody
+ * {@linkcode SubtleCrypto}, takie jak `generateKey`, `importKey` i `deriveKey`,
+ * więc wywołanie konstruktora rzuca błąd.
  *
- * @category Crypto */
+ * @category Crypto
+ */
 declare var CryptoKey: {
   readonly prototype: CryptoKey;
   new (): never;
 };
 
-/** The CryptoKeyPair dictionary of the Web Crypto API represents a key pair for
- * an asymmetric cryptography algorithm, also known as a public-key algorithm.
+/**
+ * Słownik CryptoKeyPair z Web Crypto API to para kluczy algorytmu kryptografii
+ * asymetrycznej, zwanego też algorytmem z kluczem publicznym.
  *
  * @category Crypto
  */
@@ -14142,31 +15216,34 @@ interface CryptoKeyPair {
   publicKey: CryptoKey;
 }
 
-/** The constructor object for {@linkcode CryptoKeyPair}.
+/**
+ * Obiekt konstruktora {@linkcode CryptoKeyPair}.
  *
- * `CryptoKeyPair` objects are returned by {@linkcode SubtleCrypto.generateKey}
- * for asymmetric algorithms and cannot be constructed directly, so calling the
- * constructor throws.
+ * Obiekty `CryptoKeyPair` zwraca {@linkcode SubtleCrypto.generateKey} dla
+ * algorytmów asymetrycznych; nie da się ich tworzyć bezpośrednio, więc
+ * wywołanie konstruktora rzuca błąd.
  *
- * @category Crypto */
+ * @category Crypto
+ */
 declare var CryptoKeyPair: {
   readonly prototype: CryptoKeyPair;
   new (): never;
 };
 
-/** This Web Crypto API interface provides a number of low-level cryptographic
- * functions. It is accessed via the Crypto.subtle properties available in a
- * window context (via globalThis.crypto).
+/**
+ * Ten interfejs Web Crypto API udostępnia szereg niskopoziomowych funkcji
+ * kryptograficznych. Dostęp do niego jest przez właściwość Crypto.subtle
+ * dostępną w kontekście okna (przez globalThis.crypto).
  *
  * @category Crypto
  */
 interface SubtleCrypto {
   /**
-   * Generates an asymmetric cryptographic key pair for encryption, signing, or
-   * key exchange.
+   * Generuje asymetryczną parę kluczy kryptograficznych do szyfrowania,
+   * podpisywania lub wymiany kluczy.
    *
-   * This overload is used for generating key pairs with RSA or elliptic curve
-   * algorithms.
+   * To przeciążenie służy do generowania par kluczy algorytmami RSA lub
+   * krzywych eliptycznych.
    *
    * @example
    * ```ts
@@ -14196,7 +15273,8 @@ interface SubtleCrypto {
    * );
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
    */
   generateKey(
     algorithm: RsaHashedKeyGenParams | EcKeyGenParams,
@@ -14204,10 +15282,10 @@ interface SubtleCrypto {
     keyUsages: KeyUsage[],
   ): Promise<CryptoKeyPair>;
   /**
-   * Generates a symmetric cryptographic key for encryption, authentication, or
-   * hashing.
+   * Generuje symetryczny klucz kryptograficzny do szyfrowania, uwierzytelniania
+   * lub obliczania skrótów.
    *
-   * This overload is used for algorithms such as AES and HMAC.
+   * To przeciążenie służy do algorytmów takich jak AES i HMAC.
    *
    * @example
    * ```ts
@@ -14234,7 +15312,8 @@ interface SubtleCrypto {
    * );
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
    */
   generateKey(
     algorithm: AesKeyGenParams | HmacKeyGenParams,
@@ -14242,12 +15321,14 @@ interface SubtleCrypto {
     keyUsages: KeyUsage[],
   ): Promise<CryptoKey>;
   /**
-   * Generates a cryptographic key or key pair for a given algorithm.
+   * Generuje klucz kryptograficzny lub parę kluczy dla podanego algorytmu.
    *
-   * This generic overload handles any key generation request, returning either
-   * a symmetric key or an asymmetric key pair based on the provided algorithm.
+   * To ogólne przeciążenie obsługuje każde żądanie wygenerowania klucza i
+   * zwraca — zależnie od podanego algorytmu — klucz symetryczny albo
+   * asymetryczną parę kluczy.
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/generateKey
    */
   generateKey(
     algorithm: AlgorithmIdentifier,
@@ -14256,10 +15337,11 @@ interface SubtleCrypto {
   ): Promise<CryptoKeyPair | CryptoKey>;
 
   /**
-   * Imports a cryptographic key in JSON Web Key (JWK) format.
+   * Importuje klucz kryptograficzny w formacie JSON Web Key (JWK).
    *
-   * This method is used to import an asymmetric key (e.g., RSA or ECDSA) from a JWK object.
-   * JWK allows structured representation of keys, making them portable across different systems.
+   * Ta metoda służy do importu klucza asymetrycznego (np. RSA lub ECDSA) z
+   * obiektu JWK. JWK pozwala zapisać klucze w uporządkowanej postaci,
+   * przenośnej między różnymi systemami.
    *
    * @example
    * ```ts
@@ -14276,7 +15358,8 @@ interface SubtleCrypto {
    * );
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey
    */
   importKey(
     format: "jwk",
@@ -14290,9 +15373,10 @@ interface SubtleCrypto {
     keyUsages: KeyUsage[],
   ): Promise<CryptoKey>;
   /**
-   * Imports a cryptographic key in raw, PKCS8, or SPKI format.
+   * Importuje klucz kryptograficzny w formacie raw, PKCS8 lub SPKI.
    *
-   * This method is used to import symmetric keys (e.g., AES), private keys (PKCS8), or public keys (SPKI).
+   * Ta metoda służy do importu kluczy symetrycznych (np. AES), kluczy
+   * prywatnych (PKCS8) lub kluczy publicznych (SPKI).
    *
    * @example
    * ```ts
@@ -14303,7 +15387,8 @@ interface SubtleCrypto {
    * ]);
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey
    */
   importKey(
     format: Exclude<KeyFormat, "jwk">,
@@ -14317,39 +15402,44 @@ interface SubtleCrypto {
     keyUsages: KeyUsage[],
   ): Promise<CryptoKey>;
   /**
-   * Exports a cryptographic key in JSON Web Key (JWK) format.
+   * Eksportuje klucz kryptograficzny w formacie JSON Web Key (JWK).
    *
-   * This method allows exporting an asymmetric key (e.g., RSA, ECDSA) into a JSON-based representation,
-   * making it easy to store and transfer across systems.
+   * Ta metoda pozwala wyeksportować klucz asymetryczny (np. RSA, ECDSA) do
+   * postaci opartej na JSON, łatwej do przechowywania i przenoszenia między
+   * systemami.
    *
    * @example
    * ```ts
    * await crypto.subtle.exportKey("jwk", key);
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/exportKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/exportKey
    */
   exportKey(format: "jwk", key: CryptoKey): Promise<JsonWebKey>;
   /**
-   * Exports a cryptographic key in raw, PKCS8, or SPKI format.
+   * Eksportuje klucz kryptograficzny w formacie raw, PKCS8 lub SPKI.
    *
-   * This method is used to export symmetric keys (AES), private keys (PKCS8), or public keys (SPKI) in binary form.
+   * Ta metoda służy do eksportu w postaci binarnej kluczy symetrycznych (AES),
+   * kluczy prywatnych (PKCS8) lub kluczy publicznych (SPKI).
    *
    * @example
    * ```ts
    * await crypto.subtle.exportKey("raw", key);
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/exportKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/exportKey
    */
   exportKey(
     format: Exclude<KeyFormat, "jwk">,
     key: CryptoKey,
   ): Promise<ArrayBuffer>;
   /**
-   * Generates a digital signature using a private cryptographic key.
+   * Tworzy podpis cyfrowy prywatnym kluczem kryptograficznym.
    *
-   * This method is used to sign data with an asymmetric key (e.g., RSA-PSS, ECDSA).
+   * Ta metoda służy do podpisywania danych kluczem asymetrycznym (np. RSA-PSS,
+   * ECDSA).
    *
    * @example
    * ```ts
@@ -14364,9 +15454,9 @@ interface SubtleCrypto {
     data: BufferSource,
   ): Promise<ArrayBuffer>;
   /**
-   * Verifies a digital signature using a public cryptographic key.
+   * Weryfikuje podpis cyfrowy publicznym kluczem kryptograficznym.
    *
-   * This method checks whether a signature is valid for the given data.
+   * Ta metoda sprawdza, czy podpis jest ważny dla podanych danych.
    *
    * @example
    * ```ts
@@ -14382,9 +15472,9 @@ interface SubtleCrypto {
     data: BufferSource,
   ): Promise<boolean>;
   /**
-   * Computes a cryptographic hash (digest) of the given data.
+   * Oblicza skrót kryptograficzny (digest) podanych danych.
    *
-   * This method is commonly used for verifying data integrity.
+   * Ta metoda jest często używana do sprawdzania integralności danych.
    *
    * @example
    * ```ts
@@ -14399,9 +15489,10 @@ interface SubtleCrypto {
     data: BufferSource,
   ): Promise<ArrayBuffer>;
   /**
-   * Encrypts data using a cryptographic key.
+   * Szyfruje dane kluczem kryptograficznym.
    *
-   * This method is used with both symmetric (AES) and asymmetric (RSA) encryption.
+   * Ta metoda służy zarówno do szyfrowania symetrycznego (AES), jak i
+   * asymetrycznego (RSA).
    *
    * @example
    * ```ts
@@ -14421,7 +15512,7 @@ interface SubtleCrypto {
     data: BufferSource,
   ): Promise<ArrayBuffer>;
   /**
-   * Decrypts previously encrypted data using a cryptographic key.
+   * Odszyfrowuje wcześniej zaszyfrowane dane kluczem kryptograficznym.
    *
    * @example
    * ```ts
@@ -14441,14 +15532,16 @@ interface SubtleCrypto {
     data: BufferSource,
   ): Promise<ArrayBuffer>;
   /**
-   * This method is used to derive a key from a base key using a cryptographic algorithm.
+   * Ta metoda służy do wyprowadzania klucza z klucza bazowego algorytmem
+   * kryptograficznym.
    *
    * @example
    * ```ts
    * await crypto.subtle.deriveBits("HKDF", baseKey, length);
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveBits
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveBits
    */
   deriveBits(
     algorithm:
@@ -14460,10 +15553,12 @@ interface SubtleCrypto {
     length: number,
   ): Promise<ArrayBuffer>;
   /**
-   * This method is used to derive a secret key from a base or master key using a cryptographic algorithm.
-   * It returns a Promise which fulfils with an object of the new key.
+   * Ta metoda służy do wyprowadzania tajnego klucza z klucza bazowego lub
+   * głównego algorytmem kryptograficznym. Zwraca obietnicę (Promise), która
+   * spełnia się obiektem nowego klucza.
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey
    *
    * @example
    * ```ts
@@ -14471,7 +15566,8 @@ interface SubtleCrypto {
    * await crypto.subtle.deriveKey("HKDF", baseKey, derivedKeyType, extractable, keyUsages);
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/deriveKey
    */
   deriveKey(
     algorithm:
@@ -14490,7 +15586,8 @@ interface SubtleCrypto {
     keyUsages: KeyUsage[],
   ): Promise<CryptoKey>;
   /**
-   * Wraps (encrypts) a cryptographic key for secure storage or transmission
+   * Opakowuje (szyfruje) klucz kryptograficzny do bezpiecznego przechowania lub
+   * przesłania
    *
    * @example
    * ```ts
@@ -14510,7 +15607,7 @@ interface SubtleCrypto {
       | AesCtrParams,
   ): Promise<ArrayBuffer>;
   /**
-   * Unwraps (decrypts) a previously wrapped key.
+   * Rozpakowuje (odszyfrowuje) wcześniej opakowany klucz.
    *
    * @example
    * ```ts
@@ -14526,7 +15623,8 @@ interface SubtleCrypto {
    * );
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/unwrapKey
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/unwrapKey
    */
   unwrapKey(
     format: KeyFormat,
@@ -14547,29 +15645,33 @@ interface SubtleCrypto {
   ): Promise<CryptoKey>;
 }
 
-/** The constructor object for {@linkcode SubtleCrypto}.
+/**
+ * Obiekt konstruktora {@linkcode SubtleCrypto}.
  *
- * The `SubtleCrypto` instance is accessed via {@linkcode Crypto.subtle}
- * (`crypto.subtle`) rather than constructed directly, so calling the
- * constructor throws.
+ * Do instancji `SubtleCrypto` dostęp jest przez {@linkcode Crypto.subtle}
+ * (`crypto.subtle`), a nie przez bezpośrednie tworzenie, więc wywołanie
+ * konstruktora rzuca błąd.
  *
- * @category Crypto */
+ * @category Crypto
+ */
 declare var SubtleCrypto: {
   readonly prototype: SubtleCrypto;
   new (): never;
   /**
-   * Synchronous feature detection for Web Crypto algorithm/operation
-   * combinations, per the WICG "Modern Algorithms in the Web Crypto API"
-   * proposal. Returns `true` when this runtime implements the requested
-   * combination, `false` otherwise.
+   * Synchroniczne wykrywanie obsługi kombinacji algorytm/operacja w Web Crypto,
+   * zgodnie z propozycją WICG „Modern Algorithms in the Web Crypto API”. Zwraca
+   * `true`, gdy to środowisko uruchomieniowe implementuje żądaną kombinację, w
+   * przeciwnym razie `false`.
    *
-   * The third argument is interpreted as the derived-bit length when it is
-   * a number (relevant for `"deriveBits"`), and as a related algorithm —
-   * e.g. the derived-key algorithm for `"deriveKey"`, the wrapped/unwrapped
-   * key algorithm for `"wrapKey"` / `"unwrapKey"`, or the shared-key
-   * algorithm for `"encapsulateKey"` / `"decapsulateKey"` — otherwise.
+   * Trzeci argument, jeśli jest liczbą, oznacza długość wyprowadzanych bitów
+   * (ma znaczenie dla `"deriveBits"`), a w przeciwnym razie powiązany algorytm
+   * — np. algorytm wyprowadzanego klucza dla `"deriveKey"`, algorytm
+   * opakowywanego/rozpakowywanego klucza dla `"wrapKey"` / `"unwrapKey"` albo
+   * algorytm klucza współdzielonego dla `"encapsulateKey"` /
+   * `"decapsulateKey"`.
    *
-   * @see https://wicg.github.io/webcrypto-modern-algos/#dom-subtlecrypto-supports
+   * @see
+   * https://wicg.github.io/webcrypto-modern-algos/#dom-subtlecrypto-supports
    */
   supports(
     operation:
@@ -14595,20 +15697,22 @@ declare var SubtleCrypto: {
   ): boolean;
 };
 
-/** This Web Crypto API interface provides basic cryptographic functionality.
- * It is accessed via the global {@linkcode crypto} property, which gives access
- * to cryptographically strong random number generation and to the low-level
- * primitives exposed by {@linkcode SubtleCrypto} through {@linkcode Crypto.subtle}.
+/**
+ * Ten interfejs Web Crypto API daje podstawowe funkcje kryptograficzne. Dostęp
+ * do niego jest przez globalną właściwość {@linkcode crypto}, która daje dostęp
+ * do kryptograficznie silnego generowania liczb losowych i do niskopoziomowych
+ * operacji {@linkcode SubtleCrypto} przez {@linkcode Crypto.subtle}.
  *
- * @category Crypto */
+ * @category Crypto
+ */
 interface Crypto {
   readonly subtle: SubtleCrypto;
 
   /**
-   * Mutates the provided typed array with cryptographically secure random
-   * values.
+   * Wypełnia podaną tablicę typowaną kryptograficznie bezpiecznymi wartościami
+   * losowymi (zmienia ją w miejscu).
    *
-   * @returns The same typed array, now populated with random values.
+   * @returns Ta sama tablica typowana, teraz wypełniona wartościami losowymi.
    *
    * @example
    * ```ts
@@ -14618,15 +15722,16 @@ interface Crypto {
    * // output: Uint32Array(4) [ 3629234207, 1947236412, 3171234560, 4294901234 ]
    * ```
    *
-   * @see https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues
+   * @see
+   * https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues
    */
   getRandomValues<T extends ArrayBufferView>(array: T): T;
 
   /**
-   * Generates a random RFC 4122 version 4 UUID using a cryptographically
-   * secure random number generator.
+   * Generuje losowy UUID w wersji 4 według RFC 4122, używając kryptograficznie
+   * bezpiecznego generatora liczb losowych.
    *
-   * @returns A randomly generated, 36-character long v4 UUID.
+   * @returns Losowo wygenerowany, 36-znakowy UUID v4.
    *
    * @example
    * ```ts
@@ -14635,10 +15740,9 @@ interface Crypto {
    * // Example output: '36b8f84d-df4e-4d49-b662-bcde71a8764f'
    * ```
    *
-   * The `randomUUID` method generates a version 4 UUID, which is purely
-   * random. If you require other versions of UUIDs, such as time-based (v1) or
-   * name-based (v3 and v5), consider using the `@std/uuid` package available
-   * at {@link https://jsr.io/@std/uuid}.
+   * Metoda `randomUUID` generuje UUID w wersji 4, który jest całkowicie losowy.
+   * Jeśli potrzebujesz innych wersji UUID, np. opartych na czasie (v1) lub na
+   * nazwie (v3 i v5), użyj pakietu `@std/uuid` dostępnego pod {@link https://jsr.io/@std/uuid}.
    *
    * @example
    * ```ts
@@ -14655,12 +15759,14 @@ interface Crypto {
   randomUUID(): `${string}-${string}-${string}-${string}-${string}`;
 }
 
-/** The constructor object for {@linkcode Crypto}.
+/**
+ * Obiekt konstruktora {@linkcode Crypto}.
  *
- * The `Crypto` instance is accessed via the global {@linkcode crypto} property
- * rather than constructed directly, so calling the constructor throws.
+ * Do instancji `Crypto` dostęp jest przez globalną właściwość {@linkcode crypto},
+ * a nie przez bezpośrednie tworzenie, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Crypto */
+ * @category Crypto
+ */
 declare var Crypto: {
   readonly prototype: Crypto;
   new (): never;
@@ -14679,28 +15785,30 @@ interface BroadcastChannelEventMap {
   "messageerror": MessageEvent;
 }
 
-/** Represents a named channel that any
- * {@linkcode BroadcastChannel} with the same name (across workers or isolates
- * in the same Deno process) can use to send and receive messages, allowing
- * one-to-many communication between execution contexts.
+/**
+ * Nazwany kanał, przez który każdy {@linkcode BroadcastChannel} o tej samej
+ * nazwie (w różnych wątkach roboczych lub izolatach tego samego procesu Deno)
+ * może wysyłać i odbierać wiadomości, co pozwala na komunikację jeden-do-wielu
+ * między kontekstami wykonania.
  *
  * @category Messaging
  */
 interface BroadcastChannel extends EventTarget {
   /**
-   * Returns the channel name (as passed to the constructor).
+   * Zwraca nazwę kanału (przekazaną do konstruktora).
    */
   readonly name: string;
   onmessage: ((this: BroadcastChannel, ev: MessageEvent) => any) | null;
   onmessageerror: ((this: BroadcastChannel, ev: MessageEvent) => any) | null;
   /**
-   * Closes the BroadcastChannel object, opening it up to garbage collection.
+   * Zamyka obiekt BroadcastChannel, pozwalając go usunąć odśmiecaczowi (garbage
+   * collector).
    */
   close(): void;
   /**
-   * Sends the given message to other BroadcastChannel objects set up for
-   * this channel. Messages can be structured objects, e.g. nested objects
-   * and arrays.
+   * Wysyła podaną wiadomość do innych obiektów BroadcastChannel utworzonych dla
+   * tego kanału. Wiadomości mogą być obiektami strukturalnymi, np.
+   * zagnieżdżonymi obiektami i tablicami.
    */
   postMessage(message: any): void;
   addEventListener<K extends keyof BroadcastChannelEventMap>(
@@ -14725,11 +15833,12 @@ interface BroadcastChannel extends EventTarget {
   ): void;
 }
 
-/** The constructor object for {@linkcode BroadcastChannel}.
+/**
+ * Obiekt konstruktora {@linkcode BroadcastChannel}.
  *
- * Construct a channel with `new BroadcastChannel(name)` to join the channel
- * identified by `name`; messages posted on it are delivered to every other
- * `BroadcastChannel` connected to the same name.
+ * Utwórz kanał przez `new BroadcastChannel(name)`, żeby dołączyć do kanału o
+ * nazwie `name`; wiadomości w nim wysłane trafiają do każdego innego
+ * `BroadcastChannel` połączonego z tą samą nazwą.
  *
  * @category Messaging
  */
@@ -14742,127 +15851,142 @@ declare var BroadcastChannel: {
 
 
 declare namespace Deno {
-  /** The address of a network connection or listener using an IP-based
-   * transport.
+  /**
+   * Adres połączenia sieciowego lub nasłuchu używającego transportu opartego na
+   * IP.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface NetAddr {
-    /** The IP-based transport protocol. */
+    /** Protokół transportowy oparty na IP. */
     transport: "tcp" | "udp";
-    /** The IP address. */
+    /** Adres IP. */
     hostname: string;
-    /** The port number. */
+    /** Numer portu. */
     port: number;
   }
 
-  /** The address of a network connection or listener using a Unix domain
-   * socket.
+  /**
+   * Adres połączenia sieciowego lub nasłuchu używającego gniazda domeny Unix.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface UnixAddr {
-    /** The Unix domain socket transport protocol. */
+    /** Protokół transportowy gniazd domeny Unix. */
     transport: "unix" | "unixpacket";
-    /** The file system path to the socket. */
+    /** Ścieżka do gniazda w systemie plików. */
     path: string;
   }
 
-  /** The address of a network connection or listener using the VSOCK transport
-   * for communication between a virtual machine and its host.
+  /**
+   * Adres połączenia sieciowego lub nasłuchu używającego transportu VSOCK do
+   * komunikacji między maszyną wirtualną a jej gospodarzem.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @category Network
    */
   export interface VsockAddr {
-    /** The VSOCK transport protocol. */
+    /** Protokół transportowy VSOCK. */
     transport: "vsock";
-    /** The context identifier (CID) of the peer. */
+    /** Identyfikator kontekstu (CID) drugiej strony. */
     cid: number;
-    /** The port number. */
+    /** Numer portu. */
     port: number;
   }
 
-  /** The address of a network connection or listener, regardless of transport.
+  /**
+   * Adres połączenia sieciowego lub nasłuchu, niezależnie od transportu.
    *
-   * @category Network */
+   * @category Network
+   */
   export type Addr = NetAddr | UnixAddr | VsockAddr;
 
-  /** A generic network listener for stream-oriented protocols.
+  /**
+   * Ogólny obiekt nasłuchu sieciowego dla protokołów strumieniowych.
    *
    * @category Network
    */
   export interface Listener<T extends Conn = Conn, A extends Addr = Addr>
     extends AsyncIterable<T>, Disposable {
-    /** Waits for and resolves to the next connection to the `Listener`. */
+    /** Czeka na następne połączenie do `Listener` i rozwiązuje się nim. */
     accept(): Promise<T>;
-    /** Close closes the listener. Any pending accept promises will be rejected
-     * with errors. A pending async iterator `next()` call will settle after the
-     * underlying accept promise is rejected.
+    /**
+     * Close zamyka obiekt nasłuchu. Wszystkie oczekujące obietnice accept
+     * zostaną odrzucone z błędami. Oczekujące wywołanie `next()` iteratora
+     * asynchronicznego rozstrzygnie się po odrzuceniu obietnicy accept.
      *
-     * If the listener has a pending accept operation, the underlying socket may
-     * not be released until the pending promise is rejected. If you need to
-     * listen on the same address immediately after closing the listener, await
-     * the pending accept promise before calling {@linkcode Deno.listen} again.
+     * Jeśli obiekt nasłuchu ma oczekującą operację accept, gniazdo może nie
+     * zostać zwolnione, dopóki oczekująca obietnica nie zostanie odrzucona.
+     * Jeśli zaraz po zamknięciu obiektu nasłuchu chcesz nasłuchiwać na tym
+     * samym adresie, przed ponownym wywołaniem {@linkcode Deno.listen} poczekaj
+     * (await) na oczekującą obietnicę accept.
      */
     close(): void;
-    /** Return the address of the `Listener`. */
+    /** Zwraca adres `Listener`. */
     readonly addr: A;
 
-    /** Iterates over the connections accepted by the listener. */
+    /** Przechodzi po połączeniach przyjętych przez obiekt nasłuchu. */
     [Symbol.asyncIterator](): AsyncIterableIterator<T>;
 
     /**
-     * Make the listener block the event loop from finishing.
+     * Sprawia, że obiekt nasłuchu blokuje zakończenie pętli zdarzeń.
      *
-     * Note: the listener blocks the event loop from finishing by default.
-     * This method is only meaningful after `.unref()` is called.
+     * Uwaga: domyślnie obiekt nasłuchu blokuje zakończenie pętli zdarzeń. Ta
+     * metoda ma sens dopiero po wywołaniu `.unref()`.
      */
     ref(): void;
 
-    /** Make the listener not block the event loop from finishing. */
+    /** Sprawia, że obiekt nasłuchu nie blokuje zakończenia pętli zdarzeń. */
     unref(): void;
   }
 
-  /** Specialized listener that accepts TLS connections.
+  /**
+   * Wyspecjalizowany obiekt nasłuchu przyjmujący połączenia TLS.
    *
    * @category Network
    */
   export type TlsListener = Listener<TlsConn, NetAddr>;
 
-  /** Specialized listener that accepts TCP connections.
+  /**
+   * Wyspecjalizowany obiekt nasłuchu przyjmujący połączenia TCP.
    *
    * @category Network
    */
   export type TcpListener = Listener<TcpConn, NetAddr>;
 
-  /** Specialized listener that accepts Unix connections.
+  /**
+   * Wyspecjalizowany obiekt nasłuchu przyjmujący połączenia Unix.
    *
    * @category Network
    */
   export type UnixListener = Listener<UnixConn, UnixAddr>;
 
-  /** Specialized listener that accepts VSOCK connections.
+  /**
+   * Wyspecjalizowany obiekt nasłuchu przyjmujący połączenia VSOCK.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @category Network
    */
   export type VsockListener = Listener<VsockConn, VsockAddr>;
 
-  /** A generic stream-oriented network connection that can be read from and
-   * written to.
+  /**
+   * Ogólne strumieniowe połączenie sieciowe, z którego można czytać i do
+   * którego można pisać.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface Conn<A extends Addr = Addr> extends Disposable {
-    /** Read the incoming data from the connection into an array buffer (`p`).
+    /**
+     * Wczytuje dane przychodzące z połączenia do bufora (`p`).
      *
-     * Resolves to either the number of bytes read during the operation or EOF
-     * (`null`) if there was nothing more to read.
+     * Rozwiązuje się liczbą bajtów wczytanych podczas operacji albo końcem
+     * danych EOF (`null`), jeśli nie było już nic do odczytu.
      *
-     * It is possible for a read to successfully return with `0` bytes. This
-     * does not indicate EOF.
+     * Odczyt może się powieść i zwrócić `0` bajtów. Nie oznacza to EOF.
      *
-     * **It is not guaranteed that the full buffer will be read in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie wypełniony w jednym
+     * wywołaniu.**
      *
      * ```ts
      * // If the text "hello world" is received by the client:
@@ -14875,12 +15999,12 @@ declare namespace Deno {
      * @category I/O
      */
     read(p: Uint8Array): Promise<number | null>;
-    /** Write the contents of the array buffer (`p`) to the connection.
+    /**
+     * Zapisuje zawartość bufora (`p`) do połączenia.
      *
-     * Resolves to the number of bytes written.
+     * Rozwiązuje się liczbą zapisanych bajtów.
      *
-     * **It is not guaranteed that the full buffer will be written in a single
-     * call.**
+     * **Nie ma gwarancji, że cały bufor zostanie zapisany w jednym wywołaniu.**
      *
      * ```ts
      * const conn = await Deno.connect({ hostname: "example.com", port: 80 });
@@ -14892,7 +16016,8 @@ declare namespace Deno {
      * @category I/O
      */
     write(p: Uint8Array): Promise<number>;
-    /** Closes the connection, freeing the resource.
+    /**
+     * Zamyka połączenie i zwalnia zasób.
      *
      * ```ts
      * const conn = await Deno.connect({ hostname: "example.com", port: 80 });
@@ -14903,91 +16028,109 @@ declare namespace Deno {
      * ```
      */
     close(): void;
-    /** The local address of the connection. */
+    /** Lokalny adres połączenia. */
     readonly localAddr: A;
-    /** The remote address of the connection. */
+    /** Zdalny adres połączenia. */
     readonly remoteAddr: A;
-    /** Shuts down (`shutdown(2)`) the write side of the connection. Most
-     * callers should just use `close()`. */
+    /**
+     * Zamyka (`shutdown(2)`) stronę zapisu połączenia. Większość wywołujących
+     * powinna po prostu użyć `close()`.
+     */
     closeWrite(): Promise<void>;
 
-    /** Make the connection block the event loop from finishing.
+    /**
+     * Sprawia, że połączenie blokuje zakończenie pętli zdarzeń.
      *
-     * Note: the connection blocks the event loop from finishing by default.
-     * This method is only meaningful after `.unref()` is called.
+     * Uwaga: domyślnie połączenie blokuje zakończenie pętli zdarzeń. Ta metoda
+     * ma sens dopiero po wywołaniu `.unref()`.
      */
     ref(): void;
-    /** Make the connection not block the event loop from finishing. */
+    /** Sprawia, że połączenie nie blokuje zakończenia pętli zdarzeń. */
     unref(): void;
 
-    /** A {@linkcode ReadableStream} of the data received over the connection. */
+    /** {@linkcode ReadableStream} z danymi odebranymi przez połączenie. */
     readonly readable: ReadableStream<Uint8Array<ArrayBuffer>>;
-    /** A {@linkcode WritableStream} for sending data over the connection. */
+    /** {@linkcode WritableStream} do wysyłania danych przez połączenie. */
     readonly writable: WritableStream<Uint8Array<ArrayBufferLike>>;
   }
 
-  /** Information about a completed TLS handshake.
+  /**
+   * Informacje o zakończonym nawiązywaniu połączenia TLS (handshake).
    *
-   * @category Network */
+   * @category Network
+   */
   export interface TlsHandshakeInfo {
     /**
-     * Contains the ALPN protocol selected during negotiation with the server.
-     * If no ALPN protocol selected, returns `null`.
+     * Zawiera protokół ALPN wybrany podczas negocjacji z serwerem. Jeśli nie
+     * wybrano protokołu ALPN, zwraca `null`.
      */
     alpnProtocol: string | null;
   }
 
-  /** A TLS-encrypted stream connection over an IP-based transport.
+  /**
+   * Szyfrowane przez TLS połączenie strumieniowe przez transport oparty na IP.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface TlsConn extends Conn<NetAddr> {
-    /** Runs the client or server handshake protocol to completion if that has
-     * not happened yet. Calling this method is optional; the TLS handshake
-     * will be completed automatically as soon as data is sent or received. */
+    /**
+     * Przeprowadza do końca protokół nawiązywania połączenia (handshake)
+     * klienta lub serwera, jeśli jeszcze się nie odbył. Wywołanie tej metody
+     * jest opcjonalne; handshake TLS zostanie dokończony automatycznie, gdy
+     * tylko dane zostaną wysłane lub odebrane.
+     */
     handshake(): Promise<TlsHandshakeInfo>;
   }
 
-  /** Options which can be set when opening a listener via
-   * {@linkcode Deno.listen}.
+  /**
+   * Opcje, które można ustawić przy otwieraniu nasłuchu przez {@linkcode Deno.listen}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface ListenOptions {
-    /** The port to listen on.
+    /**
+     * Port, na którym nasłuchiwać.
      *
-     * Set to `0` to listen on any available port.
+     * Ustaw `0`, żeby nasłuchiwać na dowolnym wolnym porcie.
      */
     port?: number;
-    /** A literal IP address or host name that can be resolved to an IP address.
+    /**
+     * Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP.
      *
-     * __Note about `0.0.0.0`__ While listening `0.0.0.0` works on all platforms,
-     * the browsers on Windows don't work with the address `0.0.0.0`.
-     * You should show the message like `server running on localhost:8080` instead of
-     * `server running on 0.0.0.0:8080` if your program supports Windows.
+     * __Uwaga o `0.0.0.0`__ Nasłuchiwanie na `0.0.0.0` działa na wszystkich
+     * platformach, ale przeglądarki na Windows nie działają z adresem
+     * `0.0.0.0`. Jeśli program obsługuje Windows, pokazuj komunikat w stylu
+     * `server running on localhost:8080` zamiast `server running on 0.0.0.0:8080`.
      *
-     * @default {"0.0.0.0"} */
+     * @default {"0.0.0.0"}
+     */
     hostname?: string;
 
-    /** Maximum number of pending connections in the listen queue.
+    /**
+     * Maksymalna liczba oczekujących połączeń w kolejce nasłuchu.
      *
-     * This parameter controls how many incoming connections can be queued by the
-     * operating system while waiting for the application to accept them. If more
-     * connections arrive when the queue is full, they will be refused.
+     * Ten parametr określa, ile połączeń przychodzących system operacyjny może
+     * trzymać w kolejce, czekając, aż aplikacja je przyjmie. Połączenia, które
+     * przyjdą przy pełnej kolejce, zostaną odrzucone.
      *
-     * The kernel may adjust this value (e.g., rounding up to the next power of 2
-     * plus 1). Different operating systems have different maximum limits.
+     * Jądro systemu może zmienić tę wartość (np. zaokrąglić w górę do następnej
+     * potęgi 2 plus 1). Różne systemy operacyjne mają różne limity maksymalne.
      *
-     * @default {511} */
+     * @default {511}
+     */
     tcpBacklog?: number;
   }
 
-  /** Options which can be set when opening a TCP listener via
-   * {@linkcode Deno.listen}.
+  /**
+   * Opcje, które można ustawić przy otwieraniu nasłuchu TCP przez {@linkcode Deno.listen}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface TcpListenOptions extends ListenOptions {
   }
 
-  /** Listen announces on the local transport address.
+  /**
+   * Zgłasza nasłuch na lokalnym adresie transportowym.
    *
    * ```ts
    * const listener1 = Deno.listen({ port: 80 })
@@ -14996,7 +16139,7 @@ declare namespace Deno {
    * const listener4 = Deno.listen({ hostname: "golang.org", port: 80, transport: "tcp" });
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -15005,24 +16148,26 @@ declare namespace Deno {
     options: TcpListenOptions & { transport?: "tcp" },
   ): TcpListener;
 
-  /** Options which can be set when opening a Unix listener via
-   * {@linkcode Deno.listen} or {@linkcode Deno.listenDatagram}.
+  /**
+   * Opcje, które można ustawić przy otwieraniu nasłuchu Unix przez {@linkcode Deno.listen}
+   * lub {@linkcode Deno.listenDatagram}.
    *
    * @category Network
    */
   export interface UnixListenOptions {
-    /** A path to the Unix Socket. */
+    /** Ścieżka do gniazda Unix. */
     path: string;
   }
 
-  /** Listen announces on the local transport address.
+  /**
+   * Zgłasza nasłuch na lokalnym adresie transportowym.
    *
    * ```ts
    * const listener = Deno.listen({ path: "/foo/bar.sock", transport: "unix" })
    * ```
    *
-   * Requires `allow-read`, `allow-write` and `allow-net` permission. The
-   * `allow-net` grant may be scoped to the socket path with
+   * Wymaga uprawnień `allow-read`, `allow-write` i `allow-net`. Uprawnienie
+   * `allow-net` można zawęzić do ścieżki gniazda przez
    * `--allow-net=unix:<absolute-path>`.
    *
    * @tags allow-read, allow-write, allow-net
@@ -15033,32 +16178,37 @@ declare namespace Deno {
     options: UnixListenOptions & { transport: "unix" },
   ): UnixListener;
 
-  /** Options which can be set when opening a VSOCK listener via
-   * {@linkcode Deno.listen}.
+  /**
+   * Opcje, które można ustawić przy otwieraniu nasłuchu VSOCK przez {@linkcode Deno.listen}.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @category Network
    */
   export interface VsockListenOptions {
-    /** The context identifier (CID) to listen on. Use `-1` to listen on any
-     * CID. */
+    /**
+     * Identyfikator kontekstu (CID), na którym nasłuchiwać. Użyj `-1`, żeby
+     * nasłuchiwać na dowolnym CID.
+     */
     cid: number;
-    /** The port to listen on. */
+    /** Port, na którym nasłuchiwać. */
     port: number;
   }
 
-  /** Listen announces on the local transport address.
+  /**
+   * Zgłasza nasłuch na lokalnym adresie transportowym.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * The VSOCK address family facilitates communication between virtual machines and the host they are running on: https://man7.org/linux/man-pages/man7/vsock.7.html
+   * Rodzina adresów VSOCK służy do komunikacji między maszynami wirtualnymi a
+   * komputerem gospodarzem, na którym działają:
+   * https://man7.org/linux/man-pages/man7/vsock.7.html
    *
    * ```ts
    * const listener = Deno.listen({ cid: -1, port: 80, transport: "vsock" })
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -15069,12 +16219,14 @@ declare namespace Deno {
   ): VsockListener;
 
   /**
-   * Provides certified key material from strings. The key material is provided in
-   * `PEM`-format (Privacy Enhanced Mail, https://www.rfc-editor.org/rfc/rfc1422) which can be identified by having
-   * `-----BEGIN-----` and `-----END-----` markers at the beginning and end of the strings. This type of key is not compatible
-   * with `DER`-format keys which are binary.
+   * Dostarcza certyfikowany materiał klucza z tekstów. Materiał klucza jest w
+   * formacie `PEM` (Privacy Enhanced Mail,
+   * https://www.rfc-editor.org/rfc/rfc1422), który rozpoznaje się po
+   * znacznikach `-----BEGIN-----` i `-----END-----` na początku i końcu
+   * tekstów. Ten typ klucza nie jest zgodny z binarnymi kluczami w formacie
+   * `DER`.
    *
-   * Deno supports RSA, EC, and PKCS8-format keys.
+   * Deno obsługuje klucze RSA, EC i w formacie PKCS8.
    *
    * ```ts
    * const key = {
@@ -15086,31 +16238,37 @@ declare namespace Deno {
    * @category Network
    */
   export interface TlsCertifiedKeyPem {
-    /** The format of this key material, which must be PEM. */
+    /** Format tego materiału klucza; musi to być PEM. */
     keyFormat?: "pem";
-    /** Private key in `PEM` format. RSA, EC, and PKCS8-format keys are supported. */
+    /**
+     * Klucz prywatny w formacie `PEM`. Obsługiwane są klucze RSA, EC i w
+     * formacie PKCS8.
+     */
     key: string;
-    /** Certificate chain in `PEM` format. */
+    /** Łańcuch certyfikatów w formacie `PEM`. */
     cert: string;
   }
 
-  /** Options which can be set when opening a TLS listener via
-   * {@linkcode Deno.listenTls}.
+  /**
+   * Opcje, które można ustawić przy otwieraniu nasłuchu TLS przez {@linkcode Deno.listenTls}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface ListenTlsOptions extends TcpListenOptions {
-    /** The transport layer protocol to use. */
+    /** Używany protokół warstwy transportowej. */
     transport?: "tcp";
 
-    /** Application-Layer Protocol Negotiation (ALPN) protocols to announce to
-     * the client. If not specified, no ALPN extension will be included in the
-     * TLS handshake.
+    /**
+     * Protokoły ALPN (Application-Layer Protocol Negotiation) ogłaszane
+     * klientowi. Jeśli nie podano, handshake TLS nie będzie zawierał
+     * rozszerzenia ALPN.
      */
     alpnProtocols?: string[];
   }
 
-  /** Listen announces on the local transport address over TLS (transport layer
-   * security).
+  /**
+   * Zgłasza nasłuch na lokalnym adresie transportowym przez TLS (transport
+   * layer security).
    *
    * ```ts
    * using listener = Deno.listenTls({
@@ -15120,7 +16278,7 @@ declare namespace Deno {
    * });
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -15129,33 +16287,37 @@ declare namespace Deno {
     options: ListenTlsOptions & TlsCertifiedKeyPem,
   ): TlsListener;
 
-  /** Options which can be set when connecting via {@linkcode Deno.connect}.
+  /**
+   * Opcje, które można ustawić przy łączeniu przez {@linkcode Deno.connect}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface ConnectOptions {
-    /** The port to connect to. */
+    /** Port, z którym trzeba się połączyć. */
     port: number;
-    /** A literal IP address or host name that can be resolved to an IP address.
-     * If not specified,
+    /**
+     * Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP.
+     * Jeśli nie podano,
      *
-     * @default {"127.0.0.1"} */
+     * @default {"127.0.0.1"}
+     */
     hostname?: string;
-    /** The transport layer protocol to use. */
+    /** Używany protokół warstwy transportowej. */
     transport?: "tcp";
-    /** An {@linkcode AbortSignal} to close the tcp connection. */
+    /** {@linkcode AbortSignal} do zamknięcia połączenia tcp. */
     signal?: AbortSignal;
     /**
-     * Enable Happy Eyeballs algorithm (RFC 8305) for automatic address family
-     * selection. When enabled, the connection will try both IPv6 and IPv4
-     * addresses with interleaving for faster connection establishment.
+     * Włącza algorytm Happy Eyeballs (RFC 8305) do automatycznego wyboru
+     * rodziny adresów. Gdy jest włączony, połączenie próbuje naprzemiennie
+     * adresów IPv6 i IPv4, żeby szybciej nawiązać połączenie.
      *
      * @default {true}
      */
     autoSelectFamily?: boolean;
     /**
-     * Delay in milliseconds between starting new connection attempts when
-     * using Happy Eyeballs. A new connection attempt is started every
-     * `autoSelectFamilyAttemptDelay` milliseconds until one succeeds.
+     * Opóźnienie w milisekundach między kolejnymi próbami połączenia przy Happy
+     * Eyeballs. Nowa próba zaczyna się co `autoSelectFamilyAttemptDelay`
+     * milisekund, aż któraś się powiedzie.
      *
      * @default {250}
      */
@@ -15163,8 +16325,8 @@ declare namespace Deno {
   }
 
   /**
-   * Connects to the hostname (default is "127.0.0.1") and port on the named
-   * transport (default is "tcp"), and resolves to the connection (`Conn`).
+   * Łączy się z hostem (domyślnie "127.0.0.1") i portem przez podany transport
+   * (domyślnie "tcp") i rozwiązuje się połączeniem (`Conn`).
    *
    * ```ts
    * const conn1 = await Deno.connect({ port: 80 });
@@ -15173,59 +16335,66 @@ declare namespace Deno {
    * const conn4 = await Deno.connect({ hostname: "golang.org", port: 80, transport: "tcp" });
    * ```
    *
-   * Requires `allow-net` permission for "tcp".
+   * Dla "tcp" wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
    */
   export function connect(options: ConnectOptions): Promise<TcpConn>;
 
-  /** A TCP stream connection.
+  /**
+   * Strumieniowe połączenie TCP.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface TcpConn extends Conn<NetAddr> {
     /**
-     * Sets the `TCP_NODELAY` option on this connection, which controls whether
-     * Nagle's algorithm is used.
+     * Ustawia na tym połączeniu opcję `TCP_NODELAY`, która określa, czy używany
+     * jest algorytm Nagle'a.
      *
-     * Note that the boolean is `noDelay`, not "enable Nagle", so the sense is
-     * the opposite of enabling the algorithm:
+     * Wartość logiczna to `noDelay`, a nie „włącz Nagle'a”, więc znaczenie jest
+     * odwrotne do włączenia algorytmu:
      *
-     * - `setNoDelay(true)` (the default) sets `TCP_NODELAY`, which **disables**
-     *   Nagle's algorithm. Small writes are sent immediately with lower latency,
-     *   at the cost of potentially more, smaller packets.
-     * - `setNoDelay(false)` clears `TCP_NODELAY`, which **enables** Nagle's
-     *   algorithm. Small writes may be buffered and coalesced to reduce the
-     *   number of packets sent.
+     * - `setNoDelay(true)` (domyślnie) ustawia `TCP_NODELAY`, co **wyłącza**
+     *   algorytm Nagle'a. Małe zapisy są wysyłane od razu z mniejszym
+     *   opóźnieniem, kosztem możliwie większej liczby mniejszych pakietów.
+     * - `setNoDelay(false)` czyści `TCP_NODELAY`, co **włącza** algorytm
+     *   Nagle'a. Małe zapisy mogą być buforowane i łączone, żeby zmniejszyć
+     *   liczbę wysyłanych pakietów.
      *
-     * @param [noDelay=true] When `true`, disables Nagle's algorithm.
+     * @param [noDelay=true] Przy `true` wyłącza algorytm Nagle'a.
      */
     setNoDelay(noDelay?: boolean): void;
     /**
-     * Enable or disable TCP keep-alive probes on this connection. Pass `true`
-     * to enable keep-alive and `false` to disable it.
+     * Włącza lub wyłącza na tym połączeniu sondy TCP keep-alive. Przekaż
+     * `true`, żeby włączyć keep-alive, a `false`, żeby je wyłączyć.
      */
     setKeepAlive(keepAlive?: boolean): void;
   }
 
-  /** Options which can be set when connecting to a Unix domain socket via
+  /**
+   * Opcje, które można ustawić przy łączeniu z gniazdem domeny Unix przez
    * {@linkcode Deno.connect}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface UnixConnectOptions {
-    /** The Unix domain socket transport protocol. */
+    /** Protokół transportowy gniazd domeny Unix. */
     transport: "unix";
-    /** The file system path to the socket to connect to. */
+    /** Ścieżka w systemie plików do gniazda, z którym trzeba się połączyć. */
     path: string;
   }
 
-  /** A Unix domain socket stream connection.
+  /**
+   * Strumieniowe połączenie przez gniazdo domeny Unix.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface UnixConn extends Conn<UnixAddr> {}
 
-  /** Connects to the hostname (default is "127.0.0.1") and port on the named
-   * transport (default is "tcp"), and resolves to the connection (`Conn`).
+  /**
+   * Łączy się z hostem (domyślnie "127.0.0.1") i portem przez podany transport
+   * (domyślnie "tcp") i rozwiązuje się połączeniem (`Conn`).
    *
    * ```ts
    * const conn1 = await Deno.connect({ port: 80 });
@@ -15235,9 +16404,9 @@ declare namespace Deno {
    * const conn5 = await Deno.connect({ path: "/foo/bar.sock", transport: "unix" });
    * ```
    *
-   * Requires `allow-net` permission for "tcp", and `allow-read` and
-   * `allow-net` for "unix". The "unix" `allow-net` grant may be scoped to the
-   * socket path with `--allow-net=unix:<absolute-path>`.
+   * Dla "tcp" wymaga uprawnienia `allow-net`, a dla "unix" — `allow-read` i
+   * `allow-net`. Uprawnienie `allow-net` dla "unix" można zawęzić do ścieżki
+   * gniazda przez `--allow-net=unix:<absolute-path>`.
    *
    * @tags allow-net, allow-read
    * @category Network
@@ -15245,30 +16414,36 @@ declare namespace Deno {
   // deno-lint-ignore adjacent-overload-signatures
   export function connect(options: UnixConnectOptions): Promise<UnixConn>;
 
-  /** Options which can be set when connecting over VSOCK via
-   * {@linkcode Deno.connect}.
+  /**
+   * Opcje, które można ustawić przy łączeniu przez VSOCK za pomocą {@linkcode Deno.connect}.
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @category Network
    */
   export interface VsockConnectOptions {
-    /** The VSOCK transport protocol. */
+    /** Protokół transportowy VSOCK. */
     transport: "vsock";
-    /** The context identifier (CID) of the peer to connect to. */
+    /**
+     * Identyfikator kontekstu (CID) drugiej strony, z którą trzeba się
+     * połączyć.
+     */
     cid: number;
-    /** The port to connect to. */
+    /** Port, z którym trzeba się połączyć. */
     port: number;
   }
 
-  /** A VSOCK stream connection.
+  /**
+   * Strumieniowe połączenie VSOCK.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface VsockConn extends Conn<VsockAddr> {}
 
-  /** Connects to the hostname (default is "127.0.0.1") and port on the named
-   * transport (default is "tcp"), and resolves to the connection (`Conn`).
+  /**
+   * Łączy się z hostem (domyślnie "127.0.0.1") i portem przez podany transport
+   * (domyślnie "tcp") i rozwiązuje się połączeniem (`Conn`).
    *
-   * @experimental **UNSTABLE**: New API, yet to be vetted.
+   * @experimental **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * ```ts
    * const conn1 = await Deno.connect({ port: 80 });
@@ -15279,7 +16454,9 @@ declare namespace Deno {
    * const conn6 = await Deno.connect({ cid: -1, port: 80, transport: "vsock" });
    * ```
    *
-   * Requires `allow-net` permission for "tcp" and "vsock", and `allow-read` and `allow-net` for "unix". The "unix" `allow-net` grant may be scoped to the socket path with `--allow-net=unix:<absolute-path>`.
+   * Dla "tcp" i "vsock" wymaga uprawnienia `allow-net`, a dla "unix" —
+   * `allow-read` i `allow-net`. Uprawnienie `allow-net` dla "unix" można
+   * zawęzić do ścieżki gniazda przez `--allow-net=unix:<absolute-path>`.
    *
    * @tags allow-net, allow-read
    * @category Network
@@ -15287,63 +16464,75 @@ declare namespace Deno {
   // deno-lint-ignore adjacent-overload-signatures
   export function connect(options: VsockConnectOptions): Promise<VsockConn>;
 
-  /** Options which can be set when establishing a TLS connection via
+  /**
+   * Opcje, które można ustawić przy nawiązywaniu połączenia TLS przez
    * {@linkcode Deno.connectTls}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface ConnectTlsOptions {
-    /** The port to connect to. */
+    /** Port, z którym trzeba się połączyć. */
     port: number;
-    /** A literal IP address or host name that can be resolved to an IP address.
+    /**
+     * Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP.
      *
-     * @default {"127.0.0.1"} */
+     * @default {"127.0.0.1"}
+     */
     hostname?: string;
-    /** A list of root certificates that will be used in addition to the
-     * default root certificates to verify the peer's certificate.
+    /**
+     * Lista certyfikatów głównych, używanych oprócz domyślnych certyfikatów
+     * głównych do weryfikacji certyfikatu drugiej strony.
      *
-     * Must be in PEM format. */
+     * Muszą być w formacie PEM.
+     */
     caCerts?: string[];
-    /** Application-Layer Protocol Negotiation (ALPN) protocols supported by
-     * the client. If not specified, no ALPN extension will be included in the
-     * TLS handshake.
+    /**
+     * Protokoły ALPN (Application-Layer Protocol Negotiation) obsługiwane przez
+     * klienta. Jeśli nie podano, handshake TLS nie będzie zawierał rozszerzenia
+     * ALPN.
      */
     alpnProtocols?: string[];
-    /** If true, the certificate's common name or subject alternative names will not be
-     * checked against the hostname provided in the options.
+    /**
+     * Przy true nazwa pospolita (common name) ani nazwy alternatywne (subject
+     * alternative names) certyfikatu nie będą porównywane z nazwą hosta podaną
+     * w opcjach.
      *
-     * This disables hostname verification but still validates the certificate chain.
-     * Use with caution and only when connecting to known servers.
+     * Wyłącza to sprawdzanie nazwy hosta, ale łańcuch certyfikatów nadal jest
+     * weryfikowany. Używaj ostrożnie i tylko przy łączeniu ze znanymi
+     * serwerami.
      *
      * @default {false}
      */
     unsafelyDisableHostnameVerification?: boolean;
     /**
-     * Enable Happy Eyeballs algorithm (RFC 8305) for automatic address family
-     * selection. When enabled, the connection will try both IPv6 and IPv4
-     * addresses with interleaving for faster connection establishment.
+     * Włącza algorytm Happy Eyeballs (RFC 8305) do automatycznego wyboru
+     * rodziny adresów. Gdy jest włączony, połączenie próbuje naprzemiennie
+     * adresów IPv6 i IPv4, żeby szybciej nawiązać połączenie.
      *
      * @default {true}
      */
     autoSelectFamily?: boolean;
     /**
-     * Delay in milliseconds between starting new connection attempts when
-     * using Happy Eyeballs. A new connection attempt is started every
-     * `autoSelectFamilyAttemptDelay` milliseconds until one succeeds.
+     * Opóźnienie w milisekundach między kolejnymi próbami połączenia przy Happy
+     * Eyeballs. Nowa próba zaczyna się co `autoSelectFamilyAttemptDelay`
+     * milisekund, aż któraś się powiedzie.
      *
      * @default {250}
      */
     autoSelectFamilyAttemptDelay?: number;
   }
 
-  /** Establishes a secure connection over TLS (transport layer security) using
-   * an optional list of CA certs, hostname (default is "127.0.0.1") and port.
+  /**
+   * Nawiązuje bezpieczne połączenie przez TLS (transport layer security),
+   * używając opcjonalnej listy certyfikatów CA, nazwy hosta (domyślnie
+   * "127.0.0.1") i portu.
    *
-   * The CA cert list is optional and if not included Mozilla's root
-   * certificates will be used (see also https://github.com/ctz/webpki-roots for
-   * specifics).
+   * Lista certyfikatów CA jest opcjonalna; jeśli jej nie podano, używane są
+   * certyfikaty główne Mozilli (szczegóły:
+   * https://github.com/ctz/webpki-roots).
    *
-   * Mutual TLS (mTLS or client certificates) are supported by providing a
-   * `key` and `cert` in the options as PEM-encoded strings.
+   * Wzajemny TLS (mTLS, certyfikaty klienta) jest obsługiwany przez podanie w
+   * opcjach `key` i `cert` jako tekstów w kodowaniu PEM.
    *
    * ```ts
    * const caCert = await Deno.readTextFile("./certs/my_custom_root_CA.pem");
@@ -15357,7 +16546,7 @@ declare namespace Deno {
    * const conn5 = await Deno.connectTls({ port: 80, key, cert });
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -15366,49 +16555,59 @@ declare namespace Deno {
     options: ConnectTlsOptions | (ConnectTlsOptions & TlsCertifiedKeyPem),
   ): Promise<TlsConn>;
 
-  /** Options which can be set when upgrading an existing connection to TLS via
-   * {@linkcode Deno.startTls}.
+  /**
+   * Opcje, które można ustawić przy przełączaniu istniejącego połączenia na TLS
+   * przez {@linkcode Deno.startTls}.
    *
-   * @category Network */
+   * @category Network
+   */
   export interface StartTlsOptions {
-    /** A literal IP address or host name that can be resolved to an IP address.
+    /**
+     * Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP.
      *
-     * @default {"127.0.0.1"} */
+     * @default {"127.0.0.1"}
+     */
     hostname?: string;
-    /** A list of root certificates that will be used in addition to the
-     * default root certificates to verify the peer's certificate.
+    /**
+     * Lista certyfikatów głównych, używanych oprócz domyślnych certyfikatów
+     * głównych do weryfikacji certyfikatu drugiej strony.
      *
-     * Must be in PEM format. */
+     * Muszą być w formacie PEM.
+     */
     caCerts?: string[];
-    /** Application-Layer Protocol Negotiation (ALPN) protocols to announce to
-     * the client. If not specified, no ALPN extension will be included in the
-     * TLS handshake.
+    /**
+     * Protokoły ALPN (Application-Layer Protocol Negotiation) ogłaszane
+     * klientowi. Jeśli nie podano, handshake TLS nie będzie zawierał
+     * rozszerzenia ALPN.
      */
     alpnProtocols?: string[];
-    /** If true, the certificate's common name or subject alternative names will not be
-     * checked against the hostname provided in the options.
+    /**
+     * Przy true nazwa pospolita (common name) ani nazwy alternatywne (subject
+     * alternative names) certyfikatu nie będą porównywane z nazwą hosta podaną
+     * w opcjach.
      *
-     * This disables hostname verification but still validates the certificate chain.
-     * Use with caution and only when connecting to known servers.
+     * Wyłącza to sprawdzanie nazwy hosta, ale łańcuch certyfikatów nadal jest
+     * weryfikowany. Używaj ostrożnie i tylko przy łączeniu ze znanymi
+     * serwerami.
      *
      * @default {false}
      */
     unsafelyDisableHostnameVerification?: boolean;
   }
 
-  /** Start TLS handshake from an existing connection using an optional list of
-   * CA certificates, and hostname (default is "127.0.0.1"). Specifying CA certs
-   * is optional. By default the configured root certificates are used. Using
-   * this function requires that the other end of the connection is prepared for
-   * a TLS handshake.
+  /**
+   * Rozpoczyna handshake TLS na istniejącym połączeniu, używając opcjonalnej
+   * listy certyfikatów CA i nazwy hosta (domyślnie "127.0.0.1"). Podanie
+   * certyfikatów CA jest opcjonalne. Domyślnie używane są skonfigurowane
+   * certyfikaty główne. Użycie tej funkcji wymaga, żeby druga strona połączenia
+   * była gotowa na handshake TLS.
    *
-   * Note that this function *consumes* the TCP connection passed to it, thus the
-   * original TCP connection will be unusable after calling this. Additionally,
-   * you need to ensure that the TCP connection is not being used elsewhere when
-   * calling this function in order for the TCP connection to be consumed properly.
-   * For instance, if there is a `Promise` that is waiting for read operation on
-   * the TCP connection to complete, it is considered that the TCP connection is
-   * being used elsewhere. In such a case, this function will fail.
+   * Ta funkcja *zużywa* przekazane jej połączenie TCP, więc po jej wywołaniu
+   * pierwotne połączenie TCP będzie bezużyteczne. Ponadto przy wywołaniu tej
+   * funkcji trzeba zadbać, żeby połączenie TCP nie było używane gdzie indziej —
+   * inaczej nie zostanie poprawnie zużyte. Na przykład jeśli jakiś `Promise`
+   * czeka na zakończenie odczytu z połączenia TCP, uznaje się, że połączenie
+   * jest używane gdzie indziej. Wtedy ta funkcja się nie powiedzie.
    *
    * ```ts
    * const conn = await Deno.connect({ port: 80, hostname: "127.0.0.1" });
@@ -15417,7 +16616,7 @@ declare namespace Deno {
    * const tlsConn = await Deno.startTls(conn, { caCerts: [caCert], hostname: "localhost" });
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -15428,191 +16627,206 @@ declare namespace Deno {
   ): Promise<TlsConn>;
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface QuicEndpointOptions {
     /**
-     * A literal IP address or host name that can be resolved to an IP address.
+     * Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP.
      * @default {"::"}
      */
     hostname?: string;
     /**
-     * The port to bind to.
+     * Port, do którego trzeba się przypiąć (bind).
      * @default {0}
      */
     port?: number;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface QuicTransportOptions {
-    /** Period of inactivity before sending a keep-alive packet. Keep-alive
-     * packets prevent an inactive but otherwise healthy connection from timing
-     * out. Only one side of any given connection needs keep-alive enabled for
-     * the connection to be preserved.
+    /**
+     * Czas bezczynności, po którym wysyłany jest pakiet keep-alive. Pakiety
+     * keep-alive chronią bezczynne, ale sprawne połączenie przed wygaśnięciem.
+     * Żeby połączenie zostało utrzymane, keep-alive wystarczy włączyć po jednej
+     * ze stron.
      * @default {undefined}
      */
     keepAliveInterval?: number;
-    /** Maximum duration of inactivity to accept before timing out the
-     * connection. The true idle timeout is the minimum of this and the peer’s
-     * own max idle timeout.
+    /**
+     * Maksymalny czas bezczynności, po którym połączenie wygasa. Rzeczywisty
+     * limit bezczynności to mniejsza z tej wartości i maksymalnego limitu
+     * bezczynności drugiej strony.
      * @default {undefined}
      */
     maxIdleTimeout?: number;
-    /** Maximum number of incoming bidirectional streams that may be open
-     * concurrently.
+    /**
+     * Maksymalna liczba przychodzących strumieni dwukierunkowych, które mogą
+     * być otwarte jednocześnie.
      * @default {100}
      */
     maxConcurrentBidirectionalStreams?: number;
-    /** Maximum number of incoming unidirectional streams that may be open
-     * concurrently.
+    /**
+     * Maksymalna liczba przychodzących strumieni jednokierunkowych, które mogą
+     * być otwarte jednocześnie.
      * @default {100}
      */
     maxConcurrentUnidirectionalStreams?: number;
     /**
-     * The congestion control algorithm used when sending data over this connection.
+     * Algorytm kontroli przeciążenia używany przy wysyłaniu danych przez to
+     * połączenie.
      * @default {"default"}
      */
     congestionControl?: "throughput" | "low-latency" | "default";
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface ConnectQuicOptions<ZRTT extends boolean>
     extends QuicTransportOptions {
-    /** The port to connect to. */
+    /** Port, z którym trzeba się połączyć. */
     port: number;
-    /** A literal IP address or host name that can be resolved to an IP address. */
+    /** Dosłowny adres IP albo nazwa hosta, którą da się rozwiązać na adres IP. */
     hostname: string;
-    /** The name used for validating the certificate provided by the server. If
-     * not provided, defaults to `hostname`. */
+    /**
+     * Nazwa używana do sprawdzenia certyfikatu przedstawionego przez serwer.
+     * Jeśli nie podano, domyślnie `hostname`.
+     */
     serverName?: string | undefined;
-    /** Application-Layer Protocol Negotiation (ALPN) protocols supported by
-     * the client. QUIC requires the use of ALPN.
+    /**
+     * Protokoły ALPN (Application-Layer Protocol Negotiation) obsługiwane przez
+     * klienta. QUIC wymaga użycia ALPN.
      */
     alpnProtocols: string[];
-    /** A list of root certificates that will be used in addition to the
-     * default root certificates to verify the peer's certificate.
+    /**
+     * Lista certyfikatów głównych, używanych oprócz domyślnych certyfikatów
+     * głównych do weryfikacji certyfikatu drugiej strony.
      *
-     * Must be in PEM format. */
+     * Muszą być w formacie PEM.
+     */
     caCerts?: string[];
     /**
-     * If no endpoint is provided, a new one is bound on an ephemeral port.
+     * Jeśli nie podano punktu końcowego, nowy jest przypinany do portu
+     * tymczasowego.
      */
     endpoint?: QuicEndpoint;
     /**
-     * Attempt to convert the connection into 0-RTT. Any data sent before
-     * the TLS handshake completes is vulnerable to replay attacks.
+     * Próbuje przełączyć połączenie na 0-RTT. Wszystkie dane wysłane przed
+     * zakończeniem handshake TLS są podatne na ataki powtórzeniowe (replay).
      * @default {false}
      */
     zeroRtt?: ZRTT;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface QuicServerTransportOptions extends QuicTransportOptions {
     /**
-     * Preferred IPv4 address to be communicated to the client during
-     * handshaking. If the client is able to reach this address it will switch
-     * to it.
+     * Preferowany adres IPv4 przekazywany klientowi przy nawiązywaniu
+     * połączenia. Jeśli klient może osiągnąć ten adres, przełączy się na niego.
      * @default {undefined}
      */
     preferredAddressV4?: string;
     /**
-     * Preferred IPv6 address to be communicated to the client during
-     * handshaking. If the client is able to reach this address it will switch
-     * to it.
+     * Preferowany adres IPv6 przekazywany klientowi przy nawiązywaniu
+     * połączenia. Jeśli klient może osiągnąć ten adres, przełączy się na niego.
      * @default {undefined}
      */
     preferredAddressV6?: string;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface QuicListenOptions extends QuicServerTransportOptions {
-    /** Application-Layer Protocol Negotiation (ALPN) protocols to announce to
-     * the client. QUIC requires the use of ALPN.
+    /**
+     * Protokoły ALPN (Application-Layer Protocol Negotiation) ogłaszane
+     * klientowi. QUIC wymaga użycia ALPN.
      */
     alpnProtocols: string[];
-    /** Server private key in PEM format */
+    /** Klucz prywatny serwera w formacie PEM */
     key: string;
-    /** Cert chain in PEM format */
+    /** Łańcuch certyfikatów w formacie PEM */
     cert: string;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface QuicAcceptOptions<ZRTT extends boolean>
     extends QuicServerTransportOptions {
-    /** Application-Layer Protocol Negotiation (ALPN) protocols to announce to
-     * the client. QUIC requires the use of ALPN.
+    /**
+     * Protokoły ALPN (Application-Layer Protocol Negotiation) ogłaszane
+     * klientowi. QUIC wymaga użycia ALPN.
      */
     alpnProtocols?: string[];
     /**
-     * Convert this connection into 0.5-RTT at the cost of weakened security, as
-     * 0.5-RTT data may be sent before TLS client authentication has occurred.
+     * Przełącza to połączenie na 0.5-RTT kosztem osłabionego bezpieczeństwa, bo
+     * dane 0.5-RTT mogą zostać wysłane przed uwierzytelnieniem klienta TLS.
      * @default {false}
      */
     zeroRtt?: ZRTT;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export interface QuicCloseInfo {
-    /** A number representing the error code for the error. */
+    /** Liczba będąca kodem błędu. */
     closeCode: number;
-    /** A string representing the reason for closing the connection. */
+    /** Tekst z powodem zamknięcia połączenia. */
     reason: string;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @experimental
    * @category Network
    */
   export interface QuicSendStreamOptions {
-    /** Indicates the send priority of this stream relative to other streams for
-     * which the value has been set.
+    /**
+     * Określa priorytet wysyłania tego strumienia względem innych strumieni,
+     * dla których ustawiono tę wartość.
      * @default {0}
      */
     sendOrder?: number;
-    /** Wait until there is sufficient flow credit to create the stream.
+    /**
+     * Czeka, aż będzie dość kredytu przepływu (flow credit), żeby utworzyć
+     * strumień.
      * @default {false}
      */
     waitUntilAvailable?: boolean;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    * @experimental
    * @category Network
    */
   export class QuicEndpoint {
     /**
-     * Create a QUIC endpoint which may be used for client or server connections.
+     * Tworzy punkt końcowy QUIC, którego można używać do połączeń klienckich
+     * lub serwerowych.
      *
-     * Requires `allow-net` permission.
+     * Wymaga uprawnienia `allow-net`.
      *
      * @experimental
      * @tags allow-net
@@ -15620,12 +16834,12 @@ declare namespace Deno {
      */
     constructor(options?: QuicEndpointOptions);
 
-    /** Return the address of the `QuicListener`. */
+    /** Zwraca adres `QuicListener`. */
     readonly addr: NetAddr;
 
     /**
-     * **UNSTABLE**: New API, yet to be vetted.
-     * Listen announces on the local transport address over QUIC.
+     * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
+     * Zgłasza nasłuch na lokalnym adresie transportowym przez QUIC.
      *
      * @experimental
      * @category Network
@@ -15633,165 +16847,182 @@ declare namespace Deno {
     listen(options: QuicListenOptions): QuicListener;
 
     /**
-     * Closes the endpoint. All associated connections will be closed and incoming
-     * connections will be rejected.
+     * Zamyka punkt końcowy. Wszystkie związane z nim połączenia zostaną
+     * zamknięte, a połączenia przychodzące odrzucone.
      */
     close(info?: QuicCloseInfo): void;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
-   * Specialized listener that accepts QUIC connections.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
+   * Wyspecjalizowany obiekt nasłuchu przyjmujący połączenia QUIC.
    *
    * @experimental
    * @category Network
    */
   export interface QuicListener extends AsyncIterable<QuicIncoming> {
-    /** Waits for and resolves to the next incoming connection. */
+    /** Czeka na następne połączenie przychodzące i rozwiązuje się nim. */
     incoming(): Promise<QuicIncoming>;
 
-    /** Wait for the next incoming connection and accepts it. */
+    /** Czeka na następne połączenie przychodzące i je przyjmuje. */
     accept(): Promise<QuicConn>;
 
-    /** Stops the listener. This does not close the endpoint. */
+    /** Zatrzymuje nasłuch. Nie zamyka punktu końcowego. */
     stop(): void;
 
-    /** Iterates over the incoming connections received by the listener. */
+    /**
+     * Przechodzi po połączeniach przychodzących odebranych przez obiekt
+     * nasłuchu.
+     */
     [Symbol.asyncIterator](): AsyncIterableIterator<QuicIncoming>;
 
-    /** The endpoint for this listener. */
+    /** Punkt końcowy tego obiektu nasłuchu. */
     readonly endpoint: QuicEndpoint;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
-   * An incoming connection for which the server has not yet begun its part of
-   * the handshake.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
+   * Połączenie przychodzące, dla którego serwer nie zaczął jeszcze swojej
+   * części handshake.
    *
    * @experimental
    * @category Network
    */
   export interface QuicIncoming {
     /**
-     * The local IP address which was used when the peer established the
-     * connection.
+     * Lokalny adres IP, którego użyto, gdy druga strona nawiązywała połączenie.
      */
     readonly localIp: string;
 
     /**
-     * The peer’s UDP address.
+     * Adres UDP drugiej strony.
      */
     readonly remoteAddr: NetAddr;
 
     /**
-     * Whether the socket address that is initiating this connection has proven
-     * that they can receive traffic.
+     * Czy adres gniazda inicjującego to połączenie udowodnił, że może odbierać
+     * ruch.
      */
     readonly remoteAddressValidated: boolean;
 
     /**
-     * Accept this incoming connection.
+     * Przyjmuje to połączenie przychodzące.
      */
     accept<ZRTT extends boolean>(
       options?: QuicAcceptOptions<ZRTT>,
     ): ZRTT extends true ? QuicConn : Promise<QuicConn>;
 
     /**
-     * Refuse this incoming connection.
+     * Odmawia przyjęcia tego połączenia przychodzącego.
      */
     refuse(): void;
 
     /**
-     * Ignore this incoming connection attempt, not sending any packet in response.
+     * Pomija tę próbę połączenia przychodzącego, nie wysyłając w odpowiedzi
+     * żadnego pakietu.
      */
     ignore(): void;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @experimental
    * @category Network
    */
   export interface QuicConn {
-    /** Close closes the listener. Any pending accept promises will be rejected
-     * with errors. */
+    /**
+     * Close zamyka obiekt nasłuchu. Wszystkie oczekujące obietnice accept
+     * zostaną odrzucone z błędami.
+     */
     close(info?: QuicCloseInfo): void;
-    /** Opens and returns a bidirectional stream. */
+    /** Otwiera i zwraca strumień dwukierunkowy. */
     createBidirectionalStream(
       options?: QuicSendStreamOptions,
     ): Promise<QuicBidirectionalStream>;
-    /** Opens and returns a unidirectional stream. */
+    /** Otwiera i zwraca strumień jednokierunkowy. */
     createUnidirectionalStream(
       options?: QuicSendStreamOptions,
     ): Promise<QuicSendStream>;
-    /** Send a datagram. The provided data cannot be larger than
-     * `maxDatagramSize`. */
+    /**
+     * Wysyła datagram. Podane dane nie mogą być większe niż `maxDatagramSize`.
+     */
     sendDatagram(data: Uint8Array): Promise<void>;
-    /** Receive a datagram. */
+    /** Odbiera datagram. */
     readDatagram(): Promise<Uint8Array<ArrayBuffer>>;
 
-    /** The endpoint for this connection. */
+    /** Punkt końcowy tego połączenia. */
     readonly endpoint: QuicEndpoint;
-    /** Returns a promise that resolves when the TLS handshake is complete. */
+    /** Zwraca obietnicę, która rozwiązuje się po zakończeniu handshake TLS. */
     readonly handshake: Promise<void>;
-    /** Return the remote address for the connection. Clients may change
-     * addresses at will, for example when switching to a cellular internet
-     * connection.
+    /**
+     * Zwraca zdalny adres połączenia. Klienci mogą dowolnie zmieniać adresy,
+     * np. przy przełączeniu na komórkowe połączenie internetowe.
      */
     readonly remoteAddr: NetAddr;
     /**
-     * The negotiated ALPN protocol, if provided. Only available after the
-     * handshake is complete. */
+     * Wynegocjowany protokół ALPN, jeśli podano. Dostępny dopiero po
+     * zakończeniu handshake.
+     */
     readonly protocol: string | undefined;
-    /** The negotiated server name. Only available on the server after the
-     * handshake is complete. */
+    /**
+     * Wynegocjowana nazwa serwera. Dostępna tylko na serwerze, po zakończeniu
+     * handshake.
+     */
     readonly serverName: string | undefined;
-    /** Returns a promise that resolves when the connection is closed. */
+    /** Zwraca obietnicę, która rozwiązuje się po zamknięciu połączenia. */
     readonly closed: Promise<QuicCloseInfo>;
-    /** A stream of bidirectional streams opened by the peer. */
+    /** Strumień strumieni dwukierunkowych otwartych przez drugą stronę. */
     readonly incomingBidirectionalStreams: ReadableStream<
       QuicBidirectionalStream
     >;
-    /** A stream of unidirectional streams opened by the peer. */
+    /** Strumień strumieni jednokierunkowych otwartych przez drugą stronę. */
     readonly incomingUnidirectionalStreams: ReadableStream<QuicReceiveStream>;
-    /** Returns the datagram stream for sending and receiving datagrams. */
+    /** Zwraca strumień datagramów do wysyłania i odbierania datagramów. */
     readonly maxDatagramSize: number;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @experimental
    * @category Network
    */
   export interface QuicBidirectionalStream {
-    /** Returns a QuicReceiveStream instance that can be used to read incoming data. */
+    /**
+     * Zwraca instancję QuicReceiveStream, przez którą można czytać dane
+     * przychodzące.
+     */
     readonly readable: QuicReceiveStream;
-    /** Returns a QuicSendStream instance that can be used to write outgoing data. */
+    /**
+     * Zwraca instancję QuicSendStream, przez którą można zapisywać dane
+     * wychodzące.
+     */
     readonly writable: QuicSendStream;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @experimental
    * @category Network
    */
   export interface QuicSendStream
     extends WritableStream<Uint8Array<ArrayBufferLike>> {
-    /** Indicates the send priority of this stream relative to other streams for
-     * which the value has been set. */
+    /**
+     * Określa priorytet wysyłania tego strumienia względem innych strumieni,
+     * dla których ustawiono tę wartość.
+     */
     sendOrder: number;
 
     /**
-     * 62-bit stream ID, unique within this connection.
+     * 62-bitowy identyfikator strumienia, unikalny w obrębie tego połączenia.
      */
     readonly id: bigint;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
    * @experimental
    * @category Network
@@ -15799,16 +17030,16 @@ declare namespace Deno {
   export interface QuicReceiveStream
     extends ReadableStream<Uint8Array<ArrayBuffer>> {
     /**
-     * 62-bit stream ID, unique within this connection.
+     * 62-bitowy identyfikator strumienia, unikalny w obrębie tego połączenia.
      */
     readonly id: bigint;
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
-   * Establishes a secure connection over QUIC using a hostname and port.  The
-   * cert file is optional and if not included Mozilla's root certificates will
-   * be used. See also https://github.com/ctz/webpki-roots for specifics.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
+   * Nawiązuje bezpieczne połączenie przez QUIC z użyciem nazwy hosta i portu.
+   * Plik certyfikatu jest opcjonalny; jeśli go nie podano, używane są
+   * certyfikaty główne Mozilli. Szczegóły: https://github.com/ctz/webpki-roots.
    *
    * ```ts
    * const caCert = await Deno.readTextFile("./certs/my_custom_root_CA.pem");
@@ -15816,12 +17047,12 @@ declare namespace Deno {
    * const conn2 = await Deno.connectQuic({ caCerts: [caCert], hostname: "example.com", port: 443, alpnProtocols: ["h3"] });
    * ```
    *
-   * If an endpoint is shared among many connections, 0-RTT can be enabled.
-   * When 0-RTT is successful, a QuicConn will be synchronously returned
-   * and data can be sent immediately with it. **Any data sent before the
-   * TLS handshake completes is vulnerable to replay attacks.**
+   * Jeśli punkt końcowy jest współdzielony przez wiele połączeń, można włączyć
+   * 0-RTT. Gdy 0-RTT się powiedzie, QuicConn zostanie zwrócony synchronicznie i
+   * można od razu przez niego wysyłać dane. **Wszystkie dane wysłane przed
+   * zakończeniem handshake TLS są podatne na ataki powtórzeniowe (replay).**
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @experimental
    * @tags allow-net
@@ -15832,9 +17063,9 @@ declare namespace Deno {
   ): ZRTT extends true ? (QuicConn | Promise<QuicConn>) : Promise<QuicConn>;
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Upgrade a QUIC connection into a WebTransport instance.
+   * Przełącza połączenie QUIC na instancję WebTransport.
    *
    * @category Network
    * @experimental
@@ -15843,7 +17074,7 @@ declare namespace Deno {
     conn: QuicConn,
   ): Promise<WebTransport & { url: string }>;
 
-  export {}; // only export exports
+  export {}; // eksportuj tylko to, co jawnie wyeksportowano
 }
 
 // Copyright 2018-2026 the Deno authors. MIT license.
@@ -15852,304 +17083,351 @@ declare namespace Deno {
 // by Mozilla Contributors, which is licensed under CC-BY-SA 2.5.
 
 
-/** The `WebAssembly` JavaScript object acts as the namespace for all
- * [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly)-related
- * functionality. Unlike most global objects, it is not a constructor; it groups
- * the functions used to compile and instantiate WebAssembly modules together
- * with the classes (`Module`, `Instance`, `Memory`, `Table`, `Global`) and
- * error types used to work with them.
+/**
+ * Obiekt JavaScript `WebAssembly` jest przestrzenią nazw dla wszystkich funkcji
+ * związanych z
+ * [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly). W
+ * odróżnieniu od większości obiektów globalnych nie jest konstruktorem; grupuje
+ * funkcje do kompilowania i tworzenia instancji modułów WebAssembly razem z
+ * klasami (`Module`, `Instance`, `Memory`, `Table`, `Global`) i typami błędów
+ * używanymi do pracy z nimi.
  *
  * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly)
  *
- * @category Wasm */
+ * @category Wasm
+ */
 declare namespace WebAssembly {
   /**
-   * The `WebAssembly.CompileError` object indicates an error during WebAssembly decoding or validation.
+   * Obiekt `WebAssembly.CompileError` oznacza błąd podczas dekodowania lub
+   * sprawdzania poprawności WebAssembly.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/CompileError)
    *
    * @category Wasm
    */
   export class CompileError extends Error {
-    /** Creates a new `WebAssembly.CompileError` object. */
+    /** Tworzy nowy obiekt `WebAssembly.CompileError`. */
     constructor(message?: string, options?: ErrorOptions);
   }
 
   /**
-   * A `WebAssembly.Global` object represents a global variable instance, accessible from
-   * both JavaScript and importable/exportable across one or more `WebAssembly.Module`
-   * instances. This allows dynamic linking of multiple modules.
+   * Obiekt `WebAssembly.Global` to instancja zmiennej globalnej, dostępna z
+   * JavaScript i możliwa do importu/eksportu w jednej lub wielu instancjach
+   * `WebAssembly.Module`. Pozwala to dynamicznie łączyć wiele modułów.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Global)
    *
    * @category Wasm
    */
   export class Global {
-    /** Creates a new `Global` object. */
+    /** Tworzy nowy obiekt `Global`. */
     constructor(descriptor: GlobalDescriptor, v?: any);
 
     /**
-     * The value contained inside the global variable — this can be used to directly set
-     * and get the global's value.
+     * Wartość przechowywana w zmiennej globalnej — pozwala bezpośrednio
+     * ustawiać i odczytywać jej wartość.
      */
     value: any;
 
-    /** Old-style method that returns the value contained inside the global variable. */
+    /**
+     * Metoda w starym stylu, która zwraca wartość przechowywaną w zmiennej
+     * globalnej.
+     */
     valueOf(): any;
   }
 
   /**
-   * A `WebAssembly.Instance` object is a stateful, executable instance of a `WebAssembly.Module`.
-   * Instance objects contain all the Exported WebAssembly functions that allow calling into
-   * WebAssembly code from JavaScript.
+   * Obiekt `WebAssembly.Instance` to stanowa, wykonywalna instancja
+   * `WebAssembly.Module`. Obiekty Instance zawierają wszystkie eksportowane
+   * funkcje WebAssembly, które pozwalają wywoływać kod WebAssembly z
+   * JavaScript.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Instance)
    *
    * @category Wasm
    */
   export class Instance {
-    /** Creates a new Instance object. */
+    /** Tworzy nowy obiekt Instance. */
     constructor(module: Module, importObject?: Imports);
 
     /**
-     * Returns an object containing as its members all the functions exported from the
-     * WebAssembly module instance, to allow them to be accessed and used by JavaScript.
-     * Read-only.
+     * Zwraca obiekt, którego składowymi są wszystkie funkcje eksportowane z
+     * instancji modułu WebAssembly, żeby JavaScript mógł z nich korzystać.
+     * Tylko do odczytu.
      */
     readonly exports: Exports;
   }
 
   /**
-   * The `WebAssembly.LinkError` object indicates an error during module instantiation
-   * (besides traps from the start function).
+   * Obiekt `WebAssembly.LinkError` oznacza błąd podczas tworzenia instancji
+   * modułu (inny niż pułapki z funkcji startowej).
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/LinkError)
    *
    * @category Wasm
    */
   export class LinkError extends Error {
-    /** Creates a new WebAssembly.LinkError object. */
+    /** Tworzy nowy obiekt WebAssembly.LinkError. */
     constructor(message?: string, options?: ErrorOptions);
   }
 
   /**
-   * The `WebAssembly.Memory` object is a resizable `ArrayBuffer` or `SharedArrayBuffer` that
-   * holds the raw bytes of memory accessed by a WebAssembly Instance.
+   * Obiekt `WebAssembly.Memory` to `ArrayBuffer` lub `SharedArrayBuffer` o
+   * zmiennym rozmiarze, przechowujący surowe bajty pamięci używanej przez
+   * instancję WebAssembly.
    *
-   * A memory created by JavaScript or in WebAssembly code will be accessible and mutable
-   * from both JavaScript and WebAssembly.
+   * Pamięć utworzona przez JavaScript lub w kodzie WebAssembly jest dostępna i
+   * zmienialna zarówno z JavaScript, jak i z WebAssembly.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Memory)
    *
    * @category Wasm
    */
   export class Memory {
-    /** Creates a new `Memory` object. */
+    /** Tworzy nowy obiekt `Memory`. */
     constructor(descriptor: MemoryDescriptor);
 
-    /** An accessor property that returns the buffer contained in the memory. */
+    /** Właściwość z akcesorem, która zwraca bufor zawarty w pamięci. */
     readonly buffer: ArrayBuffer | SharedArrayBuffer;
 
     /**
-     * Increases the size of the memory instance by a specified number of WebAssembly
-     * pages (each one is 64KB in size).
+     * Zwiększa rozmiar instancji pamięci o podaną liczbę stron WebAssembly
+     * (każda ma 64KB).
      */
     grow(delta: number): number;
   }
 
   /**
-   * A `WebAssembly.Module` object contains stateless WebAssembly code that has already been compiled
-   * by the browser — this can be efficiently shared with Workers, and instantiated multiple times.
+   * Obiekt `WebAssembly.Module` zawiera bezstanowy kod WebAssembly, już
+   * skompilowany przez przeglądarkę — można go wydajnie współdzielić z wątkami
+   * roboczymi (Workers) i tworzyć z niego wiele instancji.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Module)
    *
    * @category Wasm
    */
   export class Module {
-    /** Creates a new `Module` object. */
+    /** Tworzy nowy obiekt `Module`. */
     constructor(bytes: BufferSource);
 
     /**
-     * Given a `Module` and string, returns a copy of the contents of all custom sections in the
-     * module with the given string name.
+     * Dla podanego `Module` i tekstu zwraca kopię zawartości wszystkich sekcji
+     * niestandardowych modułu o tej nazwie.
      */
     static customSections(
       moduleObject: Module,
       sectionName: string,
     ): ArrayBuffer[];
 
-    /** Given a `Module`, returns an array containing descriptions of all the declared exports. */
+    /**
+     * Dla podanego `Module` zwraca tablicę z opisami wszystkich zadeklarowanych
+     * eksportów.
+     */
     static exports(moduleObject: Module): ModuleExportDescriptor[];
 
-    /** Given a `Module`, returns an array containing descriptions of all the declared imports. */
+    /**
+     * Dla podanego `Module` zwraca tablicę z opisami wszystkich zadeklarowanych
+     * importów.
+     */
     static imports(moduleObject: Module): ModuleImportDescriptor[];
   }
 
   /**
-   * The `WebAssembly.RuntimeError` object is the error type that is thrown whenever WebAssembly
-   * specifies a trap.
+   * Obiekt `WebAssembly.RuntimeError` to typ błędu rzucanego za każdym razem,
+   * gdy WebAssembly zgłasza pułapkę (trap).
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/RuntimeError)
    *
    * @category Wasm
    */
   export class RuntimeError extends Error {
-    /** Creates a new `WebAssembly.RuntimeError` object. */
+    /** Tworzy nowy obiekt `WebAssembly.RuntimeError`. */
     constructor(message?: string, options?: ErrorOptions);
   }
 
   /**
-   * The `WebAssembly.Table()` object is a JavaScript wrapper object — an array-like structure
-   * representing a WebAssembly Table, which stores function references. A table created by
-   * JavaScript or in WebAssembly code will be accessible and mutable from both JavaScript
-   * and WebAssembly.
+   * Obiekt `WebAssembly.Table()` to obiekt opakowujący JavaScript — struktura
+   * podobna do tablicy, przedstawiająca tablicę (Table) WebAssembly, która
+   * przechowuje odwołania do funkcji. Tablica utworzona przez JavaScript lub w
+   * kodzie WebAssembly jest dostępna i zmienialna zarówno z JavaScript, jak i z
+   * WebAssembly.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/Table)
    *
    * @category Wasm
    */
   export class Table {
-    /** Creates a new `Table` object. */
+    /** Tworzy nowy obiekt `Table`. */
     constructor(descriptor: TableDescriptor);
 
-    /** Returns the length of the table, i.e. the number of elements. */
+    /** Zwraca długość tablicy, czyli liczbę elementów. */
     readonly length: number;
 
-    /** Accessor function — gets the element stored at a given index. */
+    /** Funkcja dostępu — pobiera element zapisany pod podanym indeksem. */
     get(index: number): Function | null;
 
-    /** Increases the size of the `Table` instance by a specified number of elements. */
+    /** Zwiększa rozmiar instancji `Table` o podaną liczbę elementów. */
     grow(delta: number): number;
 
-    /** Sets an element stored at a given index to a given value. */
+    /** Ustawia element zapisany pod podanym indeksem na podaną wartość. */
     set(index: number, value: Function | null): void;
   }
 
-  /** The `GlobalDescriptor` describes the options you can pass to
-   * `new WebAssembly.Global()`.
+  /**
+   * `GlobalDescriptor` opisuje opcje, które można przekazać do `new WebAssembly.Global()`.
    *
    * @category Wasm
    */
   export interface GlobalDescriptor {
-    /** Whether the global variable can be modified after creation. Defaults to
-     * `false`. */
+    /**
+     * Czy zmienną globalną można zmieniać po utworzeniu. Domyślnie `false`.
+     */
     mutable?: boolean;
-    /** The data type of the global variable. */
+    /** Typ danych zmiennej globalnej. */
     value: ValueType;
   }
 
-  /** The `MemoryDescriptor` describes the options you can pass to
-   * `new WebAssembly.Memory()`.
+  /**
+   * `MemoryDescriptor` opisuje opcje, które można przekazać do `new WebAssembly.Memory()`.
    *
    * @category Wasm
    */
   export interface MemoryDescriptor {
-    /** The initial size of the memory, in units of WebAssembly pages (64KB
-     * each). */
+    /**
+     * Początkowy rozmiar pamięci w stronach WebAssembly (po 64KB każda).
+     */
     initial: number;
-    /** The maximum size the memory is allowed to grow to, in units of
-     * WebAssembly pages. */
+    /**
+     * Maksymalny rozmiar, do którego pamięć może urosnąć, w stronach
+     * WebAssembly.
+     */
     maximum?: number;
-    /** Whether the memory is shared between agents (backed by a
-     * `SharedArrayBuffer`). Defaults to `false`. */
+    /**
+     * Czy pamięć jest współdzielona między agentami (oparta na
+     * `SharedArrayBuffer`). Domyślnie `false`.
+     */
     shared?: boolean;
   }
 
-  /** A `ModuleExportDescriptor` is the description of a declared export in a
+  /**
+   * `ModuleExportDescriptor` to opis zadeklarowanego eksportu w
    * `WebAssembly.Module`.
    *
    * @category Wasm
    */
   export interface ModuleExportDescriptor {
-    /** The kind of entity being exported. */
+    /** Rodzaj eksportowanego bytu. */
     kind: ImportExportKind;
-    /** The name under which the entity is exported. */
+    /** Nazwa, pod którą byt jest eksportowany. */
     name: string;
   }
 
-  /** A `ModuleImportDescriptor` is the description of a declared import in a
+  /**
+   * `ModuleImportDescriptor` to opis zadeklarowanego importu w
    * `WebAssembly.Module`.
    *
    * @category Wasm
    */
   export interface ModuleImportDescriptor {
-    /** The kind of entity being imported. */
+    /** Rodzaj importowanego bytu. */
     kind: ImportExportKind;
-    /** The name of the module the entity is imported from. */
+    /** Nazwa modułu, z którego byt jest importowany. */
     module: string;
-    /** The name of the imported entity within its module. */
+    /** Nazwa importowanego bytu w jego module. */
     name: string;
   }
 
-  /** The `TableDescriptor` describes the options you can pass to
-   * `new WebAssembly.Table()`.
+  /**
+   * `TableDescriptor` opisuje opcje, które można przekazać do `new WebAssembly.Table()`.
    *
    * @category Wasm
    */
   export interface TableDescriptor {
-    /** The type of value stored in the table. */
+    /** Typ wartości przechowywanych w tablicy. */
     element: TableKind;
-    /** The initial number of elements in the table. */
+    /** Początkowa liczba elementów tablicy. */
     initial: number;
-    /** The maximum number of elements the table is allowed to grow to. */
+    /** Maksymalna liczba elementów, do której tablica może urosnąć. */
     maximum?: number;
   }
 
-  /** The value returned from `WebAssembly.instantiate`.
+  /**
+   * Wartość zwracana przez `WebAssembly.instantiate`.
    *
    * @category Wasm
    */
   export interface WebAssemblyInstantiatedSource {
-    /** A `WebAssembly.Instance` object that contains all the exported WebAssembly functions. */
+    /**
+     * Obiekt `WebAssembly.Instance` zawierający wszystkie eksportowane funkcje
+     * WebAssembly.
+     */
     instance: Instance;
 
     /**
-     * A `WebAssembly.Module` object representing the compiled WebAssembly module.
-     * This `Module` can be instantiated again, or shared via postMessage().
+     * Obiekt `WebAssembly.Module` ze skompilowanym modułem WebAssembly. Z tego
+     * `Module` można ponownie utworzyć instancję albo współdzielić go przez
+     * postMessage().
      */
     module: Module;
   }
 
-  /** The kind of entity referenced by a module import or export descriptor.
+  /**
+   * Rodzaj bytu wskazywanego przez deskryptor importu lub eksportu modułu.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type ImportExportKind = "function" | "global" | "memory" | "table";
-  /** The type of value stored in a `WebAssembly.Table`.
+  /**
+   * Typ wartości przechowywanych w `WebAssembly.Table`.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type TableKind = "anyfunc";
-  /** The data type of a WebAssembly value, used to describe globals.
+  /**
+   * Typ danych wartości WebAssembly, używany do opisu zmiennych globalnych.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type ValueType = "f32" | "f64" | "i32" | "i64";
-  /** A value that can be exported from a WebAssembly module instance.
+  /**
+   * Wartość, którą można wyeksportować z instancji modułu WebAssembly.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type ExportValue = Function | Global | Memory | Table;
-  /** The set of values exported by a WebAssembly module instance, keyed by
-   * export name.
+  /**
+   * Zbiór wartości eksportowanych przez instancję modułu WebAssembly, z
+   * kluczami będącymi nazwami eksportów.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type Exports = Record<string, ExportValue>;
-  /** A value that can be supplied to a WebAssembly module as an import.
+  /**
+   * Wartość, którą można przekazać do modułu WebAssembly jako import.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type ImportValue = ExportValue | number;
-  /** The set of values imported from a single module, keyed by import name.
+  /**
+   * Zbiór wartości importowanych z jednego modułu, z kluczami będącymi nazwami
+   * importów.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type ModuleImports = Record<string, ImportValue>;
-  /** The import object supplied when instantiating a WebAssembly module,
-   * grouping imported values by module name.
+  /**
+   * Obiekt importów przekazywany przy tworzeniu instancji modułu WebAssembly;
+   * grupuje importowane wartości według nazw modułów.
    *
-   * @category Wasm */
+   * @category Wasm
+   */
   export type Imports = Record<string, ModuleImports>;
 
   /**
-   * The `WebAssembly.compile()` function compiles WebAssembly binary code into a
-   * `WebAssembly.Module` object. This function is useful if it is necessary to compile
-   * a module before it can be instantiated (otherwise, the `WebAssembly.instantiate()`
-   * function should be used).
+   * Funkcja `WebAssembly.compile()` kompiluje binarny kod WebAssembly do
+   * obiektu `WebAssembly.Module`. Przydaje się, gdy moduł trzeba skompilować
+   * przed utworzeniem instancji (w przeciwnym razie należy użyć funkcji
+   * `WebAssembly.instantiate()`).
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/compile)
    *
@@ -16158,10 +17436,10 @@ declare namespace WebAssembly {
   export function compile(bytes: BufferSource): Promise<Module>;
 
   /**
-   * The `WebAssembly.compileStreaming()` function compiles a `WebAssembly.Module`
-   * directly from a streamed underlying source. This function is useful if it is
-   * necessary to a compile a module before it can be instantiated (otherwise, the
-   * `WebAssembly.instantiateStreaming()` function should be used).
+   * Funkcja `WebAssembly.compileStreaming()` kompiluje `WebAssembly.Module`
+   * wprost ze strumieniowanego źródła. Przydaje się, gdy moduł trzeba
+   * skompilować przed utworzeniem instancji (w przeciwnym razie należy użyć
+   * funkcji `WebAssembly.instantiateStreaming()`).
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/compileStreaming)
    *
@@ -16172,13 +17450,13 @@ declare namespace WebAssembly {
   ): Promise<Module>;
 
   /**
-   * The WebAssembly.instantiate() function allows you to compile and instantiate
-   * WebAssembly code.
+   * Funkcja WebAssembly.instantiate() pozwala skompilować kod WebAssembly i
+   * utworzyć jego instancję.
    *
-   * This overload takes the WebAssembly binary code, in the form of a typed
-   * array or ArrayBuffer, and performs both compilation and instantiation in one step.
-   * The returned Promise resolves to both a compiled WebAssembly.Module and its first
-   * WebAssembly.Instance.
+   * To przeciążenie przyjmuje binarny kod WebAssembly w postaci tablicy
+   * typowanej lub ArrayBuffer i wykonuje w jednym kroku kompilację i utworzenie
+   * instancji. Zwrócona obietnica (Promise) rozwiązuje się zarówno
+   * skompilowanym WebAssembly.Module, jak i jego pierwszą WebAssembly.Instance.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/instantiate)
    *
@@ -16190,12 +17468,12 @@ declare namespace WebAssembly {
   ): Promise<WebAssemblyInstantiatedSource>;
 
   /**
-   * The WebAssembly.instantiate() function allows you to compile and instantiate
-   * WebAssembly code.
+   * Funkcja WebAssembly.instantiate() pozwala skompilować kod WebAssembly i
+   * utworzyć jego instancję.
    *
-   * This overload takes an already-compiled WebAssembly.Module and returns
-   * a Promise that resolves to an Instance of that Module. This overload is useful
-   * if the Module has already been compiled.
+   * To przeciążenie przyjmuje już skompilowany WebAssembly.Module i zwraca
+   * obietnicę (Promise), która rozwiązuje się instancją (Instance) tego modułu.
+   * Przydaje się, gdy Module jest już skompilowany.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/instantiate)
    *
@@ -16207,9 +17485,9 @@ declare namespace WebAssembly {
   ): Promise<Instance>;
 
   /**
-   * The `WebAssembly.instantiateStreaming()` function compiles and instantiates a
-   * WebAssembly module directly from a streamed underlying source. This is the most
-   * efficient, optimized way to load wasm code.
+   * Funkcja `WebAssembly.instantiateStreaming()` kompiluje moduł WebAssembly i
+   * tworzy jego instancję wprost ze strumieniowanego źródła. To
+   * najwydajniejszy, zoptymalizowany sposób wczytywania kodu wasm.
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/instantiateStreaming)
    *
@@ -16221,9 +17499,9 @@ declare namespace WebAssembly {
   ): Promise<WebAssemblyInstantiatedSource>;
 
   /**
-   * The `WebAssembly.validate()` function validates a given typed array of
-   * WebAssembly binary code, returning whether the bytes form a valid wasm
-   * module (`true`) or not (`false`).
+   * Funkcja `WebAssembly.validate()` sprawdza podaną tablicę typowaną z
+   * binarnym kodem WebAssembly i zwraca, czy bajty tworzą poprawny moduł wasm
+   * (`true`), czy nie (`false`).
    *
    * [MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WebAssembly/validate)
    *
@@ -16237,11 +17515,12 @@ interface VoidFunction {
   (): void;
 }
 
-/** A microtask is a short function which is executed after the function or
- * module which created it exits and only if the JavaScript execution stack is
- * empty, but before returning control to the event loop being used to drive the
- * script's execution environment. This event loop may be either the main event
- * loop or the event loop driving a web worker.
+/**
+ * Mikrozadanie (microtask) to krótka funkcja wykonywana po zakończeniu funkcji
+ * lub modułu, który je utworzył, i tylko wtedy, gdy stos wykonania JavaScript
+ * jest pusty, ale zanim sterowanie wróci do pętli zdarzeń napędzającej
+ * środowisko wykonania skryptu. Ta pętla zdarzeń to albo główna pętla zdarzeń,
+ * albo pętla zdarzeń wątku roboczego (web worker).
  *
  * ```ts
  * queueMicrotask(() => { console.log('This event loop stack is complete'); });
@@ -16251,10 +17530,11 @@ interface VoidFunction {
  */
 declare function queueMicrotask(func: VoidFunction): void;
 
-/** Dispatches an event in the global scope, synchronously invoking any
- * registered event listeners for this event in the appropriate order. Returns
- * false if event is cancelable and at least one of the event handlers which
- * handled this event called Event.preventDefault(). Otherwise it returns true.
+/**
+ * Wysyła zdarzenie w zakresie globalnym, synchronicznie wywołując we właściwej
+ * kolejności wszystkich zarejestrowanych odbiorców tego zdarzenia. Zwraca
+ * false, jeśli zdarzenie da się anulować i co najmniej jedna z obsługujących je
+ * funkcji wywołała Event.preventDefault(). W przeciwnym razie zwraca true.
  *
  * ```ts
  * dispatchEvent(new Event('unload'));
@@ -16265,9 +17545,10 @@ declare function queueMicrotask(func: VoidFunction): void;
 declare function dispatchEvent(event: Event): boolean;
 
 /**
- * A global console object that provides methods for logging, debugging, and error reporting.
- * The console object provides access to the browser's or runtime's debugging console functionality.
- * It allows developers to output text and data for debugging purposes.
+ * Globalny obiekt console z metodami do logowania, debugowania i zgłaszania
+ * błędów. Obiekt console daje dostęp do funkcji konsoli debugowania
+ * przeglądarki lub środowiska uruchomieniowego. Pozwala programistom wypisywać
+ * tekst i dane na potrzeby debugowania.
  *
  * @example
  * ```typescript
@@ -16284,8 +17565,7 @@ declare function dispatchEvent(event: Event): boolean;
 declare var console: Console;
 
 /**
- * A brand and version pair describing a user agent, as returned by
- * {@linkcode NavigatorUAData}.
+ * Para marka–wersja opisująca agenta użytkownika, zwracana przez {@linkcode NavigatorUAData}.
  *
  * @category Platform
  */
@@ -16295,7 +17575,7 @@ interface NavigatorUABrandVersion {
 }
 
 /**
- * The values returned by {@linkcode NavigatorUAData.getHighEntropyValues}.
+ * Wartości zwracane przez {@linkcode NavigatorUAData.getHighEntropyValues}.
  *
  * @category Platform
  */
@@ -16314,7 +17594,7 @@ interface UADataValues {
 }
 
 /**
- * The low-entropy values returned by {@linkcode NavigatorUAData.toJSON}.
+ * Wartości o niskiej entropii zwracane przez {@linkcode NavigatorUAData.toJSON}.
  *
  * @category Platform
  */
@@ -16325,34 +17605,39 @@ interface UALowEntropyJSON {
 }
 
 /**
- * Gives access to information about the runtime's user agent, exposed via
- * {@linkcode Navigator.userAgentData}. This is the
- * [User-Agent Client Hints API](https://developer.mozilla.org/en-US/docs/Web/API/NavigatorUAData).
+ * Daje dostęp do informacji o agencie użytkownika środowiska uruchomieniowego,
+ * udostępnianych przez {@linkcode Navigator.userAgentData}. To [User-Agent Client Hints API](https://developer.mozilla.org/en-US/docs/Web/API/NavigatorUAData).
  *
  * @category Platform
  */
 interface NavigatorUAData {
-  /** A list of the runtime's brand and major version. */
+  /** Lista marek środowiska uruchomieniowego z wersjami głównymi. */
   readonly brands: NavigatorUABrandVersion[];
-  /** Whether the runtime reports itself as a mobile device. Always `false` in Deno. */
+  /**
+   * Czy środowisko uruchomieniowe zgłasza się jako urządzenie mobilne. W Deno
+   * zawsze `false`.
+   */
   readonly mobile: boolean;
-  /** The platform the runtime is running on (e.g. `"Linux"`, `"macOS"`, `"Windows"`). */
+  /**
+   * Platforma, na której działa środowisko uruchomieniowe (np. `"Linux"`,
+   * `"macOS"`, `"Windows"`).
+   */
   readonly platform: string;
   /**
-   * Resolves with the requested high-entropy values. Unrecognized hints are
-   * ignored. The low-entropy values (`brands`, `mobile`, `platform`) are always
-   * included.
+   * Rozwiązuje się żądanymi wartościami o wysokiej entropii. Nierozpoznane
+   * podpowiedzi są pomijane. Wartości o niskiej entropii (`brands`, `mobile`,
+   * `platform`) są zawsze dołączane.
    */
   getHighEntropyValues(hints: string[]): Promise<UADataValues>;
-  /** Returns a JSON representation of the low-entropy values. */
+  /** Zwraca wartości o niskiej entropii w postaci JSON. */
   toJSON(): UALowEntropyJSON;
 }
 
 /**
- * Constructor for {@linkcode NavigatorUAData} objects.
+ * Konstruktor obiektów {@linkcode NavigatorUAData}.
  *
- * Note: This constructor cannot be used to create new `NavigatorUAData`
- * instances in Deno.
+ * Uwaga: w Deno tym konstruktorem nie da się tworzyć nowych instancji
+ * `NavigatorUAData`.
  *
  * @category Platform
  */
@@ -16363,11 +17648,11 @@ declare var NavigatorUAData: {
 
 /** @category Platform */
 interface DOMStringList {
-  /** Returns the number of strings in strings. */
+  /** Zwraca liczbę tekstów w strings. */
   readonly length: number;
-  /** Returns true if strings contains string, and false otherwise. */
+  /** Zwraca true, jeśli strings zawiera string, w przeciwnym razie false. */
   contains(string: string): boolean;
-  /** Returns the string with index index from strings. */
+  /** Zwraca tekst o indeksie index ze strings. */
   item(index: number): string | null;
   [index: number]: string;
 }
@@ -16396,11 +17681,13 @@ interface ErrorEvent extends Event {
   readonly error: any;
 }
 
-/** The constructor object for {@linkcode ErrorEvent}, used to construct an
- * event describing an uncaught error, such as the one dispatched on the global
- * scope as `error`.
+/**
+ * Obiekt konstruktora {@linkcode ErrorEvent}, służący do tworzenia zdarzenia
+ * opisującego nieprzechwycony błąd, np. takiego, które jest wysyłane w zakresie
+ * globalnym jako `error`.
  *
- * @category Events */
+ * @category Events
+ */
 declare var ErrorEvent: {
   readonly prototype: ErrorEvent;
   new (type: string, eventInitDict?: ErrorEventInit): ErrorEvent;
@@ -16418,11 +17705,13 @@ interface PromiseRejectionEvent extends Event {
   readonly reason: any;
 }
 
-/** The constructor object for {@linkcode PromiseRejectionEvent}, used to
- * construct the event dispatched on the global scope as `unhandledrejection`
- * and `rejectionhandled` when a promise is rejected without a handler.
+/**
+ * Obiekt konstruktora {@linkcode PromiseRejectionEvent}, służący do tworzenia
+ * zdarzenia wysyłanego w zakresie globalnym jako `unhandledrejection` i
+ * `rejectionhandled`, gdy obietnica zostanie odrzucona bez obsługi.
  *
- * @category Events */
+ * @category Events
+ */
 declare var PromiseRejectionEvent: {
   readonly prototype: PromiseRejectionEvent;
   new (
@@ -16449,15 +17738,15 @@ interface WorkerOptions {
 }
 
 /**
- * The Worker interface represents a background task that can be created via the
- * `new Worker()` constructor. Workers run in a separate thread, allowing for parallel execution
- * without blocking the main thread.
+ * Interfejs Worker to zadanie w tle, które można utworzyć konstruktorem `new Worker()`.
+ * Wątki robocze działają w osobnym wątku, co pozwala wykonywać pracę równolegle
+ * bez blokowania głównego wątku.
  *
- * Workers can be used to:
- * - Perform CPU-intensive calculations
- * - Process large datasets
- * - Handle tasks in parallel with the main execution thread
- * - Run code in isolation with its own event loop
+ * Wątków roboczych można używać do:
+ * - wykonywania obliczeń mocno obciążających procesor
+ * - przetwarzania dużych zbiorów danych
+ * - obsługi zadań równolegle z głównym wątkiem wykonania
+ * - uruchamiania kodu w izolacji, z własną pętlą zdarzeń
  *
  * @example
  * ```ts
@@ -16498,17 +17787,27 @@ interface WorkerOptions {
  * @category Workers
  */
 interface Worker extends EventTarget {
-  /** Event handler for error events. Fired when an error occurs in the worker's execution context. */
+  /**
+   * Obsługa zdarzeń error. Wywoływana, gdy w kontekście wykonania wątku
+   * roboczego wystąpi błąd.
+   */
   onerror: ((this: Worker, e: ErrorEvent) => any) | null;
 
-  /** Event handler for message events. Fired when the worker sends data back to the main thread. */
+  /**
+   * Obsługa zdarzeń message. Wywoływana, gdy wątek roboczy wysyła dane z
+   * powrotem do głównego wątku.
+   */
   onmessage: ((this: Worker, e: MessageEvent) => any) | null;
 
-  /** Event handler for message error events. Fired when a message cannot be deserialized. */
+  /**
+   * Obsługa zdarzeń messageerror. Wywoływana, gdy wiadomości nie da się
+   * zdeserializować.
+   */
   onmessageerror: ((this: Worker, e: MessageEvent) => any) | null;
 
   /**
-   * Sends a message to the worker, transferring ownership of the specified transferable objects.
+   * Wysyła wiadomość do wątku roboczego, przekazując mu własność podanych
+   * obiektów przekazywalnych.
    *
    * @example
    * ```ts
@@ -16521,7 +17820,7 @@ interface Worker extends EventTarget {
   postMessage(message: any, transfer: Transferable[]): void;
 
   /**
-   * Sends a message to the worker.
+   * Wysyła wiadomość do wątku roboczego.
    *
    * @example
    * ```ts
@@ -16535,28 +17834,28 @@ interface Worker extends EventTarget {
    */
   postMessage(message: any, options?: StructuredSerializeOptions): void;
 
-  /** Adds an event listener to the worker. */
+  /** Dodaje odbiorcę zdarzeń do wątku roboczego. */
   addEventListener<K extends keyof WorkerEventMap>(
     type: K,
     listener: (this: Worker, ev: WorkerEventMap[K]) => any,
     options?: boolean | AddEventListenerOptions,
   ): void;
 
-  /** Adds an event listener for events whose type attribute value is type. */
+  /** Dodaje odbiorcę zdarzeń, których atrybut type ma wartość type. */
   addEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
     options?: boolean | AddEventListenerOptions,
   ): void;
 
-  /** Removes an event listener from the worker. */
+  /** Usuwa odbiorcę zdarzeń z wątku roboczego. */
   removeEventListener<K extends keyof WorkerEventMap>(
     type: K,
     listener: (this: Worker, ev: WorkerEventMap[K]) => any,
     options?: boolean | EventListenerOptions,
   ): void;
 
-  /** Removes an event listener from the worker. */
+  /** Usuwa odbiorcę zdarzeń z wątku roboczego. */
   removeEventListener(
     type: string,
     listener: EventListenerOrEventListenerObject,
@@ -16564,9 +17863,8 @@ interface Worker extends EventTarget {
   ): void;
 
   /**
-   * Immediately terminates the worker.
-   * This does not offer the worker an opportunity to finish its operations;
-   * it is stopped at once.
+   * Natychmiast kończy wątek roboczy. Wątek nie dostaje szansy na dokończenie
+   * swoich operacji; jest zatrzymywany od razu.
    *
    * @example
    * ```ts
@@ -16584,9 +17882,10 @@ interface Worker extends EventTarget {
 }
 
 /**
- * The Worker constructor creates a new Worker object that executes code in a separate thread.
+ * Konstruktor Worker tworzy nowy obiekt Worker, który wykonuje kod w osobnym
+ * wątku.
  *
- * Workers can import ES modules when created with the `type: "module"` option.
+ * Wątki robocze mogą importować moduły ES, jeśli utworzono je z opcją `type: "module"`.
  *
  * @category Workers
  */
@@ -16594,14 +17893,14 @@ declare var Worker: {
   readonly prototype: Worker;
 
   /**
-   * Creates a new Worker object.
+   * Tworzy nowy obiekt Worker.
    *
-   * @param specifier - URL or file path for the worker's script.
-   *                    When using a relative path, use `new URL("./worker.ts", import.meta.url)`
-   *                    to ensure the path is correctly resolved relative to the current module.
-   * @param options - Worker options including type and name
+   * @param specifier - URL lub ścieżka pliku ze skryptem wątku roboczego. Przy
+   * ścieżce względnej użyj `new URL("./worker.ts", import.meta.url)`, żeby
+   * ścieżka była poprawnie liczona względem bieżącego modułu.
+   * @param options - Opcje wątku roboczego, m.in. type i name
    *
-   * @example Module worker with URL resolution
+   * @example Wątek roboczy z modułem i rozwiązywaniem URL
    * ```ts
    * // Create a worker that can use ES modules
    * const worker = new Worker(
@@ -16610,7 +17909,7 @@ declare var Worker: {
    * );
    * ```
    *
-   * @example Worker communication pattern
+   * @example Wzorzec komunikacji z wątkiem roboczym
    * ```ts
    * // Main thread
    * const worker = new Worker(new URL("./worker.ts", import.meta.url).href, { type: "module" });
@@ -16642,29 +17941,30 @@ type PerformanceEntryList = PerformanceEntry[];
 
 /** @category Performance */
 interface Performance extends EventTarget {
-  /** Returns a timestamp representing the start of the performance measurement. */
+  /** Zwraca znacznik czasu oznaczający początek pomiaru wydajności. */
   readonly timeOrigin: number;
 
-  /** Removes the stored timestamp with the associated name. */
+  /** Usuwa zapisany znacznik czasu o podanej nazwie. */
   clearMarks(markName?: string): void;
 
-  /** Removes stored timestamp with the associated name. */
+  /** Usuwa zapisany znacznik czasu o podanej nazwie. */
   clearMeasures(measureName?: string): void;
 
-  /** Removes all performance entries with an entryType of "resource" from the
-   * performance timeline and sets the size of the performance resource data
-   * buffer to zero.
+  /**
+   * Usuwa z osi czasu wydajności wszystkie wpisy z entryType równym "resource"
+   * i ustawia rozmiar bufora danych wydajności zasobów na zero.
    *
-   * Note: Deno does not currently track resource timings, so this method has
-   * no observable effect. It is provided for API compatibility.
+   * Uwaga: Deno obecnie nie śledzi czasów zasobów, więc ta metoda nie ma
+   * widocznego efektu. Jest dostępna dla zgodności API.
    */
   clearResourceTimings(): void;
 
-  /** Sets the desired size of the browser's resource timing buffer which
-   * stores the "resource" performance entries.
+  /**
+   * Ustawia żądany rozmiar bufora czasów zasobów przeglądarki, który
+   * przechowuje wpisy wydajności "resource".
    *
-   * Note: Deno does not currently track resource timings, so this method has
-   * no observable effect. It is provided for API compatibility.
+   * Uwaga: Deno obecnie nie śledzi czasów zasobów, więc ta metoda nie ma
+   * widocznego efektu. Jest dostępna dla zgodności API.
    */
   setResourceTimingBufferSize(maxSize: number): void;
 
@@ -16672,24 +17972,29 @@ interface Performance extends EventTarget {
   getEntriesByName(name: string, type?: string): PerformanceEntryList;
   getEntriesByType(type: string): PerformanceEntryList;
 
-  /** Stores a timestamp with the associated name (a "mark"). */
+  /** Zapisuje znacznik czasu pod podaną nazwą (tzw. „mark”). */
   mark(markName: string, options?: PerformanceMarkOptions): PerformanceMark;
 
-  /** Stores the `DOMHighResTimeStamp` duration between two marks along with the
-   * associated name (a "measure"). */
+  /**
+   * Zapisuje czas trwania `DOMHighResTimeStamp` między dwoma znacznikami pod
+   * podaną nazwą (tzw. „measure”).
+   */
   measure(
     measureName: string,
     options?: PerformanceMeasureOptions,
   ): PerformanceMeasure;
-  /** Stores the `DOMHighResTimeStamp` duration between two marks along with the
-   * associated name (a "measure"). */
+  /**
+   * Zapisuje czas trwania `DOMHighResTimeStamp` między dwoma znacznikami pod
+   * podaną nazwą (tzw. „measure”).
+   */
   measure(
     measureName: string,
     startMark?: string,
     endMark?: string,
   ): PerformanceMeasure;
 
-  /** Returns a current time from Deno's start in fractional milliseconds.
+  /**
+   * Zwraca bieżący czas od startu Deno w milisekundach (z częścią ułamkową).
    *
    * ```ts
    * const t = performance.now();
@@ -16698,57 +18003,67 @@ interface Performance extends EventTarget {
    */
   now(): number;
 
-  /** Returns a JSON representation of the performance object. */
+  /** Zwraca obiekt performance w postaci JSON. */
   toJSON(): any;
 }
 
-/** The constructor object for {@linkcode Performance}.
+/**
+ * Obiekt konstruktora {@linkcode Performance}.
  *
- * The `Performance` instance is accessed via the global {@linkcode performance}
- * property rather than constructed directly, so calling the constructor throws.
+ * Do instancji `Performance` dostęp jest przez globalną właściwość {@linkcode performance},
+ * a nie przez bezpośrednie tworzenie, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Performance */
+ * @category Performance
+ */
 declare var Performance: {
   readonly prototype: Performance;
   new (): never;
 };
 
-/** The global {@linkcode Performance} instance, providing access to
- * high-resolution timing via `performance.now()` and the user-timing marks and
- * measures APIs.
+/**
+ * Globalna instancja {@linkcode Performance}, dająca dostęp do pomiaru czasu
+ * wysokiej rozdzielczości przez `performance.now()` oraz do API znaczników i
+ * pomiarów użytkownika (user timing).
  *
- * @category Performance */
+ * @category Performance
+ */
 declare var performance: Performance;
 
 /** @category Performance */
 interface PerformanceMarkOptions {
-  /** Metadata to be included in the mark. */
+  /** Metadane dołączane do znacznika. */
   detail?: any;
 
-  /** Timestamp to be used as the mark time. */
+  /** Znacznik czasu użyty jako czas znacznika. */
   startTime?: number;
 }
 
 /** @category Performance */
 interface PerformanceMeasureOptions {
-  /** Metadata to be included in the measure. */
+  /** Metadane dołączane do pomiaru. */
   detail?: any;
 
-  /** Timestamp to be used as the start time or string to be used as start
-   * mark. */
+  /**
+   * Znacznik czasu użyty jako czas początku albo tekst — nazwa znacznika
+   * początkowego.
+   */
   start?: string | number;
 
-  /** Duration between the start and end times. */
+  /** Czas trwania między czasem początku i końca. */
   duration?: number;
 
-  /** Timestamp to be used as the end time or string to be used as end mark. */
+  /**
+   * Znacznik czasu użyty jako czas końca albo tekst — nazwa znacznika
+   * końcowego.
+   */
   end?: string | number;
 }
 
-/** Encapsulates a single performance metric that is part of the performance
- * timeline. A performance entry can be directly created by making a performance
- * mark or measure (for example by calling the `.mark()` method) at an explicit
- * point in an application.
+/**
+ * Obejmuje pojedynczą metrykę wydajności, która jest częścią osi czasu
+ * wydajności. Wpis wydajności można utworzyć wprost, tworząc znacznik lub
+ * pomiar wydajności (np. wywołaniem metody `.mark()`) w wybranym miejscu
+ * aplikacji.
  *
  * @category Performance
  */
@@ -16760,10 +18075,11 @@ interface PerformanceEntry {
   toJSON(): any;
 }
 
-/** Encapsulates a single performance metric that is part of the performance
- * timeline. A performance entry can be directly created by making a performance
- * mark or measure (for example by calling the `.mark()` method) at an explicit
- * point in an application.
+/**
+ * Obejmuje pojedynczą metrykę wydajności, która jest częścią osi czasu
+ * wydajności. Wpis wydajności można utworzyć wprost, tworząc znacznik lub
+ * pomiar wydajności (np. wywołaniem metody `.mark()`) w wybranym miejscu
+ * aplikacji.
  *
  * @category Performance
  */
@@ -16772,10 +18088,11 @@ declare var PerformanceEntry: {
   new (): never;
 };
 
-/** `PerformanceMark` is an abstract interface for `PerformanceEntry` objects
- * with an entryType of `"mark"`. Entries of this type are created by calling
- * `performance.mark()` to add a named `DOMHighResTimeStamp` (the mark) to the
- * performance timeline.
+/**
+ * `PerformanceMark` to abstrakcyjny interfejs obiektów `PerformanceEntry` z
+ * entryType równym `"mark"`. Wpisy tego typu tworzy się wywołaniem
+ * `performance.mark()`, które dodaje do osi czasu wydajności nazwany
+ * `DOMHighResTimeStamp` (znacznik).
  *
  * @category Performance
  */
@@ -16784,10 +18101,11 @@ interface PerformanceMark extends PerformanceEntry {
   readonly entryType: "mark";
 }
 
-/** `PerformanceMark` is an abstract interface for `PerformanceEntry` objects
- * with an entryType of `"mark"`. Entries of this type are created by calling
- * `performance.mark()` to add a named `DOMHighResTimeStamp` (the mark) to the
- * performance timeline.
+/**
+ * `PerformanceMark` to abstrakcyjny interfejs obiektów `PerformanceEntry` z
+ * entryType równym `"mark"`. Wpisy tego typu tworzy się wywołaniem
+ * `performance.mark()`, które dodaje do osi czasu wydajności nazwany
+ * `DOMHighResTimeStamp` (znacznik).
  *
  * @category Performance
  */
@@ -16796,10 +18114,11 @@ declare var PerformanceMark: {
   new (name: string, options?: PerformanceMarkOptions): PerformanceMark;
 };
 
-/** `PerformanceMeasure` is an abstract interface for `PerformanceEntry` objects
- * with an entryType of `"measure"`. Entries of this type are created by calling
- * `performance.measure()` to add a named `DOMHighResTimeStamp` (the measure)
- * between two marks to the performance timeline.
+/**
+ * `PerformanceMeasure` to abstrakcyjny interfejs obiektów `PerformanceEntry` z
+ * entryType równym `"measure"`. Wpisy tego typu tworzy się wywołaniem
+ * `performance.measure()`, które dodaje do osi czasu wydajności nazwany
+ * `DOMHighResTimeStamp` (pomiar) między dwoma znacznikami.
  *
  * @category Performance
  */
@@ -16808,10 +18127,11 @@ interface PerformanceMeasure extends PerformanceEntry {
   readonly entryType: "measure";
 }
 
-/** `PerformanceMeasure` is an abstract interface for `PerformanceEntry` objects
- * with an entryType of `"measure"`. Entries of this type are created by calling
- * `performance.measure()` to add a named `DOMHighResTimeStamp` (the measure)
- * between two marks to the performance timeline.
+/**
+ * `PerformanceMeasure` to abstrakcyjny interfejs obiektów `PerformanceEntry` z
+ * entryType równym `"measure"`. Wpisy tego typu tworzy się wywołaniem
+ * `performance.measure()`, które dodaje do osi czasu wydajności nazwany
+ * `DOMHighResTimeStamp` (pomiar) między dwoma znacznikami.
  *
  * @category Performance
  */
@@ -16820,22 +18140,24 @@ declare var PerformanceMeasure: {
   new (): never;
 };
 
-/** A list of {@linkcode PerformanceEntry} objects passed to a
- * {@linkcode PerformanceObserver} callback via its `observe()` method.
+/**
+ * Lista obiektów {@linkcode PerformanceEntry} przekazywana do funkcji zwrotnej
+ * {@linkcode PerformanceObserver} przez jego metodę `observe()`.
  *
  * @category Performance
  */
 interface PerformanceObserverEntryList {
-  /** Returns all explicitly observed performance entries. */
+  /** Zwraca wszystkie jawnie obserwowane wpisy wydajności. */
   getEntries(): PerformanceEntry[];
-  /** Returns the observed performance entries with the given name. */
+  /** Zwraca obserwowane wpisy wydajności o podanej nazwie. */
   getEntriesByName(name: string, type?: string): PerformanceEntry[];
-  /** Returns the observed performance entries with the given entry type. */
+  /** Zwraca obserwowane wpisy wydajności o podanym typie wpisu. */
   getEntriesByType(type: string): PerformanceEntry[];
 }
 
-/** A list of {@linkcode PerformanceEntry} objects passed to a
- * {@linkcode PerformanceObserver} callback via its `observe()` method.
+/**
+ * Lista obiektów {@linkcode PerformanceEntry} przekazywana do funkcji zwrotnej
+ * {@linkcode PerformanceObserver} przez jego metodę `observe()`.
  *
  * @category Performance
  */
@@ -16844,7 +18166,9 @@ declare var PerformanceObserverEntryList: {
   new (): never;
 };
 
-/** The callback invoked when the observed set of performance entries grows.
+/**
+ * Funkcja zwrotna wywoływana, gdy obserwowany zbiór wpisów wydajności się
+ * powiększa.
  *
  * @category Performance
  */
@@ -16852,16 +18176,17 @@ interface PerformanceObserverCallback {
   (list: PerformanceObserverEntryList, observer: PerformanceObserver): void;
 }
 
-/** Observes performance measurement events and is notified of new
- * {@linkcode PerformanceEntry} objects as they are recorded in the performance
- * timeline.
+/**
+ * Obserwuje zdarzenia pomiaru wydajności i dostaje powiadomienia o nowych
+ * obiektach {@linkcode PerformanceEntry}, gdy są zapisywane na osi czasu
+ * wydajności.
  *
  * @category Performance
  */
 interface PerformanceObserver {
-  /** Stops the observer from receiving any further performance entries. */
+  /** Sprawia, że obserwator przestaje dostawać kolejne wpisy wydajności. */
   disconnect(): void;
-  /** Specifies the set of performance entry types to observe. */
+  /** Określa zbiór obserwowanych typów wpisów wydajności. */
   observe(
     options?: {
       entryTypes?: string[];
@@ -16869,13 +18194,14 @@ interface PerformanceObserver {
       buffered?: boolean;
     },
   ): void;
-  /** Returns the current list of buffered performance entries, emptying it. */
+  /** Zwraca bieżącą listę zbuforowanych wpisów wydajności i ją opróżnia. */
   takeRecords(): PerformanceEntry[];
 }
 
-/** Observes performance measurement events and is notified of new
- * {@linkcode PerformanceEntry} objects as they are recorded in the performance
- * timeline.
+/**
+ * Obserwuje zdarzenia pomiaru wydajności i dostaje powiadomienia o nowych
+ * obiektach {@linkcode PerformanceEntry}, gdy są zapisywane na osi czasu
+ * wydajności.
  *
  * @category Performance
  */
@@ -16892,16 +18218,19 @@ interface CustomEventInit<T = any> extends EventInit {
 
 /** @category Events */
 interface CustomEvent<T = any> extends Event {
-  /** Returns any custom data event was created with. Typically used for
-   * synthetic events. */
+  /**
+   * Zwraca dowolne własne dane, z którymi utworzono zdarzenie. Zwykle używane w
+   * zdarzeniach syntetycznych.
+   */
   readonly detail: T;
 }
 
-/** The constructor object for {@linkcode CustomEvent}, used to construct an
- * event that can carry arbitrary application-defined data via its `detail`
- * property.
+/**
+ * Obiekt konstruktora {@linkcode CustomEvent}, służący do tworzenia zdarzenia,
+ * które może nieść dowolne dane aplikacji we właściwości `detail`.
  *
- * @category Events */
+ * @category Events
+ */
 declare var CustomEvent: {
   readonly prototype: CustomEvent;
   new <T>(typeArg: string, eventInitDict?: CustomEventInit<T>): CustomEvent<T>;
@@ -16909,16 +18238,20 @@ declare var CustomEvent: {
 
 /** @category Platform */
 interface ErrorConstructor {
-  /** See https://v8.dev/docs/stack-trace-api#stack-trace-collection-for-custom-exceptions. */
+  /**
+   * Zobacz
+   * https://v8.dev/docs/stack-trace-api#stack-trace-collection-for-custom-exceptions.
+   */
   captureStackTrace(error: Object, constructor?: Function): void;
   stackTraceLimit: number;
-  // TODO(nayeemrmn): Support `Error.prepareStackTrace()`. We currently use this
-  // internally in a way that makes it unavailable for users.
+  // TODO(nayeemrmn): Obsłużyć `Error.prepareStackTrace()`. Obecnie używamy tego
+  // wewnętrznie w sposób, który czyni to niedostępnym dla użytkowników.
 }
 
-/** The [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API)
- * which also supports setting a {@linkcode Deno.HttpClient} which provides a
- * way to connect via proxies and use custom TLS certificates.
+/**
+ * [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API),
+ * które pozwala też ustawić {@linkcode Deno.HttpClient} — umożliwia to łączenie
+ * przez proxy i używanie własnych certyfikatów TLS.
  *
  * @tags allow-net, allow-read
  * @category Fetch
@@ -16931,35 +18264,37 @@ declare function fetch(
 /** @category Platform */
 interface Math {
   /**
-   * Returns the sum of the given values using a more precise algorithm than a
-   * naive `+`-based reduction, avoiding the floating-point rounding errors
-   * that accumulate when summing many numbers.
+   * Zwraca sumę podanych wartości, liczoną dokładniejszym algorytmem niż naiwne
+   * sumowanie przez `+`, co pozwala uniknąć błędów zaokrągleń
+   * zmiennoprzecinkowych, które narastają przy dodawaniu wielu liczb.
    *
-   * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sumPrecise)
+   * [Dokumentacja MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Math/sumPrecise)
    */
   sumPrecise(values: Iterable<number>): number;
 }
 
-/** The `Intl` namespace groups the
- * [ECMAScript Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl)
- * constructors and functions.
+/**
+ * Przestrzeń nazw `Intl` grupuje konstruktory i funkcje [ECMAScript Internationalization API](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl).
  *
- * This declaration augments the standard `Intl` namespace with members that are
- * not yet part of the bundled TypeScript library definitions.
+ * Ta deklaracja rozszerza standardową przestrzeń nazw `Intl` o składowe,
+ * których jeszcze nie ma w dołączonych definicjach bibliotek TypeScript.
  *
- * @category Intl */
+ * @category Intl
+ */
 declare namespace Intl {
-  /** Augments the standard {@linkcode Intl.Locale} interface with members not
-   * yet present in the bundled TypeScript library definitions.
+  /**
+   * Rozszerza standardowy interfejs {@linkcode Intl.Locale} o składowe, których
+   * jeszcze nie ma w dołączonych definicjach bibliotek TypeScript.
    *
-   * @category Intl */
+   * @category Intl
+   */
   export interface Locale {
     /**
-     * Returns the variant subtags of the locale as a single string, with
-     * subtags separated by `-`. Returns `undefined` if the locale has no
-     * variant subtags.
+     * Zwraca podznaczniki wariantu ustawień regionalnych (locale) jako jeden
+     * tekst, z podznacznikami rozdzielonymi `-`. Zwraca `undefined`, jeśli
+     * locale nie ma podznaczników wariantu.
      *
-     * [MDN Reference](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/variants)
+     * [Dokumentacja MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/variants)
      */
     readonly variants: string | undefined;
   }
@@ -16970,33 +18305,42 @@ declare namespace Intl {
 // deno-lint-ignore-file no-var
 
 
-/** The global {@linkcode CacheStorage} instance, providing access to the named
- * {@linkcode Cache} objects used to store and retrieve `Request`/`Response`
- * pairs.
+/**
+ * Globalna instancja {@linkcode CacheStorage}, dająca dostęp do nazwanych
+ * obiektów {@linkcode Cache}, służących do zapisywania i odczytywania par
+ * `Request`/`Response`.
  *
- * @category Cache */
+ * @category Cache
+ */
 declare var caches: CacheStorage;
 
-/** Represents the storage for named {@linkcode Cache} objects. It provides the
- * methods used to open, enumerate, look up, and delete caches, and is accessed
- * via the global {@linkcode caches} property.
+/**
+ * Magazyn nazwanych obiektów {@linkcode Cache}. Udostępnia metody do
+ * otwierania, wyliczania, wyszukiwania i usuwania pamięci podręcznych; dostęp
+ * do niego jest przez globalną właściwość {@linkcode caches}.
  *
- * @category Cache */
+ * @category Cache
+ */
 interface CacheStorage {
-  /** Open a cache storage for the provided name. */
+  /** Otwiera magazyn pamięci podręcznej o podanej nazwie. */
   open(cacheName: string): Promise<Cache>;
-  /** Check if cache already exists for the provided name. */
+  /** Sprawdza, czy pamięć podręczna o podanej nazwie już istnieje. */
   has(cacheName: string): Promise<boolean>;
-  /** Delete cache storage for the provided name. */
+  /** Usuwa magazyn pamięci podręcznej o podanej nazwie. */
   delete(cacheName: string): Promise<boolean>;
-  /** Return an array of all cache names tracked by the cache storage. */
+  /**
+   * Zwraca tablicę wszystkich nazw pamięci podręcznych śledzonych przez
+   * magazyn.
+   */
   keys(): Promise<string[]>;
   /**
-   * Check if a given `Request` or URL string is a key for a stored `Response`.
-   * Returns the matching `Response`, or `undefined` if no match is found.
+   * Sprawdza, czy podany `Request` lub tekst URL jest kluczem zapisanego
+   * `Response`. Zwraca pasujący `Response` albo `undefined`, jeśli nic nie
+   * pasuje.
    *
-   * If `options.cacheName` is provided, only the cache with that name is
-   * searched. Otherwise, all caches are searched in creation order.
+   * Jeśli podano `options.cacheName`, przeszukiwana jest tylko pamięć podręczna
+   * o tej nazwie. W przeciwnym razie przeszukiwane są wszystkie, w kolejności
+   * utworzenia.
    */
   match(
     request: RequestInfo | URL,
@@ -17004,49 +18348,59 @@ interface CacheStorage {
   ): Promise<Response | undefined>;
 }
 
-/** Represents a single named store of `Request`/`Response` pairs. Obtain a
- * `Cache` via {@linkcode CacheStorage.open} and use it to persist responses and
- * later match incoming requests against them.
+/**
+ * Pojedynczy nazwany magazyn par `Request`/`Response`. `Cache` uzyskuje się
+ * przez {@linkcode CacheStorage.open}; służy do trwałego zapisu odpowiedzi i
+ * późniejszego dopasowywania do nich przychodzących żądań.
  *
- * @category Cache */
+ * @category Cache
+ */
 interface Cache {
   /**
-   * Put the provided request/response into the cache.
+   * Zapisuje podane żądanie i odpowiedź w pamięci podręcznej.
    *
-   * How is the API different from browsers?
-   * 1. You cannot match cache objects using relative paths.
-   * 2. You cannot pass options like `ignoreVary`, `ignoreMethod`, `ignoreSearch`.
+   * Czym to API różni się od przeglądarek?
+   * 1. Nie można dopasowywać obiektów pamięci podręcznej po ścieżkach
+   *    względnych.
+   * 2. Nie można przekazywać opcji takich jak `ignoreVary`, `ignoreMethod`,
+   *    `ignoreSearch`.
    */
   put(request: RequestInfo | URL, response: Response): Promise<void>;
   /**
-   * Return cache object matching the provided request.
+   * Zwraca obiekt z pamięci podręcznej pasujący do podanego żądania.
    *
-   * How is the API different from browsers?
-   * 1. You cannot match cache objects using relative paths.
-   * 2. You cannot pass options like `ignoreVary`, `ignoreMethod`, `ignoreSearch`.
+   * Czym to API różni się od przeglądarek?
+   * 1. Nie można dopasowywać obiektów pamięci podręcznej po ścieżkach
+   *    względnych.
+   * 2. Nie można przekazywać opcji takich jak `ignoreVary`, `ignoreMethod`,
+   *    `ignoreSearch`.
    */
   match(
     request: RequestInfo | URL,
     options?: CacheQueryOptions,
   ): Promise<Response | undefined>;
   /**
-   * Delete cache object matching the provided request.
+   * Usuwa obiekt z pamięci podręcznej pasujący do podanego żądania.
    *
-   * How is the API different from browsers?
-   * 1. You cannot delete cache objects using relative paths.
-   * 2. You cannot pass options like `ignoreVary`, `ignoreMethod`, `ignoreSearch`.
+   * Czym to API różni się od przeglądarek?
+   * 1. Nie można usuwać obiektów pamięci podręcznej po ścieżkach względnych.
+   * 2. Nie można przekazywać opcji takich jak `ignoreVary`, `ignoreMethod`,
+   *    `ignoreSearch`.
    */
   delete(
     request: RequestInfo | URL,
     options?: CacheQueryOptions,
   ): Promise<boolean>;
   /**
-   * Return the {@linkcode Request} keys stored in the cache, in insertion
-   * order. When a `request` is provided, only the matching keys are returned.
+   * Zwraca klucze {@linkcode Request} zapisane w pamięci podręcznej, w
+   * kolejności dodania. Gdy podano `request`, zwracane są tylko pasujące
+   * klucze.
    *
-   * How is the API different from browsers?
-   * 1. You cannot match cache objects using relative paths.
-   * 2. You cannot pass options like `ignoreVary`, `ignoreMethod`, `ignoreSearch`.
+   * Czym to API różni się od przeglądarek?
+   * 1. Nie można dopasowywać obiektów pamięci podręcznej po ścieżkach
+   *    względnych.
+   * 2. Nie można przekazywać opcji takich jak `ignoreVary`, `ignoreMethod`,
+   *    `ignoreSearch`.
    */
   keys(
     request?: RequestInfo | URL,
@@ -17054,23 +18408,27 @@ interface Cache {
   ): Promise<ReadonlyArray<Request>>;
 }
 
-/** The constructor object for {@linkcode Cache}.
+/**
+ * Obiekt konstruktora {@linkcode Cache}.
  *
- * `Cache` instances are obtained via {@linkcode CacheStorage.open} rather than
- * constructed directly, so calling the constructor throws.
+ * Instancje `Cache` uzyskuje się przez {@linkcode CacheStorage.open}, a nie
+ * przez bezpośrednie tworzenie, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Cache */
+ * @category Cache
+ */
 declare var Cache: {
   readonly prototype: Cache;
   new (): never;
 };
 
-/** The constructor object for {@linkcode CacheStorage}.
+/**
+ * Obiekt konstruktora {@linkcode CacheStorage}.
  *
- * The `CacheStorage` instance is accessed via the global {@linkcode caches}
- * property rather than constructed directly, so calling the constructor throws.
+ * Do instancji `CacheStorage` dostęp jest przez globalną właściwość {@linkcode caches},
+ * a nie przez bezpośrednie tworzenie, więc wywołanie konstruktora rzuca błąd.
  *
- * @category Cache */
+ * @category Cache
+ */
 declare var CacheStorage: {
   readonly prototype: CacheStorage;
   new (): never;
@@ -17575,11 +18933,11 @@ declare namespace Temporal {
 
 
 /**
- * Defines the mapping between event names and their corresponding event types
- * for the `Window` interface in Deno.
+ * Określa przypisanie nazw zdarzeń do odpowiadających im typów zdarzeń dla
+ * interfejsu `Window` w Deno.
  *
- * This interface provides type safety for event handlers by associating event names
- * with their proper event types.
+ * Ten interfejs zapewnia bezpieczeństwo typów w obsłudze zdarzeń, wiążąc nazwy
+ * zdarzeń z ich właściwymi typami.
  *
  * @category Platform
  */
@@ -17590,11 +18948,12 @@ interface WindowEventMap {
 }
 
 /**
- * Represents the global window object in the Deno runtime environment.
+ * Globalny obiekt window w środowisku uruchomieniowym Deno.
  *
- * While Deno doesn't have a browser window, this interface mimics browser window
- * functionality for compatibility with web APIs. It provides access to global
- * properties and methods such as timers, storage, and event handling.
+ * Deno nie ma okna przeglądarki, ale ten interfejs naśladuje funkcje okna
+ * przeglądarki dla zgodności z API webowymi. Daje dostęp do globalnych
+ * właściwości i metod, takich jak liczniki czasu, pamięć (storage) i obsługa
+ * zdarzeń.
  *
  * @example
  * ```ts
@@ -17666,10 +19025,11 @@ interface Window extends EventTarget {
 }
 
 /**
- * Constructor for `Window` objects.
+ * Konstruktor obiektów `Window`.
  *
- * Note: This constructor cannot be used to create new `Window` instances in Deno.
- * The global `window` object is pre-defined in the runtime environment.
+ * Uwaga: w Deno tym konstruktorem nie da się tworzyć nowych instancji `Window`.
+ * Globalny obiekt `window` jest z góry zdefiniowany w środowisku
+ * uruchomieniowym.
  *
  * @category Platform
  */
@@ -17679,38 +19039,38 @@ declare var Window: {
 };
 
 /**
- * The window variable was removed in Deno 2. This declaration should be
- * removed at some point, but we're leaving it in out of caution.
+ * Zmienną window usunięto w Deno 2. Ta deklaracja powinna kiedyś zostać
+ * usunięta, ale na razie zostaje na wszelki wypadek.
  * @ignore
  * @category Platform
  */
 declare var window: Window & typeof globalThis;
 
 /**
- * Reference to the global object itself.
- * Equivalent to the global `window` object in browser environments.
+ * Odwołanie do samego obiektu globalnego. Odpowiada globalnemu obiektowi
+ * `window` w środowiskach przeglądarkowych.
  *
  * @category Platform
  */
 declare var self: Window & typeof globalThis;
 
 /**
- * Indicates whether the current window (context) is closed.
- * In Deno, this property is primarily for API compatibility with browsers.
+ * Mówi, czy bieżące okno (kontekst) jest zamknięte. W Deno ta właściwość służy
+ * głównie zgodności API z przeglądarkami.
  *
  * @category Platform
  */
 declare var closed: boolean;
 
 /**
- * Exits the current Deno process.
+ * Kończy bieżący proces Deno.
  *
- * This function terminates the process by signaling the runtime to exit.
- * Similar to exit(0) in posix. Its behavior is similar to the `window.close()`
- * method in the browser, but specific to the Deno runtime.
+ * Ta funkcja kończy proces, sygnalizując środowisku uruchomieniowemu
+ * zakończenie. Podobna do exit(0) w POSIX. Działa podobnie do metody
+ * `window.close()` w przeglądarce, ale jest specyficzna dla środowiska Deno.
  *
- * Note: Use this function cautiously, as it will stop the execution of the
- * entire Deno program immediately.
+ * Uwaga: używaj tej funkcji ostrożnie, bo natychmiast zatrzymuje wykonanie
+ * całego programu Deno.
  *
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/close
  *
@@ -17726,8 +19086,8 @@ declare var closed: boolean;
 declare function close(): void;
 
 /**
- * Error event handler for the window.
- * Triggered when an uncaught error occurs in the global scope.
+ * Obsługa zdarzenia błędu dla okna. Wywoływana, gdy w zakresie globalnym
+ * wystąpi nieprzechwycony błąd.
  *
  * @example
  * ```ts
@@ -17742,32 +19102,32 @@ declare function close(): void;
 declare var onerror: ((this: Window, ev: ErrorEvent) => any) | null;
 
 /**
- * Load event handler for the window.
- * In Deno, this is primarily for API compatibility with browsers.
+ * Obsługa zdarzenia load dla okna. W Deno służy głównie zgodności API z
+ * przeglądarkami.
  *
  * @category Events
  */
 declare var onload: ((this: Window, ev: Event) => any) | null;
 
 /**
- * Before unload event handler for the window.
- * In Deno, this is primarily for API compatibility with browsers.
+ * Obsługa zdarzenia beforeunload dla okna. W Deno służy głównie zgodności API z
+ * przeglądarkami.
  *
  * @category Events
  */
 declare var onbeforeunload: ((this: Window, ev: Event) => any) | null;
 
 /**
- * Unload event handler for the window.
- * In Deno, this is primarily for API compatibility with browsers.
+ * Obsługa zdarzenia unload dla okna. W Deno służy głównie zgodności API z
+ * przeglądarkami.
  *
  * @category Events
  */
 declare var onunload: ((this: Window, ev: Event) => any) | null;
 
 /**
- * Event handler for unhandled promise rejections.
- * Triggered when a `Promise` is rejected and no rejection handler is attached to it.
+ * Obsługa nieobsłużonych odrzuceń obietnic. Wywoływana, gdy `Promise` zostanie
+ * odrzucony, a nie ma podłączonej obsługi odrzucenia.
  *
  * @example
  * ```ts
@@ -17787,28 +19147,26 @@ declare var onunhandledrejection:
   | null;
 
 /**
- * Deno's `localStorage` API provides a way to store key-value pairs in a
- * web-like environment, similar to the Web Storage API found in browsers.
- * It allows developers to persist data across sessions in a Deno application.
- * This API is particularly useful for applications that require a simple
- * and effective way to store data locally.
+ * API `localStorage` w Deno pozwala zapisywać pary klucz–wartość w środowisku
+ * podobnym do webowego, tak jak Web Storage API w przeglądarkach. Pozwala
+ * trwale przechowywać dane między sesjami aplikacji Deno. To API szczególnie
+ * przydaje się aplikacjom, które potrzebują prostego i skutecznego sposobu
+ * lokalnego zapisu danych.
  *
- * - Key-Value Storage: Stores data as key-value pairs.
- * - Persistent: Data is retained even after the application is closed.
- * - Synchronous API: Operations are performed synchronously.
+ * - Pamięć klucz–wartość: przechowuje dane jako pary klucz–wartość.
+ * - Trwała: dane zostają także po zamknięciu aplikacji.
+ * - API synchroniczne: operacje są wykonywane synchronicznie.
  *
- * `localStorage` is similar to {@linkcode sessionStorage}, and shares the same
- * API methods, visible in the {@linkcode Storage} type.
+ * `localStorage` jest podobny do {@linkcode sessionStorage} i ma te same metody
+ * API, widoczne w typie {@linkcode Storage}.
  *
- * When using the `--location` flag, the origin for the location is used to
- * uniquely store the data. That means a location of http://example.com/a.ts
- * and http://example.com/b.ts and http://example.com:80/ would all share the
- * same storage, but https://example.com/ would be different.
+ * Przy fladze `--location` dane są zapisywane osobno dla pochodzenia (origin)
+ * tej lokalizacji. Oznacza to, że lokalizacje http://example.com/a.ts,
+ * http://example.com/b.ts i http://example.com:80/ współdzielą tę samą pamięć,
+ * ale https://example.com/ ma inną.
  *
- * For more information, see the reference guide for
- * [Web Storage](https://docs.deno.com/runtime/reference/web_platform_apis/#web-storage)
- * and using
- * [the `--location` flag](https://docs.deno.com/runtime/reference/web_platform_apis/#location-flag).
+ * Więcej informacji w przewodniku [Web Storage](https://docs.deno.com/runtime/reference/web_platform_apis/#web-storage)
+ * i w opisie użycia [flagi `--location`](https://docs.deno.com/runtime/reference/web_platform_apis/#location-flag).
  *
  * @example
  * ```ts
@@ -17827,25 +19185,25 @@ declare var onunhandledrejection:
  * ```
  *
  * @see https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
- * @category Storage */
+ * @category Storage
+ */
 declare var localStorage: Storage;
 
 /**
- * Deno's `sessionStorage` API operates similarly to the {@linkcode localStorage} API,
- * but it is intended for storing data temporarily for the duration of a session.
- * Data stored in sessionStorage is cleared when the application session or
- * process ends. This makes it suitable for temporary data that you do not need
- * to persist across user sessions.
+ * API `sessionStorage` w Deno działa podobnie do API {@linkcode localStorage},
+ * ale służy do tymczasowego przechowywania danych przez czas trwania sesji.
+ * Dane zapisane w sessionStorage są czyszczone po zakończeniu sesji aplikacji
+ * lub procesu. Dlatego nadaje się do danych tymczasowych, których nie trzeba
+ * przechowywać między sesjami użytkownika.
  *
- * - Key-Value Storage: Stores data as key-value pairs.
- * - Session-Based: Data is only available for the duration of the page session.
- * - Synchronous API: Operations are performed synchronously.
+ * - Pamięć klucz–wartość: przechowuje dane jako pary klucz–wartość.
+ * - Sesyjna: dane są dostępne tylko przez czas trwania sesji strony.
+ * - API synchroniczne: operacje są wykonywane synchronicznie.
  *
- * `sessionStorage` is similar to {@linkcode localStorage}, and shares the same API
- * methods, visible in the {@linkcode Storage} type.
+ * `sessionStorage` jest podobny do {@linkcode localStorage} i ma te same metody
+ * API, widoczne w typie {@linkcode Storage}.
  *
- * For more information, see the reference guide for
- * [Web Storage](https://docs.deno.com/runtime/reference/web_platform_apis/#web-storage)
+ * Więcej informacji w przewodniku [Web Storage](https://docs.deno.com/runtime/reference/web_platform_apis/#web-storage)
  *
  * @example
  * ```ts
@@ -17869,7 +19227,9 @@ declare var localStorage: Storage;
 declare var sessionStorage: Storage;
 /** @category Cache */
 /**
- * Provides access to the Cache API. Returns a CacheStorage object, which enables storing, retrieving, and managing request/response pairs in a cache.
+ * Daje dostęp do Cache API. Zwraca obiekt CacheStorage, który pozwala
+ * zapisywać, odczytywać i zarządzać parami żądanie/odpowiedź w pamięci
+ * podręcznej.
  *
  * @example
  * ```ts
@@ -17905,9 +19265,9 @@ declare var sessionStorage: Storage;
 declare var caches: CacheStorage;
 
 /**
- * Provides information about the Deno runtime environment and the system
- * on which it's running. Similar to the browser `Navigator` object but
- * adapted for the Deno context.
+ * Dostarcza informacji o środowisku uruchomieniowym Deno i systemie, na którym
+ * działa. Podobny do obiektu `Navigator` z przeglądarki, ale dostosowany do
+ * Deno.
  *
  * @example
  * ```ts
@@ -17934,10 +19294,11 @@ interface Navigator {
 }
 
 /**
- * Constructor for `Navigator` objects.
+ * Konstruktor obiektów `Navigator`.
  *
- * Note: This constructor cannot be used to create new `Navigator` instances in Deno.
- * The global `navigator` object is pre-defined in the runtime environment.
+ * Uwaga: w Deno tym konstruktorem nie da się tworzyć nowych instancji
+ * `Navigator`. Globalny obiekt `navigator` jest z góry zdefiniowany w
+ * środowisku uruchomieniowym.
  *
  * @category Platform
  */
@@ -17947,8 +19308,8 @@ declare var Navigator: {
 };
 
 /**
- * Provides access to the Deno runtime's `Navigator` interface, which contains
- * information about the environment in which the script is running.
+ * Daje dostęp do interfejsu `Navigator` środowiska Deno, który zawiera
+ * informacje o środowisku, w którym działa skrypt.
  *
  * @example
  * ```ts
@@ -17962,9 +19323,9 @@ declare var Navigator: {
 declare var navigator: Navigator;
 
 /**
- * Shows the given message and waits for the enter key pressed.
+ * Pokazuje podany komunikat i czeka na naciśnięcie klawisza Enter.
  *
- * If the stdin is not interactive, it does nothing.
+ * Jeśli stdin nie jest interaktywne, nic nie robi.
  *
  * @example
  * ```ts
@@ -17979,11 +19340,12 @@ declare var navigator: Navigator;
 declare function alert(message?: string): void;
 
 /**
- * Shows the given message and waits for the answer. Returns the user's answer as boolean.
+ * Pokazuje podany komunikat i czeka na odpowiedź. Zwraca odpowiedź użytkownika
+ * jako wartość logiczną.
  *
- * Only `y` and `Y` are considered as true.
+ * Tylko `y` i `Y` są uznawane za true.
  *
- * If the stdin is not interactive, it returns false.
+ * Jeśli stdin nie jest interaktywne, zwraca false.
  *
  * @example
  * ```ts
@@ -18001,15 +19363,16 @@ declare function alert(message?: string): void;
 declare function confirm(message?: string): boolean;
 
 /**
- * Shows the given message and waits for the user's input. Returns the user's input as string.
+ * Pokazuje podany komunikat i czeka na dane od użytkownika. Zwraca wpisany
+ * tekst.
  *
- * If the default value is given and the user inputs the empty string, then it returns the given
- * default value.
+ * Jeśli podano wartość domyślną, a użytkownik wpisze pusty tekst, zwraca podaną
+ * wartość domyślną.
  *
- * If the default value is not given and the user inputs the empty string, it returns the empty
- * string.
+ * Jeśli nie podano wartości domyślnej, a użytkownik wpisze pusty tekst, zwraca
+ * pusty tekst.
  *
- * If the stdin is not interactive, it returns null.
+ * Jeśli stdin nie jest interaktywne, zwraca null.
  *
  * @example
  * ```ts
@@ -18027,8 +19390,9 @@ declare function confirm(message?: string): boolean;
  */
 declare function prompt(message?: string, defaultValue?: string): string | null;
 
-/** Registers an event listener in the global scope, which will be called
- * synchronously whenever the event `type` is dispatched.
+/**
+ * Rejestruje w zakresie globalnym odbiorcę zdarzeń, wywoływanego synchronicznie
+ * za każdym razem, gdy zostanie wysłane zdarzenie typu `type`.
  *
  * ```ts
  * addEventListener('unload', () => { console.log('All finished!'); });
@@ -18045,8 +19409,8 @@ declare function addEventListener<
   listener: (this: Window, ev: WindowEventMap[K]) => any,
   options?: boolean | AddEventListenerOptions,
 ): void;
-/** Registers an event listener for an arbitrary event `type` on the global
- * scope.
+/**
+ * Rejestruje w zakresie globalnym odbiorcę zdarzeń dowolnego typu `type`.
  *
  * @category Events
  */
@@ -18056,7 +19420,8 @@ declare function addEventListener(
   options?: boolean | AddEventListenerOptions,
 ): void;
 
-/** Remove a previously registered event listener from the global scope
+/**
+ * Usuwa z zakresu globalnego wcześniej zarejestrowanego odbiorcę zdarzeń
  *
  * ```ts
  * const listener = () => { console.log('hello'); };
@@ -18073,8 +19438,9 @@ declare function removeEventListener<
   listener: (this: Window, ev: WindowEventMap[K]) => any,
   options?: boolean | EventListenerOptions,
 ): void;
-/** Removes a previously registered event listener for an arbitrary event
- * `type` from the global scope.
+/**
+ * Usuwa z zakresu globalnego wcześniej zarejestrowanego odbiorcę zdarzeń
+ * dowolnego typu `type`.
  *
  * @category Events
  */
@@ -18084,81 +19450,104 @@ declare function removeEventListener(
   options?: boolean | EventListenerOptions,
 ): void;
 
-// TODO(nayeemrmn): Move this to `extensions/web` where its implementation is.
-// The types there must first be split into window, worker and global types.
-/** The location (URL) of the object it is linked to. Changes done on it are
- * reflected on the object it relates to. Accessible via
- * `globalThis.location`.
+// TODO(nayeemrmn): Przenieść to do `extensions/web`, gdzie jest implementacja.
+// Typy tam trzeba najpierw rozdzielić na typy window, worker i globalne.
+/**
+ * Lokalizacja (URL) obiektu, z którym jest powiązana. Zmiany w niej odbijają
+ * się na powiązanym obiekcie. Dostępna przez `globalThis.location`.
  *
  * @category Platform
  */
 interface Location {
-  /** Returns a DOMStringList object listing the origins of the ancestor
-   * browsing contexts, from the parent browsing context to the top-level
-   * browsing context.
+  /**
+   * Zwraca obiekt DOMStringList z listą pochodzeń (origins) nadrzędnych
+   * kontekstów przeglądania, od kontekstu nadrzędnego do kontekstu najwyższego
+   * poziomu.
    *
-   * Always empty in Deno. */
+   * W Deno zawsze pusty.
+   */
   readonly ancestorOrigins: DOMStringList;
-  /** Returns the Location object's URL's fragment (includes leading "#" if
-   * non-empty).
+  /**
+   * Zwraca fragment adresu URL obiektu Location (z początkowym "#", jeśli
+   * niepusty).
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   hash: string;
-  /** Returns the Location object's URL's host and port (if different from the
-   * default port for the scheme).
+  /**
+   * Zwraca host i port adresu URL obiektu Location (port, jeśli różni się od
+   * domyślnego dla schematu).
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   host: string;
-  /** Returns the Location object's URL's host.
+  /**
+   * Zwraca host adresu URL obiektu Location.
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   hostname: string;
-  /** Returns the Location object's URL.
+  /**
+   * Zwraca adres URL obiektu Location.
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   href: string;
   toString(): string;
-  /** Returns the Location object's URL's origin. */
+  /** Zwraca pochodzenie (origin) adresu URL obiektu Location. */
   readonly origin: string;
-  /** Returns the Location object's URL's path.
+  /**
+   * Zwraca ścieżkę adresu URL obiektu Location.
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się jej ustawić.
+   */
   pathname: string;
-  /** Returns the Location object's URL's port.
+  /**
+   * Zwraca port adresu URL obiektu Location.
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   port: string;
-  /** Returns the Location object's URL's scheme.
+  /**
+   * Zwraca schemat adresu URL obiektu Location.
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   protocol: string;
-  /** Returns the Location object's URL's query (includes leading "?" if
-   * non-empty).
+  /**
+   * Zwraca zapytanie adresu URL obiektu Location (z początkowym "?", jeśli
+   * niepuste).
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się go ustawić.
+   */
   search: string;
-  /** Navigates to the given URL.
+  /**
+   * Przechodzi pod podany adres URL.
    *
-   * Cannot be set in Deno. */
+   * W Deno nie da się tego ustawić.
+   */
   assign(url: string): void;
-  /** Reloads the current page.
+  /**
+   * Przeładowuje bieżącą stronę.
    *
-   * Disabled in Deno. */
+   * W Deno wyłączone.
+   */
   reload(): void;
   /** @deprecated */
   reload(forcedReload: boolean): void;
-  /** Removes the current page from the session history and navigates to the
-   * given URL.
+  /**
+   * Usuwa bieżącą stronę z historii sesji i przechodzi pod podany adres URL.
    *
-   * Disabled in Deno. */
+   * W Deno wyłączone.
+   */
   replace(url: string): void;
 }
 
-// TODO(nayeemrmn): Move this to `extensions/web` where its implementation is.
-// The types there must first be split into window, worker and global types.
-/** The location (URL) of the object it is linked to. Changes done on it are
- * reflected on the object it relates to. Accessible via
- * `globalThis.location`.
+// TODO(nayeemrmn): Przenieść to do `extensions/web`, gdzie jest implementacja.
+// Typy tam trzeba najpierw rozdzielić na typy window, worker i globalne.
+/**
+ * Lokalizacja (URL) obiektu, z którym jest powiązana. Zmiany w niej odbijają
+ * się na powiązanym obiekcie. Dostępna przez `globalThis.location`.
  *
  * @category Platform
  */
@@ -18167,21 +19556,25 @@ declare var Location: {
   new (): never;
 };
 
-// TODO(nayeemrmn): Move this to `extensions/web` where its implementation is.
-// The types there must first be split into window, worker and global types.
-/** The {@linkcode Location} object describing the absolute URL of the main
- * module, available when the program is started with the `--location` flag.
- * Accessing it without `--location` throws.
+// TODO(nayeemrmn): Przenieść to do `extensions/web`, gdzie jest implementacja.
+// Typy tam trzeba najpierw rozdzielić na typy window, worker i globalne.
+/**
+ * Obiekt {@linkcode Location} z bezwzględnym adresem URL modułu głównego,
+ * dostępny, gdy program uruchomiono z flagą `--location`. Dostęp do niego bez
+ * `--location` rzuca błąd.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var location: Location;
 
-/** Gets or sets the name of the global scope's browsing context.
+/**
+ * Pobiera lub ustawia nazwę kontekstu przeglądania zakresu globalnego.
  *
- * Provided for web compatibility; Deno has no browsing context, so this is an
- * empty string by default.
+ * Dostępne dla zgodności z webem; Deno nie ma kontekstu przeglądania, więc
+ * domyślnie to pusty tekst.
  *
- * @category Platform */
+ * @category Platform
+ */
 declare var name: string;
 
 // Copyright 2018-2026 the Deno authors. MIT license.
@@ -18196,101 +19589,103 @@ declare namespace Deno {
    */
   export namespace bundle {
     /**
-     * The target platform of the bundle.
+     * Platforma docelowa paczki (bundle).
      * @category Bundler
      * @experimental
      */
     export type Platform = "browser" | "deno";
 
     /**
-     * The output format of the bundle.
+     * Format wyjściowy paczki.
      * @category Bundler
      * @experimental
      */
     export type Format = "esm" | "cjs" | "iife";
 
     /**
-     * The source map type of the bundle.
+     * Typ mapy źródeł (source map) paczki.
      * @category Bundler
      * @experimental
      */
     export type SourceMapType = "linked" | "inline" | "external";
 
     /**
-     * How to handle packages.
+     * Jak obsługiwać pakiety.
      *
-     * - `bundle`: packages are inlined into the bundle.
-     * - `external`: packages are excluded from the bundle, and treated as external dependencies.
+     * - `bundle`: pakiety są wstawiane do paczki.
+     * - `external`: pakiety są wyłączane z paczki i traktowane jako zależności
+     *   zewnętrzne.
      * @category Bundler
      * @experimental
      */
     export type PackageHandling = "bundle" | "external";
 
     /**
-     * Options for the bundle.
+     * Opcje paczki.
      * @category Bundler
      * @experimental
      */
     export interface Options {
       /**
-       * The entrypoints of the bundle.
+       * Punkty wejścia paczki.
        */
       entrypoints: string[];
       /**
-       * Output file path.
+       * Ścieżka pliku wyjściowego.
        */
       outputPath?: string;
       /**
-       * Output directory path.
+       * Ścieżka katalogu wyjściowego.
        */
       outputDir?: string;
       /**
-       * External modules to exclude from bundling.
+       * Moduły zewnętrzne wyłączone z pakowania.
        */
       external?: string[];
       /**
-       * Bundle format.
+       * Format paczki.
        */
       format?: Format;
       /**
-       * Whether to minify the output.
+       * Czy zminifikować wynik.
        */
       minify?: boolean;
       /**
-       * Whether to keep function and class names.
+       * Czy zachować nazwy funkcji i klas.
        */
       keepNames?: boolean;
       /**
-       * Whether to enable code splitting.
+       * Czy włączyć dzielenie kodu (code splitting).
        */
       codeSplitting?: boolean;
       /**
-       * Whether to inline imports.
+       * Czy wstawiać importy w miejscu (inline).
        */
       inlineImports?: boolean;
       /**
-       * How to handle packages.
+       * Jak obsługiwać pakiety.
        */
       packages?: PackageHandling;
       /**
-       * Source map configuration.
+       * Konfiguracja mapy źródeł.
        */
       sourcemap?: SourceMapType;
       /**
-       * Target platform.
+       * Platforma docelowa.
        */
       platform?: Platform;
 
       /**
-       * Whether to write the output to the filesystem.
+       * Czy zapisać wynik w systemie plików.
        *
-       * @default true if outputDir or outputPath is set, false otherwise
+       * @default true, jeśli ustawiono outputDir lub outputPath, w przeciwnym
+       * razie false
        */
       write?: boolean;
     }
 
     /**
-     * The location of a message.
+     * Położenie komunikatu.
      * @category Bundler
      * @experimental
      */
@@ -18304,7 +19699,7 @@ declare namespace Deno {
     }
 
     /**
-     * A note about a message.
+     * Uwaga do komunikatu.
      * @category Bundler
      * @experimental
      */
@@ -18314,7 +19709,7 @@ declare namespace Deno {
     }
 
     /**
-     * A message emitted from the bundler.
+     * Komunikat zgłoszony przez narzędzie pakujące (bundler).
      * @category Bundler
      * @experimental
      */
@@ -18325,7 +19720,7 @@ declare namespace Deno {
     }
 
     /**
-     * An output file in the bundle.
+     * Plik wyjściowy w paczce.
      * @category Bundler
      * @experimental
      */
@@ -18337,7 +19732,7 @@ declare namespace Deno {
     }
 
     /**
-     * The result of bundling.
+     * Wynik pakowania.
      * @category Bundler
      * @experimental
      */
@@ -18348,15 +19743,16 @@ declare namespace Deno {
       outputFiles?: OutputFile[];
     }
 
-    export {}; // only export exports
+    export {}; // eksportuj tylko to, co jawnie wyeksportowano
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Bundle Typescript/Javascript code into a single file.
+   * Pakuje kod TypeScript/JavaScript do jednego pliku.
    *
-   * This is an unstable API and requires the `--unstable-bundle` flag to be
-   * passed when running Deno:
+   * To niestabilne API; przy uruchamianiu Deno wymaga flagi
+   * `--unstable-bundle`:
    *
    * ```sh
    * deno run --unstable-bundle main.ts
@@ -18373,9 +19769,9 @@ declare namespace Deno {
    * }
    * ```
    *
-   * Requires read access to local entrypoints and their dependency trees,
-   * import access to remote modules, and write access when output is written
-   * to the filesystem.
+   * Wymaga dostępu do odczytu lokalnych punktów wejścia i ich drzew zależności,
+   * dostępu do importu modułów zdalnych oraz dostępu do zapisu, gdy wynik jest
+   * zapisywany w systemie plików.
    *
    * @category Bundler
    * @experimental
@@ -18384,12 +19780,13 @@ declare namespace Deno {
     options: Deno.bundle.Options,
   ): Promise<Deno.bundle.Result>;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   *  Creates a presentable WebGPU surface from given window and
-   *  display handles.
+   * Tworzy powierzchnię WebGPU do wyświetlania z podanych uchwytów okna i
+   * wyświetlacza.
    *
-   *  The parameters correspond to the table below:
+   * Parametry odpowiadają poniższej tabeli:
    *
    *  | system            | winHandle     | displayHandle   |
    *  | ----------------- | ------------- | --------------- |
@@ -18402,9 +19799,9 @@ declare namespace Deno {
    * @experimental
    */
   export class UnsafeWindowSurface {
-    /** The height of the window. */
+    /** Wysokość okna. */
     height: number;
-    /** The width of the window. */
+    /** Szerokość okna. */
     width: number;
 
     constructor(
@@ -18425,70 +19822,88 @@ declare namespace Deno {
     present(): void;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Represents membership of a IPv4 multicast group.
+   * Członkostwo w grupie multicast IPv4.
    *
    * @category Network
    * @experimental
    */
   export interface MulticastV4Membership {
-    /** Leaves the multicast group. */
+    /** Opuszcza grupę multicast. */
     leave: () => Promise<void>;
-    /** Sets the multicast loopback option. If enabled, multicast packets will be looped back to the local socket. */
+    /**
+     * Ustawia opcję pętli zwrotnej multicast. Gdy jest włączona, pakiety
+     * multicast wracają do lokalnego gniazda.
+     */
     setLoopback: (loopback: boolean) => Promise<void>;
-    /** Sets the time-to-live of outgoing multicast packets for this socket. */
+    /**
+     * Ustawia czas życia (TTL) wychodzących pakietów multicast dla tego
+     * gniazda.
+     */
     setTTL: (ttl: number) => Promise<void>;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Represents membership of a IPv6 multicast group.
+   * Członkostwo w grupie multicast IPv6.
    *
    * @category Network
    * @experimental
    */
   export interface MulticastV6Membership {
-    /** Leaves the multicast group. */
+    /** Opuszcza grupę multicast. */
     leave: () => Promise<void>;
-    /** Sets the multicast loopback option. If enabled, multicast packets will be looped back to the local socket. */
+    /**
+     * Ustawia opcję pętli zwrotnej multicast. Gdy jest włączona, pakiety
+     * multicast wracają do lokalnego gniazda.
+     */
     setLoopback: (loopback: boolean) => Promise<void>;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A generic transport listener for message-oriented protocols.
+   * Ogólny obiekt nasłuchu transportowego dla protokołów opartych na
+   * wiadomościach.
    *
    * @category Network
    * @experimental
    */
   export interface DatagramConn
     extends AsyncIterable<[Uint8Array<ArrayBuffer>, Addr]> {
-    /** Joins an IPv4 multicast group. */
+    /** Dołącza do grupy multicast IPv4. */
     joinMulticastV4(
       address: string,
       networkInterface: string,
     ): Promise<MulticastV4Membership>;
 
-    /** Joins an IPv6 multicast group. */
+    /** Dołącza do grupy multicast IPv6. */
     joinMulticastV6(
       address: string,
       networkInterface: number,
     ): Promise<MulticastV6Membership>;
 
-    /** Waits for and resolves to the next message to the instance.
+    /**
+     * Czeka na następną wiadomość do instancji i rozwiązuje się nią.
      *
-     * Messages are received in the format of a tuple containing the data array
-     * and the address information.
+     * Wiadomości są odbierane jako krotka zawierająca tablicę danych i
+     * informacje o adresie.
      */
     receive(p?: Uint8Array): Promise<[Uint8Array<ArrayBuffer>, Addr]>;
-    /** Sends a message to the target via the connection. The method resolves
-     * with the number of bytes sent. */
+    /**
+     * Wysyła wiadomość do celu przez połączenie. Metoda rozwiązuje się liczbą
+     * wysłanych bajtów.
+     */
     send(p: Uint8Array, addr: Addr): Promise<number>;
-    /** Close closes the socket. Any pending message promises will be rejected
-     * with errors. */
+    /**
+     * Close zamyka gniazdo. Wszystkie oczekujące obietnice wiadomości zostaną
+     * odrzucone z błędami.
+     */
     close(): void;
-    /** Return the address of the instance. */
+    /** Zwraca adres instancji. */
     readonly addr: Addr;
     [Symbol.asyncIterator](): AsyncIterableIterator<
       [Uint8Array<ArrayBuffer>, Addr]
@@ -18500,45 +19915,52 @@ declare namespace Deno {
    * @experimental
    */
   export interface TcpListenOptions extends ListenOptions {
-    /** When `true` the SO_REUSEPORT flag will be set on the listener. This
-     * allows multiple processes to listen on the same address and port.
+    /**
+     * Przy `true` na obiekcie nasłuchu zostanie ustawiona flaga SO_REUSEPORT.
+     * Pozwala to wielu procesom nasłuchiwać na tym samym adresie i porcie.
      *
-     * On Linux this will cause the kernel to distribute incoming connections
-     * across the different processes that are listening on the same address and
-     * port.
+     * Na Linuksie jądro rozdziela wtedy połączenia przychodzące między procesy
+     * nasłuchujące na tym samym adresie i porcie.
      *
-     * This flag is only supported on Linux. It is silently ignored on other
-     * platforms.
+     * Ta flaga jest obsługiwana tylko na Linuksie. Na innych platformach jest
+     * po cichu pomijana.
      *
-     * @default {false} */
+     * @default {false}
+     */
     reusePort?: boolean;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Unstable options which can be set when opening a datagram listener via
-   * {@linkcode Deno.listenDatagram}.
+   * Niestabilne opcje, które można ustawić przy otwieraniu nasłuchu datagramów
+   * przez {@linkcode Deno.listenDatagram}.
    *
    * @category Network
    * @experimental
    */
   export interface UdpListenOptions extends ListenOptions {
-    /** When `true` the specified address will be reused, even if another
-     * process has already bound a socket on it. This effectively steals the
-     * socket from the listener.
+    /**
+     * Przy `true` podany adres zostanie użyty ponownie, nawet jeśli inny proces
+     * już przypiął do niego gniazdo. W praktyce odbiera to gniazdo
+     * dotychczasowemu nasłuchującemu.
      *
-     * @default {false} */
+     * @default {false}
+     */
     reuseAddress?: boolean;
 
-    /** When `true`, sent multicast packets will be looped back to the local socket.
+    /**
+     * Przy `true` wysłane pakiety multicast wracają do lokalnego gniazda.
      *
-     * @default {false} */
+     * @default {false}
+     */
     loopback?: boolean;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Listen announces on the local transport address.
+   * Zgłasza nasłuch na lokalnym adresie transportowym.
    *
    * ```ts
    * const listener1 = Deno.listenDatagram({
@@ -18552,7 +19974,7 @@ declare namespace Deno {
    * });
    * ```
    *
-   * Requires `allow-net` permission.
+   * Wymaga uprawnienia `allow-net`.
    *
    * @tags allow-net
    * @category Network
@@ -18562,23 +19984,27 @@ declare namespace Deno {
     options: UdpListenOptions & { transport: "udp" },
   ): DatagramConn;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Unstable options which can be set when opening a `unixpacket` datagram
-   * listener via {@linkcode Deno.listenDatagram}.
+   * Niestabilne opcje, które można ustawić przy otwieraniu nasłuchu datagramów
+   * `unixpacket` przez {@linkcode Deno.listenDatagram}.
    *
    * @category Network
    * @experimental
    */
   export interface UnixListenDatagramOptions {
-    /** A path to the Unix Socket. When omitted the socket is left unbound, so
-     * it can be used to send messages but cannot receive them. */
+    /**
+     * Ścieżka do gniazda Unix. Gdy ją pominięto, gniazdo pozostaje
+     * nieprzypięte, więc może wysyłać wiadomości, ale nie może ich odbierać.
+     */
     path?: string;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Listen announces on the local transport address.
+   * Zgłasza nasłuch na lokalnym adresie transportowym.
    *
    * ```ts
    * const listener = Deno.listenDatagram({
@@ -18587,8 +20013,8 @@ declare namespace Deno {
    * });
    * ```
    *
-   * Requires `allow-read`, `allow-write` and `allow-net` permission. The
-   * `allow-net` grant may be scoped to the socket path with
+   * Wymaga uprawnień `allow-read`, `allow-write` i `allow-net`. Uprawnienie
+   * `allow-net` można zawęzić do ścieżki gniazda przez
    * `--allow-net=unix:<absolute-path>`.
    *
    * @tags allow-read, allow-write, allow-net
@@ -18599,29 +20025,29 @@ declare namespace Deno {
     options: UnixListenDatagramOptions & { transport: "unixpacket" },
   ): DatagramConn;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Open a new {@linkcode Deno.Kv} connection to persist data.
+   * Otwiera nowe połączenie {@linkcode Deno.Kv} do trwałego zapisu danych.
    *
-   * This is an unstable API and requires the `--unstable-kv` flag to be passed
-   * when running Deno.
+   * To niestabilne API; przy uruchamianiu Deno wymaga flagi `--unstable-kv`.
    *
-   * The `path` argument accepts several forms:
+   * Argument `path` przyjmuje kilka postaci:
    *
-   * - A path to a local SQLite database **file** (not a directory). The file,
-   *   and any missing parent directories, are created if they don't exist. For
-   *   example `Deno.openKv("./my_database.sqlite")`. Read and write access to
-   *   the file is required.
-   * - The special value `":memory:"` to open an in-memory database that is
-   *   discarded when the process exits.
-   * - An `http://` or `https://` URL pointing at a remote KV database, such as
-   *   one hosted on Deno Deploy.
+   * - Ścieżkę do lokalnego **pliku** bazy SQLite (nie katalogu). Plik i
+   *   brakujące katalogi nadrzędne są tworzone, jeśli nie istnieją. Na przykład
+   *   `Deno.openKv("./my_database.sqlite")`. Wymagany jest dostęp do odczytu i
+   *   zapisu pliku.
+   * - Specjalną wartość `":memory:"`, która otwiera bazę w pamięci, usuwaną po
+   *   zakończeniu procesu.
+   * - Adres URL `http://` lub `https://` wskazujący zdalną bazę KV, np.
+   *   hostowaną na Deno Deploy.
    *
-   * When no path is provided, the database will be opened in a default path for
-   * the current script. This location is persistent across script runs and is
-   * keyed on the origin storage key (the same key that is used to determine
-   * `localStorage` persistence). More information about the origin storage key
-   * can be found in the Deno Manual.
+   * Gdy nie podano ścieżki, baza zostanie otwarta w domyślnym miejscu dla
+   * bieżącego skryptu. To miejsce jest trwałe między uruchomieniami skryptu i
+   * zależy od klucza pamięci pochodzenia (origin storage key) — tego samego,
+   * który określa trwałość `localStorage`. Więcej o kluczu pamięci pochodzenia
+   * w podręczniku Deno (Deno Manual).
    *
    * ```ts
    * // Open (or create) a database backed by a local file.
@@ -18640,10 +20066,11 @@ declare namespace Deno {
    */
   export function openKv(path?: string): Promise<Kv>;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * CronScheduleExpression is used as the type of `minute`, `hour`,
-   * `dayOfMonth`, `month`, and `dayOfWeek` in {@linkcode CronSchedule}.
+   * CronScheduleExpression to typ pól `minute`, `hour`, `dayOfMonth`, `month` i
+   * `dayOfWeek` w {@linkcode CronSchedule}.
    * @category Cloud
    * @experimental
    */
@@ -18653,10 +20080,10 @@ declare namespace Deno {
     every?: number;
   };
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * CronSchedule is the interface used for JSON format
-   * cron `schedule`.
+   * CronSchedule to interfejs harmonogramu cron `schedule` w formacie JSON.
    * @category Cloud
    * @experimental
    */
@@ -18668,13 +20095,13 @@ declare namespace Deno {
     dayOfWeek?: CronScheduleExpression;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Create a cron job that will periodically execute the provided handler
-   * callback based on the specified schedule.
+   * Tworzy zadanie cron, które okresowo wykonuje podaną funkcję obsługi według
+   * podanego harmonogramu.
    *
-   * This is an unstable API and requires the `--unstable-cron` flag to be
-   * passed when running Deno.
+   * To niestabilne API; przy uruchamianiu Deno wymaga flagi `--unstable-cron`.
    *
    * ```ts
    * Deno.cron("sample cron", "20 * * * *", () => {
@@ -18688,16 +20115,16 @@ declare namespace Deno {
    * });
    * ```
    *
-   * `schedule` can be a string in the Unix cron format or in JSON format
-   * as specified by interface {@linkcode CronSchedule}, where time is specified
-   * using UTC time zone.
+   * `schedule` może być tekstem w uniksowym formacie cron albo w formacie JSON
+   * określonym interfejsem {@linkcode CronSchedule}; czas podaje się w strefie
+   * UTC.
    *
-   * Calling `Deno.cron` registers the job and immediately returns. The returned
-   * promise should not be awaited to wait for the job to run, it is provided
-   * only to surface registration errors. The job keeps running in the
-   * background for the lifetime of the process. To be able to stop a cron job
-   * (for example during a graceful shutdown), use the overload that accepts an
-   * `options` object with an {@linkcode AbortSignal}.
+   * Wywołanie `Deno.cron` rejestruje zadanie i od razu wraca. Na zwróconą
+   * obietnicę nie należy czekać, żeby doczekać się uruchomienia zadania — służy
+   * tylko do zgłaszania błędów rejestracji. Zadanie działa w tle przez cały
+   * czas życia procesu. Żeby móc zatrzymać zadanie cron (np. przy łagodnym
+   * zamykaniu), użyj przeciążenia, które przyjmuje obiekt `options` z
+   * {@linkcode AbortSignal}.
    *
    * @category Cloud
    * @experimental
@@ -18708,10 +20135,11 @@ declare namespace Deno {
     handler: () => Promise<void> | void,
   ): Promise<void>;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Create a cron job that will periodically execute the provided handler
-   * callback based on the specified schedule.
+   * Tworzy zadanie cron, które okresowo wykonuje podaną funkcję obsługi według
+   * podanego harmonogramu.
    *
    * ```ts
    * Deno.cron("sample cron", "20 * * * *", {
@@ -18721,20 +20149,20 @@ declare namespace Deno {
    * });
    * ```
    *
-   * `schedule` can be a string in the Unix cron format or in JSON format
-   * as specified by interface {@linkcode CronSchedule}, where time is specified
-   * using UTC time zone.
+   * `schedule` może być tekstem w uniksowym formacie cron albo w formacie JSON
+   * określonym interfejsem {@linkcode CronSchedule}; czas podaje się w strefie
+   * UTC.
    *
-   * `backoffSchedule` option can be used to specify the retry policy for failed
-   * executions. Each element in the array represents the number of milliseconds
-   * to wait before retrying the execution. For example, `[1000, 5000, 10000]`
-   * means that a failed execution will be retried at most 3 times, with 1
-   * second, 5 seconds, and 10 seconds delay between each retry. There is a
-   * limit of 5 retries and a maximum interval of 1 hour (3600000 milliseconds).
+   * Opcja `backoffSchedule` pozwala określić zasady ponawiania nieudanych
+   * wykonań. Każdy element tablicy to liczba milisekund oczekiwania przed
+   * ponowieniem. Na przykład `[1000, 5000, 10000]` oznacza, że nieudane
+   * wykonanie zostanie ponowione najwyżej 3 razy, z opóźnieniem 1 sekundy, 5
+   * sekund i 10 sekund między kolejnymi próbami. Limit to 5 ponowień i
+   * maksymalny odstęp 1 godzina (3600000 milisekund).
    *
-   * `signal` option can be used to stop the cron job by passing an
-   * {@linkcode AbortSignal} and aborting it. This is useful for implementing a
-   * graceful shutdown, since aborting the signal unregisters the job:
+   * Opcja `signal` pozwala zatrzymać zadanie cron: przekaż {@linkcode AbortSignal}
+   * i go przerwij. Przydaje się to przy łagodnym zamykaniu, bo przerwanie
+   * sygnału wyrejestrowuje zadanie:
    *
    * ```ts
    * const ac = new AbortController();
@@ -18757,33 +20185,31 @@ declare namespace Deno {
     handler: () => Promise<void> | void,
   ): Promise<void>;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A key to be persisted in a {@linkcode Deno.Kv}. A key is a sequence
-   * of {@linkcode Deno.KvKeyPart}s.
+   * Klucz zapisywany w {@linkcode Deno.Kv}. Klucz to ciąg części {@linkcode Deno.KvKeyPart}.
    *
-   * Keys are ordered lexicographically by their parts. The first part is the
-   * most significant, and the last part is the least significant. The order of
-   * the parts is determined by both the type and the value of the part. The
-   * relative significance of the types can be found in documentation for the
-   * {@linkcode Deno.KvKeyPart} type.
+   * Klucze są porządkowane leksykograficznie według swoich części. Pierwsza
+   * część jest najbardziej znacząca, a ostatnia najmniej. Kolejność części
+   * zależy zarówno od typu, jak i od wartości części. Względną ważność typów
+   * opisuje dokumentacja typu {@linkcode Deno.KvKeyPart}.
    *
-   * Keys have a maximum size of 2048 bytes serialized. If the size of the key
-   * exceeds this limit, an error will be thrown on the operation that this key
-   * was passed to.
+   * Klucz po serializacji może mieć najwyżej 2048 bajtów. Jeśli rozmiar klucza
+   * przekracza ten limit, operacja, do której przekazano klucz, rzuci błąd.
    *
    * @category Cloud
    * @experimental
    */
   export type KvKey = readonly KvKeyPart[];
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A single part of a {@linkcode Deno.KvKey}. Parts are ordered
-   * lexicographically, first by their type, and within a given type by their
-   * value.
+   * Pojedyncza część {@linkcode Deno.KvKey}. Części są porządkowane
+   * leksykograficznie: najpierw według typu, a w obrębie typu według wartości.
    *
-   * The ordering of types is as follows:
+   * Kolejność typów jest taka:
    *
    * 1. `Uint8Array`
    * 2. `string`
@@ -18791,23 +20217,21 @@ declare namespace Deno {
    * 4. `bigint`
    * 5. `boolean`
    *
-   * Within a given type, the ordering is as follows:
+   * W obrębie typu kolejność jest taka:
    *
-   * - `Uint8Array` is ordered by the byte ordering of the array
-   * - `string` is ordered by the byte ordering of the UTF-8 encoding of the
-   *   string
-   * - `number` is ordered following this pattern: `-NaN`
-   *   < `-Infinity` < `-100.0` < `-1.0` < -`0.5` < `-0.0` < `0.0` < `0.5`
-   *   < `1.0` < `100.0` < `Infinity` < `NaN`
-   * - `bigint` is ordered by mathematical ordering, with the largest negative
-   *   number being the least first value, and the largest positive number
-   *   being the last value
-   * - `boolean` is ordered by `false` < `true`
+   * - `Uint8Array` — według kolejności bajtów tablicy
+   * - `string` — według kolejności bajtów kodowania UTF-8 tekstu
+   * - `number` — według wzoru: `-NaN` < `-Infinity` < `-100.0` < `-1.0` <
+   *   -`0.5` < `-0.0` < `0.0` < `0.5` < `1.0` < `100.0` < `Infinity` < `NaN`
+   * - `bigint` — według porządku matematycznego: pierwsza jest liczba ujemna o
+   *   największej wartości bezwzględnej, a ostatnia — największa liczba
+   *   dodatnia
+   * - `boolean` — `false` < `true`
    *
-   * This means that the part `1.0` (a number) is ordered before the part `2.0`
-   * (also a number), but is greater than the part `0n` (a bigint), because
-   * `1.0` is a number and `0n` is a bigint, and type ordering has precedence
-   * over the ordering of values within a type.
+   * Oznacza to, że część `1.0` (liczba) jest przed częścią `2.0` (też liczbą),
+   * ale jest większa od części `0n` (bigint), bo `1.0` to number, a `0n` to
+   * bigint, a kolejność typów ma pierwszeństwo przed kolejnością wartości w
+   * obrębie typu.
    *
    * @category Cloud
    * @experimental
@@ -18820,27 +20244,29 @@ declare namespace Deno {
     | boolean
     | symbol;
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Consistency level of a KV operation.
+   * Poziom spójności operacji KV.
    *
-   * - `strong` - This operation must be strongly-consistent.
-   * - `eventual` - Eventually-consistent behavior is allowed.
+   * - `strong` — ta operacja musi być silnie spójna.
+   * - `eventual` — dozwolona jest spójność ostateczna (eventual consistency).
    *
    * @category Cloud
    * @experimental
    */
   export type KvConsistencyLevel = "strong" | "eventual";
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A selector that selects the range of data returned by a list operation on a
+   * Selektor wybierający zakres danych zwracanych przez operację listowania na
    * {@linkcode Deno.Kv}.
    *
-   * The selector can either be a prefix selector or a range selector. A prefix
-   * selector selects all keys that start with the given prefix (optionally
-   * starting at a given key). A range selector selects all keys that are
-   * lexicographically between the given start and end keys.
+   * Selektor może być selektorem prefiksu albo selektorem zakresu. Selektor
+   * prefiksu wybiera wszystkie klucze zaczynające się od podanego prefiksu
+   * (opcjonalnie od podanego klucza). Selektor zakresu wybiera wszystkie klucze
+   * leżące leksykograficznie między podanym kluczem początkowym i końcowym.
    *
    * @category Cloud
    * @experimental
@@ -18851,35 +20277,31 @@ declare namespace Deno {
     | { prefix: KvKey; end: KvKey }
     | { start: KvKey; end: KvKey };
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A mutation to a key in a {@linkcode Deno.Kv}. A mutation is a
-   * combination of a key, a value, and a type. The type determines how the
-   * mutation is applied to the key.
+   * Zmiana (mutacja) klucza w {@linkcode Deno.Kv}. Mutacja to połączenie
+   * klucza, wartości i typu. Typ określa, jak mutacja jest stosowana do klucza.
    *
-   * - `set` - Sets the value of the key to the given value, overwriting any
-   *   existing value. Optionally an `expireIn` option can be specified to
-   *   set a time-to-live (TTL) for the key. The TTL is specified in
-   *   milliseconds, and the key will be deleted from the database at earliest
-   *   after the specified number of milliseconds have elapsed. Once the
-   *   specified duration has passed, the key may still be visible for some
-   *   additional time. If the `expireIn` option is not specified, the key will
-   *   not expire.
-   * - `delete` - Deletes the key from the database. The mutation is a no-op if
-   *   the key does not exist.
-   * - `sum` - Adds the given value to the existing value of the key. Both the
-   *   value specified in the mutation, and any existing value must be of type
-   *   `Deno.KvU64`. If the key does not exist, the value is set to the given
-   *   value (summed with 0). If the result of the sum overflows an unsigned
-   *   64-bit integer, the result is wrapped around.
-   * - `max` - Sets the value of the key to the maximum of the existing value
-   *   and the given value. Both the value specified in the mutation, and any
-   *   existing value must be of type `Deno.KvU64`. If the key does not exist,
-   *   the value is set to the given value.
-   * - `min` - Sets the value of the key to the minimum of the existing value
-   *   and the given value. Both the value specified in the mutation, and any
-   *   existing value must be of type `Deno.KvU64`. If the key does not exist,
-   *   the value is set to the given value.
+   * - `set` — ustawia wartość klucza na podaną, nadpisując istniejącą.
+   *   Opcjonalnie można podać opcję `expireIn`, żeby ustawić czas życia (TTL)
+   *   klucza. TTL podaje się w milisekundach; klucz zostanie usunięty z bazy
+   *   najwcześniej po upływie podanej liczby milisekund. Po upływie tego czasu
+   *   klucz może być jeszcze przez jakiś czas widoczny. Jeśli nie podano opcji
+   *   `expireIn`, klucz nie wygasa.
+   * - `delete` — usuwa klucz z bazy. Jeśli klucz nie istnieje, mutacja nic nie
+   *   robi.
+   * - `sum` — dodaje podaną wartość do istniejącej wartości klucza. Zarówno
+   *   wartość podana w mutacji, jak i istniejąca wartość muszą być typu
+   *   `Deno.KvU64`. Jeśli klucz nie istnieje, wartość jest ustawiana na podaną
+   *   (zsumowaną z 0). Jeśli wynik sumy przekroczy zakres 64-bitowej liczby
+   *   całkowitej bez znaku, wynik jest zawijany (modulo).
+   * - `max` — ustawia wartość klucza na większą z istniejącej i podanej.
+   *   Zarówno wartość podana w mutacji, jak i istniejąca wartość muszą być typu
+   *   `Deno.KvU64`. Jeśli klucz nie istnieje, wartość jest ustawiana na podaną.
+   * - `min` — ustawia wartość klucza na mniejszą z istniejącej i podanej.
+   *   Zarówno wartość podana w mutacji, jak i istniejąca wartość muszą być typu
+   *   `Deno.KvU64`. Jeśli klucz nie istnieje, wartość jest ustawiana na podaną.
    *
    * @category Cloud
    * @experimental
@@ -18894,21 +20316,22 @@ declare namespace Deno {
       | { type: "min"; value: KvU64 }
     );
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * An iterator over a range of data entries in a {@linkcode Deno.Kv}.
+   * Iterator po zakresie wpisów danych w {@linkcode Deno.Kv}.
    *
-   * The cursor getter returns the cursor that can be used to resume the
-   * iteration from the current position in the future.
+   * Getter cursor zwraca kursor, którym można później wznowić iterację od
+   * bieżącej pozycji.
    *
    * @category Cloud
    * @experimental
    */
   export class KvListIterator<T> implements AsyncIterableIterator<KvEntry<T>> {
     /**
-     * Returns the cursor of the current position in the iteration. This cursor
-     * can be used to resume the iteration from the current position in the
-     * future by passing it to the `cursor` option of the `list` method.
+     * Zwraca kursor bieżącej pozycji iteracji. Można nim później wznowić
+     * iterację od bieżącej pozycji, przekazując go w opcji `cursor` metody
+     * `list`.
      */
     get cursor(): string;
 
@@ -18916,13 +20339,14 @@ declare namespace Deno {
     [Symbol.asyncIterator](): AsyncIterableIterator<KvEntry<T>>;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A versioned pair of key and value in a {@linkcode Deno.Kv}.
+   * Wersjonowana para klucz–wartość w {@linkcode Deno.Kv}.
    *
-   * The `versionstamp` is a string that represents the current version of the
-   * key-value pair. It can be used to perform atomic operations on the KV store
-   * by passing it to the `check` method of a {@linkcode Deno.AtomicOperation}.
+   * `versionstamp` to tekst oznaczający bieżącą wersję pary klucz–wartość.
+   * Pozwala wykonywać operacje atomowe na magazynie KV przez przekazanie go do
+   * metody `check` obiektu {@linkcode Deno.AtomicOperation}.
    *
    * @category Cloud
    * @experimental
@@ -18934,12 +20358,12 @@ declare namespace Deno {
   }
 
   /**
-   * **UNSTABLE**: New API, yet to be vetted.
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * An optional versioned pair of key and value in a {@linkcode Deno.Kv}.
+   * Opcjonalna wersjonowana para klucz–wartość w {@linkcode Deno.Kv}.
    *
-   * This is the same as a {@linkcode KvEntry}, but the `value` and `versionstamp`
-   * fields may be `null` if no value exists for the given key in the KV store.
+   * To samo co {@linkcode KvEntry}, ale pola `value` i `versionstamp` mogą mieć
+   * wartość `null`, jeśli w magazynie KV nie ma wartości dla podanego klucza.
    *
    * @category Cloud
    * @experimental
@@ -18950,60 +20374,56 @@ declare namespace Deno {
     versionstamp: null;
   };
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Options for listing key-value pairs in a {@linkcode Deno.Kv}.
+   * Opcje listowania par klucz–wartość w {@linkcode Deno.Kv}.
    *
    * @category Cloud
    * @experimental
    */
   export interface KvListOptions {
     /**
-     * The maximum number of key-value pairs to return. If not specified, all
-     * matching key-value pairs will be returned.
+     * Maksymalna liczba zwracanych par klucz–wartość. Jeśli nie podano,
+     * zwracane są wszystkie pasujące pary.
      */
     limit?: number;
     /**
-     * The cursor to resume the iteration from. If not specified, the iteration
-     * will start from the beginning.
+     * Kursor, od którego wznowić iterację. Jeśli nie podano, iteracja zaczyna
+     * się od początku.
      */
     cursor?: string;
     /**
-     * Whether to reverse the order of the returned key-value pairs. If not
-     * specified, the order will be ascending from the start of the range as per
-     * the lexicographical ordering of the keys. If `true`, the order will be
-     * descending from the end of the range.
+     * Czy odwrócić kolejność zwracanych par klucz–wartość. Jeśli nie podano,
+     * kolejność jest rosnąca od początku zakresu, według leksykograficznego
+     * porządku kluczy. Przy `true` kolejność jest malejąca od końca zakresu.
      *
-     * The default value is `false`.
+     * Wartość domyślna to `false`.
      */
     reverse?: boolean;
     /**
-     * The consistency level of the list operation. The default consistency
-     * level is "strong". Some use cases can benefit from using a weaker
-     * consistency level. For more information on consistency levels, see the
-     * documentation for {@linkcode Deno.KvConsistencyLevel}.
+     * Poziom spójności operacji listowania. Domyślny poziom spójności to
+     * "strong". W niektórych zastosowaniach słabszy poziom spójności może być
+     * korzystny. Więcej o poziomach spójności w dokumentacji {@linkcode Deno.KvConsistencyLevel}.
      *
-     * List operations are performed in batches (in sizes specified by the
-     * `batchSize` option). The consistency level of the list operation is
-     * applied to each batch individually. This means that while each batch is
-     * guaranteed to be consistent within itself, the entire list operation may
-     * not be consistent across batches because a mutation may be applied to a
-     * key-value pair between batches, in a batch that has already been returned
-     * by the list operation.
+     * Operacje listowania są wykonywane porcjami (o rozmiarze podanym opcją
+     * `batchSize`). Poziom spójności operacji listowania dotyczy każdej porcji
+     * osobno. Oznacza to, że każda porcja jest na pewno spójna sama w sobie,
+     * ale cała operacja listowania może nie być spójna między porcjami, bo
+     * między porcjami jakaś mutacja może zmienić parę klucz–wartość w porcji,
+     * którą operacja listowania już zwróciła.
      */
     consistency?: KvConsistencyLevel;
     /**
-     * The size of the batches in which the list operation is performed. Larger
-     * or smaller batch sizes may positively or negatively affect the
-     * performance of a list operation depending on the specific use case and
-     * iteration behavior. Slow iterating queries may benefit from using a
-     * smaller batch size for increased overall consistency, while fast
-     * iterating queries may benefit from using a larger batch size for better
-     * performance.
+     * Rozmiar porcji, w których wykonywana jest operacja listowania. Większe
+     * lub mniejsze porcje mogą poprawić albo pogorszyć wydajność listowania,
+     * zależnie od konkretnego zastosowania i sposobu iteracji. Zapytaniom
+     * iterowanym powoli może służyć mniejsza porcja (lepsza ogólna spójność), a
+     * zapytaniom iterowanym szybko — większa porcja (lepsza wydajność).
      *
-     * The default batch size is equal to the `limit` option, or 100 if this is
-     * unset. The maximum value for this option is 500. Larger values will be
-     * clamped.
+     * Domyślny rozmiar porcji jest równy opcji `limit`, a jeśli jej nie
+     * ustawiono — 100. Maksymalna wartość tej opcji to 500. Większe wartości są
+     * przycinane.
      */
     batchSize?: number;
   }
@@ -19014,7 +20434,7 @@ declare namespace Deno {
    */
   export interface KvCommitResult {
     ok: true;
-    /** The versionstamp of the value committed to KV. */
+    /** versionstamp wartości zatwierdzonej w KV. */
     versionstamp: string;
   }
 
@@ -19026,12 +20446,13 @@ declare namespace Deno {
     ok: false;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A check to perform as part of a {@linkcode Deno.AtomicOperation}. The check
-   * will fail if the versionstamp for the key-value pair in the KV store does
-   * not match the given versionstamp. A check with a `null` versionstamp checks
-   * that the key-value pair does not currently exist in the KV store.
+   * Sprawdzenie wykonywane w ramach {@linkcode Deno.AtomicOperation}.
+   * Sprawdzenie się nie powiedzie, jeśli versionstamp pary klucz–wartość w
+   * magazynie KV nie zgadza się z podanym. Sprawdzenie z versionstamp równym
+   * `null` sprawdza, czy pary klucz–wartość nie ma obecnie w magazynie KV.
    *
    * @category Cloud
    * @experimental
@@ -19041,96 +20462,91 @@ declare namespace Deno {
     versionstamp: string | null;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * An operation on a {@linkcode Deno.Kv} that can be performed
-   * atomically. Atomic operations do not auto-commit, and must be committed
-   * explicitly by calling the `commit` method.
+   * Operacja na {@linkcode Deno.Kv}, którą można wykonać atomowo. Operacje
+   * atomowe nie zatwierdzają się same; trzeba je jawnie zatwierdzić wywołaniem
+   * metody `commit`.
    *
-   * Atomic operations can be used to perform multiple mutations on the KV store
-   * in a single atomic transaction. They can also be used to perform
-   * conditional mutations by specifying one or more
-   * {@linkcode Deno.AtomicCheck}s that ensure that a mutation is only performed
-   * if the key-value pair in the KV has a specific versionstamp. If any of the
-   * checks fail, the entire operation will fail and no mutations will be made.
+   * Operacje atomowe pozwalają wykonać wiele mutacji magazynu KV w jednej
+   * atomowej transakcji. Pozwalają też wykonywać mutacje warunkowe: podaje się
+   * jedno lub więcej sprawdzeń {@linkcode Deno.AtomicCheck}, które pilnują,
+   * żeby mutacja została wykonana tylko wtedy, gdy para klucz–wartość w KV ma
+   * określony versionstamp. Jeśli któreś sprawdzenie się nie powiedzie, cała
+   * operacja się nie powiedzie i żadne mutacje nie zostaną wykonane.
    *
-   * The ordering of mutations is guaranteed to be the same as the ordering of
-   * the mutations specified in the operation. Checks are performed before any
-   * mutations are performed. The ordering of checks is unobservable.
+   * Gwarantowana kolejność mutacji jest taka sama jak kolejność mutacji
+   * podanych w operacji. Sprawdzenia są wykonywane przed wszystkimi mutacjami.
+   * Kolejności sprawdzeń nie da się zaobserwować.
    *
-   * Atomic operations can be used to implement optimistic locking, where a
-   * mutation is only performed if the key-value pair in the KV store has not
-   * been modified since the last read. This can be done by specifying a check
-   * that ensures that the versionstamp of the key-value pair matches the
-   * versionstamp that was read. If the check fails, the mutation will not be
-   * performed and the operation will fail. One can then retry the read-modify-
-   * write operation in a loop until it succeeds.
+   * Operacje atomowe pozwalają zrealizować blokowanie optymistyczne, w którym
+   * mutacja jest wykonywana tylko wtedy, gdy para klucz–wartość w magazynie KV
+   * nie zmieniła się od ostatniego odczytu. Robi się to przez sprawdzenie, czy
+   * versionstamp pary klucz–wartość zgadza się z odczytanym. Jeśli sprawdzenie
+   * się nie powiedzie, mutacja nie zostanie wykonana, a operacja się nie
+   * powiedzie. Można wtedy ponawiać w pętli operację odczyt–zmiana–zapis, aż
+   * się powiedzie.
    *
-   * The `commit` method of an atomic operation returns a value indicating
-   * whether checks passed and mutations were performed. If the operation failed
-   * because of a failed check, the return value will be a
-   * {@linkcode Deno.KvCommitError} with an `ok: false` property. If the
-   * operation failed for any other reason (storage error, invalid value, etc.),
-   * an exception will be thrown. If the operation succeeded, the return value
-   * will be a {@linkcode Deno.KvCommitResult} object with a `ok: true` property
-   * and the versionstamp of the value committed to KV.
+   * Metoda `commit` operacji atomowej zwraca wartość mówiącą, czy sprawdzenia
+   * przeszły i czy mutacje zostały wykonane. Jeśli operacja nie powiodła się z
+   * powodu nieudanego sprawdzenia, zwracana wartość to {@linkcode Deno.KvCommitError}
+   * z właściwością `ok: false`. Jeśli operacja nie powiodła się z innego powodu
+   * (błąd zapisu, niepoprawna wartość itp.), zostanie rzucony wyjątek. Jeśli
+   * operacja się powiodła, zwracana wartość to obiekt {@linkcode Deno.KvCommitResult}
+   * z właściwością `ok: true` i versionstamp wartości zatwierdzonej w KV.
    *
    * @category Cloud
    * @experimental
    */
   export class AtomicOperation {
     /**
-     * Add to the operation a check that ensures that the versionstamp of the
-     * key-value pair in the KV store matches the given versionstamp. If the
-     * check fails, the entire operation will fail and no mutations will be
-     * performed during the commit.
+     * Dodaje do operacji sprawdzenie, czy versionstamp pary klucz–wartość w
+     * magazynie KV zgadza się z podanym. Jeśli sprawdzenie się nie powiedzie,
+     * cała operacja się nie powiedzie i przy zatwierdzaniu żadne mutacje nie
+     * zostaną wykonane.
      */
     check(...checks: AtomicCheck[]): this;
     /**
-     * Add to the operation a mutation that performs the specified mutation on
-     * the specified key if all checks pass during the commit. The types and
-     * semantics of all available mutations are described in the documentation
-     * for {@linkcode Deno.KvMutation}.
+     * Dodaje do operacji mutację, która przy zatwierdzaniu wykona podaną zmianę
+     * na podanym kluczu, jeśli wszystkie sprawdzenia przejdą. Typy i znaczenie
+     * wszystkich dostępnych mutacji opisuje dokumentacja {@linkcode Deno.KvMutation}.
      */
     mutate(...mutations: KvMutation[]): this;
     /**
-     * Shortcut for creating a `sum` mutation. This method wraps `n` in a
-     * {@linkcode Deno.KvU64}, so the value of `n` must be in the range
-     * `[0, 2^64-1]`.
+     * Skrót do tworzenia mutacji `sum`. Ta metoda opakowuje `n` w {@linkcode Deno.KvU64},
+     * więc wartość `n` musi być w zakresie `[0, 2^64-1]`.
      */
     sum(key: KvKey, n: bigint): this;
     /**
-     * Shortcut for creating a `min` mutation. This method wraps `n` in a
-     * {@linkcode Deno.KvU64}, so the value of `n` must be in the range
-     * `[0, 2^64-1]`.
+     * Skrót do tworzenia mutacji `min`. Ta metoda opakowuje `n` w {@linkcode Deno.KvU64},
+     * więc wartość `n` musi być w zakresie `[0, 2^64-1]`.
      */
     min(key: KvKey, n: bigint): this;
     /**
-     * Shortcut for creating a `max` mutation. This method wraps `n` in a
-     * {@linkcode Deno.KvU64}, so the value of `n` must be in the range
-     * `[0, 2^64-1]`.
+     * Skrót do tworzenia mutacji `max`. Ta metoda opakowuje `n` w {@linkcode Deno.KvU64},
+     * więc wartość `n` musi być w zakresie `[0, 2^64-1]`.
      */
     max(key: KvKey, n: bigint): this;
     /**
-     * Add to the operation a mutation that sets the value of the specified key
-     * to the specified value if all checks pass during the commit.
+     * Dodaje do operacji mutację, która przy zatwierdzaniu ustawi wartość
+     * podanego klucza na podaną wartość, jeśli wszystkie sprawdzenia przejdą.
      *
-     * Optionally an `expireIn` option can be specified to set a time-to-live
-     * (TTL) for the key. The TTL is specified in milliseconds, and the key will
-     * be deleted from the database at earliest after the specified number of
-     * milliseconds have elapsed. Once the specified duration has passed, the
-     * key may still be visible for some additional time. If the `expireIn`
-     * option is not specified, the key will not expire.
+     * Opcjonalnie można podać opcję `expireIn`, żeby ustawić czas życia (TTL)
+     * klucza. TTL podaje się w milisekundach; klucz zostanie usunięty z bazy
+     * najwcześniej po upływie podanej liczby milisekund. Po upływie tego czasu
+     * klucz może być jeszcze przez jakiś czas widoczny. Jeśli nie podano opcji
+     * `expireIn`, klucz nie wygasa.
      */
     set(key: KvKey, value: unknown, options?: { expireIn?: number }): this;
     /**
-     * Add to the operation a mutation that deletes the specified key if all
-     * checks pass during the commit.
+     * Dodaje do operacji mutację, która przy zatwierdzaniu usunie podany klucz,
+     * jeśli wszystkie sprawdzenia przejdą.
      */
     delete(key: KvKey): this;
     /**
-     * Add to the operation a mutation that enqueues a value into the queue
-     * if all checks pass during the commit.
+     * Dodaje do operacji mutację, która przy zatwierdzaniu doda wartość do
+     * kolejki, jeśli wszystkie sprawdzenia przejdą.
      */
     enqueue(
       value: unknown,
@@ -19141,65 +20557,65 @@ declare namespace Deno {
       },
     ): this;
     /**
-     * Commit the operation to the KV store. Returns a value indicating whether
-     * checks passed and mutations were performed. If the operation failed
-     * because of a failed check, the return value will be a {@linkcode
-     * Deno.KvCommitError} with an `ok: false` property. If the operation failed
-     * for any other reason (storage error, invalid value, etc.), an exception
-     * will be thrown. If the operation succeeded, the return value will be a
-     * {@linkcode Deno.KvCommitResult} object with a `ok: true` property and the
-     * versionstamp of the value committed to KV.
+     * Zatwierdza operację w magazynie KV. Zwraca wartość mówiącą, czy
+     * sprawdzenia przeszły i czy mutacje zostały wykonane. Jeśli operacja nie
+     * powiodła się z powodu nieudanego sprawdzenia, zwracana wartość to
+     * {@linkcode Deno.KvCommitError} z właściwością `ok: false`. Jeśli operacja
+     * nie powiodła się z innego powodu (błąd zapisu, niepoprawna wartość itp.),
+     * zostanie rzucony wyjątek. Jeśli operacja się powiodła, zwracana wartość
+     * to obiekt {@linkcode Deno.KvCommitResult} z właściwością `ok: true` i
+     * versionstamp wartości zatwierdzonej w KV.
      *
-     * If the commit returns `ok: false`, one may create a new atomic operation
-     * with updated checks and mutations and attempt to commit it again. See the
-     * note on optimistic locking in the documentation for
-     * {@linkcode Deno.AtomicOperation}.
+     * Jeśli zatwierdzenie zwróci `ok: false`, można utworzyć nową operację
+     * atomową z uaktualnionymi sprawdzeniami i mutacjami i spróbować ją
+     * zatwierdzić ponownie. Zobacz uwagę o blokowaniu optymistycznym w
+     * dokumentacji {@linkcode Deno.AtomicOperation}.
      */
     commit(): Promise<KvCommitResult | KvCommitError>;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * A key-value database that can be used to store and retrieve data.
+   * Baza danych klucz–wartość do zapisywania i odczytywania danych.
    *
-   * Data is stored as key-value pairs, where the key is a {@linkcode Deno.KvKey}
-   * and the value is an arbitrary structured-serializable JavaScript value.
-   * Keys are ordered lexicographically as described in the documentation for
-   * {@linkcode Deno.KvKey}. Keys are unique within a database, and the last
-   * value set for a given key is the one that is returned when reading the
-   * key. Keys can be deleted from the database, in which case they will no
-   * longer be returned when reading keys.
+   * Dane są przechowywane jako pary klucz–wartość, gdzie klucz to {@linkcode Deno.KvKey},
+   * a wartość to dowolna wartość JavaScript dająca się serializować
+   * strukturalnie. Klucze są porządkowane leksykograficznie, jak opisano w
+   * dokumentacji {@linkcode Deno.KvKey}. Klucze są unikalne w obrębie bazy, a
+   * przy odczycie klucza zwracana jest ostatnia ustawiona dla niego wartość.
+   * Klucze można usuwać z bazy; wtedy przestają być zwracane przy odczycie.
    *
-   * Values can be any structured-serializable JavaScript value (objects,
-   * arrays, strings, numbers, etc.). The special value {@linkcode Deno.KvU64}
-   * can be used to store 64-bit unsigned integers in the database. This special
-   * value can not be nested within other objects or arrays. In addition to the
-   * regular database mutation operations, the unsigned 64-bit integer value
-   * also supports `sum`, `max`, and `min` mutations.
+   * Wartości mogą być dowolnymi wartościami JavaScript dającymi się
+   * serializować strukturalnie (obiekty, tablice, teksty, liczby itp.).
+   * Specjalna wartość {@linkcode Deno.KvU64} pozwala zapisywać w bazie
+   * 64-bitowe liczby całkowite bez znaku. Tej specjalnej wartości nie można
+   * zagnieżdżać w innych obiektach ani tablicach. Oprócz zwykłych mutacji bazy
+   * 64-bitowa liczba całkowita bez znaku obsługuje też mutacje `sum`, `max` i
+   * `min`.
    *
-   * Keys are versioned on write by assigning the key an ever-increasing
-   * "versionstamp". The versionstamp represents the version of a key-value pair
-   * in the database at some point in time, and can be used to perform
-   * transactional operations on the database without requiring any locking.
-   * This is enabled by atomic operations, which can have conditions that ensure
-   * that the operation only succeeds if the versionstamp of the key-value pair
-   * matches an expected versionstamp.
+   * Klucze są wersjonowane przy zapisie: każdy zapis nadaje kluczowi stale
+   * rosnący „versionstamp”. versionstamp oznacza wersję pary klucz–wartość w
+   * bazie w danej chwili i pozwala wykonywać na bazie operacje transakcyjne bez
+   * żadnego blokowania. Umożliwiają to operacje atomowe, które mogą mieć
+   * warunki pilnujące, żeby operacja powiodła się tylko wtedy, gdy versionstamp
+   * pary klucz–wartość zgadza się z oczekiwanym.
    *
-   * Keys have a maximum length of 2048 bytes after serialization. Values have a
-   * maximum length of 64 KiB after serialization. Serialization of both keys
-   * and values is somewhat opaque, but one can usually assume that the
-   * serialization of any value is about the same length as the resulting string
-   * of a JSON serialization of that same value. If theses limits are exceeded,
-   * an exception will be thrown.
+   * Klucz po serializacji może mieć najwyżej 2048 bajtów. Wartość po
+   * serializacji może mieć najwyżej 64 KiB. Serializacja kluczy i wartości jest
+   * dość nieprzejrzysta, ale zwykle można przyjąć, że serializacja dowolnej
+   * wartości ma mniej więcej tę samą długość co tekst wynikowy serializacji
+   * JSON tej samej wartości. Przekroczenie tych limitów powoduje rzucenie
+   * wyjątku.
    *
    * @category Cloud
    * @experimental
    */
   export class Kv implements Disposable {
     /**
-     * Retrieve the value and versionstamp for the given key from the database
-     * in the form of a {@linkcode Deno.KvEntryMaybe}. If no value exists for
-     * the key, the returned entry will have a `null` value and versionstamp.
+     * Odczytuje z bazy wartość i versionstamp dla podanego klucza w postaci
+     * {@linkcode Deno.KvEntryMaybe}. Jeśli dla klucza nie ma wartości, zwrócony
+     * wpis ma wartość i versionstamp równe `null`.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19209,11 +20625,10 @@ declare namespace Deno {
      * result.versionstamp; // "00000000000000010000"
      * ```
      *
-     * The `consistency` option can be used to specify the consistency level
-     * for the read operation. The default consistency level is "strong". Some
-     * use cases can benefit from using a weaker consistency level. For more
-     * information on consistency levels, see the documentation for
-     * {@linkcode Deno.KvConsistencyLevel}.
+     * Opcja `consistency` pozwala określić poziom spójności operacji odczytu.
+     * Domyślny poziom spójności to "strong". W niektórych zastosowaniach
+     * słabszy poziom spójności może być korzystny. Więcej o poziomach spójności
+     * w dokumentacji {@linkcode Deno.KvConsistencyLevel}.
      */
     get<T = unknown>(
       key: KvKey,
@@ -19221,11 +20636,11 @@ declare namespace Deno {
     ): Promise<KvEntryMaybe<T>>;
 
     /**
-     * Retrieve multiple values and versionstamps from the database in the form
-     * of an array of {@linkcode Deno.KvEntryMaybe} objects. The returned array
-     * will have the same length as the `keys` array, and the entries will be in
-     * the same order as the keys. If no value exists for a given key, the
-     * returned entry will have a `null` value and versionstamp.
+     * Odczytuje z bazy wiele wartości i versionstamp w postaci tablicy obiektów
+     * {@linkcode Deno.KvEntryMaybe}. Zwrócona tablica ma tę samą długość co
+     * tablica `keys`, a wpisy są w tej samej kolejności co klucze. Jeśli dla
+     * danego klucza nie ma wartości, zwrócony wpis ma wartość i versionstamp
+     * równe `null`.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19238,31 +20653,29 @@ declare namespace Deno {
      * result[1].versionstamp; // null
      * ```
      *
-     * The `consistency` option can be used to specify the consistency level
-     * for the read operation. The default consistency level is "strong". Some
-     * use cases can benefit from using a weaker consistency level. For more
-     * information on consistency levels, see the documentation for
-     * {@linkcode Deno.KvConsistencyLevel}.
+     * Opcja `consistency` pozwala określić poziom spójności operacji odczytu.
+     * Domyślny poziom spójności to "strong". W niektórych zastosowaniach
+     * słabszy poziom spójności może być korzystny. Więcej o poziomach spójności
+     * w dokumentacji {@linkcode Deno.KvConsistencyLevel}.
      */
     getMany<T extends readonly unknown[]>(
       keys: readonly [...{ [K in keyof T]: KvKey }],
       options?: { consistency?: KvConsistencyLevel },
     ): Promise<{ [K in keyof T]: KvEntryMaybe<T[K]> }>;
     /**
-     * Set the value for the given key in the database. If a value already
-     * exists for the key, it will be overwritten.
+     * Ustawia w bazie wartość dla podanego klucza. Jeśli wartość dla klucza już
+     * istnieje, zostanie nadpisana.
      *
      * ```ts
      * const db = await Deno.openKv();
      * await db.set(["foo"], "bar");
      * ```
      *
-     * Optionally an `expireIn` option can be specified to set a time-to-live
-     * (TTL) for the key. The TTL is specified in milliseconds, and the key will
-     * be deleted from the database at earliest after the specified number of
-     * milliseconds have elapsed. Once the specified duration has passed, the
-     * key may still be visible for some additional time. If the `expireIn`
-     * option is not specified, the key will not expire.
+     * Opcjonalnie można podać opcję `expireIn`, żeby ustawić czas życia (TTL)
+     * klucza. TTL podaje się w milisekundach; klucz zostanie usunięty z bazy
+     * najwcześniej po upływie podanej liczby milisekund. Po upływie tego czasu
+     * klucz może być jeszcze przez jakiś czas widoczny. Jeśli nie podano opcji
+     * `expireIn`, klucz nie wygasa.
      */
     set(
       key: KvKey,
@@ -19271,8 +20684,8 @@ declare namespace Deno {
     ): Promise<KvCommitResult>;
 
     /**
-     * Delete the value for the given key from the database. If no value exists
-     * for the key, this operation is a no-op.
+     * Usuwa z bazy wartość dla podanego klucza. Jeśli dla klucza nie ma
+     * wartości, ta operacja nic nie robi.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19282,29 +20695,28 @@ declare namespace Deno {
     delete(key: KvKey): Promise<void>;
 
     /**
-     * Retrieve a list of keys in the database. The returned list is an
-     * {@linkcode Deno.KvListIterator} which can be used to iterate over the
-     * entries in the database.
+     * Odczytuje listę kluczy w bazie. Zwrócona lista to {@linkcode Deno.KvListIterator},
+     * którym można przejść po wpisach w bazie.
      *
-     * Each list operation must specify a selector which is used to specify the
-     * range of keys to return. The selector can either be a prefix selector, or
-     * a range selector:
+     * Każda operacja listowania musi podać selektor, który określa zakres
+     * zwracanych kluczy. Selektor może być selektorem prefiksu albo selektorem
+     * zakresu:
      *
-     * - A prefix selector selects all keys that start with the given prefix of
-     *   key parts. For example, the selector `["users"]` will select all keys
-     *   that start with the prefix `["users"]`, such as `["users", "alice"]`
-     *   and `["users", "bob"]`. Note that you can not partially match a key
-     *   part, so the selector `["users", "a"]` will not match the key
-     *   `["users", "alice"]`. A prefix selector may specify a `start` key that
-     *   is used to skip over keys that are lexicographically less than the
-     *   start key.
-     * - A range selector selects all keys that are lexicographically between
-     *   the given start and end keys (including the start, and excluding the
-     *   end). For example, the selector `["users", "a"], ["users", "n"]` will
-     *   select all keys that start with the prefix `["users"]` and have a
-     *   second key part that is lexicographically between `a` and `n`, such as
-     *   `["users", "alice"]`, `["users", "bob"]`, and `["users", "mike"]`, but
-     *   not `["users", "noa"]` or `["users", "zoe"]`.
+     * - Selektor prefiksu wybiera wszystkie klucze zaczynające się od podanego
+     *   prefiksu części klucza. Na przykład selektor `["users"]` wybierze
+     *   wszystkie klucze zaczynające się od prefiksu `["users"]`, takie jak
+     *   `["users", "alice"]` i `["users", "bob"]`. Nie da się dopasować części
+     *   klucza tylko częściowo, więc selektor `["users", "a"]` nie pasuje do
+     *   klucza `["users", "alice"]`. Selektor prefiksu może podać klucz
+     *   `start`, który pozwala pominąć klucze leksykograficznie mniejsze od
+     *   klucza początkowego.
+     * - Selektor zakresu wybiera wszystkie klucze leżące leksykograficznie
+     *   między podanym kluczem początkowym i końcowym (z początkowym, bez
+     *   końcowego). Na przykład selektor `["users", "a"], ["users", "n"]`
+     *   wybierze wszystkie klucze zaczynające się od prefiksu `["users"]`,
+     *   których druga część leży leksykograficznie między `a` i `n`, takie jak
+     *   `["users", "alice"]`, `["users", "bob"]` i `["users", "mike"]`, ale nie
+     *   `["users", "noa"]` ani `["users", "zoe"]`.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19316,9 +20728,8 @@ declare namespace Deno {
      * }
      * ```
      *
-     * The `options` argument can be used to specify additional options for the
-     * list operation. See the documentation for {@linkcode Deno.KvListOptions}
-     * for more information.
+     * Argument `options` pozwala podać dodatkowe opcje operacji listowania.
+     * Więcej w dokumentacji {@linkcode Deno.KvListOptions}.
      */
     list<T = unknown>(
       selector: KvListSelector,
@@ -19326,34 +20737,31 @@ declare namespace Deno {
     ): KvListIterator<T>;
 
     /**
-     * Add a value into the database queue to be delivered to the queue
-     * listener via {@linkcode Deno.Kv.listenQueue}.
+     * Dodaje wartość do kolejki bazy danych, skąd zostanie dostarczona do
+     * odbiorcy kolejki przez {@linkcode Deno.Kv.listenQueue}.
      *
      * ```ts
      * const db = await Deno.openKv();
      * await db.enqueue("bar");
      * ```
      *
-     * The `delay` option can be used to specify the delay (in milliseconds)
-     * of the value delivery. The default delay is 0, which means immediate
-     * delivery.
+     * Opcja `delay` pozwala podać opóźnienie (w milisekundach) dostarczenia
+     * wartości. Domyślne opóźnienie to 0, czyli dostarczenie natychmiast.
      *
      * ```ts
      * const db = await Deno.openKv();
      * await db.enqueue("bar", { delay: 60000 });
      * ```
      *
-     * The `keysIfUndelivered` option can be used to specify the keys to
-     * be set if the value is not successfully delivered to the queue
-     * listener after several attempts. The values are set to the value of
-     * the queued message.
+     * Opcja `keysIfUndelivered` pozwala podać klucze, które zostaną ustawione,
+     * jeśli po kilku próbach nie uda się dostarczyć wartości do odbiorcy
+     * kolejki. Wartości tych kluczy dostają wartość wiadomości z kolejki.
      *
-     * The `backoffSchedule` option can be used to specify the retry policy for
-     * failed message delivery. Each element in the array represents the number of
-     * milliseconds to wait before retrying the delivery. For example,
-     * `[1000, 5000, 10000]` means that a failed delivery will be retried
-     * at most 3 times, with 1 second, 5 seconds, and 10 seconds delay
-     * between each retry.
+     * Opcja `backoffSchedule` pozwala określić zasady ponawiania nieudanego
+     * dostarczenia wiadomości. Każdy element tablicy to liczba milisekund
+     * oczekiwania przed ponowieniem. Na przykład `[1000, 5000, 10000]` oznacza,
+     * że nieudane dostarczenie zostanie ponowione najwyżej 3 razy, z
+     * opóźnieniem 1 sekundy, 5 sekund i 10 sekund między kolejnymi próbami.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19373,11 +20781,11 @@ declare namespace Deno {
     ): Promise<KvCommitResult>;
 
     /**
-     * Listen for queue values to be delivered from the database queue, which
-     * were enqueued with {@linkcode Deno.Kv.enqueue}. The provided handler
-     * callback is invoked on every dequeued value. A failed callback
-     * invocation is automatically retried multiple times until it succeeds
-     * or until the maximum number of retries is reached.
+     * Nasłuchuje wartości dostarczanych z kolejki bazy danych, dodanych przez
+     * {@linkcode Deno.Kv.enqueue}. Podana funkcja obsługi jest wywoływana dla
+     * każdej wartości pobranej z kolejki. Nieudane wywołanie funkcji jest
+     * automatycznie ponawiane wielokrotnie, aż się powiedzie albo zostanie
+     * osiągnięta maksymalna liczba ponowień.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19390,27 +20798,25 @@ declare namespace Deno {
     listenQueue(handler: (value: any) => Promise<void> | void): Promise<void>;
 
     /**
-     * Create a new {@linkcode Deno.AtomicOperation} object which can be used to
-     * perform an atomic transaction on the database. This does not perform any
-     * operations on the database - the atomic transaction must be committed
-     * explicitly using the {@linkcode Deno.AtomicOperation.commit} method once
-     * all checks and mutations have been added to the operation.
+     * Tworzy nowy obiekt {@linkcode Deno.AtomicOperation}, który pozwala
+     * wykonać na bazie atomową transakcję. Nie wykonuje żadnych operacji na
+     * bazie — transakcję atomową trzeba jawnie zatwierdzić metodą {@linkcode Deno.AtomicOperation.commit}
+     * po dodaniu do operacji wszystkich sprawdzeń i mutacji.
      */
     atomic(): AtomicOperation;
 
     /**
-     * Watch for changes to the given keys in the database. The returned stream
-     * is a {@linkcode ReadableStream} that emits a new value whenever any of
-     * the watched keys change their versionstamp. The emitted value is an array
-     * of {@linkcode Deno.KvEntryMaybe} objects, with the same length and order
-     * as the `keys` array. If no value exists for a given key, the returned
-     * entry will have a `null` value and versionstamp.
+     * Obserwuje zmiany podanych kluczy w bazie. Zwrócony strumień to {@linkcode ReadableStream},
+     * który emituje nową wartość za każdym razem, gdy któryś z obserwowanych
+     * kluczy zmieni versionstamp. Emitowana wartość to tablica obiektów
+     * {@linkcode Deno.KvEntryMaybe} o tej samej długości i kolejności co
+     * tablica `keys`. Jeśli dla danego klucza nie ma wartości, zwrócony wpis ma
+     * wartość i versionstamp równe `null`.
      *
-     * The returned stream does not return every single intermediate state of
-     * the watched keys, but rather only keeps you up to date with the latest
-     * state of the keys. This means that if a key is modified multiple times
-     * quickly, you may not receive a notification for every single change, but
-     * rather only the latest state of the key.
+     * Zwrócony strumień nie zwraca każdego pośredniego stanu obserwowanych
+     * kluczy, tylko informuje o ich najnowszym stanie. Oznacza to, że jeśli
+     * klucz zostanie szybko zmieniony kilka razy, możesz nie dostać
+     * powiadomienia o każdej zmianie, tylko o najnowszym stanie klucza.
      *
      * ```ts
      * const db = await Deno.openKv();
@@ -19426,14 +20832,13 @@ declare namespace Deno {
      * }
      * ```
      *
-     * The `options` argument can be used to specify additional options for the
-     * watch operation. The `raw` option can be used to specify whether a new
-     * value should be emitted whenever a mutation occurs on any of the watched
-     * keys (even if the value of the key does not change, such as deleting a
-     * deleted key), or only when entries have observably changed in some way.
-     * When `raw: true` is used, it is possible for the stream to occasionally
-     * emit values even if no mutations have occurred on any of the watched
-     * keys. The default value for this option is `false`.
+     * Argument `options` pozwala podać dodatkowe opcje obserwowania. Opcja
+     * `raw` określa, czy nowa wartość ma być emitowana przy każdej mutacji
+     * któregoś z obserwowanych kluczy (nawet gdy wartość klucza się nie
+     * zmienia, np. przy usuwaniu już usuniętego klucza), czy tylko wtedy, gdy
+     * wpisy zauważalnie się zmieniły. Przy `raw: true` strumień może czasem
+     * emitować wartości, nawet gdy na żadnym z obserwowanych kluczy nie było
+     * mutacji. Domyślna wartość tej opcji to `false`.
      */
     watch<T extends readonly unknown[]>(
       keys: readonly [...{ [K in keyof T]: KvKey }],
@@ -19441,43 +20846,46 @@ declare namespace Deno {
     ): ReadableStream<{ [K in keyof T]: KvEntryMaybe<T[K]> }>;
 
     /**
-     * Close the database connection. This will prevent any further operations
-     * from being performed on the database, and interrupt any in-flight
-     * operations immediately.
+     * Zamyka połączenie z bazą. Uniemożliwia to wykonywanie kolejnych operacji
+     * na bazie i natychmiast przerywa operacje w toku.
      */
     close(): void;
 
     /**
-     * Get a symbol that represents the versionstamp of the current atomic
-     * operation. This symbol can be used as the last part of a key in
-     * `.set()`, both directly on the `Kv` object and on an `AtomicOperation`
-     * object created from this `Kv` instance.
+     * Pobiera symbol oznaczający versionstamp bieżącej operacji atomowej. Tego
+     * symbolu można użyć jako ostatniej części klucza w `.set()`, zarówno
+     * bezpośrednio na obiekcie `Kv`, jak i na obiekcie `AtomicOperation`
+     * utworzonym z tej instancji `Kv`.
      */
     commitVersionstamp(): symbol;
 
     [Symbol.dispose](): void;
   }
 
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Wrapper type for 64-bit unsigned integers for use as values in a
-   * {@linkcode Deno.Kv}.
+   * Typ opakowujący 64-bitowe liczby całkowite bez znaku, do użycia jako
+   * wartości w {@linkcode Deno.Kv}.
    *
    * @category Cloud
    * @experimental
    */
   export class KvU64 {
-    /** Create a new `KvU64` instance from the given bigint value. If the value
-     * is signed or greater than 64-bits, an error will be thrown. */
+    /**
+     * Tworzy nową instancję `KvU64` z podanej wartości bigint. Jeśli wartość
+     * jest ujemna (ze znakiem) albo większa niż 64 bity, zostanie rzucony błąd.
+     */
     constructor(value: bigint);
-    /** The value of this unsigned 64-bit integer, represented as a bigint. */
+    /** Wartość tej 64-bitowej liczby całkowitej bez znaku, jako bigint. */
     readonly value: bigint;
   }
 
   /**
-   * A namespace containing runtime APIs available in Jupyter notebooks.
+   * Przestrzeń nazw z API środowiska uruchomieniowego dostępnymi w notatnikach
+   * Jupyter.
    *
-   * When accessed outside of Jupyter notebook context an error will be thrown.
+   * Dostęp poza kontekstem notatnika Jupyter rzuca błąd.
    *
    * @category Jupyter
    * @experimental
@@ -19503,7 +20911,7 @@ declare namespace Deno {
     }
 
     /**
-     * A collection of supported media types and data for Jupyter frontends.
+     * Zbiór obsługiwanych typów mediów i danych dla interfejsów Jupyter.
      *
      * @category Jupyter
      * @experimental
@@ -19515,15 +20923,15 @@ declare namespace Deno {
       "text/markdown"?: string;
       "application/javascript"?: string;
 
-      // Images (per Jupyter spec) must be base64 encoded. We could _allow_
-      // accepting Uint8Array or ArrayBuffer within `display` calls, however we still
-      // must encode them for jupyter.
+      // Obrazy (według specyfikacji Jupyter) muszą być zakodowane w base64. Moglibyśmy _pozwolić_
+      // na przyjmowanie Uint8Array lub ArrayBuffer w wywołaniach `display`, ale i tak
+      // musimy je zakodować dla jupyter.
       "image/png"?: string; // WISH: Uint8Array | ArrayBuffer
       "image/jpeg"?: string; // WISH: Uint8Array | ArrayBuffer
       "image/gif"?: string; // WISH: Uint8Array | ArrayBuffer
       "application/pdf"?: string; // WISH: Uint8Array | ArrayBuffer
 
-      // NOTE: all JSON types must be objects at the top level (no arrays, strings, or other primitives)
+      // UWAGA: wszystkie typy JSON muszą być obiektami na najwyższym poziomie (bez tablic, tekstów i innych wartości prostych)
       "application/json"?: object;
       "application/geo+json"?: object;
       "application/vdom.v1+json"?: object;
@@ -19532,7 +20940,7 @@ declare namespace Deno {
       "application/vnd.vegalite.v4+json"?: VegaObject;
       "application/vnd.vegalite.v5+json"?: VegaObject;
 
-      // Must support a catch all for custom media types / mimetypes
+      // Musi obsługiwać pozycję zbiorczą dla własnych typów mediów / typów MIME
       [key: string]: string | object | undefined;
     }
 
@@ -19551,12 +20959,12 @@ declare namespace Deno {
     }
 
     /**
-     * Display function for Jupyter Deno Kernel.
-     * Mimics the behavior of IPython's `display(obj, raw=True)` function to allow
-     * asynchronous displaying of objects in Jupyter.
+     * Funkcja wyświetlania dla jądra Jupyter Deno. Naśladuje działanie funkcji
+     * `display(obj, raw=True)` z IPython, pozwalając asynchronicznie wyświetlać
+     * obiekty w Jupyter.
      *
-     * @param obj - The object to be displayed
-     * @param options - Display options with a default { raw: true }
+     * @param obj - Obiekt do wyświetlenia
+     * @param options - Opcje wyświetlania, domyślnie { raw: true }
      * @category Jupyter
      * @experimental
      */
@@ -19566,12 +20974,14 @@ declare namespace Deno {
     ): Promise<void>;
 
     /**
-     * Show Markdown in Jupyter frontends with a tagged template function.
+     * Wyświetla Markdown w interfejsach Jupyter za pomocą funkcji szablonu
+     * tagowanego (tagged template).
      *
-     * Takes a template string and returns a displayable object for Jupyter frontends.
+     * Przyjmuje szablon tekstowy i zwraca obiekt do wyświetlenia w interfejsach
+     * Jupyter.
      *
      * @example
-     * Create a Markdown view.
+     * Tworzenie widoku Markdown.
      *
      * ```typescript
      * const { md } = Deno.jupyter;
@@ -19594,12 +21004,14 @@ declare namespace Deno {
     ): Displayable;
 
     /**
-     * Show HTML in Jupyter frontends with a tagged template function.
+     * Wyświetla HTML w interfejsach Jupyter za pomocą funkcji szablonu
+     * tagowanego (tagged template).
      *
-     * Takes a template string and returns a displayable object for Jupyter frontends.
+     * Przyjmuje szablon tekstowy i zwraca obiekt do wyświetlenia w interfejsach
+     * Jupyter.
      *
      * @example
-     * Create an HTML view.
+     * Tworzenie widoku HTML.
      * ```typescript
      * const { html } = Deno.jupyter;
      * html`<h1>Hello, world!</h1>`
@@ -19614,11 +21026,12 @@ declare namespace Deno {
     ): Displayable;
 
     /**
-     * SVG Tagged Template Function.
+     * Funkcja szablonu tagowanego SVG.
      *
-     * Takes a template string and returns a displayable object for Jupyter frontends.
+     * Przyjmuje szablon tekstowy i zwraca obiekt do wyświetlenia w interfejsach
+     * Jupyter.
      *
-     * Example usage:
+     * Przykład użycia:
      *
      * svg`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
      *      <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
@@ -19633,7 +21046,7 @@ declare namespace Deno {
     ): Displayable;
 
     /**
-     * Display a JPG or PNG image.
+     * Wyświetla obraz JPG lub PNG.
      *
      * ```
      * Deno.jupyter.image("./cat.jpg");
@@ -19646,7 +21059,7 @@ declare namespace Deno {
     export function image(path: string): Displayable;
 
     /**
-     * Display a JPG or PNG image.
+     * Wyświetla obraz JPG lub PNG.
      *
      * ```
      * const img = Deno.readFileSync("./cat.jpg");
@@ -19659,9 +21072,9 @@ declare namespace Deno {
     export function image(data: Uint8Array): Displayable;
 
     /**
-     * Format an object for displaying in Deno
+     * Formatuje obiekt do wyświetlenia w Deno
      *
-     * @param obj - The object to be displayed
+     * @param obj - Obiekt do wyświetlenia
      * @returns Promise<MediaBundle>
      *
      * @category Jupyter
@@ -19670,7 +21083,7 @@ declare namespace Deno {
     export function format(obj: unknown): Promise<MediaBundle>;
 
     /**
-     * Broadcast a message on IO pub channel.
+     * Rozgłasza wiadomość na kanale IO pub.
      *
      * ```
      * await Deno.jupyter.broadcast("display_data", {
@@ -19700,7 +21113,7 @@ declare namespace Deno {
       },
     ): Promise<void>;
 
-    export {}; // only export exports
+    export {}; // eksportuj tylko to, co jawnie wyeksportowano
   }
 
   /**
@@ -19756,42 +21169,41 @@ declare namespace Deno {
      */
     export interface SourceCode {
       /**
-       * Get the source test of a node. Omit `node` to get the
-       * full source code.
+       * Pobiera tekst źródłowy węzła. Pomiń `node`, żeby dostać cały kod
+       * źródłowy.
        */
       getText(node?: Node): string;
       /**
-       * Returns array of ancestors of the current node, excluding the
-       * current node.
+       * Zwraca tablicę przodków bieżącego węzła, bez samego bieżącego węzła.
        */
       getAncestors(node: Node): Node[];
 
       /**
-       * Get all comments inside the source.
+       * Pobiera wszystkie komentarze w źródle.
        */
       getAllComments(): Array<LineComment | BlockComment>;
 
       /**
-       * Get leading comments before a node.
+       * Pobiera komentarze poprzedzające węzeł.
        */
       getCommentsBefore(node: Node): Array<LineComment | BlockComment>;
 
       /**
-       * Get trailing comments after a node.
+       * Pobiera komentarze następujące po węźle.
        */
       getCommentsAfter(node: Node): Array<LineComment | BlockComment>;
 
       /**
-       * Get comments inside a node.
+       * Pobiera komentarze wewnątrz węzła.
        */
       getCommentsInside(node: Node): Array<LineComment | BlockComment>;
 
       /**
-       * Get the full source code.
+       * Pobiera cały kod źródłowy.
        */
       text: string;
       /**
-       * Get the root node of the file. It's always the `Program` node.
+       * Pobiera węzeł główny pliku. To zawsze węzeł `Program`.
        */
       ast: Program;
     }
@@ -19802,27 +21214,27 @@ declare namespace Deno {
      */
     export interface RuleContext {
       /**
-       * The running rule id: `<plugin-name>/<rule-name>`
+       * Identyfikator wykonywanej reguły: `<plugin-name>/<rule-name>`
        */
       id: string;
       /**
-       * Name of the file that's currently being linted.
+       * Nazwa pliku, który jest właśnie sprawdzany (lintowany).
        */
       filename: string;
       /**
-       * Helper methods for working with the raw source code.
+       * Metody pomocnicze do pracy z surowym kodem źródłowym.
        */
       sourceCode: SourceCode;
       /**
-       * Report a lint error.
+       * Zgłasza błąd lintera.
        */
       report(data: ReportData): void;
       /**
-       * @deprecated Use `ctx.filename` instead.
+       * @deprecated Użyj zamiast tego `ctx.filename`.
        */
       getFilename(): string;
       /**
-       * @deprecated Use `ctx.sourceCode` instead.
+       * @deprecated Użyj zamiast tego `ctx.sourceCode`.
        */
       getSourceCode(): SourceCode;
     }
@@ -19854,7 +21266,7 @@ declare namespace Deno {
     }
 
     /**
-     * In your plugins file do something like
+     * W pliku z wtyczkami zrób coś takiego
      *
      * ```ts
      * export default {
@@ -19891,9 +21303,9 @@ declare namespace Deno {
     }
 
     /**
-     * This API is useful for testing lint plugins.
+     * To API przydaje się do testowania wtyczek lintera.
      *
-     * It throws an error if it's not used in `deno test` subcommand.
+     * Rzuca błąd, jeśli użyto go poza podpoleceniem `deno test`.
      * @category Linter
      * @experimental
      */
@@ -19967,7 +21379,7 @@ declare namespace Deno {
     }
 
     /**
-     * An import declaration, examples:
+     * Deklaracja importu, przykłady:
      * @category Linter
      * @experimental
      */
@@ -20094,7 +21506,7 @@ declare namespace Deno {
     }
 
     /**
-     * Variable declaration.
+     * Deklaracja zmiennej.
      * @category Linter
      * @experimental
      */
@@ -20108,8 +21520,8 @@ declare namespace Deno {
     }
 
     /**
-     * A VariableDeclaration can declare multiple variables. This node
-     * represents a single declaration out of that.
+     * VariableDeclaration może deklarować wiele zmiennych. Ten węzeł to jedna
+     * deklaracja spośród nich.
      * @category Linter
      * @experimental
      */
@@ -20123,7 +21535,7 @@ declare namespace Deno {
     }
 
     /**
-     * Function/Method parameter
+     * Parametr funkcji/metody
      * @category Linter
      * @experimental
      */
@@ -20136,14 +21548,14 @@ declare namespace Deno {
       | TSParameterProperty;
 
     /**
-     * TypeScript accessibility modifiers used in classes
+     * Modyfikatory dostępu TypeScript używane w klasach
      * @category Linter
      * @experimental
      */
     export type Accessibility = "private" | "protected" | "public";
 
     /**
-     * Declares a function in the current scope
+     * Deklaruje funkcję w bieżącym zakresie
      * @category Linter
      * @experimental
      */
@@ -20166,7 +21578,7 @@ declare namespace Deno {
     }
 
     /**
-     * Experimental: Decorators
+     * Eksperymentalne: dekoratory
      * @category Linter
      * @experimental
      */
@@ -20200,7 +21612,7 @@ declare namespace Deno {
     }
 
     /**
-     * Declares a class in the current scope
+     * Deklaruje klasę w bieżącym zakresie
      * @category Linter
      * @experimental
      */
@@ -20240,9 +21652,8 @@ declare namespace Deno {
     }
 
     /**
-     * Similar to ClassDeclaration but for declaring a class as an
-     * expression. The main difference is that the class name(=id) can
-     * be omitted.
+     * Podobne do ClassDeclaration, ale deklaruje klasę jako wyrażenie. Główna
+     * różnica: nazwę klasy (=id) można pominąć.
      * @category Linter
      * @experimental
      */
@@ -20284,7 +21695,7 @@ declare namespace Deno {
     }
 
     /**
-     * Represents the body of a class and contains all members
+     * Ciało klasy, zawierające wszystkie jej składowe
      * @category Linter
      * @experimental
      */
@@ -20296,7 +21707,7 @@ declare namespace Deno {
         | MethodDefinition
         | PropertyDefinition
         | StaticBlock
-        // Stage 1 Proposal:
+        // Propozycja na etapie 1 (Stage 1):
         // https://github.com/tc39/proposal-grouped-and-auto-accessors
         // | TSAbstractAccessorProperty
         | TSAbstractMethodDefinition
@@ -20307,7 +21718,7 @@ declare namespace Deno {
     }
 
     /**
-     * Static class initializiation block.
+     * Statyczny blok inicjalizacji klasy.
      * @category Linter
      * @experimental
      */
@@ -20318,7 +21729,7 @@ declare namespace Deno {
       parent: ClassBody;
     }
 
-    // Stage 1 Proposal:
+    // Propozycja na etapie 1 (Stage 1):
     // https://github.com/tc39/proposal-grouped-and-auto-accessors
     // | TSAbstractAccessorProperty
     /**
@@ -20418,7 +21829,7 @@ declare namespace Deno {
     }
 
     /**
-     * The `debugger;` statement.
+     * Instrukcja `debugger;`.
      * @category Linter
      * @experimental
      */
@@ -20442,7 +21853,7 @@ declare namespace Deno {
     }
 
     /**
-     * Legacy JavaScript feature, that's discouraged from being used today.
+     * Przestarzała funkcja JavaScript, której dziś nie zaleca się używać.
      * @deprecated
      * @category Linter
      * @experimental
@@ -20469,7 +21880,7 @@ declare namespace Deno {
     }
 
     /**
-     * Returns a value from a function.
+     * Zwraca wartość z funkcji.
      * @category Linter
      * @experimental
      */
@@ -20494,7 +21905,7 @@ declare namespace Deno {
     }
 
     /**
-     * Custom control flow based on labels.
+     * Własny przepływ sterowania oparty na etykietach.
      * @category Linter
      * @experimental
      */
@@ -20520,7 +21931,7 @@ declare namespace Deno {
     }
 
     /**
-     * Break any loop or labeled statement, example:
+     * Przerywa dowolną pętlę lub instrukcję z etykietą, przykład:
      *
      * ```ts
      * while (true) {
@@ -20555,7 +21966,7 @@ declare namespace Deno {
     }
 
     /**
-     * Terminates the current loop and continues with the next iteration.
+     * Kończy bieżący obieg pętli i przechodzi do następnego.
      * @category Linter
      * @experimental
      */
@@ -20580,8 +21991,8 @@ declare namespace Deno {
     }
 
     /**
-     * Execute a statement the test passes, otherwise the alternate
-     * statement, if it was defined.
+     * Wykonuje instrukcję, jeśli warunek (test) jest spełniony, w przeciwnym
+     * razie instrukcję alternatywną, jeśli ją zdefiniowano.
      * @category Linter
      * @experimental
      */
@@ -20608,7 +22019,7 @@ declare namespace Deno {
     }
 
     /**
-     * Match an expression against a series of cases.
+     * Dopasowuje wyrażenie do serii przypadków.
      * @category Linter
      * @experimental
      */
@@ -20634,7 +22045,7 @@ declare namespace Deno {
     }
 
     /**
-     * A single case of a SwitchStatement.
+     * Pojedynczy przypadek SwitchStatement.
      * @category Linter
      * @experimental
      */
@@ -20647,8 +22058,8 @@ declare namespace Deno {
     }
 
     /**
-     * Throw a user defined exception. Stops execution
-     * of the current function.
+     * Rzuca wyjątek zdefiniowany przez użytkownika. Przerywa wykonanie bieżącej
+     * funkcji.
      * @category Linter
      * @experimental
      */
@@ -20673,7 +22084,7 @@ declare namespace Deno {
     }
 
     /**
-     * Run a loop while the test expression is truthy.
+     * Wykonuje pętlę, dopóki wyrażenie warunku jest prawdziwe (truthy).
      * @category Linter
      * @experimental
      */
@@ -20699,7 +22110,7 @@ declare namespace Deno {
     }
 
     /**
-     * Re-run loop for as long as test expression is truthy.
+     * Powtarza pętlę, dopóki wyrażenie warunku jest prawdziwe (truthy).
      * @category Linter
      * @experimental
      */
@@ -20725,7 +22136,7 @@ declare namespace Deno {
     }
 
     /**
-     * Classic for-loop.
+     * Klasyczna pętla for.
      * @category Linter
      * @experimental
      */
@@ -20753,7 +22164,7 @@ declare namespace Deno {
     }
 
     /**
-     * Enumerate over all enumerable string properties of an object.
+     * Przechodzi po wszystkich wyliczalnych właściwościach tekstowych obiektu.
      * @category Linter
      * @experimental
      */
@@ -20780,7 +22191,7 @@ declare namespace Deno {
     }
 
     /**
-     * Iterate over sequence of values from an iterator.
+     * Przechodzi po ciągu wartości z iteratora.
      * @category Linter
      * @experimental
      */
@@ -20808,7 +22219,7 @@ declare namespace Deno {
     }
 
     /**
-     * Statement that holds an expression.
+     * Instrukcja zawierająca wyrażenie.
      * @category Linter
      * @experimental
      */
@@ -20833,7 +22244,7 @@ declare namespace Deno {
     }
 
     /**
-     * Try/catch statement
+     * Instrukcja try/catch
      * @category Linter
      * @experimental
      */
@@ -20860,7 +22271,7 @@ declare namespace Deno {
     }
 
     /**
-     * The catch clause of a try/catch statement
+     * Klauzula catch instrukcji try/catch
      * @category Linter
      * @experimental
      */
@@ -20873,7 +22284,7 @@ declare namespace Deno {
     }
 
     /**
-     * An array literal
+     * Literał tablicy
      * @category Linter
      * @experimental
      */
@@ -20885,7 +22296,7 @@ declare namespace Deno {
     }
 
     /**
-     * An object literal.
+     * Literał obiektu.
      * @category Linter
      * @experimental
      */
@@ -20897,7 +22308,7 @@ declare namespace Deno {
     }
 
     /**
-     * Compare left and right value with the specifier operator.
+     * Porównuje lewą i prawą wartość podanym operatorem.
      * @category Linter
      * @experimental
      */
@@ -20934,7 +22345,7 @@ declare namespace Deno {
     }
 
     /**
-     * Chain expressions based on the operator specified
+     * Łączy wyrażenia według podanego operatora
      * @category Linter
      * @experimental
      */
@@ -20948,8 +22359,8 @@ declare namespace Deno {
     }
 
     /**
-     * Declare a function as an expression. Similar to `FunctionDeclaration`,
-     * with an optional name (=id).
+     * Deklaruje funkcję jako wyrażenie. Podobne do `FunctionDeclaration`, z
+     * opcjonalną nazwą (=id).
      * @category Linter
      * @experimental
      */
@@ -20967,7 +22378,7 @@ declare namespace Deno {
     }
 
     /**
-     * Arrow function expression
+     * Wyrażenie funkcji strzałkowej
      * @category Linter
      * @experimental
      */
@@ -20985,7 +22396,7 @@ declare namespace Deno {
     }
 
     /**
-     * The `this` keyword used in classes.
+     * Słowo kluczowe `this` używane w klasach.
      * @category Linter
      * @experimental
      */
@@ -20996,7 +22407,7 @@ declare namespace Deno {
     }
 
     /**
-     * The `super` keyword used in classes.
+     * Słowo kluczowe `super` używane w klasach.
      * @category Linter
      * @experimental
      */
@@ -21007,7 +22418,7 @@ declare namespace Deno {
     }
 
     /**
-     * Apply operand on value based on the specified operator.
+     * Stosuje do wartości operację według podanego operatora.
      * @category Linter
      * @experimental
      */
@@ -21020,7 +22431,7 @@ declare namespace Deno {
     }
 
     /**
-     * Create a new instance of a class.
+     * Tworzy nową instancję klasy.
      * @category Linter
      * @experimental
      */
@@ -21034,7 +22445,7 @@ declare namespace Deno {
     }
 
     /**
-     * Dynamically import a module.
+     * Dynamicznie importuje moduł.
      * @category Linter
      * @experimental
      */
@@ -21047,7 +22458,7 @@ declare namespace Deno {
     }
 
     /**
-     * A function call.
+     * Wywołanie funkcji.
      * @category Linter
      * @experimental
      */
@@ -21062,7 +22473,7 @@ declare namespace Deno {
     }
 
     /**
-     * Syntactic sugar to increment or decrement a value.
+     * Lukier składniowy do zwiększania lub zmniejszania wartości.
      * @category Linter
      * @experimental
      */
@@ -21076,7 +22487,7 @@ declare namespace Deno {
     }
 
     /**
-     * Updaate a variable or property.
+     * Aktualizuje zmienną lub właściwość.
      * @category Linter
      * @experimental
      */
@@ -21106,7 +22517,7 @@ declare namespace Deno {
     }
 
     /**
-     * Inline if-statement.
+     * Instrukcja warunkowa w jednym wyrażeniu (inline if).
      * @category Linter
      * @experimental
      */
@@ -21150,7 +22561,7 @@ declare namespace Deno {
     }
 
     /**
-     * Execute multiple expressions in sequence.
+     * Wykonuje kolejno wiele wyrażeń.
      * @category Linter
      * @experimental
      */
@@ -21162,7 +22573,7 @@ declare namespace Deno {
     }
 
     /**
-     * A template literal string.
+     * Literał szablonowy (template literal).
      * @category Linter
      * @experimental
      */
@@ -21175,7 +22586,7 @@ declare namespace Deno {
     }
 
     /**
-     * The static portion of a template literal.
+     * Stała część literału szablonowego.
      * @category Linter
      * @experimental
      */
@@ -21189,7 +22600,7 @@ declare namespace Deno {
     }
 
     /**
-     * Tagged template expression.
+     * Wyrażenie szablonu tagowanego.
      * @category Linter
      * @experimental
      */
@@ -21203,7 +22614,7 @@ declare namespace Deno {
     }
 
     /**
-     * Pause or resume a generator function.
+     * Wstrzymuje lub wznawia funkcję generatora.
      * @category Linter
      * @experimental
      */
@@ -21216,7 +22627,7 @@ declare namespace Deno {
     }
 
     /**
-     * Await a `Promise` and get its fulfilled value.
+     * Czeka na `Promise` i pobiera wartość, którą się spełnił.
      * @category Linter
      * @experimental
      */
@@ -21228,7 +22639,7 @@ declare namespace Deno {
     }
 
     /**
-     * Can either be `import.meta` or `new.target`.
+     * Może to być `import.meta` albo `new.target`.
      * @category Linter
      * @experimental
      */
@@ -21241,8 +22652,8 @@ declare namespace Deno {
     }
 
     /**
-     * Custom named node by the developer. Can be a variable name,
-     * a function name, parameter, etc.
+     * Węzeł nazwany przez programistę. Może to być nazwa zmiennej, funkcji,
+     * parametru itp.
      * @category Linter
      * @experimental
      */
@@ -21256,7 +22667,7 @@ declare namespace Deno {
     }
 
     /**
-     * Private members inside of classes, must start with `#`.
+     * Prywatne składowe klas; muszą zaczynać się od `#`.
      * @category Linter
      * @experimental
      */
@@ -21274,7 +22685,7 @@ declare namespace Deno {
     }
 
     /**
-     * Assign default values in parameters.
+     * Przypisuje wartości domyślne w parametrach.
      * @category Linter
      * @experimental
      */
@@ -21287,7 +22698,7 @@ declare namespace Deno {
     }
 
     /**
-     * Destructure an array.
+     * Destrukturyzacja tablicy.
      * @category Linter
      * @experimental
      */
@@ -21309,7 +22720,7 @@ declare namespace Deno {
     }
 
     /**
-     * Destructure an object.
+     * Destrukturyzacja obiektu.
      * @category Linter
      * @experimental
      */
@@ -21323,7 +22734,7 @@ declare namespace Deno {
     }
 
     /**
-     * The rest of function parameters.
+     * Pozostałe parametry funkcji (rest).
      * @category Linter
      * @experimental
      */
@@ -21379,8 +22790,7 @@ declare namespace Deno {
     }
 
     /**
-     * Represents numbers that are too high or too low to be represented
-     * by the `number` type.
+     * Liczby za duże lub za małe, żeby dało się je przedstawić typem `number`.
      *
      * ```ts
      * const a = 9007199254740991n;
@@ -21398,7 +22808,7 @@ declare namespace Deno {
     }
 
     /**
-     * Either `true` or `false`
+     * `true` albo `false`
      * @category Linter
      * @experimental
      */
@@ -21411,7 +22821,7 @@ declare namespace Deno {
     }
 
     /**
-     * A number literal
+     * Literał liczbowy
      *
      * ```ts
      * 1;
@@ -21429,7 +22839,7 @@ declare namespace Deno {
     }
 
     /**
-     * The `null` literal
+     * Literał `null`
      * @category Linter
      * @experimental
      */
@@ -21442,7 +22852,7 @@ declare namespace Deno {
     }
 
     /**
-     * A string literal
+     * Literał tekstowy
      *
      * ```ts
      * "foo";
@@ -21460,7 +22870,7 @@ declare namespace Deno {
     }
 
     /**
-     * A regex literal:
+     * Literał wyrażenia regularnego:
      *
      * ```ts
      * /foo(bar|baz)$/g
@@ -21481,7 +22891,7 @@ declare namespace Deno {
     }
 
     /**
-     * Union type of all Literals
+     * Typ unii wszystkich literałów
      * @category Linter
      * @experimental
      */
@@ -21494,7 +22904,7 @@ declare namespace Deno {
       | StringLiteral;
 
     /**
-     * User named identifier inside JSX.
+     * Identyfikator nazwany przez użytkownika w JSX.
      * @category Linter
      * @experimental
      */
@@ -21511,7 +22921,7 @@ declare namespace Deno {
     }
 
     /**
-     * Namespaced name in JSX
+     * Nazwa z przestrzenią nazw w JSX
      * @category Linter
      * @experimental
      */
@@ -21528,7 +22938,7 @@ declare namespace Deno {
     }
 
     /**
-     * Empty JSX expression.
+     * Puste wyrażenie JSX.
      * @category Linter
      * @experimental
      */
@@ -21539,7 +22949,7 @@ declare namespace Deno {
     }
 
     /**
-     * A JSX element.
+     * Element JSX.
      * @category Linter
      * @experimental
      */
@@ -21553,7 +22963,7 @@ declare namespace Deno {
     }
 
     /**
-     * The opening tag of a JSXElement
+     * Znacznik otwierający JSXElement
      * @category Linter
      * @experimental
      */
@@ -21571,7 +22981,7 @@ declare namespace Deno {
     }
 
     /**
-     * A JSX attribute
+     * Atrybut JSX
      * @category Linter
      * @experimental
      */
@@ -21588,7 +22998,7 @@ declare namespace Deno {
     }
 
     /**
-     * Spreads an object as JSX attributes.
+     * Rozkłada obiekt na atrybuty JSX.
      * @category Linter
      * @experimental
      */
@@ -21600,8 +23010,8 @@ declare namespace Deno {
     }
 
     /**
-     * The closing tag of a JSXElement. Only used when the element
-     * is not self-closing.
+     * Znacznik zamykający JSXElement. Używany tylko, gdy element nie jest
+     * samozamykający.
      * @category Linter
      * @experimental
      */
@@ -21616,8 +23026,8 @@ declare namespace Deno {
     }
 
     /**
-     * Usually a passthrough node to pass multiple sibling elements as
-     * the JSX syntax requires one root element.
+     * Zwykle węzeł przelotowy, pozwalający przekazać kilka sąsiednich
+     * elementów, bo składnia JSX wymaga jednego elementu głównego.
      * @category Linter
      * @experimental
      */
@@ -21631,7 +23041,7 @@ declare namespace Deno {
     }
 
     /**
-     * The opening tag of a JSXFragment.
+     * Znacznik otwierający JSXFragment.
      * @category Linter
      * @experimental
      */
@@ -21642,7 +23052,7 @@ declare namespace Deno {
     }
 
     /**
-     * The closing tag of a JSXFragment.
+     * Znacznik zamykający JSXFragment.
      * @category Linter
      * @experimental
      */
@@ -21653,7 +23063,7 @@ declare namespace Deno {
     }
 
     /**
-     * Inserts a normal JS expression into JSX.
+     * Wstawia do JSX zwykłe wyrażenie JS.
      * @category Linter
      * @experimental
      */
@@ -21665,7 +23075,7 @@ declare namespace Deno {
     }
 
     /**
-     * Plain text in JSX.
+     * Zwykły tekst w JSX.
      * @category Linter
      * @experimental
      */
@@ -21678,7 +23088,7 @@ declare namespace Deno {
     }
 
     /**
-     * JSX member expression.
+     * Wyrażenie składowej JSX (member expression).
      * @category Linter
      * @experimental
      */
@@ -21694,7 +23104,7 @@ declare namespace Deno {
     }
 
     /**
-     * Union type of all possible child nodes in JSX
+     * Typ unii wszystkich możliwych węzłów potomnych w JSX
      * @category Linter
      * @experimental
      */
@@ -21734,7 +23144,7 @@ declare namespace Deno {
     }
 
     /**
-     * Body of a `TSModuleDeclaration`
+     * Ciało `TSModuleDeclaration`
      * @category Linter
      * @experimental
      */
@@ -21929,7 +23339,7 @@ declare namespace Deno {
     }
 
     /**
-     * The body of a `TSEnumDeclaration`
+     * Ciało `TSEnumDeclaration`
      * @category Linter
      * @experimental
      */
@@ -21941,7 +23351,7 @@ declare namespace Deno {
     }
 
     /**
-     * A member of a `TSEnumDeclaration`
+     * Składowa `TSEnumDeclaration`
      * @category Linter
      * @experimental
      */
@@ -22593,7 +24003,7 @@ declare namespace Deno {
     }
 
     /**
-     * Union type of all possible statement nodes
+     * Typ unii wszystkich możliwych węzłów instrukcji
      * @category Linter
      * @experimental
      */
@@ -22632,7 +24042,7 @@ declare namespace Deno {
       | WithStatement;
 
     /**
-     * Union type of all possible expression nodes
+     * Typ unii wszystkich możliwych węzłów wyrażeń
      * @category Linter
      * @experimental
      */
@@ -22675,7 +24085,7 @@ declare namespace Deno {
       | YieldExpression;
 
     /**
-     * Union type of all possible type nodes in TypeScript
+     * Typ unii wszystkich możliwych węzłów typów w TypeScript
      * @category Linter
      * @experimental
      */
@@ -22717,7 +24127,7 @@ declare namespace Deno {
       | TSVoidKeyword;
 
     /**
-     * A single line comment
+     * Komentarz jednowierszowy
      * @category Linter
      * @experimental
      */
@@ -22728,7 +24138,7 @@ declare namespace Deno {
     }
 
     /**
-     * A potentially multi-line block comment
+     * Komentarz blokowy, możliwie wielowierszowy
      * @category Linter
      * @experimental
      */
@@ -22739,7 +24149,7 @@ declare namespace Deno {
     }
 
     /**
-     * Union type of all possible AST nodes
+     * Typ unii wszystkich możliwych węzłów AST
      * @category Linter
      * @experimental
      */
@@ -22801,66 +24211,68 @@ declare namespace Deno {
       | LineComment
       | BlockComment;
 
-    export {}; // only export exports
+    export {}; // eksportuj tylko to, co jawnie wyeksportowano
   }
 
   /**
-   * The webgpu namespace provides additional APIs that the WebGPU specification
-   * does not specify.
+   * Przestrzeń nazw webgpu udostępnia dodatkowe API, których nie określa
+   * specyfikacja WebGPU.
    *
    * @category GPU
    * @experimental
    */
   export namespace webgpu {
     /**
-     * Starts a frame capture.
+     * Zaczyna przechwytywanie klatki.
      *
-     * This API is useful for debugging issues related to graphics, and makes
-     * the captured data available to RenderDoc or XCode
-     * (or other software for debugging frames)
+     * To API przydaje się do debugowania problemów z grafiką; udostępnia
+     * przechwycone dane programom RenderDoc lub XCode (albo innym programom do
+     * debugowania klatek)
      *
      * @category GPU
      * @experimental
      */
     export function deviceStartCapture(device: GPUDevice): void;
     /**
-     * Stops a frame capture.
+     * Kończy przechwytywanie klatki.
      *
-     * This API is useful for debugging issues related to graphics, and makes
-     * the captured data available to RenderDoc or XCode
-     * (or other software for debugging frames)
+     * To API przydaje się do debugowania problemów z grafiką; udostępnia
+     * przechwycone dane programom RenderDoc lub XCode (albo innym programom do
+     * debugowania klatek)
      *
      * @category GPU
      * @experimental
      */
     export function deviceStopCapture(device: GPUDevice): void;
 
-    export {}; // only export exports
+    export {}; // eksportuj tylko to, co jawnie wyeksportowano
   }
 
-  export {}; // only export exports
+  export {}; // eksportuj tylko to, co jawnie wyeksportowano
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @category Workers
  * @experimental
  */
 interface WorkerOptions {
-  /** **UNSTABLE**: New API, yet to be vetted.
+  /**
+   * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
    *
-   * Configure permissions options to change the level of access the worker will
-   * have. By default it will inherit permissions. Note that the permissions
-   * of a worker can't be extended beyond its parent's permissions reach.
+   * Ustawia opcje uprawnień, żeby zmienić poziom dostępu wątku roboczego.
+   * Domyślnie wątek dziedziczy uprawnienia. Uprawnień wątku roboczego nie da
+   * się rozszerzyć poza zasięg uprawnień jego rodzica.
    *
-   * - `"inherit"` will use the default behavior and take the permissions of the
-   *   thread the worker is created in
-   * - `"none"` will have no permissions
-   * - A list of routes can be provided that are relative to the file the worker
-   *   is created in to limit the access of the worker (read/write permissions
-   *   only)
+   * - `"inherit"` — zachowanie domyślne: wątek dostaje uprawnienia wątku, w
+   *   którym go utworzono
+   * - `"none"` — brak uprawnień
+   * - Można podać listę ścieżek, względnych wobec pliku, w którym utworzono
+   *   wątek roboczy, żeby ograniczyć jego dostęp (tylko uprawnienia
+   *   odczytu/zapisu)
    *
-   * Example:
+   * Przykład:
    *
    * ```ts
    * // mod.ts
@@ -22877,12 +24289,13 @@ interface WorkerOptions {
    * ```
    */
   deno?: {
-    /** Set to `"none"` to disable all the permissions in the worker. */
+    /** Ustaw `"none"`, żeby wyłączyć wszystkie uprawnienia w wątku roboczym. */
     permissions?: Deno.PermissionOptions;
   };
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @category WebSockets
  * @experimental
@@ -22893,7 +24306,8 @@ interface WebSocketStreamOptions {
   headers?: HeadersInit;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @category WebSockets
  * @experimental
@@ -22905,7 +24319,8 @@ interface WebSocketConnection {
   protocol: string;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @category WebSockets
  * @experimental
@@ -22915,7 +24330,8 @@ interface WebSocketCloseInfo {
   reason?: string;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @tags allow-net
  * @category WebSockets
@@ -22928,7 +24344,8 @@ interface WebSocketStream {
   close(closeInfo?: WebSocketCloseInfo): void;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @tags allow-net
  * @category WebSockets
@@ -22939,7 +24356,8 @@ declare var WebSocketStream: {
   new (url: string, options?: WebSocketStreamOptions): WebSocketStream;
 };
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @tags allow-net
  * @category WebSockets
@@ -22950,7 +24368,8 @@ interface WebSocketError extends DOMException {
   readonly reason: string;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @tags allow-net
  * @category WebSockets
@@ -22967,11 +24386,12 @@ declare var WebSocketError: {
  */
 declare namespace Intl {
   /**
-   * Types that can be formatted using Intl.DateTimeFormat methods.
+   * Typy, które można formatować metodami Intl.DateTimeFormat.
    *
-   * This type defines what values can be passed to Intl.DateTimeFormat methods
-   * for internationalized date and time formatting. It includes standard Date objects
-   * and Temporal API date/time types.
+   * Ten typ określa, jakie wartości można przekazać do metod
+   * Intl.DateTimeFormat przy formatowaniu daty i czasu z uwzględnieniem
+   * ustawień regionalnych. Obejmuje standardowe obiekty Date i typy daty/czasu
+   * z Temporal API.
    *
    * @example
    * ```ts
@@ -22999,11 +24419,12 @@ declare namespace Intl {
     | Temporal.PlainMonthDay;
 
   /**
-   * Represents a part of a formatted date range produced by Intl.DateTimeFormat.formatRange().
+   * Część sformatowanego zakresu dat, tworzonego przez
+   * Intl.DateTimeFormat.formatRange().
    *
-   * Each part has a type and value that describes its role within the formatted string.
-   * The source property indicates whether the part comes from the start date, end date, or
-   * is shared between them.
+   * Każda część ma typ i wartość opisujące jej rolę w sformatowanym tekście.
+   * Właściwość source mówi, czy część pochodzi z daty początkowej, z daty
+   * końcowej, czy jest wspólna dla obu.
    *
    * @example
    * ```ts
@@ -23029,21 +24450,21 @@ declare namespace Intl {
    */
   export interface DateTimeFormatRangePart {
     /**
-     * The type of date or time component this part represents.
-     * Possible values: 'day', 'dayPeriod', 'era', 'fractionalSecond', 'hour',
+     * Typ składnika daty lub czasu, który przedstawia ta część. Możliwe
+     * wartości: 'day', 'dayPeriod', 'era', 'fractionalSecond', 'hour',
      * 'literal', 'minute', 'month', 'relatedYear', 'second', 'timeZoneName',
-     * 'weekday', 'year', etc.
+     * 'weekday', 'year' itd.
      */
     type: string;
 
-    /** The string value of this part. */
+    /** Wartość tekstowa tej części. */
     value: string;
 
     /**
-     * Indicates which date in the range this part comes from.
-     * - 'startRange': The part is from the start date
-     * - 'endRange': The part is from the end date
-     * - 'shared': The part is shared between both dates (like separators)
+     * Mówi, z której daty zakresu pochodzi ta część.
+     * - 'startRange': część pochodzi z daty początkowej
+     * - 'endRange': część pochodzi z daty końcowej
+     * - 'shared': część jest wspólna dla obu dat (np. separatory)
      */
     source: "shared" | "startRange" | "endRange";
   }
@@ -23054,8 +24475,8 @@ declare namespace Intl {
    */
   export interface DateTimeFormat {
     /**
-     * Format a date into a string according to the locale and formatting
-     * options of this `Intl.DateTimeFormat` object.
+     * Formatuje datę do tekstu według ustawień regionalnych i opcji
+     * formatowania tego obiektu `Intl.DateTimeFormat`.
      *
      * @example
      * ```ts
@@ -23067,8 +24488,8 @@ declare namespace Intl {
     format(date?: Formattable | number): string;
 
     /**
-     * Allow locale-aware formatting of strings produced by
-     * `Intl.DateTimeFormat` formatters.
+     * Pozwala formatować z uwzględnieniem ustawień regionalnych teksty tworzone
+     * przez formatery `Intl.DateTimeFormat`.
      *
      * @example
      * ```ts
@@ -23082,12 +24503,13 @@ declare namespace Intl {
     ): globalThis.Intl.DateTimeFormatPart[];
 
     /**
-     * Format a date range in the most concise way based on the locale and
-     * options provided when instantiating this `Intl.DateTimeFormat` object.
+     * Formatuje zakres dat w najzwięźlejszy sposób, według ustawień
+     * regionalnych i opcji podanych przy tworzeniu tego obiektu
+     * `Intl.DateTimeFormat`.
      *
-     * @param startDate The start date of the range to format.
-     * @param endDate The start date of the range to format. Must be the same
-     * type as `startRange`.
+     * @param startDate Data początkowa formatowanego zakresu.
+     * @param endDate Data końcowa formatowanego zakresu. Musi być tego samego
+     * typu co `startRange`.
      *
      * @example
      * ```ts
@@ -23102,12 +24524,13 @@ declare namespace Intl {
     formatRange(startDate: Date | number, endDate: Date | number): string;
 
     /**
-     * Allow locale-aware formatting of tokens representing each part of the
-     * formatted date range produced by `Intl.DateTimeFormat` formatters.
+     * Pozwala formatować z uwzględnieniem ustawień regionalnych tokeny
+     * przedstawiające każdą część sformatowanego zakresu dat, tworzonego przez
+     * formatery `Intl.DateTimeFormat`.
      *
-     * @param startDate The start date of the range to format.
-     * @param endDate The start date of the range to format. Must be the same
-     * type as `startRange`.
+     * @param startDate Data początkowa formatowanego zakresu.
+     * @param endDate Data końcowa formatowanego zakresu. Musi być tego samego
+     * typu co `startRange`.
      *
      * @example
      * ```ts
@@ -23143,7 +24566,7 @@ declare namespace Intl {
    * @experimental
    */
   export interface DateTimeFormatOptions {
-    // TODO: remove the props below after TS lib declarations are updated
+    // TODO: usunąć poniższe właściwości po aktualizacji deklaracji bibliotek TS
     dayPeriod?: "narrow" | "short" | "long";
     dateStyle?: "full" | "long" | "medium" | "short";
     timeStyle?: "full" | "long" | "medium" | "short";
@@ -23156,9 +24579,9 @@ declare namespace Intl {
  */
 interface RegExpConstructor {
   /**
-   * Returns a new string in which characters that are potentially special in a
-   * regular expression pattern are replaced with escape sequences.
-   * @param string The string to escape.
+   * Zwraca nowy tekst, w którym znaki mogące mieć specjalne znaczenie we wzorcu
+   * wyrażenia regularnego są zastąpione sekwencjami ucieczki.
+   * @param string Tekst do zabezpieczenia (escape).
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/RegExp/escape)
    */
@@ -23171,7 +24594,7 @@ interface RegExpConstructor {
  */
 interface Uint8Array {
   /**
-   * Converts this `Uint8Array` object to a base64 string.
+   * Zamienia ten obiekt `Uint8Array` na tekst base64.
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toBase64)
    */
@@ -23180,7 +24603,7 @@ interface Uint8Array {
     omitPadding?: boolean;
   }): string;
   /**
-   * Populates this `Uint8Array` object with data from a base64 string.
+   * Wypełnia ten obiekt `Uint8Array` danymi z tekstu base64.
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/setFromBase64)
    */
@@ -23189,13 +24612,13 @@ interface Uint8Array {
     lastChunkHandling?: "loose" | "strict" | "stop-before-partial";
   }): { read: number; written: number };
   /**
-   * Converts this `Uint8Array` object to a hex string.
+   * Zamienia ten obiekt `Uint8Array` na tekst szesnastkowy (hex).
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/toHex)
    */
   toHex(): string;
   /**
-   * Populates this `Uint8Array` object with data from a hex string.
+   * Wypełnia ten obiekt `Uint8Array` danymi z tekstu szesnastkowego (hex).
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/setFromHex)
    */
@@ -23208,7 +24631,7 @@ interface Uint8Array {
  */
 interface Uint8ArrayConstructor {
   /**
-   * Creates a new `Uint8Array` object from a base64 string.
+   * Tworzy nowy obiekt `Uint8Array` z tekstu base64.
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/fromBase64)
    */
@@ -23217,21 +24640,22 @@ interface Uint8ArrayConstructor {
     lastChunkHandling?: "loose" | "strict" | "stop-before-partial";
   }): Uint8Array<ArrayBuffer>;
   /**
-   * Creates a new `Uint8Array` object from a hex string.
+   * Tworzy nowy obiekt `Uint8Array` z tekstu szesnastkowego (hex).
    *
    * [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Uint8Array/fromHex)
    */
   fromHex(string: string): Uint8Array<ArrayBuffer>;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
- * A single CSS rule of a {@linkcode CSSStyleSheet}, as returned from its
- * `cssRules` property. Available only when the `--unstable-raw-imports` flag
- * is enabled.
+ * Pojedyncza reguła CSS z {@linkcode CSSStyleSheet}, zwracana przez jej
+ * właściwość `cssRules`. Dostępna tylko po włączeniu flagi
+ * `--unstable-raw-imports`.
  *
- * Note: `cssText` is the verbatim text of one top-level rule of the style
- * sheet; Deno does not implement a full CSS object model.
+ * Uwaga: `cssText` to dosłowny tekst jednej reguły najwyższego poziomu arkusza
+ * stylów; Deno nie implementuje pełnego modelu obiektowego CSS.
  *
  * @category Platform
  * @experimental
@@ -23240,7 +24664,8 @@ interface CSSRule {
   readonly cssText: string;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @category Platform
  * @experimental
@@ -23250,17 +24675,18 @@ declare var CSSRule: {
   new (): never;
 };
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
- * A style sheet backing a CSS module script. This is what a
- * `import sheet from "./styles.css" with { type: "css" }` import evaluates
- * to. Available only when the `--unstable-raw-imports` flag is enabled.
+ * Arkusz stylów stojący za skryptem modułu CSS. Tym właśnie jest wynik importu
+ * `import sheet from "./styles.css" with { type: "css" }`. Dostępny tylko po
+ * włączeniu flagi `--unstable-raw-imports`.
  *
- * Deno has no DOM, so a sheet can't be adopted anywhere; the implementation
- * is backed by the raw CSS text.
+ * Deno nie ma DOM, więc arkusza nie da się nigdzie przyjąć (adopt);
+ * implementacja opiera się na surowym tekście CSS.
  *
- * Note: `cssRules` returns a frozen array of {@linkcode CSSRule} instead of a
- * live `CSSRuleList`.
+ * Uwaga: `cssRules` zwraca zamrożoną tablicę {@linkcode CSSRule} zamiast żywej
+ * `CSSRuleList`.
  *
  * @category Platform
  * @experimental
@@ -23271,7 +24697,8 @@ interface CSSStyleSheet {
   replaceSync(text: string): void;
 }
 
-/** **UNSTABLE**: New API, yet to be vetted.
+/**
+ * **NIESTABILNE**: nowe API, jeszcze niesprawdzone.
  *
  * @category Platform
  * @experimental
