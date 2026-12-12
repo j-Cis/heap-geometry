@@ -1,6 +1,6 @@
 // ./drafts/d3/raw_points__trait.ts
 
-import { MapStrict , SetStrict } from "../../plugin/collections.ts";
+import { MapStrict, SetStrict } from "../../plugin/collections.ts";
 import {
   type Coord,
   fromPointXYZ,

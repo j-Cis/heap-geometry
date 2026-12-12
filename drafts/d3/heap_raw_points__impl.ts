@@ -1,7 +1,6 @@
 // ./drafts/d3/heap_raw_points__impl.ts
 
-
-import { MapStrict , SetStrict } from "../../plugin/collections.ts";
+import { MapStrict, SetStrict } from "../../plugin/collections.ts";
 import { RawPoints } from "./raw_points__trait.ts";
 import {
   ORIGIN,

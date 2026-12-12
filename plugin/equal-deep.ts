@@ -7,11 +7,11 @@
 function matchAll<T>(
   a: readonly T[],
   b: readonly T[],
-  same: (x: T, y: T) => boolean
+  same: (x: T, y: T) => boolean,
 ): boolean {
   if (a.length !== b.length) return false;
   const used = new Array<boolean>(b.length).fill(false);
-  return a.every(x => {
+  return a.every((x) => {
     const i = b.findIndex((y, j) => !used[j] && same(x, y));
     if (i < 0) return false;
     used[i] = true;
@@ -19,10 +19,10 @@ function matchAll<T>(
   });
 }
 
-export function deepEqual(
+export function equalDeep(
   a: unknown,
   b: unknown,
-  seen: WeakMap<object, WeakSet<object>> = new WeakMap()
+  seen: WeakMap<object, WeakSet<object>> = new WeakMap(),
 ): boolean {
   if (a === b) return true;
 
@@ -60,7 +60,7 @@ export function deepEqual(
 function sameContent(
   a: object,
   b: object,
-  seen: WeakMap<object, WeakSet<object>>
+  seen: WeakMap<object, WeakSet<object>>,
 ): boolean {
   if (a instanceof Date && b instanceof Date) {
     const ta = a.getTime();
@@ -69,12 +69,15 @@ function sameContent(
   }
 
   if (a instanceof Set && b instanceof Set) {
-    return matchAll([...a], [...b], (x, y) => deepEqual(x, y, seen));
+    return matchAll([...a], [...b], (x, y) => equalDeep(x, y, seen));
   }
 
   if (a instanceof Map && b instanceof Map) {
-    return matchAll([...a], [...b], ([ka, va], [kb, vb]) =>
-      deepEqual(ka, kb, seen) && deepEqual(va, vb, seen)
+    return matchAll(
+      [...a],
+      [...b],
+      ([ka, va], [kb, vb]) =>
+        equalDeep(ka, kb, seen) && equalDeep(va, vb, seen),
     );
   }
 
@@ -85,15 +88,15 @@ function sameContent(
 function sameOwnKeys(
   a: object,
   b: object,
-  seen: WeakMap<object, WeakSet<object>>
+  seen: WeakMap<object, WeakSet<object>>,
 ): boolean {
   const keysA = Reflect.ownKeys(a);
   const keysB = Reflect.ownKeys(b);
 
   if (keysA.length !== keysB.length) return false;
 
-  return keysA.every(key =>
+  return keysA.every((key) =>
     keysB.includes(key) &&
-    deepEqual(Reflect.get(a, key), Reflect.get(b, key), seen)
+    equalDeep(Reflect.get(a, key), Reflect.get(b, key), seen)
   );
 }

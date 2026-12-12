@@ -23,6 +23,8 @@
     "test": "deno test --unstable --ignore=deno.json --ignore=deno.lock --ignore=README.md --ignore=CHANGELOG.md --ignore=LICENSE.md --ignore=*.md --ignore=*.txt --ignore=*.json --ignore=*.lock"
   },
   "imports": {
+    "@/": "./",
+    "$TypeScriptExtend$": "./plugin/_.ts",
     "@std/assert": "jsr:@std/assert@1"
   }
 }

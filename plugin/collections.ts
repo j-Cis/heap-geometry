@@ -1,6 +1,6 @@
 // ./plugin/collections.ts
 
-import { deepEqual } from "./equal-deep.ts";
+import { equalDeep } from "./equal-deep.ts";
 type Inspect = (value: unknown, options: unknown) => string;
 
 /*
@@ -24,10 +24,9 @@ type Inspect = (value: unknown, options: unknown) => string;
  * A POWINNO ZWRACAĆ
  * `Set(1) { [ "1/6", "5/6" ] }`
  * JEDNĄ WARTOŚĆ, BO `Set` MIAŁO GWARANTOWAĆ UNIKALNOŚĆ.
- * DLATEGO UTWORZYŁEM `SetStrict` porównujE wartości przez `deepEqual`, a nie referencje.
+ * DLATEGO UTWORZYŁEM `SetStrict` porównujE wartości przez `equalDeep`, a nie referencje.
  * TO `console.log(new SetStrict(d.k));` ZWRACA POPRAWNIE BEZ POWTÓRZENIEM
  * `SetStrict(1) [Set] { [ "1/6", "5/6" ] }`
- *
  *
  * TO `console.log(new Map(d.kv));` ZWRACA BŁĘDNIE Z POWTÓRZENIEM
  * ```
@@ -43,7 +42,7 @@ type Inspect = (value: unknown, options: unknown) => string;
  * }
  * ```
  * JEDNĄ WARTOŚĆ, BO `Map` MIAŁO GWARANTOWAĆ UNIKALNOŚĆ KLUCZY.
- * DLATEGO UTWORZYŁEM `MapStrict` porównujE wartości przez `deepEqual`, a nie referencje.
+ * DLATEGO UTWORZYŁEM `MapStrict` porównujE wartości przez `equalDeep`, a nie referencje.
  * TO `console.log(new MapStrict(d.kv));` ZWRACA POPRAWNIE BEZ POWTÓRZENIEM
  * ```
  * MapStrict(1) [Map] {
@@ -64,7 +63,7 @@ export class SetStrict<T> extends Set<T> {
 
   override add(value: T): this {
     for (const storedValue of super.values()) {
-      if (deepEqual(storedValue, value)) {
+      if (equalDeep(storedValue, value)) {
         return this;
       }
     }
@@ -75,7 +74,7 @@ export class SetStrict<T> extends Set<T> {
 
   override has(value: T): boolean {
     for (const storedValue of super.values()) {
-      if (deepEqual(storedValue, value)) {
+      if (equalDeep(storedValue, value)) {
         return true;
       }
     }
@@ -85,7 +84,7 @@ export class SetStrict<T> extends Set<T> {
 
   override delete(value: T): boolean {
     for (const storedValue of super.values()) {
-      if (deepEqual(storedValue, value)) {
+      if (equalDeep(storedValue, value)) {
         return super.delete(storedValue);
       }
     }
@@ -93,7 +92,6 @@ export class SetStrict<T> extends Set<T> {
     return false;
   }
 }
-
 
 /** Wszystkie wartości drugiego zbioru (ReadonlySetLike ma tylko keys(), has, size). */
 const valuesOf = <U>(other: ReadonlySetLike<U>): U[] => {
@@ -104,9 +102,9 @@ const valuesOf = <U>(other: ReadonlySetLike<U>): U[] => {
 };
 
 /**
- * Zbiór tylko do odczytu: wartości porównywane przez deepEqual (jak w SetStrict).
+ * Zbiór tylko do odczytu: wartości porównywane przez equalDeep (jak w SetStrict).
  * Nie ma add / delete / clear — ani w typie, ani w działaniu.
- * Działania na zbiorach (union, intersection, …) też porównują przez deepEqual
+ * Działania na zbiorach (union, intersection, …) też porównują przez equalDeep
  * i zwracają nowy SetStrict.
  */
 export class ReadonlySetStrict<T> implements ReadonlySet<T> {
@@ -147,11 +145,11 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
     return this.#set.values();
   }
 
-  // ── działania na zbiorach (deepEqual) ───────────────────────────
+  // ── działania na zbiorach (equalDeep) ───────────────────────────
 
   #inOther<U>(other: ReadonlySetLike<U>): (value: T) => boolean {
     const others = valuesOf(other);
-    return (value) => others.some((o) => deepEqual(o, value));
+    return (value) => others.some((o) => equalDeep(o, value));
   }
 
   union<U>(other: ReadonlySetLike<U>): SetStrict<T | U> {
@@ -173,7 +171,7 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
   symmetricDifference<U>(other: ReadonlySetLike<U>): SetStrict<T | U> {
     const inOther = this.#inOther(other);
     const onlyOther = valuesOf(other).filter((o) =>
-      ![...this.#set].some((v) => deepEqual(v, o))
+      ![...this.#set].some((v) => equalDeep(v, o))
     );
     return new SetStrict<T | U>([
       ...[...this.#set].filter((v) => !inOther(v)),
@@ -188,7 +186,7 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
 
   isSupersetOf(other: ReadonlySetLike<unknown>): boolean {
     return valuesOf(other).every((o) =>
-      [...this.#set].some((v) => deepEqual(v, o))
+      [...this.#set].some((v) => equalDeep(v, o))
     );
   }
 
@@ -207,7 +205,6 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
   }
 }
 
-
 export class MapStrict<K, V> extends Map<K, V> {
   constructor(iterable?: Iterable<readonly [K, V]> | null) {
     super();
@@ -221,7 +218,7 @@ export class MapStrict<K, V> extends Map<K, V> {
 
   override set(key: K, value: V): this {
     for (const storedKey of super.keys()) {
-      if (deepEqual(storedKey, key)) {
+      if (equalDeep(storedKey, key)) {
         super.set(storedKey, value);
         return this;
       }
@@ -233,7 +230,7 @@ export class MapStrict<K, V> extends Map<K, V> {
 
   override get(key: K): V | undefined {
     for (const [storedKey, value] of super.entries()) {
-      if (deepEqual(storedKey, key)) {
+      if (equalDeep(storedKey, key)) {
         return value;
       }
     }
@@ -243,7 +240,7 @@ export class MapStrict<K, V> extends Map<K, V> {
 
   override has(key: K): boolean {
     for (const storedKey of super.keys()) {
-      if (deepEqual(storedKey, key)) {
+      if (equalDeep(storedKey, key)) {
         return true;
       }
     }
@@ -253,7 +250,7 @@ export class MapStrict<K, V> extends Map<K, V> {
 
   override delete(key: K): boolean {
     for (const storedKey of super.keys()) {
-      if (deepEqual(storedKey, key)) {
+      if (equalDeep(storedKey, key)) {
         return super.delete(storedKey);
       }
     }
@@ -262,9 +259,8 @@ export class MapStrict<K, V> extends Map<K, V> {
   }
 }
 
-
 /**
- * Mapa tylko do odczytu: klucze porównywane przez deepEqual (jak w MapStrict).
+ * Mapa tylko do odczytu: klucze porównywane przez equalDeep (jak w MapStrict).
  * Nie ma set / delete / clear — ani w typie, ani w działaniu.
  */
 export class ReadonlyMapStrict<K, V> implements ReadonlyMap<K, V> {

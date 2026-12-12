@@ -4,8 +4,7 @@
 // e/12 (0 < e < 12). Wspólny mianownik 12 obejmuje √ (6/12), ∛ (4/12),
 // ∜ (3/12) i ich iloczyny. Postać kanoniczna: każda wartość ma jeden zapis.
 
-
-import { MapStrict , SetStrict } from "../../../plugin/collections.ts";
+import { MapStrict, SetStrict } from "./collections.ts";
 
 /** Stopnie pierwiastka, które umiemy zapisać znakiem. */
 export type RootDegree = 2 | 3 | 4 | 6 | 12;
@@ -23,7 +22,7 @@ const DEGREES: readonly RootDegree[] = [2, 3, 4, 6, 12];
 /** Kanoniczny klucz pierwiastka, np. "2^6" = √2, "2^4.3^6" = ∛2·√3; "" = 1. */
 export type RadicalKey = string & { readonly __radical: unique symbol };
 
-export const ONE_KEY = "" as RadicalKey;
+export const RD_ONE_KEY = "" as RadicalKey;
 
 type Powers = MapStrict<bigint, number>;
 
@@ -49,7 +48,7 @@ const toKey = (powers: Powers): RadicalKey =>
 
 const fromKey = (key: RadicalKey): Powers => {
   const out: Powers = new MapStrict();
-  if (key === ONE_KEY) return out;
+  if (key === RD_ONE_KEY) return out;
   for (const part of key.split(".")) {
     const [p, e] = part.split("^");
     out.set(BigInt(p!), Number(e));
@@ -75,7 +74,7 @@ const normalize = (
 };
 
 /** ᵈ√n dla n > 0: [część całkowita wyciągnięta przed pierwiastek, klucz]. */
-export const radicalOf = (
+export const rdOf = (
   radicand: bigint,
   degree: RootDegree,
 ): readonly [coef: bigint, key: RadicalKey] => {
@@ -91,7 +90,7 @@ export const radicalOf = (
 };
 
 /** Iloczyn dwóch pierwiastków: [współczynnik całkowity, klucz]. */
-export const mulRadical = (
+export const rdMul = (
   a: RadicalKey,
   b: RadicalKey,
 ): readonly [coef: bigint, key: RadicalKey] => {
@@ -102,7 +101,7 @@ export const mulRadical = (
 };
 
 /** 1 / R = R' / m, gdzie m całkowite: [m, klucz R']. */
-export const inverseRadical = (
+export const rdInverse = (
   key: RadicalKey,
 ): readonly [den: bigint, key: RadicalKey] => {
   let den = 1n;
@@ -115,8 +114,8 @@ export const inverseRadical = (
 };
 
 /** Zapis znakiem: najmniejszy stopień, przy którym pod pierwiastkiem jest liczba całkowita. */
-export const radicalText = (key: RadicalKey): string => {
-  if (key === ONE_KEY) return "";
+export const rdText = (key: RadicalKey): string => {
+  if (key === RD_ONE_KEY) return "";
   const powers = fromKey(key);
   const degree = DEGREES.find((d) =>
     [...powers.values()].every((e) => (e * d) % 12 === 0)
@@ -127,7 +126,7 @@ export const radicalText = (key: RadicalKey): string => {
 };
 
 /** Przybliżenie — tylko do porównań znaku i sortowania. */
-export const approxRadical = (key: RadicalKey): number => {
+export const rdApprox = (key: RadicalKey): number => {
   let value = 1;
   for (const [p, e] of fromKey(key)) value *= Number(p) ** (e / 12);
   return value;

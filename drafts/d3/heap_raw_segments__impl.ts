@@ -1,11 +1,11 @@
 // ./drafts/d3/heap_raw_segments__impl.ts
 
-import { MapStrict , SetStrict } from "../../plugin/collections.ts";
+import { MapStrict, SetStrict } from "../../plugin/collections.ts";
 import { HeapPoints } from "./heap_raw_points__impl.ts";
 import type { RawPoints } from "./raw_points__trait.ts";
 import { RawSegments } from "./raw_segments__trait.ts";
 import { toExact } from "./exact/coord.ts";
-import { approxE } from "./exact/exact.ts";
+import { eApprox } from "./exact/exact.ts";
 import {
   FIRST_KEY,
   type InnerKey,
@@ -17,7 +17,7 @@ import {
   type SegmentsInit,
   toSegmentPair,
   type VectorSense,
-} from "./segment_types.ts";
+} from "./types.ts";
 import type { PointId } from "./types.ts";
 
 export class HeapSegments extends RawSegments {
@@ -122,7 +122,6 @@ export class HeapSegments extends RawSegments {
     this.#senseByID.set(id, sense);
   }
 
-
   protected override writeKey(id: SegmentId, key: SegmentKey): void {
     let keys = this.#keyByID.get(id);
     if (keys === undefined) {
@@ -156,7 +155,7 @@ export class HeapSegments extends RawSegments {
     const inner = this.#innerByID.get(id);
     if (inner === undefined) throw new RangeError(`Nie ma odcinka o id ${id}`);
     const sorted = [...inner, [key, pointId] as const].sort(([a], [b]) =>
-      approxE(toExact(a.inc)) - approxE(toExact(b.inc))
+      eApprox(toExact(a.inc)) - eApprox(toExact(b.inc))
     );
     this.#innerByID.set(id, new MapStrict(sorted));
     this.#link(pointId, id);

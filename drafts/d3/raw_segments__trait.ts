@@ -1,7 +1,10 @@
 // ./drafts/d3/raw_segments__trait.ts
 
-
-import { MapStrict ,ReadonlyMapStrict, SetStrict } from "../../plugin/collections.ts";
+import {
+  MapStrict,
+  ReadonlyMapStrict,
+  SetStrict,
+} from "../../plugin/collections.ts";
 import type { RawPoints } from "./raw_points__trait.ts";
 import {
   FIRST_KEY,
@@ -20,7 +23,7 @@ import {
   type SegmentXYZ,
   toSegmentPair,
   type VectorSense,
-} from "./segment_types.ts";
+} from "./types.ts";
 import {
   type EqualDivisor,
   type PointId,
@@ -40,16 +43,16 @@ import {
 } from "./vec3.ts";
 import { toCoord, toExact } from "./exact/coord.ts";
 import {
-  approxE,
+  eApprox,
+  eInv,
+  eIsZero,
+  eMul,
+  eSub,
   type Exact,
   exactInt,
   exactOf,
-  invE,
-  isZeroE,
-  mulE,
-  subE,
 } from "./exact/exact.ts";
-import { rat } from "./exact/rational.ts";
+import { fr } from "$TypeScriptExtend$";
 import { LogList } from "./log_list.ts";
 
 type XYZ = Readonly<Vec3XYZ>;
@@ -140,10 +143,10 @@ export abstract class RawSegments {
   /** t = v / d dla v równoległego do d: dokładnie, gdy któraś współrzędna d jest jednowyrazowa. */
   #ratio(v: ExactVec3, d: ExactVec3): Exact | number {
     for (const i of [0, 1, 2] as const) {
-      const inv = isZeroE(d[i]) ? undefined : invE(d[i]);
-      if (inv !== undefined) return mulE(v[i], inv);
+      const inv = eIsZero(d[i]) ? undefined : eInv(d[i]);
+      if (inv !== undefined) return eMul(v[i], inv);
     }
-    return approxE(dot(v, d)) / approxE(dot(d, d));
+    return eApprox(dot(v, d)) / eApprox(dot(d, d));
   }
 
   #xyz(pointId: PointId): XYZ {
@@ -163,7 +166,9 @@ export abstract class RawSegments {
     const inner = this.readInnerByID(id);
     const first = inner?.get(FIRST_KEY);
     const last = inner?.get(LAST_KEY);
-    return first === undefined || last === undefined ? undefined : [first, last];
+    return first === undefined || last === undefined
+      ? undefined
+      : [first, last];
   }
 
   #requireID(id: SegmentId): SegmentEnds {
@@ -184,7 +189,7 @@ export abstract class RawSegments {
       ? Object.freeze({ inc: t, dec: 1 - t })
       : Object.freeze({
         inc: toCoord(t),
-        dec: toCoord(subE(exactInt(1n), t)),
+        dec: toCoord(eSub(exactInt(1n), t)),
       });
   }
 
@@ -243,7 +248,7 @@ export abstract class RawSegments {
     const v = sub(toExactVec(p), a);
     if (!isZero(cross(d, v))) return false;
     const t = dot(v, d);
-    return isPositive(t) && isPositive(subE(dot(d, d), t));
+    return isPositive(t) && isPositive(eSub(dot(d, d), t));
   }
 
   /** Wszystkie punkty odcinka (z końcami), od pierwszego do ostatniego. */
@@ -254,7 +259,7 @@ export abstract class RawSegments {
           id: pointId,
           xyz: this.#xyz(pointId),
         });
-        return [approxE(toExact(key.inc)), key, point] as const;
+        return [eApprox(toExact(key.inc)), key, point] as const;
       })
       .sort(([p], [q]) => p - q);
     return new ReadonlyMapStrict(rows.map(([, key, point]) => [key, point]));
@@ -407,11 +412,11 @@ export abstract class RawSegments {
     const result = new SetStrict<PointId>();
     for (const n of divisors) {
       for (let k = 1; k < n; k++) {
-        const t = rat(BigInt(k), BigInt(n));
+        const t = fr(BigInt(k), BigInt(n));
         const pid = this.#ensurePoint(toCoordVec(lerp(a, b, t)));
         const key: InnerKey = Object.freeze({
           inc: toCoord(exactOf(t)),
-          dec: toCoord(exactOf(rat(BigInt(n - k), BigInt(n)))),
+          dec: toCoord(exactOf(fr(BigInt(n - k), BigInt(n)))),
         });
         if (!this.#hasPoint(id, pid)) this.writeInner(id, key, pid);
         result.add(pid);
@@ -527,7 +532,9 @@ export abstract class RawSegments {
       }
       if (pid === first || pid === last) {
         throw new RangeError(
-          `Punkt ${showXYZ(p)} jest pierwszym albo ostatnim punktem odcinka o id ${id}`,
+          `Punkt ${
+            showXYZ(p)
+          } jest pierwszym albo ostatnim punktem odcinka o id ${id}`,
         );
       }
       return pid;
