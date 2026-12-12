@@ -1,51 +1,25 @@
 // ./playground.ts
 
 import { HeapPoints, HeapSegments } from "$CoreHeap$/impl.ts";
-import { MapStrict, SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
-import { vec3XYZXYZ } from "@/core/types.ts";
-import { type EqualDivisor, type PointKey, type SegmentKey } from "$CoreHeap$";
+import { SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
+import { type PointKey } from "$CoreHeap$";
 
 const points = new HeapPoints();
 const segments = new HeapSegments({ points });
-// więcej zmiennych — dowolny callback, także lambda:
-segments.add(
-  (a: number) =>
-    new MapStrict<[Vec3XYZ, Vec3XYZ], [SetStrict<EqualDivisor>, SegmentKey]>([
-      [vec3XYZXYZ([0, 0, -a], [0, 0, a]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "🔵z",
-      ]],
-      [vec3XYZXYZ([0, -a, 0], [0, a, 0]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "🟢y",
-      ]],
-      [vec3XYZXYZ([-a, 0, 0], [a, 0, 0]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "🔴x",
-      ]],
-      [vec3XYZXYZ([-a, a, a], [a, -a, -a]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "🟡w",
-      ]],
-      [vec3XYZXYZ([a, a, -a], [-a, -a, a]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "🟤v",
-      ]],
-      [vec3XYZXYZ([a, -a, a], [-a, a, -a]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "⚪u",
-      ]],
-      [vec3XYZXYZ([-a, -a, -a], [a, a, a]), [
-        new SetStrict<EqualDivisor>([4, 6]),
-        "🟣t",
-      ]],
-    ]),
-  1,
-);
-segments.printHeap;
-points.printHeap;
 
 const SKALA = 1;
+// [początek, koniec, dzielniki?, klucz?]; więcej zmiennych — więcej parametrów: (co z lambda?)
+segments.add((a: number) => [
+  [[0, 0, -a], [0, 0, a], [4, 6], "🔵z"],
+  [[0, -a, 0], [0, a, 0], [4, 6], "🟢y"],
+  [[-a, 0, 0], [a, 0, 0], [4, 6], "🔴x"],
+  [[-a, a, a], [a, -a, -a], [4, 6], "🟡w"],
+  [[a, a, -a], [-a, -a, a], [4, 6], "🟤v"],
+  [[a, -a, a], [-a, a, -a], [4, 6], "⚪u"],
+  [[-a, -a, -a], [a, a, a], [4, 6], "🟣t"],
+], SKALA);
+segments.printHeap;
+points.printHeap;
 const pt = new HeapPoints();
 pt.add((a: number) =>
   new SetStrict<Vec3XYZ>([

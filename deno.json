@@ -7,10 +7,10 @@
   ],
   "tasks": {
     "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
-    "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
-    "fmt": "deno fmt --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
-    "lint": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
-    "test": "deno test --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt "
+    "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ ",
+    "fmt": "deno fmt --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ ",
+    "lint": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ ",
+    "test": "deno test --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ "
   },
   "imports": {
     "@/": "./",

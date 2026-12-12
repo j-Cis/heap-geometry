@@ -61,23 +61,34 @@ export const FIRST_KEY: InnerKey = Object.freeze({ inc: 0, dec: 1 });
 /** Klucz ostatniego punktu odcinka. */
 export const LAST_KEY: InnerKey = Object.freeze({ inc: 1, dec: 0 });
 
-/** Dzielniki z etykietą (jedną albo kilkoma): [dzielniki, etykiety]. */
-export type DivisorsWithKeys = readonly [
-  divisors: Iterable<EqualDivisor>,
-  keys: SegmentKey | Iterable<SegmentKey>,
-];
+/**
+ * Para dwóch różnych punktów: końce odcinka.
+ * Jedyna droga od dwóch punktów do odcinka. Punkty w tym samym miejscu
+ * (także zapisane inaczej, np. "1/2" i 0.5) → błąd.
+ */
+export const vec3XYZXYZ = (
+  a: Readonly<Vec3XYZ>,
+  b: Readonly<Vec3XYZ>,
+): SegmentXYZ => {
+  if (toPointXYZ(a[0], a[1], a[2]) === toPointXYZ(b[0], b[1], b[2])) {
+    throw new Error(
+      `Odcinek [${a.join(", ")}]–[${
+        b.join(", ")
+      }] ma oba punkty w tym samym miejscu`,
+    );
+  }
+  return Object.freeze([a, b] as const);
+};
 
 /**
- * Odcinki do utworzenia, np. `map`: końce → dzielniki
- * albo końce → [dzielniki, etykieta].
- * Każdy dzielnik n dzieli odcinek na n równych części i dodaje punkty podziału.
+ * Odcinek do utworzenia: `[początek, koniec, dzielniki?, klucz?]`, np.
+ * `[[0, 0, -a], [0, 0, a], [4, 6], "🔵z"]`.
+ * Każdy dzielnik (liczba całkowita ≥ 1) n dzieli odcinek na n równych części
+ * i dodaje punkty podziału. Klucz: jeden albo kilka.
  */
-export type SegmentsInit = Iterable<
-  readonly [ends: SegmentXYZ, value: Iterable<EqualDivisor> | DivisorsWithKeys]
->;
-
-/** Czy wartość to [dzielniki, etykiety] (a nie same dzielniki)? */
-export const hasKeys = (
-  value: Iterable<EqualDivisor> | DivisorsWithKeys,
-): value is DivisorsWithKeys =>
-  Array.isArray(value) && value.length === 2 && typeof value[0] !== "number";
+export type SegmentSpec = readonly [
+  start: Readonly<Vec3XYZ>,
+  end: Readonly<Vec3XYZ>,
+  divisors?: readonly EqualDivisor[],
+  keys?: SegmentKey | readonly SegmentKey[],
+];

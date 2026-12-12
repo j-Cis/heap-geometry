@@ -21,14 +21,14 @@ import { type HeapId, type HeapKey, HeapTrait } from "../heap/trait.ts";
 import {
   FIRST_KEY,
   fromPointXYZ,
-  hasKeys,
   type InnerKey,
   LAST_KEY,
   ORIGIN,
   type PointKey,
   type PointXYZ,
-  type SegmentsInit,
+  type SegmentSpec,
   toPointXYZ,
+  vec3XYZXYZ,
   type VectorSense,
 } from "../heap/types.ts";
 
@@ -202,15 +202,14 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   /**
    * `points` — podpięty stos punktów (obowiązkowy); jeden stos punktów
    * może być podpięty do wielu stosów odcinków.
-   * `init` — opcjonalnie odcinki: końce → dzielniki albo końce → [dzielniki, klucz]
-   * (np. Map z końcami → [dzielniki, klucz]).
+   * `init` — opcjonalnie odcinki `[początek, koniec, dzielniki?, klucz?]`.
    * Każdy dzielnik n dzieli odcinek na n równych części i dodaje punkty podziału;
    * brakujące punkty trafiają do `points`.
    */
   constructor(
     { points, init = [] }: {
       readonly points: HeapPoints;
-      readonly init?: SegmentsInit;
+      readonly init?: Iterable<SegmentSpec>;
     },
   ) {
     super();
@@ -224,12 +223,13 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   }
 
   /**
-   * Dodaje odcinki z callbacka: `segments.add(budowa, ...zmienne)`,
-   * np. `segments.add(addSegmentsWithPointsEqualDivisor, 1)`.
+   * Dodaje odcinki z callbacka: `segments.add(budowa, ...zmienne)`.
+   * Callback zwraca listę `[początek, koniec, dzielniki?, klucz?]`, np.
+   * `segments.add((a: number) => [[[0, 0, -a], [0, 0, a], [4, 6], "🔵z"]], 1)`.
    * Wszystkie albo żaden. Zwraca ten sam magazyn.
    */
   add<Args extends readonly unknown[]>(
-    build: (...args: Args) => SegmentsInit,
+    build: (...args: Args) => Iterable<SegmentSpec>,
     ...args: Args
   ): this {
     this.#addAll(build(...args));
@@ -237,12 +237,14 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   }
 
   /** Najpierw sprawdza wszystkie wpisy, dopiero potem dodaje — wszystkie albo żaden. */
-  #addAll(init: SegmentsInit): void {
-    const entries = [...init].map(([ends, value]) => {
-      const [divisors, keys] = hasKeys(value) ? value : [value, []];
-      const keyList = typeof keys === "string" ? [keys] : [...keys];
-      return [ends, [...divisors], keyList] as const;
-    });
+  #addAll(init: Iterable<SegmentSpec>): void {
+    const entries = [...init].map(([start, end, divisors = [], keys = []]) =>
+      [
+        vec3XYZXYZ(start, end),
+        [...divisors],
+        typeof keys === "string" ? [keys] : [...keys],
+      ] as const
+    );
     const pairs = new SetStrict<readonly [PointXYZ, PointXYZ]>();
     const usedKeys = new SetStrict([...this.keyByID.values()].flat());
     const keyOwner = new MapStrict<HeapKey, number>();
@@ -250,9 +252,6 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
       const name = `${showXYZ(a)}–${showXYZ(b)}`;
       const ka = toPointXYZ(a[0], a[1], a[2]);
       const kb = toPointXYZ(b[0], b[1], b[2]);
-      if (ka === kb) {
-        throw new Error(`Odcinek ${name} ma oba punkty w tym samym miejscu`);
-      }
       const ia = this.#pointID(a);
       const ib = this.#pointID(b);
       if (
@@ -325,11 +324,9 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   }
 
   /** Dodaje odcinek; brakujące punkty dodaje do `points`. */
-  set([a, b]: SegmentValue): HeapId {
+  set(ends: SegmentValue): HeapId {
+    const [a, b] = vec3XYZXYZ(ends[0], ends[1]);
     const name = `${showXYZ(a)}–${showXYZ(b)}`;
-    if (toPointXYZ(a[0], a[1], a[2]) === toPointXYZ(b[0], b[1], b[2])) {
-      throw new Error(`Odcinek ${name} ma oba punkty w tym samym miejscu`);
-    }
     const ia = this.#pointID(a);
     const ib = this.#pointID(b);
     if (ia !== undefined && ib !== undefined) {

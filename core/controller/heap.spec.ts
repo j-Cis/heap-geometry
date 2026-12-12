@@ -1,14 +1,12 @@
 // ./core/controller/heap.spec.ts
 
 import { assert, assertEquals, assertFalse, assertThrows } from "@std/assert";
-import { MapStrict, SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
-import { vec3XYZXYZ } from "@/core/types.ts";
+import { SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
 import {
-  type EqualDivisor,
   HeapPoints,
   HeapSegments,
   type PointKey,
-  type SegmentKey,
+  type SegmentSpec,
 } from "./heap.ts";
 
 /** Wywołuje f z wyciszonym console.log i zwraca to, co zostało wypisane. */
@@ -43,16 +41,15 @@ const points14 = (a: number) =>
     [-a, -a, -a],
   ]);
 
-const segments7 = (a: number) =>
-  new MapStrict<[Vec3XYZ, Vec3XYZ], [SetStrict<EqualDivisor>, SegmentKey]>([
-    [vec3XYZXYZ([0, 0, -a], [0, 0, a]), [new SetStrict([4, 6]), "🔵z"]],
-    [vec3XYZXYZ([0, -a, 0], [0, a, 0]), [new SetStrict([4, 6]), "🟢y"]],
-    [vec3XYZXYZ([-a, 0, 0], [a, 0, 0]), [new SetStrict([4, 6]), "🔴x"]],
-    [vec3XYZXYZ([-a, a, a], [a, -a, -a]), [new SetStrict([4, 6]), "🟡w"]],
-    [vec3XYZXYZ([a, a, -a], [-a, -a, a]), [new SetStrict([4, 6]), "🟤v"]],
-    [vec3XYZXYZ([a, -a, a], [-a, a, -a]), [new SetStrict([4, 6]), "⚪u"]],
-    [vec3XYZXYZ([-a, -a, -a], [a, a, a]), [new SetStrict([4, 6]), "🟣t"]],
-  ]);
+const segments7 = (a: number): SegmentSpec[] => [
+  [[0, 0, -a], [0, 0, a], [4, 6], "🔵z"],
+  [[0, -a, 0], [0, a, 0], [4, 6], "🟢y"],
+  [[-a, 0, 0], [a, 0, 0], [4, 6], "🔴x"],
+  [[-a, a, a], [a, -a, -a], [4, 6], "🟡w"],
+  [[a, a, -a], [-a, -a, a], [4, 6], "🟤v"],
+  [[a, -a, a], [-a, a, -a], [4, 6], "⚪u"],
+  [[-a, -a, -a], [a, a, a], [4, 6], "🟣t"],
+];
 
 // ── HeapPoints ────────────────────────────────────────────────────
 
@@ -243,6 +240,20 @@ Deno.test("HeapSegments.add — to samo co init, przez callback", () => {
   assertEquals(s.getByXyzAll(0, 0, 0).length, 7);
 });
 
+Deno.test("HeapSegments.add — dzielniki i klucz opcjonalne; kilka zmiennych", () => {
+  const s = new HeapSegments({ points: new HeapPoints() }).add(
+    (a: number, b: number) => [
+      [[0, 0, 0], [a, 0, 0]],
+      [[0, 0, 0], [0, b, 0], [2], ["k1", "k2"]],
+    ],
+    1,
+    2,
+  );
+  assertEquals(s.get(0).inner.size, 2);
+  assertEquals(s.get(1).keys, ["k1", "k2"]);
+  assertEquals(s.get(1).inner.get({ inc: "1/2", dec: "1/2" })?.xyz, [0, 1, 0]);
+});
+
 Deno.test("HeapSegments.get — inner: { inc, dec } → punkt, od pierwszego do ostatniego", () => {
   const s = new HeapSegments({ points: new HeapPoints() }).add(segments7, 1);
   const inner = s.getByKeyOne("🟡w").inner;
@@ -279,24 +290,20 @@ Deno.test("HeapSegments.add — wszystkie albo żaden", () => {
   const points = new HeapPoints();
   const s = new HeapSegments({ points }).add(segments7, 1);
   // zajęty klucz
-  assertThrows(
-    () => s.add(() => [[[[5, 5, 5], [6, 6, 6]], [[2], "🔵z"]]]),
-    Error,
-  );
+  assertThrows(() => s.add(() => [[[5, 5, 5], [6, 6, 6], [2], "🔵z"]]), Error);
   // zły dzielnik
-  assertThrows(
-    () => s.add(() => [[[[5, 5, 5], [6, 6, 6]], [2.5]]]),
-    RangeError,
-  );
+  assertThrows(() => s.add(() => [[[5, 5, 5], [6, 6, 6], [2.5]]]), RangeError);
   // odcinek powtórzony na liście
   assertThrows(
     () =>
       s.add(() => [
-        [[[5, 5, 5], [6, 6, 6]], [2]],
-        [[[6, 6, 6], [5, 5, 5]], [2]],
+        [[5, 5, 5], [6, 6, 6], [2]],
+        [[6, 6, 6], [5, 5, 5], [2]],
       ]),
     Error,
   );
+  // oba punkty w tym samym miejscu (także zapisane inaczej)
+  assertThrows(() => s.add(() => [[["1/2", 0, 0], [0.5, 0, 0]]]), Error);
   assertFalse(s.has(7));
   assertEquals(points.getByXyzAll(5, 5, 5), []);
 });

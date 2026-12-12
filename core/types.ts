@@ -5,16 +5,6 @@
 import type { Vec3XYZ } from "$TypeScriptExtend$";
 import type { HeapId } from "$CoreHeap$/trait.ts";
 
-/** Para dwóch różnych punktów (np. końce odcinka). */
-export type Vec3XYZXYZ<A extends Vec3XYZ, B extends Vec3XYZ> = A extends B
-  ? never
-  : [A, B];
-
-export function vec3XYZXYZ(a: Vec3XYZ, b: Vec3XYZ): [Vec3XYZ, Vec3XYZ] {
-  if (a === b) throw new Error("Points must be different");
-  return [a, b];
-}
-
 /**
  * Zwraca powód, dla którego punktu nie wolno usunąć, albo undefined.
  * Do TODO w HeapTrait: blokada usuwania punktu należącego do odcinka.

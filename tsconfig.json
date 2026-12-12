@@ -15,11 +15,21 @@
       "$CoreHeap$/*": ["./core/controller/heap/*"],
       "@/*": ["./*"],
       "@std/assert": ["./vendor/jsr.io/@std/assert/1.0.19/mod.ts"],
-      "jsr:@std/internal@^1.0.12/build-message": ["./vendor/jsr.io/@std/internal/1.0.14/build_message.ts"],
-      "jsr:@std/internal@^1.0.12/diff": ["./vendor/jsr.io/@std/internal/1.0.14/diff.ts"],
-      "jsr:@std/internal@^1.0.12/diff-str": ["./vendor/jsr.io/@std/internal/1.0.14/diff_str.ts"],
-      "jsr:@std/internal@^1.0.12/format": ["./vendor/jsr.io/@std/internal/1.0.14/format.ts"],
-      "jsr:@std/internal@^1.0.12/styles": ["./vendor/jsr.io/@std/internal/1.0.14/styles.ts"]
+      "jsr:@std/internal@^1.0.12/build-message": [
+        "./vendor/jsr.io/@std/internal/1.0.14/build_message.ts"
+      ],
+      "jsr:@std/internal@^1.0.12/diff": [
+        "./vendor/jsr.io/@std/internal/1.0.14/diff.ts"
+      ],
+      "jsr:@std/internal@^1.0.12/diff-str": [
+        "./vendor/jsr.io/@std/internal/1.0.14/diff_str.ts"
+      ],
+      "jsr:@std/internal@^1.0.12/format": [
+        "./vendor/jsr.io/@std/internal/1.0.14/format.ts"
+      ],
+      "jsr:@std/internal@^1.0.12/styles": [
+        "./vendor/jsr.io/@std/internal/1.0.14/styles.ts"
+      ]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,
