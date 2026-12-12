@@ -15,8 +15,9 @@ export type HeapKey = string;
  * `Value` — co podajemy do `set`, `Entry` — co zwraca `get`.
  */
 export abstract class HeapTrait<Value, Entry> {
-  // TODO: wersje zbiorcze (lista zamiast jednej wartości) w get / del itp.
-  //       — zastanowić się nad potrzebą.
+  // TODO: wersje zbiorcze (lista zamiast jednej wartości) w get / del itp.,
+  //       w tym wszystkie pozycje jako lista danych (dawne getPoints /
+  //       getSegments; printHeap tylko wypisuje) — zastanowić się nad potrzebą.
   // TODO: blokada usuwania punktu, który należy do odcinka w podpiętym stosie
   //       odcinków (dawne addDelGuard) — zachowanie do ustalenia.
 

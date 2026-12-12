@@ -6,11 +6,7 @@
 // SegmentPair, toSegmentPair, SegmentEnds → prywatne #pair i FIRST_KEY / LAST_KEY.
 // Nic ich nie używa — do usunięcia.
 
-import {
-  ReadonlyMapStrict,
-  SetStrict,
-  type Vec3XYZ,
-} from "$TypeScriptExtend$";
+import { ReadonlyMapStrict, SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
 import type {
   EqualDivisor,
   InnerKey,

@@ -15,11 +15,11 @@
     "jsxImportSource": "preact"
   },
   "tasks": {
-    "playground": "deno run -A --watch=core/,plugin/ playground.ts",
-    "check": "deno lint --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
-    "fmt": "deno fmt --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
-    "lint": "deno lint --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
-    "test": "deno test --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt "
+    "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
+    "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
+    "fmt": "deno fmt --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
+    "lint": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",
+    "test": "deno test --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt "
   },
   "imports": {
     "@/": "./",
