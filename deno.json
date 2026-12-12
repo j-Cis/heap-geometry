@@ -41,5 +41,10 @@
     ],
     "jsx": "react-jsx",
     "jsxImportSource": "preact"
+  },
+  "test": {
+    "include": [
+      "**/*.spec.ts"
+    ]
   }
 }

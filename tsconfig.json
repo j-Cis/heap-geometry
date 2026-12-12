@@ -1,10 +1,18 @@
 {
   "compilerOptions": {
     "paths": {
-      "$TypeScriptExtend$": ["./plugin/_.ts"],
-      "$CoreHeap$": ["./core/controller/heap.ts"],
-      "$CoreHeap$/*": ["./core/controller/heap/*"],
-      "@/*": ["./*"]
+      "$TypeScriptExtend$": [
+        "./plugin/_.ts"
+      ],
+      "$CoreHeap$": [
+        "./core/controller/heap.ts"
+      ],
+      "$CoreHeap$/*": [
+        "./core/controller/heap/*"
+      ],
+      "@/*": [
+        "./*"
+      ]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -12,5 +20,8 @@
     "noImplicitOverride": true,
     "noEmit": true,
     "allowImportingTsExtensions": true
-  }
+  },
+  "exclude": [
+    "**/*.spec.ts"
+  ]
 }
