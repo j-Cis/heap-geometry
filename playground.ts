@@ -7,21 +7,9 @@ const points = new HeapPoints({ keys });
 const segments = new HeapSegments({ points, keys });
 
 const SKALA = 1;
-// [początek, koniec, dzielniki?, klucz?]; więcej zmiennych — więcej parametrów: (co z lambda?)
-segments.add((a: number) => [
-  [[0, 0, -a], [0, 0, a], [4, 6], "🔵z"],
-  [[0, -a, 0], [0, a, 0], [4, 6], "🟢y"],
-  [[-a, 0, 0], [a, 0, 0], [4, 6], "🔴x"],
-  [[-a, a, a], [a, -a, -a], [4, 6], "🟡w"],
-  [[a, a, -a], [-a, -a, a], [4, 6], "🟤v"],
-  [[a, -a, a], [-a, a, -a], [4, 6], "⚪u"],
-  [[-a, -a, -a], [a, a, a], [4, 6], "🟣t"],
-], SKALA);
-segments.printHeap;
-points.printHeap;
-const pt = new HeapPoints({ keys: new HeapKeys() });
+
 // [punkt, klucz?]; więcej zmiennych — więcej parametrów:
-pt.add((a: number) => [
+points.add((a: number) => [
   [[0, 0, a], "pZ⁺"], // pt1
   [[0, 0, -a], "pZ⁻"], // pt2
   [[0, a, 0], "pY⁺"], // pt3
@@ -37,6 +25,36 @@ pt.add((a: number) => [
   [[a, a, a], "pT⁺"], // pt13
   [[-a, -a, -a], "pT⁻"], // pt14
 ], SKALA);
+points.addKeys(() => [[0, "p0"]]); // pt0 (to samo: [[0, 0, 0], "p0"])
+// [początek, koniec, dzielniki?, klucz?]; więcej zmiennych — więcej parametrów: (co z lambda?)
+segments.add((a: number) => [
+  [[0, 0, -a], [0, 0, a], [4, 6], "🔵z"],
+  [[0, -a, 0], [0, a, 0], [4, 6], "🟢y"],
+  [[-a, 0, 0], [a, 0, 0], [4, 6], "🔴x"],
+
+  [[-a, a, a], [a, -a, -a], [4, 6], "🟨w"],
+  [[a, a, -a], [-a, -a, a], [4, 6], "🟫v"],
+  [[a, -a, a], [-a, a, -a], [4, 6], "⬜u"],
+  [[-a, -a, -a], [a, a, a], [4, 6], "🟪t"],
+
+[[a, -a, -a], [a, -a, a], [4, 6], "🔵🟨zw"],
+[[-a, -a, -a], [-a, -a, a], [4, 6], "🔵🟫zv"],
+[[-a, a, -a], [-a, a, a], [4, 6], "🔵⬜zu"],
+[[a, a, -a], [a, a, a], [4, 6], "🔵🟪zt"],
+
+[[a, -a, -a], [a, a, -a], [4, 6], "🟢🟨zw"],
+[[-a, -a, a], [-a, a, a], [4, 6], "🟢🟫zv"],
+[[-a, -a, -a], [-a, a, -a], [4, 6], "🟢⬜zu"],
+[[a, -a, a], [a, a, a], [4, 6], "🟢🟪zt"],
+
+[[-a, -a, -a], [a, -a, -a], [4, 6], "🔴🟨zw"],
+[[-a, -a, a], [a, -a, a], [4, 6], "🔴🟫zv"],
+[[-a, a, -a], [a, a, -a], [4, 6], "🔴⬜zu"],
+[[-a, a, a], [a, a, a], [4, 6], "🔴🟪zt"],
+], SKALA);
+segments.printHeap;
+points.printHeap;
+const pt = new HeapPoints({ keys: new HeapKeys() });
+
 // [0, 0, 0] jest od startu — klucz przez addKeys; [cel, klucz], cel: id albo współrzędne:
-pt.addKeys(() => [[0, "p0"]]); // pt0 (to samo: [[0, 0, 0], "p0"])
 pt.printHeap;
