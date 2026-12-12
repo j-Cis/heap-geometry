@@ -12,7 +12,7 @@ import {
   type Vec3XYZ,
 } from "./types.ts";
 
-export class HeapRawPoints extends RawPoints {
+export class HeapPoints extends RawPoints {
   #idByXYZ = new MapStrict<PointXYZ, PointId>();
   #idByKey = new MapStrict<PointKey, PointId>();
   #xyzByID = new MapStrict<PointId, PointXYZ>();

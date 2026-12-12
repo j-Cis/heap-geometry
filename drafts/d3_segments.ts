@@ -1,14 +1,14 @@
 // ./drafts/d3_segments.ts
 
-import { HeapRawSegments } from "./d3/heap_raw_segments__impl.ts";
+import { HeapSegments } from "./d3/heap_raw_segments__impl.ts";
 import { addSegmentsWithPointsEqualDivisor } from "./data.ts";
 import { MapStrict , SetStrict } from "../plugin/collections.ts";
 
-const segments = new HeapRawSegments(addSegmentsWithPointsEqualDivisor(1));
+const segments = new HeapSegments(addSegmentsWithPointsEqualDivisor(1));
 const points = segments.points;
 
-//points.getPoints().log();
-//segments.getSegments().log();
+points.getPoints().log();
+segments.getSegments().log();
 //// końce podane współrzędnymi; brakujące punkty trafiają do `points`
 //const s0 = segments.setSegment([0, 0, 0], [4, 0, 0]);
 //const s1 = segments.setSegment([0, 0, 0], [0, 2, 2]);

@@ -197,12 +197,13 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
     return ![...this.#set].some(inOther);
   }
 
-  /** console.log w Deno pokazuje zawartość jak zwykłego zbioru. */
+  /** console.log w Deno: „ReadonlySetStrict(n) { … }” — prawdziwa nazwa i zawartość. */
   [Symbol.for("Deno.customInspect")](
     inspect: Inspect,
     options: unknown,
   ): string {
-    return inspect(new Set(this.#set), options);
+    return inspect(new Set(this.#set), options)
+      .replace(/^Set(?=\()/, "ReadonlySetStrict");
   }
 }
 
@@ -310,11 +311,12 @@ export class ReadonlyMapStrict<K, V> implements ReadonlyMap<K, V> {
     return this.#map.entries();
   }
 
-  /** console.log w Deno pokazuje zawartość jak zwykłej mapy. */
+  /** console.log w Deno: „ReadonlyMapStrict(n) { … }” — prawdziwa nazwa i zawartość. */
   [Symbol.for("Deno.customInspect")](
     inspect: Inspect,
     options: unknown,
   ): string {
-    return inspect(new Map(this.#map), options);
+    return inspect(new Map(this.#map), options)
+      .replace(/^Map(?=\()/, "ReadonlyMapStrict");
   }
 }

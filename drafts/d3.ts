@@ -1,6 +1,6 @@
 // ./drafts/d3.ts
 
-import { HeapRawPoints } from "./d3/heap_raw_points__impl.ts";
+import { HeapPoints } from "./d3/heap_raw_points__impl.ts";
 import { addPointsKeyByXYZ, addPointsXYZ } from "./data.ts";
 // import type { RawPoints } from "./d3/raw_points__trait.ts";
 
@@ -9,7 +9,7 @@ import { addPointsKeyByXYZ, addPointsXYZ } from "./data.ts";
 //  console.log(p.size, p.getIdByKey("origin"));
 //};
 const SKALA = 1;
-const d3RawPoints = new HeapRawPoints(addPointsXYZ(SKALA));
+const d3RawPoints = new HeapPoints(addPointsXYZ(SKALA));
 d3RawPoints.setKeyByXYZ(addPointsKeyByXYZ(SKALA));
 // d3RawPoints.setKeyByID(0, ["origin", "O"]);
 // d3RawPoints.setKeyByXYZ(1, 1, 1, ["A", "B"]);

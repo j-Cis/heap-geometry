@@ -10,8 +10,17 @@ export type SegmentKeys = SetStrict<SegmentKey>;
 /** Para końców bez zwrotu: mniejsze ID pierwsze. Klucz unikalności odcinka. */
 export type SegmentPair = `${number}-${number}`;
 
-/** Końce ze zwrotem: od `start` do `end`. */
-export type SegmentEnds = readonly [start: PointId, end: PointId];
+/**
+ * Końce odcinka: [pierwszy, ostatni] — punkty pod kluczami `FIRST_KEY` i `LAST_KEY`.
+ * Nie zmieniają się przy zmianie zwrotu.
+ */
+export type SegmentEnds = readonly [first: PointId, last: PointId];
+
+/**
+ * Zwrot wektora odcinka:
+ * "inc" — od pierwszego do ostatniego, "dec" — od ostatniego do pierwszego.
+ */
+export type VectorSense = "inc" | "dec";
 
 /** Końce podane współrzędnymi. */
 export type SegmentXYZ = readonly [
@@ -26,11 +35,20 @@ export type SegmentLine = readonly [
 ];
 
 /**
- * Położenie punktu na odcinku wg zwrotu: [część od początku, część od końca],
- * np. ["1/6", "5/6"]. Dokładne, chyba że każda współrzędna kierunku jest sumą
- * kilku wyrazów (np. 1+√2) — wtedy przybliżone (number).
+ * Położenie punktu na osi odcinka, liczone z obu stron:
+ * `inc` — od pierwszego punktu (rośnie od 0 do 1),
+ * `dec` — od ostatniego punktu (maleje od 1 do 0).
+ * Np. { inc: "1/6", dec: "5/6" }. Stałe — nie zależą od zwrotu.
+ * Dokładne, chyba że każda współrzędna kierunku jest sumą kilku wyrazów
+ * (np. 1+√2) — wtedy przybliżone (number).
  */
-export type InnerKey = readonly [fromStart: Coord, fromEnd: Coord];
+export type InnerKey = { readonly inc: Coord; readonly dec: Coord };
+
+/** Klucz pierwszego punktu odcinka. */
+export const FIRST_KEY: InnerKey = Object.freeze({ inc: 0, dec: 1 });
+
+/** Klucz ostatniego punktu odcinka. */
+export const LAST_KEY: InnerKey = Object.freeze({ inc: 1, dec: 0 });
 
 /** Punkt leżący na odcinku. */
 export type InnerPoint = {
@@ -38,15 +56,14 @@ export type InnerPoint = {
   readonly xyz: Readonly<Vec3XYZ>;
 };
 
-/** Punkty na odcinku: położenie → punkt, w kolejności od początku odcinka. */
+/** Wszystkie punkty odcinka razem z końcami: { inc, dec } → punkt, od pierwszego do ostatniego. */
 export type InnerPoints = ReadonlyMapStrict<InnerKey, InnerPoint>;
 
 export type SegmentEntry = {
   readonly id: SegmentId;
-  readonly ends: SegmentXYZ;
-  readonly endIDs: SegmentEnds;
   readonly inner: InnerPoints;
   readonly keys: readonly SegmentKey[];
+  readonly vectorSense: VectorSense;
 };
 
 /** Dzielniki z etykietą (jedną albo kilkoma): [dzielniki, etykiety]. */

@@ -1,43 +1,49 @@
 // ./drafts/d3/heap_raw_segments__impl.ts
 
 import { MapStrict , SetStrict } from "../../plugin/collections.ts";
-import { HeapRawPoints } from "./heap_raw_points__impl.ts";
+import { HeapPoints } from "./heap_raw_points__impl.ts";
 import type { RawPoints } from "./raw_points__trait.ts";
 import { RawSegments } from "./raw_segments__trait.ts";
+import { toExact } from "./exact/coord.ts";
+import { approxE } from "./exact/exact.ts";
 import {
-  type SegmentEnds,
+  FIRST_KEY,
+  type InnerKey,
+  LAST_KEY,
   type SegmentId,
   type SegmentKey,
   type SegmentKeys,
   type SegmentPair,
   type SegmentsInit,
   toSegmentPair,
+  type VectorSense,
 } from "./segment_types.ts";
 import type { PointId } from "./types.ts";
 
-export class HeapRawSegments extends RawSegments {
-  #endsByID = new MapStrict<SegmentId, SegmentEnds>();
+export class HeapSegments extends RawSegments {
+  /** Wszystkie punkty odcinka razem z końcami: { inc, dec } → ID punktu. */
+  #innerByID = new MapStrict<SegmentId, MapStrict<InnerKey, PointId>>();
+  #senseByID = new MapStrict<SegmentId, VectorSense>();
   #idByPair = new MapStrict<SegmentPair, SegmentId>();
   #idByKey = new MapStrict<SegmentKey, SegmentId>();
   #keyByID = new MapStrict<SegmentId, SegmentKeys>();
-  #innerByID = new MapStrict<SegmentId, SetStrict<PointId>>();
   #segmentsByPoint = new MapStrict<PointId, SetStrict<SegmentId>>();
   #nextID: SegmentId = 0;
 
   /**
    * `segments`: odcinki z dzielnikami (np. `map` z data.ts).
-   * `points`: magazyn punktów; bez niego powstaje nowy `HeapRawPoints`.
+   * `points`: magazyn punktów; bez niego powstaje nowy `HeapPoints`.
    */
   constructor(
     segments: SegmentsInit = [],
-    points: RawPoints = new HeapRawPoints(),
+    points: RawPoints = new HeapPoints(),
   ) {
     super(points);
     this.setSegmentsWithDivisors(segments);
   }
 
   override get size(): number {
-    return this.#endsByID.size;
+    return this.#innerByID.size;
   }
 
   #link(pointId: PointId, id: SegmentId): void {
@@ -57,7 +63,7 @@ export class HeapRawSegments extends RawSegments {
   }
 
   protected override readIDs(): Iterable<SegmentId> {
-    return this.#endsByID.keys();
+    return this.#innerByID.keys();
   }
 
   protected override readIdByPair(pair: SegmentPair): SegmentId | undefined {
@@ -68,8 +74,10 @@ export class HeapRawSegments extends RawSegments {
     return this.#idByKey.get(key);
   }
 
-  protected override readEndsByID(id: SegmentId): SegmentEnds | undefined {
-    return this.#endsByID.get(id);
+  protected override readSenseByID(
+    id: SegmentId,
+  ): VectorSense | undefined {
+    return this.#senseByID.get(id);
   }
 
   protected override readKeyByID(
@@ -80,7 +88,7 @@ export class HeapRawSegments extends RawSegments {
 
   protected override readInnerByID(
     id: SegmentId,
-  ): ReadonlySet<PointId> | undefined {
+  ): ReadonlyMap<InnerKey, PointId> | undefined {
     return this.#innerByID.get(id);
   }
 
@@ -90,26 +98,30 @@ export class HeapRawSegments extends RawSegments {
     return this.#segmentsByPoint.get(pointId);
   }
 
-  protected override writeSegment(ends: SegmentEnds): SegmentId {
-    const pair = toSegmentPair(ends[0], ends[1]);
+  protected override writeSegment(first: PointId, last: PointId): SegmentId {
+    const pair = toSegmentPair(first, last);
     if (this.#idByPair.has(pair)) {
       throw new Error(`Odcinek ${pair} już istnieje — nie można go nadpisać`);
     }
     const id = this.#nextID++;
-    this.#endsByID.set(id, Object.freeze([ends[0], ends[1]] as const));
+    this.#innerByID.set(
+      id,
+      new MapStrict<InnerKey, PointId>([[FIRST_KEY, first], [LAST_KEY, last]]),
+    );
+    this.#senseByID.set(id, "inc");
     this.#idByPair.set(pair, id);
-    this.#link(ends[0], id);
-    this.#link(ends[1], id);
+    this.#link(first, id);
+    this.#link(last, id);
     return id;
   }
 
-  protected override writeDirection(id: SegmentId, ends: SegmentEnds): void {
-    const old = this.#endsByID.get(id);
-    if (old === undefined || old[0] !== ends[1] || old[1] !== ends[0]) {
-      throw new Error(`Zmiana zwrotu odcinka ${id} może tylko zamienić końce`);
+  protected override writeSense(id: SegmentId, sense: VectorSense): void {
+    if (!this.#innerByID.has(id)) {
+      throw new RangeError(`Nie ma odcinka o id ${id}`);
     }
-    this.#endsByID.set(id, Object.freeze([ends[0], ends[1]] as const));
+    this.#senseByID.set(id, sense);
   }
+
 
   protected override writeKey(id: SegmentId, key: SegmentKey): void {
     let keys = this.#keyByID.get(id);
@@ -135,37 +147,47 @@ export class HeapRawSegments extends RawSegments {
     this.#keyByID.clear();
   }
 
-  protected override writeInner(id: SegmentId, pointId: PointId): void {
-    let inner = this.#innerByID.get(id);
-    if (inner === undefined) {
-      inner = new SetStrict<PointId>();
-      this.#innerByID.set(id, inner);
-    }
-    inner.add(pointId);
+  /** Wstawia punkt i układa punkty odcinka od pierwszego do ostatniego (rosnące `inc`). */
+  protected override writeInner(
+    id: SegmentId,
+    key: InnerKey,
+    pointId: PointId,
+  ): void {
+    const inner = this.#innerByID.get(id);
+    if (inner === undefined) throw new RangeError(`Nie ma odcinka o id ${id}`);
+    const sorted = [...inner, [key, pointId] as const].sort(([a], [b]) =>
+      approxE(toExact(a.inc)) - approxE(toExact(b.inc))
+    );
+    this.#innerByID.set(id, new MapStrict(sorted));
     this.#link(pointId, id);
   }
 
   protected override removeInner(id: SegmentId, pointId: PointId): void {
     const inner = this.#innerByID.get(id);
-    if (inner === undefined || !inner.delete(pointId)) return;
-    if (inner.size === 0) this.#innerByID.delete(id);
-    this.#unlink(pointId, id);
+    if (inner === undefined) return;
+    for (const [key, pid] of inner) {
+      if (pid === pointId) {
+        inner.delete(key);
+        this.#unlink(pointId, id);
+        return;
+      }
+    }
   }
 
   protected override removeSegment(id: SegmentId): void {
-    const ends = this.#endsByID.get(id);
-    if (ends === undefined) return;
-    for (const pointId of this.#innerByID.get(id) ?? []) {
-      this.#unlink(pointId, id);
-    }
+    const inner = this.#innerByID.get(id);
+    if (inner === undefined) return;
+    const first = inner.get(FIRST_KEY);
+    const last = inner.get(LAST_KEY);
+    for (const pointId of inner.values()) this.#unlink(pointId, id);
     for (const key of this.#keyByID.get(id) ?? []) {
       this.#idByKey.delete(key);
     }
-    this.#unlink(ends[0], id);
-    this.#unlink(ends[1], id);
+    if (first !== undefined && last !== undefined) {
+      this.#idByPair.delete(toSegmentPair(first, last));
+    }
     this.#innerByID.delete(id);
     this.#keyByID.delete(id);
-    this.#idByPair.delete(toSegmentPair(ends[0], ends[1]));
-    this.#endsByID.delete(id);
+    this.#senseByID.delete(id);
   }
 }

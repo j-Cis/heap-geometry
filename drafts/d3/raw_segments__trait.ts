@@ -4,10 +4,12 @@
 import { MapStrict ,ReadonlyMapStrict, SetStrict } from "../../plugin/collections.ts";
 import type { RawPoints } from "./raw_points__trait.ts";
 import {
+  FIRST_KEY,
   hasKeys,
   type InnerKey,
   type InnerPoint,
   type InnerPoints,
+  LAST_KEY,
   type SegmentEnds,
   type SegmentEntry,
   type SegmentId,
@@ -17,6 +19,7 @@ import {
   type SegmentsInit,
   type SegmentXYZ,
   toSegmentPair,
+  type VectorSense,
 } from "./segment_types.ts";
 import {
   type EqualDivisor,
@@ -35,11 +38,12 @@ import {
   toCoordVec,
   toExactVec,
 } from "./vec3.ts";
-import { toCoord } from "./exact/coord.ts";
+import { toCoord, toExact } from "./exact/coord.ts";
 import {
   approxE,
   type Exact,
   exactInt,
+  exactOf,
   invE,
   isZeroE,
   mulE,
@@ -91,26 +95,38 @@ export abstract class RawSegments {
   protected abstract readIDs(): Iterable<SegmentId>;
   protected abstract readIdByPair(pair: SegmentPair): SegmentId | undefined;
   protected abstract readIdByKey(key: SegmentKey): SegmentId | undefined;
-  protected abstract readEndsByID(id: SegmentId): SegmentEnds | undefined;
+  protected abstract readSenseByID(id: SegmentId): VectorSense | undefined;
   protected abstract readKeyByID(
     id: SegmentId,
   ): ReadonlySet<SegmentKey> | undefined;
+  /**
+   * Wszystkie punkty odcinka razem z końcami: { inc, dec } → ID punktu.
+   * Pierwszy punkt pod `FIRST_KEY`, ostatni pod `LAST_KEY`.
+   */
   protected abstract readInnerByID(
     id: SegmentId,
-  ): ReadonlySet<PointId> | undefined;
+  ): ReadonlyMap<InnerKey, PointId> | undefined;
   /** Odcinki, których końcem jest punkt albo na których punkt leży. */
   protected abstract readSegmentsOfPoint(
     pointId: PointId,
   ): ReadonlySet<SegmentId> | undefined;
 
-  /** Zapis nowego odcinka bez sprawdzania; zwraca nowe ID. */
-  protected abstract writeSegment(ends: SegmentEnds): SegmentId;
-  /** Zmiana zwrotu: te same końce w odwrotnej kolejności. */
-  protected abstract writeDirection(id: SegmentId, ends: SegmentEnds): void;
+  /**
+   * Zapis nowego odcinka bez sprawdzania; zwraca nowe ID.
+   * Zapisuje `first` pod `FIRST_KEY`, `last` pod `LAST_KEY` i zwrot "inc".
+   */
+  protected abstract writeSegment(first: PointId, last: PointId): SegmentId;
+  /** Zmiana zwrotu; punkty i ich klucze zostają. */
+  protected abstract writeSense(id: SegmentId, sense: VectorSense): void;
   protected abstract writeKey(id: SegmentId, key: SegmentKey): void;
   protected abstract removeKey(id: SegmentId, key: SegmentKey): void;
   protected abstract removeKeysAll(): void;
-  protected abstract writeInner(id: SegmentId, pointId: PointId): void;
+  /** Zapis punktu na odcinku pod kluczem { inc, dec }. */
+  protected abstract writeInner(
+    id: SegmentId,
+    key: InnerKey,
+    pointId: PointId,
+  ): void;
   protected abstract removeInner(id: SegmentId, pointId: PointId): void;
   /** Usuwa odcinek z kluczami i punktami wewnętrznymi; same punkty zostają. */
   protected abstract removeSegment(id: SegmentId): void;
@@ -142,10 +158,34 @@ export abstract class RawSegments {
     return this.#pointID(p) ?? this.points.setPoint(p[0], p[1], p[2]);
   }
 
+  /** Końce: [pierwszy, ostatni] — punkty pod `FIRST_KEY` i `LAST_KEY`. */
+  #endsOf(id: SegmentId): SegmentEnds | undefined {
+    const inner = this.readInnerByID(id);
+    const first = inner?.get(FIRST_KEY);
+    const last = inner?.get(LAST_KEY);
+    return first === undefined || last === undefined ? undefined : [first, last];
+  }
+
   #requireID(id: SegmentId): SegmentEnds {
-    const ends = this.readEndsByID(id);
+    const ends = this.#endsOf(id);
     if (ends === undefined) throw new RangeError(`Nie ma odcinka o id ${id}`);
     return ends;
+  }
+
+  #hasPoint(id: SegmentId, pointId: PointId): boolean {
+    return [...(this.readInnerByID(id)?.values() ?? [])].includes(pointId);
+  }
+
+  /** Klucz { inc, dec } punktu leżącego na prostej odcinka. */
+  #positionKey(ends: SegmentEnds, p: ExactVec3): InnerKey {
+    const a = this.#exact(ends[0]);
+    const t = this.#ratio(sub(p, a), sub(this.#exact(ends[1]), a));
+    return typeof t === "number"
+      ? Object.freeze({ inc: t, dec: 1 - t })
+      : Object.freeze({
+        inc: toCoord(t),
+        dec: toCoord(subE(exactInt(1n), t)),
+      });
   }
 
   #findByEnds(a: XYZ, b: XYZ): SegmentId | undefined {
@@ -171,13 +211,20 @@ export abstract class RawSegments {
     return id;
   }
 
+  /** Końce wg zwrotu: [początek, koniec]. */
+  #directed(id: SegmentId): SegmentEnds {
+    const [first, last] = this.#requireID(id);
+    return this.readSenseByID(id) === "dec" ? [last, first] : [first, last];
+  }
+
   #endsXYZ(ends: SegmentEnds): SegmentXYZ {
     return Object.freeze([this.#xyz(ends[0]), this.#xyz(ends[1])] as const);
   }
 
   #endsByID(id: SegmentId): SegmentXYZ | undefined {
-    const ends = this.readEndsByID(id);
-    return ends === undefined ? undefined : this.#endsXYZ(ends);
+    return this.#endsOf(id) === undefined
+      ? undefined
+      : this.#endsXYZ(this.#directed(id));
   }
 
   #endsByKey(key: SegmentKey): SegmentXYZ | undefined {
@@ -199,24 +246,17 @@ export abstract class RawSegments {
     return isPositive(t) && isPositive(subE(dot(d, d), t));
   }
 
+  /** Wszystkie punkty odcinka (z końcami), od pierwszego do ostatniego. */
   #inner(id: SegmentId): InnerPoints {
-    const ends = this.readEndsByID(id);
-    if (ends === undefined) return new ReadonlyMapStrict();
-    const a = this.#exact(ends[0]);
-    const d = sub(this.#exact(ends[1]), a);
-    const rows = [...(this.readInnerByID(id) ?? [])].map((pointId) => {
-      const t = this.#ratio(sub(this.#exact(pointId), a), d);
-      const order = typeof t === "number" ? t : approxE(t);
-      const key: InnerKey = typeof t === "number"
-        ? Object.freeze([t, 1 - t] as const)
-        : Object.freeze([toCoord(t), toCoord(subE(exactInt(1n), t))] as const);
-      const point: InnerPoint = Object.freeze({
-        id: pointId,
-        xyz: this.#xyz(pointId),
-      });
-      return [order, key, point] as const;
-    });
-    rows.sort(([p], [q]) => p - q);
+    const rows = [...(this.readInnerByID(id) ?? [])]
+      .map(([key, pointId]) => {
+        const point: InnerPoint = Object.freeze({
+          id: pointId,
+          xyz: this.#xyz(pointId),
+        });
+        return [approxE(toExact(key.inc)), key, point] as const;
+      })
+      .sort(([p], [q]) => p - q);
     return new ReadonlyMapStrict(rows.map(([, key, point]) => [key, point]));
   }
 
@@ -268,19 +308,18 @@ export abstract class RawSegments {
       batch.add(pair);
     }
     return list.map(([a, b]) =>
-      this.writeSegment([this.#ensurePoint(a), this.#ensurePoint(b)])
+      this.writeSegment(this.#ensurePoint(a), this.#ensurePoint(b))
     );
   }
 
   getSegment(id: SegmentId): SegmentEntry | undefined {
-    const endIDs = this.readEndsByID(id);
-    if (endIDs === undefined) return undefined;
+    const sense = this.readSenseByID(id);
+    if (sense === undefined) return undefined;
     return Object.freeze({
       id,
-      ends: this.#endsXYZ(endIDs),
-      endIDs,
       inner: this.#inner(id),
       keys: Object.freeze(this.#keyByID(id)),
+      vectorSense: sense,
     });
   }
 
@@ -368,9 +407,13 @@ export abstract class RawSegments {
     const result = new SetStrict<PointId>();
     for (const n of divisors) {
       for (let k = 1; k < n; k++) {
-        const p = toCoordVec(lerp(a, b, rat(BigInt(k), BigInt(n))));
-        const pid = this.#ensurePoint(p);
-        if (!this.readInnerByID(id)?.has(pid)) this.writeInner(id, pid);
+        const t = rat(BigInt(k), BigInt(n));
+        const pid = this.#ensurePoint(toCoordVec(lerp(a, b, t)));
+        const key: InnerKey = Object.freeze({
+          inc: toCoord(exactOf(t)),
+          dec: toCoord(exactOf(rat(BigInt(n - k), BigInt(n)))),
+        });
+        if (!this.#hasPoint(id, pid)) this.writeInner(id, key, pid);
         result.add(pid);
       }
     }
@@ -379,19 +422,40 @@ export abstract class RawSegments {
 
   // ── zwrot i prosta nośna ────────────────────────────────────────
 
-  /** Odwraca zwrot odcinka. */
-  flipByID(id: SegmentId): void {
-    const [start, end] = this.#requireID(id);
-    this.writeDirection(id, [end, start]);
+  #toggle(ids: readonly SegmentId[]): void {
+    for (const id of new SetStrict(ids)) {
+      this.writeSense(id, this.readSenseByID(id) === "dec" ? "inc" : "dec");
+    }
   }
 
-  flipByEnds(start: XYZ, end: XYZ): void {
-    this.flipByID(this.#requireEnds(start, end));
+  /** Przełącza zwrot wektora "inc" ↔ "dec" — wszystkie albo żaden. */
+  toggleVectorSenseByID(id: SegmentId): void;
+  toggleVectorSenseByID(ids: readonly SegmentId[]): void;
+  toggleVectorSenseByID(arg: SegmentId | readonly SegmentId[]): void {
+    const ids = typeof arg === "number" ? [arg] : arg;
+    for (const id of ids) this.#requireID(id);
+    this.#toggle(ids);
+  }
+
+  toggleVectorSenseByEnds(start: XYZ, end: XYZ): void;
+  toggleVectorSenseByEnds(list: readonly SegmentXYZ[]): void;
+  toggleVectorSenseByEnds(
+    ...args: [start: XYZ, end: XYZ] | [list: readonly SegmentXYZ[]]
+  ): void {
+    const list: readonly SegmentXYZ[] = args.length === 2 ? [args] : args[0];
+    this.#toggle(list.map(([a, b]) => this.#requireEnds(a, b)));
+  }
+
+  toggleVectorSenseByKey(key: SegmentKey): void;
+  toggleVectorSenseByKey(keys: readonly SegmentKey[]): void;
+  toggleVectorSenseByKey(arg: SegmentKey | readonly SegmentKey[]): void {
+    const keys = typeof arg === "string" ? [arg] : arg;
+    this.#toggle(keys.map((key) => this.#requireKey(key)));
   }
 
   /** Ustawia zwrot tak, by odcinek zaczynał się w `start` (musi być jego końcem). */
   setStartByID(id: SegmentId, start: XYZ): void {
-    const [a, b] = this.#requireID(id);
+    const [a, b] = this.#directed(id);
     const s = this.#pointID(start);
     if (s === a) return;
     if (s !== b) {
@@ -399,13 +463,13 @@ export abstract class RawSegments {
         `Punkt ${showXYZ(start)} nie jest końcem odcinka o id ${id}`,
       );
     }
-    this.writeDirection(id, [b, a]);
+    this.#toggle([id]);
   }
 
   /** Prosta nośna: [punkt startu, wektor start → end]. */
   getLineByID(id: SegmentId): SegmentLine | undefined {
-    const ends = this.readEndsByID(id);
-    if (ends === undefined) return undefined;
+    if (this.#endsOf(id) === undefined) return undefined;
+    const ends = this.#directed(id);
     const a = this.#exact(ends[0]);
     return Object.freeze(
       [this.#xyz(ends[0]), toCoordVec(sub(this.#exact(ends[1]), a))] as const,
@@ -414,7 +478,7 @@ export abstract class RawSegments {
 
   // ── punkty na odcinku ───────────────────────────────────────────
 
-  /** Punkty na odcinku: [część od początku, część od końca] → punkt, od początku odcinka. */
+  /** Wszystkie punkty odcinka (z końcami): { inc, dec } → punkt, od pierwszego do ostatniego. */
   getInnerByID(id: SegmentId): InnerPoints {
     return this.#inner(id);
   }
@@ -426,7 +490,6 @@ export abstract class RawSegments {
   setInnerByID(id: SegmentId, inner: XYZ | readonly XYZ[]): PointId[] {
     const ends = this.#requireID(id);
     const list: readonly XYZ[] = isXYZ(inner) ? [inner] : inner;
-    const current = this.readInnerByID(id);
     const batch = new SetStrict<string>();
     for (const p of list) {
       if (!this.#liesInside(ends, p)) {
@@ -435,7 +498,7 @@ export abstract class RawSegments {
         );
       }
       const pid = this.#pointID(p);
-      if (pid !== undefined && current?.has(pid)) {
+      if (pid !== undefined && this.#hasPoint(id, pid)) {
         throw new Error(`Punkt ${showXYZ(p)} już leży na odcinku o id ${id}`);
       }
       const key = toPointXYZ(p[0], p[1], p[2]);
@@ -446,21 +509,25 @@ export abstract class RawSegments {
     }
     return list.map((p) => {
       const pid = this.#ensurePoint(p);
-      this.writeInner(id, pid);
+      this.writeInner(id, this.#positionKey(ends, toExactVec(p)), pid);
       return pid;
     });
   }
 
   /** Odłącza punkty od odcinka (punkty zostają w `points`) — wszystkie albo żaden. */
   delInnerByID(id: SegmentId, inner: XYZ | readonly XYZ[]): void {
-    this.#requireID(id);
+    const [first, last] = this.#requireID(id);
     const list: readonly XYZ[] = isXYZ(inner) ? [inner] : inner;
-    const current = this.readInnerByID(id);
     const pids = list.map((p) => {
       const pid = this.#pointID(p);
-      if (pid === undefined || !current?.has(pid)) {
+      if (pid === undefined || !this.#hasPoint(id, pid)) {
         throw new RangeError(
           `Punkt ${showXYZ(p)} nie leży na odcinku o id ${id}`,
+        );
+      }
+      if (pid === first || pid === last) {
+        throw new RangeError(
+          `Punkt ${showXYZ(p)} jest pierwszym albo ostatnim punktem odcinka o id ${id}`,
         );
       }
       return pid;
