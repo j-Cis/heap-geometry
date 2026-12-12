@@ -1,12 +1,12 @@
 // ./drafts/d3/types.ts
 
 import {
-  type Coord,
-  coordKey,
-  exactParse,
+  type Exact,
+  exactFromRaw,
+  exactKey,
+  exactRawParse,
   ReadonlyMapStrict,
   SetStrict,
-  toCoord,
   type Vec3XYZ,
 } from "$TypeScriptExtend$";
 
@@ -23,12 +23,12 @@ export type PointEntry = {
   readonly keys: readonly PointKey[];
 };
 
-export const toPointXYZ = (x: Coord, y: Coord, z: Coord): PointXYZ =>
-  `${coordKey(x)},${coordKey(y)},${coordKey(z)}`;
+export const toPointXYZ = (x: Exact, y: Exact, z: Exact): PointXYZ =>
+  `${exactKey(x)},${exactKey(y)},${exactKey(z)}`;
 
 /** Zwraca zamrożoną kopię: zapis do niej rzuca błąd. */
 export const fromPointXYZ = (xyz: PointXYZ): Readonly<Vec3XYZ> => {
-  const [x, y, z] = xyz.split(",").map((t) => toCoord(exactParse(t)));
+  const [x, y, z] = xyz.split(",").map((t) => exactFromRaw(exactRawParse(t)));
   return Object.freeze<Vec3XYZ>([x!, y!, z!]);
 };
 
@@ -81,7 +81,7 @@ export type SegmentLine = readonly [
  * Dokładne, chyba że każda współrzędna kierunku jest sumą kilku wyrazów
  * (np. 1+√2) — wtedy przybliżone (number).
  */
-export type InnerKey = { readonly inc: Coord; readonly dec: Coord };
+export type InnerKey = { readonly inc: Exact; readonly dec: Exact };
 
 /** Klucz pierwszego punktu odcinka. */
 export const FIRST_KEY: InnerKey = Object.freeze({ inc: 0, dec: 1 });

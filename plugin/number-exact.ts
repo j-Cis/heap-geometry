@@ -1,7 +1,9 @@
 // ./drafts/d3/exact/exact.ts
 //
-// Liczba dokładna: suma wyrazów (ułamek zwykły) · (pierwiastek).
-// Np. 1 + √2/2 → { "" : 1/1, "2^6" : 1/2 }. Zero = pusta mapa.
+// Dwie postacie liczby dokładnej:
+// - Exact    — dla człowieka: liczba całkowita albo tekst ("-1/3", "√2/2", "1+∛2").
+// - ExactRaw — dla komputera, do liczenia: mapa pierwiastek → ułamek zwykły,
+//   np. 1 + √2/2 → { "" => [1n, 1n], "2^6" => [1n, 2n] }. Zero = pusta mapa.
 
 import { MapStrict, SetStrict } from "./collections.ts";
 import {
@@ -26,14 +28,17 @@ import {
   type RootDegree,
 } from "./number-radical.ts";
 
-export type Exact = ReadonlyMap<RadicalKey, Fraction>;
+/** Liczba dokładna dla komputera (do liczenia): pierwiastek → ułamek zwykły. */
+export type ExactRaw = ReadonlyMap<RadicalKey, Fraction>;
 
-export const E_ZERO: Exact = new MapStrict();
+export const E_RAW_ZERO: ExactRaw = new MapStrict();
 
-export const exactOf = (q: Fraction, key: RadicalKey = RD_ONE_KEY): Exact =>
-  frIsZero(q) ? E_ZERO : new MapStrict([[key, q]]);
+export const exactRawOf = (
+  q: Fraction,
+  key: RadicalKey = RD_ONE_KEY,
+): ExactRaw => frIsZero(q) ? E_RAW_ZERO : new MapStrict([[key, q]]);
 
-export const exactInt = (n: bigint): Exact => exactOf(fr(n));
+export const exactRawInt = (n: bigint): ExactRaw => exactRawOf(fr(n));
 
 const put = (
   out: MapStrict<RadicalKey, Fraction>,
@@ -45,24 +50,25 @@ const put = (
   else out.set(key, sum);
 };
 
-export const eAdd = (a: Exact, b: Exact): Exact => {
+export const eRawAdd = (a: ExactRaw, b: ExactRaw): ExactRaw => {
   const out = new MapStrict(a);
   for (const [key, q] of b) put(out, key, q);
   return out;
 };
 
-export const eNeg = (a: Exact): Exact =>
+export const eRawNeg = (a: ExactRaw): ExactRaw =>
   new MapStrict([...a].map(([key, q]) => [key, frNeg(q)]));
 
-export const eSub = (a: Exact, b: Exact): Exact => eAdd(a, eNeg(b));
+export const eRawSub = (a: ExactRaw, b: ExactRaw): ExactRaw =>
+  eRawAdd(a, eRawNeg(b));
 
 /** Mnożenie przez ułamek zwykły. */
-export const eScale = (a: Exact, q: Fraction): Exact => {
-  if (frIsZero(q)) return E_ZERO;
+export const eRawScale = (a: ExactRaw, q: Fraction): ExactRaw => {
+  if (frIsZero(q)) return E_RAW_ZERO;
   return new MapStrict([...a].map(([key, c]) => [key, frMul(c, q)]));
 };
 
-export const eMul = (a: Exact, b: Exact): Exact => {
+export const eRawMul = (a: ExactRaw, b: ExactRaw): ExactRaw => {
   const out = new MapStrict<RadicalKey, Fraction>();
   for (const [ka, qa] of a) {
     for (const [kb, qb] of b) {
@@ -74,25 +80,25 @@ export const eMul = (a: Exact, b: Exact): Exact => {
 };
 
 /** Odwrotność liczby jednowyrazowej (q·R); dla sumy wyrazów → undefined. */
-export const eInv = (a: Exact): Exact | undefined => {
+export const eRawInv = (a: ExactRaw): ExactRaw | undefined => {
   if (a.size !== 1) return undefined;
   const [[key, [num, den]]] = [...a] as [[RadicalKey, Fraction]];
   if (num === 0n) return undefined;
   const [m, invKey] = rdInverse(key);
-  return exactOf(fr(den, num * m), invKey);
+  return exactRawOf(fr(den, num * m), invKey);
 };
 
-export const eIsZero = (a: Exact): boolean => a.size === 0;
+export const eRawIsZero = (a: ExactRaw): boolean => a.size === 0;
 
 /** Przybliżenie — tylko do porównań znaku i sortowania, nie do przechowywania. */
-export const eApprox = (a: Exact): number => {
+export const eRawApprox = (a: ExactRaw): number => {
   let value = 0;
   for (const [key, q] of a) value += frApprox(q) * rdApprox(key);
   return value;
 };
 
 /** Liczba całkowita (bez pierwiastków i ułamka) albo undefined. */
-export const integerOf = (a: Exact): bigint | undefined => {
+export const eRawIntegerOf = (a: ExactRaw): bigint | undefined => {
   if (a.size === 0) return 0n;
   if (a.size !== 1) return undefined;
   const q = a.get(RD_ONE_KEY);
@@ -131,10 +137,10 @@ const decimalToFraction = (text: string): Fraction => {
 };
 
 /** Wczytuje zapis tekstowy. Błędny zapis → RangeError. */
-export const exactParse = (input: string): Exact => {
+export const exactRawParse = (input: string): ExactRaw => {
   const text = input.replace(/\s+/g, "").replaceAll("−", "-");
   if (text === "") throw new RangeError("Pusty zapis liczby");
-  let result = E_ZERO;
+  let result = E_RAW_ZERO;
   let pos = 0;
   while (pos < text.length) {
     TERM.lastIndex = pos;
@@ -150,10 +156,10 @@ export const exactParse = (input: string): Exact => {
     if (sign === "-") q = [-q[0], q[1]];
     if (den !== undefined) q = frMul(q, fr(1n, BigInt(den)));
     if (root === undefined) {
-      result = eAdd(result, exactOf(q));
+      result = eRawAdd(result, exactRawOf(q));
     } else {
       const [outside, key] = rdOf(BigInt(radicand!), SIGN_DEGREE[root]!);
-      result = eAdd(result, exactOf(frMul(q, fr(outside)), key));
+      result = eRawAdd(result, exactRawOf(frMul(q, fr(outside)), key));
     }
     pos += all.length;
   }
@@ -161,7 +167,7 @@ export const exactParse = (input: string): Exact => {
 };
 
 /** Zapis jednoznaczny: najpierw część wymierna, potem pierwiastki w stałej kolejności. */
-export const exactText = (a: Exact): string => {
+export const exactRawText = (a: ExactRaw): string => {
   if (a.size === 0) return "0";
   const terms = [...a].sort(([x], [y]) => compareKeys(x, y));
   return terms
@@ -182,28 +188,30 @@ export const exactText = (a: Exact): string => {
 // ./drafts/d3/exact/coord.ts
 
 /**
- * Współrzędna: liczba całkowita (1) albo zapis dokładny ("1", "-1/3", "√2/2", "1+∛2").
- * Na wyjściu: całkowite jako number, reszta jako tekst.
+ * Liczba dokładna dla człowieka: liczba całkowita (1) albo tekst
+ * ("1", "-1/3", "√2/2", "1+∛2"). Na wyjściu: całkowite jako number, reszta jako tekst.
  */
-export type Coord = number | string;
+export type Exact = number | string;
 
-/** Coord → liczba dokładna. Liczba z kropką bierze zapis dziesiętny dosłownie: 0.5 → 1/2. */
-export const toExact = (c: Coord): Exact => {
-  if (typeof c === "string") return exactParse(c);
+/** Exact → ExactRaw. Liczba z kropką bierze zapis dziesiętny dosłownie: 0.5 → 1/2. */
+export const exactToRaw = (c: Exact): ExactRaw => {
+  if (typeof c === "string") return exactRawParse(c);
   if (!Number.isFinite(c)) {
     throw new RangeError(`Współrzędna ${c} nie jest liczbą`);
   }
-  return Number.isInteger(c) ? exactInt(BigInt(c)) : exactParse(String(c));
+  return Number.isInteger(c)
+    ? exactRawInt(BigInt(c))
+    : exactRawParse(String(c));
 };
 
-/** Liczba dokładna → Coord. */
-export const toCoord = (a: Exact): Coord => {
-  const n = integerOf(a);
+/** ExactRaw → Exact. */
+export const exactFromRaw = (a: ExactRaw): Exact => {
+  const n = eRawIntegerOf(a);
   return n !== undefined && n <= BigInt(Number.MAX_SAFE_INTEGER) &&
       n >= BigInt(Number.MIN_SAFE_INTEGER)
     ? Number(n)
-    : exactText(a);
+    : exactRawText(a);
 };
 
-/** Jednoznaczny tekst współrzędnej — do kluczy map. */
-export const coordKey = (c: Coord): string => exactText(toExact(c));
+/** Jednoznaczny tekst liczby Exact — do kluczy map ("2/4" i "1/2" → "1/2"). */
+export const exactKey = (c: Exact): string => exactRawText(exactToRaw(c));

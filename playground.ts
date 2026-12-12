@@ -49,43 +49,42 @@ segments.add(
 segments.printHeap;
 points.printHeap;
 
-const addPointsXYZ = (a: number): Vec3XYZ[] => [
-  [0, 0, a], // pt1
-  [0, 0, -a], // pt2
-  [0, a, 0], // pt3
-  [0, -a, 0], // pt4
-  [a, 0, 0], // pt5
-  [-a, 0, 0], // pt6
-  [a, -a, -a], // pt7
-  [-a, a, a], // pt8
-  [-a, -a, a], // pt9
-  [a, a, -a], // pt10
-  [-a, a, -a], // pt11
-  [a, -a, a], // pt12
-  [a, a, a], // pt13
-  [-a, -a, -a], // pt14
-];
-
-const addPointsKeyByXYZ = (
-  a: number,
-): [Vec3XYZ, ReadonlySet<PointKey>][] => [
-  [[0, 0, 0], new SetStrict<PointKey>(["p0"])], // pt0
-  [[0, 0, a], new SetStrict<PointKey>(["pZ⁺"])], // pt1
-  [[0, 0, -a], new SetStrict<PointKey>(["pZ⁻"])], // pt2
-  [[0, a, 0], new SetStrict<PointKey>(["pY⁺"])], // pt3
-  [[0, -a, 0], new SetStrict<PointKey>(["pY⁻"])], // pt4
-  [[a, 0, 0], new SetStrict<PointKey>(["pX⁺"])], // pt5
-  [[-a, 0, 0], new SetStrict<PointKey>(["pX⁻"])], // pt6
-
-  [[a, -a, -a], new SetStrict<PointKey>(["pW⁺"])], // pt7
-  [[-a, a, a], new SetStrict<PointKey>(["pW⁻"])], // pt8
-  [[-a, -a, a], new SetStrict<PointKey>(["pV⁺"])], // pt9
-  [[a, a, -a], new SetStrict<PointKey>(["pV⁻"])], // pt10
-  [[-a, a, -a], new SetStrict<PointKey>(["pU⁺"])], // pt11
-  [[a, -a, a], new SetStrict<PointKey>(["pU⁻"])], // pt12
-  [[a, a, a], new SetStrict<PointKey>(["pT⁺"])], // pt13
-  [[-a, -a, -a], new SetStrict<PointKey>(["pT⁻"])], // pt14
-];
-
 const SKALA = 1;
 const pt = new HeapPoints();
+pt.add((a: number) =>
+  new SetStrict<Vec3XYZ>([
+    [0, 0, a], // pt1
+    [0, 0, -a], // pt2
+    [0, a, 0], // pt3
+    [0, -a, 0], // pt4
+    [a, 0, 0], // pt5
+    [-a, 0, 0], // pt6
+    [a, -a, -a], // pt7
+    [-a, a, a], // pt8
+    [-a, -a, a], // pt9
+    [a, a, -a], // pt10
+    [-a, a, -a], // pt11
+    [a, -a, a], // pt12
+    [a, a, a], // pt13
+    [-a, -a, -a], // pt14
+  ]), SKALA);
+pt.addKeys((a: number) =>
+  new SetStrict<[Vec3XYZ, SetStrict<PointKey>]>([
+    [[0, 0, 0], new SetStrict<PointKey>(["p0"])], // pt0
+    [[0, 0, a], new SetStrict<PointKey>(["pZ⁺"])], // pt1
+    [[0, 0, -a], new SetStrict<PointKey>(["pZ⁻"])], // pt2
+    [[0, a, 0], new SetStrict<PointKey>(["pY⁺"])], // pt3
+    [[0, -a, 0], new SetStrict<PointKey>(["pY⁻"])], // pt4
+    [[a, 0, 0], new SetStrict<PointKey>(["pX⁺"])], // pt5
+    [[-a, 0, 0], new SetStrict<PointKey>(["pX⁻"])], // pt6
+
+    [[a, -a, -a], new SetStrict<PointKey>(["pW⁺"])], // pt7
+    [[-a, a, a], new SetStrict<PointKey>(["pW⁻"])], // pt8
+    [[-a, -a, a], new SetStrict<PointKey>(["pV⁺"])], // pt9
+    [[a, a, -a], new SetStrict<PointKey>(["pV⁻"])], // pt10
+    [[-a, a, -a], new SetStrict<PointKey>(["pU⁺"])], // pt11
+    [[a, -a, a], new SetStrict<PointKey>(["pU⁻"])], // pt12
+    [[a, a, a], new SetStrict<PointKey>(["pT⁺"])], // pt13
+    [[-a, -a, -a], new SetStrict<PointKey>(["pT⁻"])], // pt14
+  ]), SKALA);
+pt.printHeap;

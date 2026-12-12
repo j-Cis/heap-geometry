@@ -1,7 +1,7 @@
 // ./drafts/d3/heap_trait.ts
 
 import {
-  type Coord,
+  type Exact,
   MapStrict,
   ReadonlyMapStrict,
   SetStrict,
@@ -31,7 +31,7 @@ export abstract class HeapTrait<Value, Entry> {
   abstract del(id: HeapId): void;
 
   /** Wszystkie pozycje zawierające punkt (x, y, z). */
-  abstract getByXyzAll(x: Coord, y: Coord, z: Coord): Entry[];
+  abstract getByXyzAll(x: Exact, y: Exact, z: Exact): Entry[];
 
   /** Wszystkie istniejące id (dla `printHeap`). */
   protected abstract ids(): Iterable<HeapId>;

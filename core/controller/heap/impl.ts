@@ -1,18 +1,18 @@
 // ./drafts/d3/heap.ts
 
 import {
-  type Coord,
-  eApprox,
-  exactOf,
+  eRawApprox,
+  type Exact,
+  exactFromRaw,
+  exactRawOf,
+  exactToRaw,
   fr,
   lerp,
   MapStrict,
   ReadonlyMapStrict,
   SetStrict,
-  toCoord,
-  toCoordVec,
-  toExact,
-  toExactVec,
+  vec3FromRaw,
+  vec3ToRaw,
   type Vec3XYZ,
 } from "$TypeScriptExtend$";
 
@@ -25,6 +25,7 @@ import {
   type InnerKey,
   LAST_KEY,
   ORIGIN,
+  type PointKey,
   type PointXYZ,
   type SegmentsInit,
   toPointXYZ,
@@ -95,9 +96,70 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
   }
 
   /** Punkt (x, y, z), jeśli istnieje. */
-  getByXyzAll(x: Coord, y: Coord, z: Coord): HeapPointEntry[] {
+  getByXyzAll(x: Exact, y: Exact, z: Exact): HeapPointEntry[] {
     const id = this.#idByXYZ.get(toPointXYZ(x, y, z));
     return id === undefined ? [] : [this.get(id)];
+  }
+
+  /**
+   * Dodaje punkty z callbacka: `points.add(budowa, ...zmienne)`.
+   * Punkt, który już jest, albo powtórzony na liście → błąd; wszystkie albo żaden.
+   * Zwraca ten sam magazyn.
+   */
+  add<Args extends readonly unknown[]>(
+    build: (...args: Args) => Iterable<XYZ>,
+    ...args: Args
+  ): this {
+    const list = [...build(...args)];
+    const batch = new SetStrict<PointXYZ>();
+    for (const xyz of list) {
+      const key = toPointXYZ(xyz[0], xyz[1], xyz[2]);
+      const owner = this.#idByXYZ.get(key);
+      if (owner !== undefined) {
+        throw new Error(`Punkt ${showXYZ(xyz)} już istnieje (id ${owner})`);
+      }
+      if (batch.has(key)) {
+        throw new Error(`Punkt ${showXYZ(xyz)} powtarza się na liście`);
+      }
+      batch.add(key);
+    }
+    for (const xyz of list) this.set(xyz);
+    return this;
+  }
+
+  /**
+   * Dodaje klucze istniejącym punktom z callbacka: `points.addKeys(budowa, ...zmienne)`.
+   * Callback zwraca pary [współrzędne, klucze]. Brak punktu o tych współrzędnych
+   * albo klucz zajęty przez inny punkt → błąd; wszystkie albo żaden.
+   * Zwraca ten sam magazyn.
+   */
+  addKeys<Args extends readonly unknown[]>(
+    build: (
+      ...args: Args
+    ) => Iterable<readonly [XYZ, PointKey | Iterable<PointKey>]>,
+    ...args: Args
+  ): this {
+    const owners = new MapStrict<HeapKey, HeapId>();
+    for (const [id, keys] of this.keyByID) {
+      for (const key of keys) owners.set(key, id);
+    }
+    const pairs: [HeapId, HeapKey][] = [];
+    for (const [xyz, keys] of build(...args)) {
+      const id = this.#idByXYZ.get(toPointXYZ(xyz[0], xyz[1], xyz[2]));
+      if (id === undefined) {
+        throw new RangeError(`Nie ma punktu ${showXYZ(xyz)}`);
+      }
+      for (const key of typeof keys === "string" ? [keys] : keys) {
+        const owner = owners.get(key);
+        if (owner !== undefined && owner !== id) {
+          throw new Error(`Klucz "${key}" ma już punkt o id ${owner}`);
+        }
+        owners.set(key, id);
+        pairs.push([id, key]);
+      }
+    }
+    for (const pair of pairs) this.keyByID = pair;
+    return this;
   }
 }
 
@@ -225,22 +287,22 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
    */
   #divide(id: HeapId, divisors: readonly number[]): void {
     const inner = this.#innerByID.get(id)!;
-    const a = toExactVec(this.#points.get(inner.get(FIRST_KEY)!).xyz);
-    const b = toExactVec(this.#points.get(inner.get(LAST_KEY)!).xyz);
+    const a = vec3ToRaw(this.#points.get(inner.get(FIRST_KEY)!).xyz);
+    const b = vec3ToRaw(this.#points.get(inner.get(LAST_KEY)!).xyz);
     for (const n of divisors) {
       for (let k = 1; k < n; k++) {
         const t = fr(BigInt(k), BigInt(n));
         const key: InnerKey = Object.freeze({
-          inc: toCoord(exactOf(t)),
-          dec: toCoord(exactOf(fr(BigInt(n - k), BigInt(n)))),
+          inc: exactFromRaw(exactRawOf(t)),
+          dec: exactFromRaw(exactRawOf(fr(BigInt(n - k), BigInt(n)))),
         });
         if (inner.has(key)) continue;
-        const xyz = toCoordVec(lerp(a, b, t));
+        const xyz = vec3FromRaw(lerp(a, b, t));
         inner.set(key, this.#pointID(xyz) ?? this.#points.set(xyz));
       }
     }
     const sorted = [...inner].sort(([p], [q]) =>
-      eApprox(toExact(p.inc)) - eApprox(toExact(q.inc))
+      eRawApprox(exactToRaw(p.inc)) - eRawApprox(exactToRaw(q.inc))
     );
     this.#innerByID.set(id, new MapStrict(sorted));
   }
@@ -313,7 +375,7 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   }
 
   /** Wszystkie odcinki, które zawierają punkt (x, y, z). */
-  getByXyzAll(x: Coord, y: Coord, z: Coord): HeapSegmentEntry[] {
+  getByXyzAll(x: Exact, y: Exact, z: Exact): HeapSegmentEntry[] {
     const pid = this.#pointID([x, y, z]);
     if (pid === undefined) return [];
     return [...this.#innerByID]
