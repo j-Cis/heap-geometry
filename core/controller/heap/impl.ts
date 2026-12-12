@@ -1,16 +1,24 @@
 // ./drafts/d3/heap.ts
 
 import {
+  type Coord,
+  eApprox,
+  exactOf,
+  fr,
+  lerp,
   MapStrict,
   ReadonlyMapStrict,
   SetStrict,
-} from "../../plugin/collections.ts";
-import { type HeapId, type HeapKey, HeapTrait } from "./heap_trait.ts";
-import { toCoord, toExact } from "./exact/coord.ts";
-import { eApprox, exactOf } from "$TypeScriptExtend$";
-import { fr } from "$TypeScriptExtend$";
+  toCoord,
+  toCoordVec,
+  toExact,
+  toExactVec,
+  type Vec3XYZ,
+} from "$TypeScriptExtend$";
+
+import { type HeapId, type HeapKey, HeapTrait } from "../heap/trait.ts";
+
 import {
-  type Coord,
   FIRST_KEY,
   fromPointXYZ,
   hasKeys,
@@ -20,10 +28,8 @@ import {
   type PointXYZ,
   type SegmentsInit,
   toPointXYZ,
-  type Vec3XYZ,
   type VectorSense,
-} from "./types.ts";
-import { lerp, toCoordVec, toExactVec } from "./vec3.ts";
+} from "../heap/types.ts";
 
 type XYZ = Readonly<Vec3XYZ>;
 

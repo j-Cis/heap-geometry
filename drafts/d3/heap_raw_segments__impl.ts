@@ -1,11 +1,11 @@
 // ./drafts/d3/heap_raw_segments__impl.ts
 
-import { MapStrict, SetStrict } from "../../plugin/collections.ts";
+import { MapStrict, SetStrict } from "$TypeScriptExtend$";
 import { HeapPoints } from "./heap_raw_points__impl.ts";
 import type { RawPoints } from "./raw_points__trait.ts";
 import { RawSegments } from "./raw_segments__trait.ts";
-import { toExact } from "./exact/coord.ts";
-import { eApprox } from "./exact/exact.ts";
+import { toExact } from "$TypeScriptExtend$";
+import { eApprox } from "$TypeScriptExtend$";
 import {
   FIRST_KEY,
   type InnerKey,

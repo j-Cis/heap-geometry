@@ -15,16 +15,17 @@
     "jsxImportSource": "preact"
   },
   "tasks": {
-    "d3": "deno run -A --watch=drafts/, drafts/d3.ts",
-    "d3s": "deno run -A --watch=drafts/, drafts/d3_segments.ts",
-    "check": "deno lint --unstable --ignore=deno.json --ignore=deno.lock --ignore=README.md --ignore=CHANGELOG.md --ignore=LICENSE.md --ignore=*.md --ignore=*.txt --ignore=*.json --ignore=*.lock",
-    "fmt": "deno fmt --unstable --ignore=deno.json --ignore=deno.lock --ignore=README.md --ignore=CHANGELOG.md --ignore=LICENSE.md --ignore=*.md --ignore=*.txt --ignore=*.json --ignore=*.lock",
-    "lint": "deno lint --unstable --ignore=deno.json --ignore=deno.lock --ignore=README.md --ignore=CHANGELOG.md --ignore=LICENSE.md --ignore=*.md --ignore=*.txt --ignore=*.json --ignore=*.lock",
-    "test": "deno test --unstable --ignore=deno.json --ignore=deno.lock --ignore=README.md --ignore=CHANGELOG.md --ignore=LICENSE.md --ignore=*.md --ignore=*.txt --ignore=*.json --ignore=*.lock"
+    "playground": "deno run -A --watch=drafts/,core/,plugin/ playground.ts",
+    "check": "deno lint --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
+    "fmt": "deno fmt --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
+    "lint": "deno lint --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
+    "test": "deno test --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt "
   },
   "imports": {
     "@/": "./",
     "$TypeScriptExtend$": "./plugin/_.ts",
+    "$CoreHeap$": "./Core/controller/heap.ts",
+    "$CoreHeap$/": "./Core/controller/heap/",
     "@std/assert": "jsr:@std/assert@1"
   }
 }

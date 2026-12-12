@@ -1,22 +1,17 @@
 // ./drafts/d3/types.ts
 
-import { ReadonlyMapStrict, SetStrict } from "../../plugin/collections.ts";
-import { type Coord, coordKey, toCoord } from "./exact/coord.ts";
-import { exactParse } from "$TypeScriptExtend$";
-
-export type { Coord };
+import {
+  type Coord,
+  coordKey,
+  exactParse,
+  ReadonlyMapStrict,
+  SetStrict,
+  toCoord,
+  type Vec3XYZ,
+} from "$TypeScriptExtend$";
 
 export type EqualDivisors = SetStrict<EqualDivisor>;
 export type EqualDivisor = number;
-/** Współrzędne: liczby całkowite albo zapis dokładny ("-1/3", "√2/2"). */
-export type Vec3XYZ = [x: Coord, y: Coord, z: Coord];
-export type Vec3XYZXYZ<A extends Vec3XYZ, B extends Vec3XYZ> = A extends B
-  ? never
-  : [A, B];
-export function vec3XYZXYZ(a: Vec3XYZ, b: Vec3XYZ): [Vec3XYZ, Vec3XYZ] {
-  if (a === b) throw new Error("Points must be different");
-  return [a, b];
-}
 export type PointId = number;
 /** Klucz punktu: jednoznaczne zapisy trzech współrzędnych, np. "0,-1/3,√2". */
 export type PointXYZ = `${string},${string},${string}`;

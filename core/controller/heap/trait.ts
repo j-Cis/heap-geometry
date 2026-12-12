@@ -1,11 +1,11 @@
 // ./drafts/d3/heap_trait.ts
 
 import {
+  type Coord,
   MapStrict,
   ReadonlyMapStrict,
   SetStrict,
-} from "../../plugin/collections.ts";
-import type { Coord } from "./types.ts";
+} from "$TypeScriptExtend$";
 
 export type HeapId = number;
 export type HeapKey = string;

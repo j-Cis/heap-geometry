@@ -1,10 +1,6 @@
 // ./drafts/d3/raw_segments__trait.ts
 
-import {
-  MapStrict,
-  ReadonlyMapStrict,
-  SetStrict,
-} from "../../plugin/collections.ts";
+import { MapStrict, ReadonlyMapStrict, SetStrict } from "$TypeScriptExtend$";
 import type { RawPoints } from "./raw_points__trait.ts";
 import {
   FIRST_KEY,
@@ -41,7 +37,7 @@ import {
   toCoordVec,
   toExactVec,
 } from "./vec3.ts";
-import { toCoord, toExact } from "./exact/coord.ts";
+import { toCoord, toExact } from "$TypeScriptExtend$";
 import {
   eApprox,
   eInv,
@@ -51,7 +47,7 @@ import {
   type Exact,
   exactInt,
   exactOf,
-} from "./exact/exact.ts";
+} from "$TypeScriptExtend$";
 import { fr } from "$TypeScriptExtend$";
 import { LogList } from "./log_list.ts";
 

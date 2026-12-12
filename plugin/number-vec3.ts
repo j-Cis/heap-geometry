@@ -2,8 +2,8 @@
 //
 // Działania na wektorach liczb dokładnych — bez zaokrągleń.
 
-import { toCoord, toExact } from "./exact/coord.ts";
 import {
+  type Coord,
   eAdd,
   eApprox,
   eIsZero,
@@ -11,10 +11,20 @@ import {
   eScale,
   eSub,
   type Exact,
-} from "$TypeScriptExtend$";
-import { type Fraction, frAdd } from "$TypeScriptExtend$";
-import type { Vec3XYZ } from "./types.ts";
+  toCoord,
+  toExact,
+} from "./number-exact.ts";
+import { type Fraction, frAdd } from "./number-fraction.ts";
 
+/** Współrzędne: liczby całkowite albo zapis dokładny ("-1/3", "√2/2"). */
+export type Vec3XYZ = [x: Coord, y: Coord, z: Coord];
+export type Vec3XYZXYZ<A extends Vec3XYZ, B extends Vec3XYZ> = A extends B
+  ? never
+  : [A, B];
+export function vec3XYZXYZ(a: Vec3XYZ, b: Vec3XYZ): [Vec3XYZ, Vec3XYZ] {
+  if (a === b) throw new Error("Points must be different");
+  return [a, b];
+}
 export type ExactVec3 = readonly [x: Exact, y: Exact, z: Exact];
 
 export const toExactVec = (v: Readonly<Vec3XYZ>): ExactVec3 => [

@@ -3,7 +3,7 @@
 import type { EqualDivisor, PointKey, Vec3XYZ } from "./d3/types.ts";
 import { vec3XYZXYZ } from "./d3/types.ts";
 import type { SegmentKey } from "./d3/types.ts";
-import { MapStrict, SetStrict } from "../plugin/collections.ts";
+import { MapStrict, SetStrict } from "$TypeScriptExtend$";
 
 export const addPointsXYZ = (a: number): Vec3XYZ[] => [
   [0, 0, a], // pt1
