@@ -1,25 +1,30 @@
 // ./drafts/d3/heap_raw_points__impl.ts
 
+
+import { MapStrict , SetStrict } from "../../plugin/collections.ts";
 import { RawPoints } from "./raw_points__trait.ts";
-import type {
-  PointId,
-  PointKey,
-  PointKeys,
-  PointXYZ,
-  Vec3XYZ,
+import {
+  ORIGIN,
+  type PointId,
+  type PointKey,
+  type PointKeys,
+  type PointXYZ,
+  type Vec3XYZ,
 } from "./types.ts";
 
 export class HeapRawPoints extends RawPoints {
-  #idByXYZ = new Map<PointXYZ, PointId>();
-  #idByKey = new Map<PointKey, PointId>();
-  #xyzByID = new Map<PointId, PointXYZ>();
-  #xyzByKey = new Map<PointKey, PointXYZ>();
-  #keyByID = new Map<PointId, PointKeys>();
-  #keyByXYZ = new Map<PointXYZ, PointKeys>();
+  #idByXYZ = new MapStrict<PointXYZ, PointId>();
+  #idByKey = new MapStrict<PointKey, PointId>();
+  #xyzByID = new MapStrict<PointId, PointXYZ>();
+  #xyzByKey = new MapStrict<PointKey, PointXYZ>();
+  #keyByID = new MapStrict<PointId, PointKeys>();
+  #keyByXYZ = new MapStrict<PointXYZ, PointKeys>();
+  #nextID: PointId = 0;
 
-  constructor(points: readonly Vec3XYZ[] = []) {
+  /** Zawsze zaczyna od punktu [0, 0, 0] (id 0); `points` to punkty dodatkowe. */
+  constructor(points: readonly Readonly<Vec3XYZ>[] = []) {
     super();
-    this.setPoints(points);
+    this.setPoints([ORIGIN, ...points]);
   }
 
   override get size(): number {
@@ -55,7 +60,12 @@ export class HeapRawPoints extends RawPoints {
   }
 
   protected override writePoint(xyz: PointXYZ): PointId {
-    const id = this.size;
+    if (this.#idByXYZ.has(xyz)) {
+      throw new Error(
+        `Punkt [${xyz}] już istnieje — ID i współrzędnych nie można nadpisać`,
+      );
+    }
+    const id = this.#nextID++;
     this.#idByXYZ.set(xyz, id);
     this.#xyzByID.set(id, xyz);
     return id;
@@ -65,8 +75,8 @@ export class HeapRawPoints extends RawPoints {
     const xyz = this.#xyzByID.get(id)!;
     let keys = this.#keyByID.get(id);
     if (keys === undefined) {
-      // jeden wspólny Set w #keyByID i #keyByXYZ
-      keys = new Set<PointKey>();
+      // jeden wspólny set w #keyByID i #keyByXYZ
+      keys = new SetStrict<PointKey>();
       this.#keyByID.set(id, keys);
       this.#keyByXYZ.set(xyz, keys);
     }
@@ -96,5 +106,22 @@ export class HeapRawPoints extends RawPoints {
     this.#xyzByKey.clear();
     this.#keyByID.clear();
     this.#keyByXYZ.clear();
+  }
+
+  protected override readIDs(): Iterable<PointId> {
+    return this.#xyzByID.keys();
+  }
+
+  protected override removePoint(id: PointId): void {
+    const xyz = this.#xyzByID.get(id);
+    if (xyz === undefined) return;
+    for (const key of this.#keyByID.get(id) ?? []) {
+      this.#idByKey.delete(key);
+      this.#xyzByKey.delete(key);
+    }
+    this.#keyByID.delete(id);
+    this.#keyByXYZ.delete(xyz);
+    this.#idByXYZ.delete(xyz);
+    this.#xyzByID.delete(id);
   }
 }
