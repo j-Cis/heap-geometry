@@ -1,21 +1,14 @@
 // ./plugin/number-fraction.ts
 
+import { bigGcd } from "./number-bigint.ts";
+
 /** Ułamek zwykły: licznik / mianownik, zawsze skrócony, mianownik > 0. */
 export type Fraction = readonly [num: bigint, den: bigint];
-
-const absB = (a: bigint): bigint => a < 0n ? -a : a;
-
-export const gcdB = (a: bigint, b: bigint): bigint => {
-  let x = absB(a);
-  let y = absB(b);
-  while (y !== 0n) [x, y] = [y, x % y];
-  return x;
-};
 
 export const fr = (num: bigint, den: bigint = 1n): Fraction => {
   if (den === 0n) throw new RangeError("Mianownik nie może być zerem");
   if (den < 0n) [num, den] = [-num, -den];
-  const g = gcdB(num, den);
+  const g = bigGcd(num, den);
   return g > 1n ? [num / g, den / g] : [num, den];
 };
 

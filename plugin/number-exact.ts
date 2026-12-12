@@ -6,8 +6,10 @@
 //   np. 1 + √2/2 → { "" => [1n, 1n], "2^6" => [1n, 2n] }. Zero = pusta mapa.
 
 import { MapStrict } from "./collections.ts";
+import { bigAbs } from "./number-bigint.ts";
 import {
   fr,
+  FR_ZERO,
   type Fraction,
   frAdd,
   frApprox,
@@ -17,15 +19,15 @@ import {
 } from "./number-fraction.ts";
 
 import {
-  compareKeys,
   type RadicalKey,
+  RD_DEGREE_OF_SIGN,
   RD_ONE_KEY,
   rdApprox,
+  rdCompareKeys,
   rdInverse,
   rdMul,
   rdOf,
   rdText,
-  type RootDegree,
 } from "./number-radical.ts";
 
 /** Liczba dokładna dla komputera (do liczenia): pierwiastek → ułamek zwykły. */
@@ -45,7 +47,7 @@ const put = (
   key: RadicalKey,
   q: Fraction,
 ) => {
-  const sum = frAdd(out.get(key) ?? [0n, 1n], q);
+  const sum = frAdd(out.get(key) ?? FR_ZERO, q);
   if (frIsZero(sum)) out.delete(key);
   else out.set(key, sum);
 };
@@ -97,6 +99,10 @@ export const eRawApprox = (a: ExactRaw): number => {
   return value;
 };
 
+/** Czy liczba jest dodatnia (różna od zera; znak z przybliżenia). */
+export const eRawIsPositive = (a: ExactRaw): boolean =>
+  !eRawIsZero(a) && eRawApprox(a) > 0;
+
 /** Liczba całkowita (bez pierwiastków i ułamka) albo undefined. */
 export const eRawIntegerOf = (a: ExactRaw): bigint | undefined => {
   if (a.size === 0) return 0n;
@@ -105,25 +111,21 @@ export const eRawIntegerOf = (a: ExactRaw): bigint | undefined => {
   return q !== undefined && q[1] === 1n ? q[0] : undefined;
 };
 
-//--------------------------------------------------------------------------------------------------------------------
-// ── zapis tekstowy ExactRaw
+// ═══ zapis tekstowy ExactRaw ═════════════════════════════════════════════════════════════════════
 //
 // Zapis tekstowy liczby dokładnej, np. "-1/3", "√2", "2√3/5", "1+√2/2", "∛4".
 // Ten sam zapis służy do wczytania i do wypisania; wypisany jest jednoznaczny.
 
-const SIGN_DEGREE: Readonly<Record<string, RootDegree>> = {
-  "√": 2,
-  "∛": 3,
-  "∜": 4,
-  "⁶√": 6,
-  "¹²√": 12,
-};
+/** Znaki pierwiastków (z RD_SIGN), najdłuższe najpierw: ¹²√ przed √. */
+const SIGNS = [...RD_DEGREE_OF_SIGN.keys()]
+  .sort((a, b) => b.length - a.length)
+  .join("|");
 
 /** [znak][współczynnik][pierwiastek liczba][/mianownik] */
-const TERM =
-  /([+-])?(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)?(?:(¹²√|⁶√|√|∛|∜)(\d+))?(?:\/(\d+))?/y;
-
-const absB = (a: bigint): bigint => a < 0n ? -a : a;
+const TERM = new RegExp(
+  `([+-])?(\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)?(?:(${SIGNS})(\\d+))?(?:\\/(\\d+))?`,
+  "y",
+);
 
 /** "0.25" → 1/4, "1e-7" → 1/10000000 — dokładnie tak, jak zapisano. */
 const decimalToFraction = (text: string): Fraction => {
@@ -158,7 +160,10 @@ export const exactRawParse = (input: string): ExactRaw => {
     if (root === undefined) {
       result = eRawAdd(result, exactRawOf(q));
     } else {
-      const [outside, key] = rdOf(BigInt(radicand!), SIGN_DEGREE[root]!);
+      const [outside, key] = rdOf(
+        BigInt(radicand!),
+        RD_DEGREE_OF_SIGN.get(root)!,
+      );
       result = eRawAdd(result, exactRawOf(frMul(q, fr(outside)), key));
     }
     pos += all.length;
@@ -169,11 +174,11 @@ export const exactRawParse = (input: string): ExactRaw => {
 /** Zapis jednoznaczny: najpierw część wymierna, potem pierwiastki w stałej kolejności. */
 export const exactRawText = (a: ExactRaw): string => {
   if (a.size === 0) return "0";
-  const terms = [...a].sort(([x], [y]) => compareKeys(x, y));
+  const terms = [...a].sort(([x], [y]) => rdCompareKeys(x, y));
   return terms
     .map(([key, [num, den]], i) => {
       const rad = rdText(key);
-      const n = absB(num);
+      const n = bigAbs(num);
       const body =
         (key === RD_ONE_KEY ? `${n}` : `${n === 1n ? "" : n}${rad}`) +
         (den === 1n ? "" : `/${den}`);
@@ -183,9 +188,7 @@ export const exactRawText = (a: ExactRaw): string => {
     .join("");
 };
 
-//--------------------------------------------------------------------------------------------------------------------
-
-// ── Exact (dla człowieka) ↔ ExactRaw (dla komputera)
+// ═══ Exact (dla człowieka) ↔ ExactRaw (dla komputera) ════════════════════════════════════════════
 
 /**
  * Liczba dokładna dla człowieka: liczba całkowita (1) albo tekst

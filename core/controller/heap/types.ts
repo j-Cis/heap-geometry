@@ -7,14 +7,31 @@ import {
   exactFromRaw,
   exactKey,
   exactRawParse,
+  type ReadonlyMapStrict,
   type Vec3XYZ,
 } from "$TypeScriptExtend$";
 
-// ── punkty ────────────────────────────────────────────────────────
+// ═══ wspólne ═════════════════════════════════════════════════════════════════════════════════════
+
+/** Numer pozycji w stosie: kolejny, nie wraca po usunięciu pozycji. */
+export type UniqNum = number;
+
+/**
+ * Klucz pozycji (punktu, odcinka, …): unikalny we wszystkich stosach,
+ * które mają podpięty ten sam stos kluczy (HeapKeys).
+ */
+export type UniqKey = string;
+
+/** Współrzędne punktu (tylko do odczytu). */
+export type XYZ = Readonly<Vec3XYZ>;
+
+/** Zapis punktu do komunikatów: "[x, y, z]". */
+export const showXYZ = (p: XYZ): string => `[${p[0]}, ${p[1]}, ${p[2]}]`;
+
+// ═══ punkty ══════════════════════════════════════════════════════════════════════════════════════
 
 /** Klucz punktu: jednoznaczne zapisy trzech współrzędnych, np. "0,-1/3,√2". */
 export type PointXYZ = `${string},${string},${string}`;
-export type PointKey = string;
 
 export const toPointXYZ = (x: Exact, y: Exact, z: Exact): PointXYZ =>
   `${exactKey(x)},${exactKey(y)},${exactKey(z)}`;
@@ -31,16 +48,22 @@ export const fromPointXYZ = (xyz: PointXYZ): Readonly<Vec3XYZ> => {
  */
 export type PointSpec = readonly [
   xyz: Readonly<Vec3XYZ>,
-  keys?: PointKey | readonly PointKey[],
+  keys?: UniqKey | readonly UniqKey[],
 ];
 
-/** Początek układu: punkt [0, 0, 0], tworzony w każdym magazynie punktów. */
+/** Początek układu: punkt [0, 0, 0], tworzony w każdym stosie punktów. */
 export const ORIGIN: Readonly<Vec3XYZ> = Object.freeze<Vec3XYZ>([0, 0, 0]);
 
-// ── odcinki ───────────────────────────────────────────────────────
+/** Punkt: id, współrzędne, klucze. */
+export type HeapPointEntry = {
+  readonly id: UniqNum;
+  readonly xyz: XYZ;
+  readonly keys: readonly UniqKey[];
+};
+
+// ═══ odcinki ═════════════════════════════════════════════════════════════════════════════════════
 
 export type EqualDivisor = number;
-export type SegmentKey = string;
 
 /**
  * Zwrot wektora odcinka:
@@ -54,13 +77,15 @@ export type SegmentXYZ = readonly [
   end: Readonly<Vec3XYZ>,
 ];
 
+/** Odcinek do dodania przez `set`: dwa punkty (to samo co SegmentXYZ). */
+export type SegmentValue = SegmentXYZ;
+
 /**
  * Położenie punktu na osi odcinka, liczone z obu stron:
  * `inc` — od pierwszego punktu (rośnie od 0 do 1),
  * `dec` — od ostatniego punktu (maleje od 1 do 0).
  * Np. { inc: "1/6", dec: "5/6" }. Stałe — nie zależą od zwrotu.
- * Dokładne, chyba że każda współrzędna kierunku jest sumą kilku wyrazów
- * (np. 1+√2) — wtedy przybliżone (number).
+ * Zawsze dokładne: ułamki k/n z dzielników oraz 0 i 1 dla końców.
  */
 export type InnerKey = { readonly inc: Exact; readonly dec: Exact };
 
@@ -81,9 +106,7 @@ export const vec3XYZXYZ = (
 ): SegmentXYZ => {
   if (toPointXYZ(a[0], a[1], a[2]) === toPointXYZ(b[0], b[1], b[2])) {
     throw new Error(
-      `Odcinek [${a.join(", ")}]–[${
-        b.join(", ")
-      }] ma oba punkty w tym samym miejscu`,
+      `Odcinek ${showXYZ(a)}–${showXYZ(b)} ma oba punkty w tym samym miejscu`,
     );
   }
   return Object.freeze([a, b] as const);
@@ -99,5 +122,21 @@ export type SegmentSpec = readonly [
   start: Readonly<Vec3XYZ>,
   end: Readonly<Vec3XYZ>,
   divisors?: readonly EqualDivisor[],
-  keys?: SegmentKey | readonly SegmentKey[],
+  keys?: UniqKey | readonly UniqKey[],
 ];
+
+/** Punkt należący do odcinka. */
+export type SegmentPoint = { readonly id: UniqNum; readonly xyz: XYZ };
+
+/** Odcinek: id, jego punkty ({ inc, dec } → punkt), klucze, zwrot. */
+export type HeapSegmentEntry = {
+  readonly id: UniqNum;
+  readonly inner: ReadonlyMapStrict<InnerKey, SegmentPoint>;
+  readonly keys: readonly UniqKey[];
+  readonly vectorSense: VectorSense;
+  /**
+   * Odwraca zwrot tego odcinka w stosie ("inc" ↔ "dec") i zwraca odcinek
+   * już ze zmienionym zwrotem: `segments.get(id).vectorSenseReverse`.
+   */
+  readonly vectorSenseReverse: HeapSegmentEntry;
+};

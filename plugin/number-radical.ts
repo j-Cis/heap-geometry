@@ -9,7 +9,7 @@ import { MapStrict } from "./collections.ts";
 /** Stopnie pierwiastka, które umiemy zapisać znakiem. */
 export type RootDegree = 2 | 3 | 4 | 6 | 12;
 
-export const ROOT_SIGN: Readonly<Record<RootDegree, string>> = {
+export const RD_SIGN: Readonly<Record<RootDegree, string>> = {
   2: "√",
   3: "∛",
   4: "∜",
@@ -18,6 +18,11 @@ export const ROOT_SIGN: Readonly<Record<RootDegree, string>> = {
 };
 
 const DEGREES: readonly RootDegree[] = [2, 3, 4, 6, 12];
+
+/** Znak pierwiastka → stopień (odwrotność RD_SIGN). */
+export const RD_DEGREE_OF_SIGN: ReadonlyMap<string, RootDegree> = new MapStrict(
+  DEGREES.map((d) => [RD_SIGN[d], d]),
+);
 
 /** Kanoniczny klucz pierwiastka, np. "2^6" = √2, "2^4.3^6" = ∛2·√3; "" = 1. */
 export type RadicalKey = string & { readonly __radical: unique symbol };
@@ -122,7 +127,7 @@ export const rdText = (key: RadicalKey): string => {
   )!;
   let radicand = 1n;
   for (const [p, e] of powers) radicand *= p ** BigInt((e * degree) / 12);
-  return `${ROOT_SIGN[degree]}${radicand}`;
+  return `${RD_SIGN[degree]}${radicand}`;
 };
 
 /** Przybliżenie — tylko do porównań znaku i sortowania. */
@@ -133,5 +138,5 @@ export const rdApprox = (key: RadicalKey): number => {
 };
 
 /** Porządek kluczy w zapisie tekstowym (stały, by tekst był jednoznaczny). */
-export const compareKeys = (a: RadicalKey, b: RadicalKey): number =>
+export const rdCompareKeys = (a: RadicalKey, b: RadicalKey): number =>
   a < b ? -1 : a > b ? 1 : 0;

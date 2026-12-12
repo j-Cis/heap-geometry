@@ -9,14 +9,7 @@ import {
   frIsZero,
   frMul,
   frNeg,
-  gcdB,
 } from "./number-fraction.ts";
-
-Deno.test("gcdB — największy wspólny dzielnik", () => {
-  assertEquals(gcdB(12n, 18n), 6n);
-  assertEquals(gcdB(-12n, 18n), 6n);
-  assertEquals(gcdB(7n, 0n), 7n);
-});
 
 Deno.test("fr — ułamek zawsze skrócony, mianownik > 0", () => {
   assertEquals(fr(2n, 4n), [1n, 2n]);

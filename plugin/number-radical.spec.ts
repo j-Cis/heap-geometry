@@ -2,10 +2,12 @@
 
 import { assertAlmostEquals, assertEquals, assertThrows } from "@std/assert";
 import {
-  compareKeys,
   type RadicalKey,
+  RD_DEGREE_OF_SIGN,
   RD_ONE_KEY,
+  RD_SIGN,
   rdApprox,
+  rdCompareKeys,
   rdInverse,
   rdMul,
   rdOf,
@@ -64,7 +66,14 @@ Deno.test("rdApprox — przybliżenie", () => {
   assertEquals(rdApprox(RD_ONE_KEY), 1);
 });
 
-Deno.test("compareKeys — stały porządek, część wymierna pierwsza", () => {
-  const keys = [key(3n, 2), key(2n, 2), RD_ONE_KEY].sort(compareKeys);
+Deno.test("rdCompareKeys — stały porządek, część wymierna pierwsza", () => {
+  const keys = [key(3n, 2), key(2n, 2), RD_ONE_KEY].sort(rdCompareKeys);
   assertEquals<string[]>(keys, ["", "2^6", "3^6"]);
+});
+
+Deno.test("RD_DEGREE_OF_SIGN — odwrotność RD_SIGN", () => {
+  for (const [degree, sign] of Object.entries(RD_SIGN)) {
+    assertEquals(RD_DEGREE_OF_SIGN.get(sign), Number(degree));
+  }
+  assertEquals(RD_DEGREE_OF_SIGN.size, Object.keys(RD_SIGN).length);
 });

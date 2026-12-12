@@ -1,9 +1,10 @@
 // ./playground.ts
 
-import { HeapPoints, HeapSegments } from "$CoreHeap$/impl.ts";
+import { HeapKeys, HeapPoints, HeapSegments } from "$CoreHeap$/impl.ts";
 
-const points = new HeapPoints();
-const segments = new HeapSegments({ points });
+const keys = new HeapKeys();
+const points = new HeapPoints({ keys });
+const segments = new HeapSegments({ points, keys });
 
 const SKALA = 1;
 // [początek, koniec, dzielniki?, klucz?]; więcej zmiennych — więcej parametrów: (co z lambda?)
@@ -18,7 +19,7 @@ segments.add((a: number) => [
 ], SKALA);
 segments.printHeap;
 points.printHeap;
-const pt = new HeapPoints();
+const pt = new HeapPoints({ keys: new HeapKeys() });
 // [punkt, klucz?]; więcej zmiennych — więcej parametrów:
 pt.add((a: number) => [
   [[0, 0, a], "pZ⁺"], // pt1

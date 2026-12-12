@@ -3,10 +3,13 @@
   "deno.lint": true,
   "deno.config": "./deno.json",
   "js/ts.experimental.useTsgo": true,
+  "files.associations": {
+    "deno.json": "jsonc"
+  },
   "[javascript]": {
-    "editor.defaultFormatter": "vscode.typescript-language-features"
+    "editor.defaultFormatter": "denoland.vscode-deno"
   },
   "[typescript]": {
-    "editor.defaultFormatter": "dayan.vscode-deno-html-tools"
+    "editor.defaultFormatter": "denoland.vscode-deno"
   }
 }

@@ -1,8 +1,28 @@
 // ./plugin/equal-deep.ts
 
 /**
+ * Klucz metody, przez którą obiekt pokazuje `equalDeep` swoją zawartość.
+ *
+ * Pola prywatne (`#…`) są niewidoczne dla `Reflect.ownKeys`, więc dwa obiekty
+ * klasy, która trzyma dane tylko w polach prywatnych, wyglądałyby na równe.
+ * Taka klasa podaje zawartość tą metodą (np. `ReadonlyMapStrict`,
+ * `ReadonlySetStrict`). Metoda zwraca listę elementów; kolejność nie ma
+ * znaczenia (jak w Set i Map).
+ */
+export const EQUAL_DEEP_CONTENT: unique symbol = Symbol("equalDeep.content");
+
+/** Obiekt, który sam podaje swoją zawartość do porównania. */
+export type EqualDeepContent = {
+  readonly [EQUAL_DEEP_CONTENT]: () => readonly unknown[];
+};
+
+/** Czy obiekt podaje swoją zawartość przez `EQUAL_DEEP_CONTENT`. */
+export const hasEqualDeepContent = (x: object): x is EqualDeepContent =>
+  typeof (x as Partial<EqualDeepContent>)[EQUAL_DEEP_CONTENT] === "function";
+
+/**
  * Czy każdemu elementowi `a` odpowiada osobny element `b` (kolejność bez znaczenia).
- * Do porównywania zawartości Set i Map.
+ * Do porównywania zawartości Set, Map i obiektów z `EQUAL_DEEP_CONTENT`.
  */
 function matchAll<T>(
   a: readonly T[],
@@ -19,6 +39,18 @@ function matchAll<T>(
   });
 }
 
+/**
+ * Porównanie przez zawartość, nie przez referencje.
+ *
+ * Do dalszych zmian:
+ * - Gettery (właściwości z akcesorem) są na razie pomijane: `equalDeep` ich
+ *   nie wywołuje, bo getter może zmieniać stan (np. `vectorSenseReverse`
+ *   w `HeapSegments`). Sprawdzane jest tylko to, że oba obiekty mają taką
+ *   właściwość jako getter. Do ustalenia: czy i jak porównywać ich wartości.
+ * - Pola prywatne (`#…`) są niewidoczne. Klasa, która trzyma w nich dane,
+ *   musi podać zawartość przez `EQUAL_DEEP_CONTENT`; inaczej dwa jej obiekty
+ *   są „równe” (np. dwa różne `HeapPoints`).
+ */
 export function equalDeep(
   a: unknown,
   b: unknown,
@@ -56,7 +88,10 @@ export function equalDeep(
   return result;
 }
 
-/** Zawartość trzymana wewnętrznie (nie we własnych polach): Date, Set, Map. */
+/**
+ * Zawartość trzymana wewnętrznie (nie we własnych polach): Date, Set, Map
+ * i obiekty z `EQUAL_DEEP_CONTENT`.
+ */
 function sameContent(
   a: object,
   b: object,
@@ -66,6 +101,14 @@ function sameContent(
     const ta = a.getTime();
     const tb = b.getTime();
     return ta === tb || (Number.isNaN(ta) && Number.isNaN(tb));
+  }
+
+  if (hasEqualDeepContent(a) && hasEqualDeepContent(b)) {
+    return matchAll(
+      a[EQUAL_DEEP_CONTENT](),
+      b[EQUAL_DEEP_CONTENT](),
+      (x, y) => equalDeep(x, y, seen),
+    );
   }
 
   if (a instanceof Set && b instanceof Set) {
@@ -84,7 +127,10 @@ function sameContent(
   return true;
 }
 
-/** Własne pola obiektu (dla tablic: indeksy i length). */
+/**
+ * Własne pola obiektu (dla tablic: indeksy i length).
+ * Gettery nie są wywoływane — zob. opis `equalDeep`.
+ */
 function sameOwnKeys(
   a: object,
   b: object,
@@ -95,8 +141,14 @@ function sameOwnKeys(
 
   if (keysA.length !== keysB.length) return false;
 
-  return keysA.every((key) =>
-    keysB.includes(key) &&
-    equalDeep(Reflect.get(a, key), Reflect.get(b, key), seen)
-  );
+  return keysA.every((key) => {
+    const da = Reflect.getOwnPropertyDescriptor(a, key);
+    const db = Reflect.getOwnPropertyDescriptor(b, key);
+    if (da === undefined || db === undefined) return false;
+    const dataA = "value" in da;
+    if (dataA !== "value" in db) return false;
+    // getter po obu stronach: na razie bez porównania wartości
+    if (!dataA) return true;
+    return equalDeep(da.value, db.value, seen);
+  });
 }

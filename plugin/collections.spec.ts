@@ -15,7 +15,7 @@ const KV: [[string, string], { id: number; xyz: (number | string)[] }][] = [
   [["1/6", "5/6"], { id: 17, xyz: [0, 0, "-2/3"] }],
 ];
 
-// ── SetStrict ─────────────────────────────────────────────────────
+// ═══ SetStrict ═══════════════════════════════════════════════════════════════════════════════════
 
 Deno.test("SetStrict — powtórzona wartość zapisana raz (Set zapisuje dwa razy)", () => {
   assertEquals(new Set(K).size, 2);
@@ -42,7 +42,7 @@ Deno.test("SetStrict — zbiory jako wartości", () => {
   assertEquals(s.size, 2);
 });
 
-// ── MapStrict ─────────────────────────────────────────────────────
+// ═══ MapStrict ═══════════════════════════════════════════════════════════════════════════════════
 
 Deno.test("MapStrict — powtórzony klucz zapisany raz (Map zapisuje dwa razy)", () => {
   assertEquals(new Map(KV).size, 2);
@@ -65,7 +65,7 @@ Deno.test("MapStrict — klucze-zbiory", () => {
   assertEquals(m.get(new Set(["b"])), 2);
 });
 
-// ── ReadonlySetStrict ─────────────────────────────────────────────
+// ═══ ReadonlySetStrict ═══════════════════════════════════════════════════════════════════════════
 
 Deno.test("ReadonlySetStrict — bez powtórzeń, odczyt", () => {
   const s = new ReadonlySetStrict(K);
@@ -103,7 +103,7 @@ Deno.test("ReadonlySetStrict — console.log pokazuje prawdziwą nazwę", () => 
   );
 });
 
-// ── ReadonlyMapStrict ─────────────────────────────────────────────
+// ═══ ReadonlyMapStrict ═══════════════════════════════════════════════════════════════════════════
 
 Deno.test("ReadonlyMapStrict — bez powtórzeń, odczyt", () => {
   const m = new ReadonlyMapStrict(KV);
@@ -135,4 +135,53 @@ Deno.test("ReadonlyMapStrict — console.log pokazuje prawdziwą nazwę", () => 
     Deno.inspect(new ReadonlyMapStrict()),
     "ReadonlyMapStrict(0) {}",
   );
+});
+
+// ═══ indeks (szybkie wyszukiwanie) ═══════════════════════════════════════════════════════════════
+
+Deno.test("MapStrict — klucze proste działają jak w Map (NaN, 0 i -0)", () => {
+  const m = new MapStrict<unknown, string>([[NaN, "nan"], [0, "zero"]]);
+  assertEquals(m.get(NaN), "nan");
+  assertEquals(m.get(-0), "zero");
+  assertEquals(m.size, 2);
+});
+
+Deno.test("MapStrict — wiele kluczy-obiektów: get, has, delete", () => {
+  const m = new MapStrict<readonly [number, string], number>();
+  for (let i = 0; i < 1000; i++) m.set([i, `k${i}`], i);
+  m.set([7, "k7"], -7);
+  assertEquals(m.size, 1000);
+  assertEquals(m.get([7, "k7"]), -7);
+  assertEquals(m.get([999, "k999"]), 999);
+  for (let i = 0; i < 1000; i += 2) assert(m.delete([i, `k${i}`]));
+  assertEquals(m.size, 500);
+  assertFalse(m.has([2, "k2"]));
+  assert(m.has([3, "k3"]));
+});
+
+Deno.test("MapStrict — ten sam skrót, inne klucze (różnica głęboko) → osobne wpisy", () => {
+  const m = new MapStrict<unknown, number>([[[[[[1]]]], 1], [[[[[2]]]], 2]]);
+  assertEquals(m.size, 2);
+  assertEquals(m.get([[[[2]]]]), 2);
+});
+
+Deno.test("MapStrict — clear czyści też indeks", () => {
+  const m = new MapStrict([[["a"], 1]]);
+  m.clear();
+  assertEquals(m.size, 0);
+  assertFalse(m.has(["a"]));
+  m.set(["a"], 2);
+  assertEquals(m.get(["a"]), 2);
+  assertEquals(m.size, 1);
+});
+
+Deno.test("SetStrict — delete, ponowne add i clear", () => {
+  const s = new SetStrict<unknown>([[1], [2], "x"]);
+  assert(s.delete([1]));
+  assertFalse(s.has([1]));
+  s.add([1]).add([1]);
+  assertEquals(s.size, 3);
+  s.clear();
+  assertEquals(s.size, 0);
+  assertFalse(s.has([2]));
 });

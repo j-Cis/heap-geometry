@@ -1,6 +1,7 @@
 // ./plugin/equal-deep.spec.ts
 
 import { assertEquals } from "@std/assert";
+import { ReadonlyMapStrict, ReadonlySetStrict } from "./collections.ts";
 import { equalDeep } from "./equal-deep.ts";
 
 const cycle = (): unknown[] => {
@@ -76,6 +77,30 @@ const CASES:
       ["Date: obie błędne", new Date(NaN), new Date(NaN), true],
       ["Set i Map", new Set(), new Map(), false],
       ["obiekt zawierający sam siebie", cycle(), cycle(), true],
+      [
+        "ReadonlyMapStrict: ta sama zawartość",
+        new ReadonlyMapStrict([[1, "a"], [2, "b"]]),
+        new ReadonlyMapStrict([[2, "b"], [1, "a"]]),
+        true,
+      ],
+      [
+        "ReadonlyMapStrict: inna zawartość",
+        new ReadonlyMapStrict([[1, 2]]),
+        new ReadonlyMapStrict([[3, 4]]),
+        false,
+      ],
+      [
+        "ReadonlySetStrict: ta sama zawartość",
+        new ReadonlySetStrict([[1], [2]]),
+        new ReadonlySetStrict([[2], [1]]),
+        true,
+      ],
+      [
+        "ReadonlySetStrict: inna zawartość",
+        new ReadonlySetStrict([1]),
+        new ReadonlySetStrict([2]),
+        false,
+      ],
     ];
 
 for (const [name, a, b, equal] of CASES) {
@@ -83,3 +108,22 @@ for (const [name, a, b, equal] of CASES) {
     assertEquals(equalDeep(a, b), equal);
   });
 }
+
+/** Obiekt z polem `x` i getterem `g`, który liczy swoje wywołania. */
+const withGetter = (x: number, calls: { n: number }): object =>
+  Object.defineProperty({ x }, "g", {
+    enumerable: false,
+    get: () => ++calls.n,
+  });
+
+Deno.test("equalDeep — gettery nie są wywoływane", () => {
+  const calls = { n: 0 };
+  assertEquals(equalDeep(withGetter(1, calls), withGetter(1, calls)), true);
+  assertEquals(equalDeep(withGetter(1, calls), withGetter(2, calls)), false);
+  assertEquals(calls.n, 0);
+});
+
+Deno.test("equalDeep — getter i zwykłe pole o tej samej nazwie są różne", () => {
+  const calls = { n: 0 };
+  assertEquals(equalDeep(withGetter(1, calls), { x: 1, g: 0 }), false);
+});

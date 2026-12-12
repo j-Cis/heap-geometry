@@ -1,12 +1,19 @@
 // ./plugin/number-exact.spec.ts
 
-import { assertAlmostEquals, assertEquals, assertThrows } from "@std/assert";
+import {
+  assert,
+  assertAlmostEquals,
+  assertEquals,
+  assertFalse,
+  assertThrows,
+} from "@std/assert";
 import {
   E_RAW_ZERO,
   eRawAdd,
   eRawApprox,
   eRawIntegerOf,
   eRawInv,
+  eRawIsPositive,
   eRawIsZero,
   eRawMul,
   eRawNeg,
@@ -24,7 +31,7 @@ import {
 const t = (text: string): string => exactRawText(exactRawParse(text));
 const raw = exactRawParse;
 
-// ── zapis tekstowy ────────────────────────────────────────────────
+// ═══ zapis tekstowy ══════════════════════════════════════════════════════════════════════════════
 
 const TEXT: readonly (readonly [input: string, canonical: string])[] = [
   ["-1/3", "-1/3"],
@@ -62,7 +69,7 @@ for (const input of BAD) {
   });
 }
 
-// ── działania na ExactRaw ─────────────────────────────────────────
+// ═══ działania na ExactRaw ═══════════════════════════════════════════════════════════════════════
 
 Deno.test("eRawAdd, eRawSub, eRawNeg", () => {
   assertEquals(exactRawText(eRawAdd(raw("1/2"), raw("√2"))), "1/2+√2");
@@ -109,7 +116,13 @@ Deno.test("eRawApprox — przybliżenie", () => {
   assertAlmostEquals(eRawApprox(raw("-1/3")), -1 / 3);
 });
 
-// ── Exact (dla człowieka) ↔ ExactRaw (dla komputera) ─────────────
+Deno.test("eRawIsPositive — znak liczby", () => {
+  assert(eRawIsPositive(raw("√2-1")));
+  assertFalse(eRawIsPositive(raw("1-√2")));
+  assertFalse(eRawIsPositive(raw("0")));
+});
+
+// ═══ Exact (dla człowieka) ↔ ExactRaw (dla komputera) ════════════════════════════════════════════
 
 Deno.test("exactFromRaw — całkowite jako number, reszta jako tekst", () => {
   assertEquals(exactFromRaw(raw("3")), 3);

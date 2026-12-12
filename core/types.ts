@@ -3,13 +3,13 @@
 // Typy domeny, nieużywane (jeszcze) przez core/controller/heap/**.
 
 import type { Vec3XYZ } from "$TypeScriptExtend$";
-import type { HeapId } from "$CoreHeap$/trait.ts";
+import type { UniqNum } from "$CoreHeap$/types.ts";
 
 /**
  * Zwraca powód, dla którego punktu nie wolno usunąć, albo undefined.
  * Do TODO w HeapTrait: blokada usuwania punktu należącego do odcinka.
  */
-export type PointDelGuard = (id: HeapId) => string | undefined;
+export type PointDelGuard = (id: UniqNum) => string | undefined;
 
 /**
  * Prosta nośna odcinka: punkt początkowy i wektor kierunku (end − start).

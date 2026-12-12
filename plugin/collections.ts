@@ -1,14 +1,15 @@
 // ./plugin/collections.ts
 
-import { equalDeep } from "./equal-deep.ts";
+import { EQUAL_DEEP_CONTENT, equalDeep } from "./equal-deep.ts";
+import { hashDeep } from "./hash-deep.ts";
 type Inspect = (value: unknown, options: unknown) => string;
 
 /*
- * PRZYCZYNA Uyworzenia `SetStrict` i `MapStrict`: wbudowane Set i Map porównują tylko referencje!
+ * PRZYCZYNA UTWORZENIA `SetStrict` i `MapStrict`: wbudowane Set i Map porównują tylko referencje!
  *
- * to zsestaw danych do testów.
+ * To zestaw danych do testów.
  * ```
- * const b = {
+ * const d = {
  *   k:[
  *     ["1/6", "5/6"],
  *     ["1/6", "5/6"]
@@ -24,8 +25,8 @@ type Inspect = (value: unknown, options: unknown) => string;
  * A POWINNO ZWRACAĆ
  * `Set(1) { [ "1/6", "5/6" ] }`
  * JEDNĄ WARTOŚĆ, BO `Set` MIAŁO GWARANTOWAĆ UNIKALNOŚĆ.
- * DLATEGO UTWORZYŁEM `SetStrict` porównujE wartości przez `equalDeep`, a nie referencje.
- * TO `console.log(new SetStrict(d.k));` ZWRACA POPRAWNIE BEZ POWTÓRZENIEM
+ * DLATEGO UTWORZYŁEM `SetStrict`, który porównuje wartości przez `equalDeep`, a nie referencje.
+ * TO `console.log(new SetStrict(d.k));` ZWRACA POPRAWNIE BEZ POWTÓRZENIA
  * `SetStrict(1) [Set] { [ "1/6", "5/6" ] }`
  *
  * TO `console.log(new Map(d.kv));` ZWRACA BŁĘDNIE Z POWTÓRZENIEM
@@ -42,15 +43,61 @@ type Inspect = (value: unknown, options: unknown) => string;
  * }
  * ```
  * JEDNĄ WARTOŚĆ, BO `Map` MIAŁO GWARANTOWAĆ UNIKALNOŚĆ KLUCZY.
- * DLATEGO UTWORZYŁEM `MapStrict` porównujE wartości przez `equalDeep`, a nie referencje.
- * TO `console.log(new MapStrict(d.kv));` ZWRACA POPRAWNIE BEZ POWTÓRZENIEM
+ * DLATEGO UTWORZYŁEM `MapStrict`, który porównuje klucze przez `equalDeep`, a nie referencje.
+ * TO `console.log(new MapStrict(d.kv));` ZWRACA POPRAWNIE BEZ POWTÓRZENIA
  * ```
  * MapStrict(1) [Map] {
  *   [ "1/6", "5/6" ] => { id: 17, xyz: [ 0, 0, "-2/3" ] }
- * }```
+ * }
+ * ```
+ *
+ * SZYBKOŚĆ: wartości proste (liczby, teksty, bigint, …) sprawdza od razu wbudowany
+ * Set / Map — dla nich wynik jest taki sam jak przez `equalDeep`. Obiekty trafiają
+ * do prywatnego indeksu: skrót (`hashDeep`) → obiekty z tym skrótem, więc
+ * `equalDeep` porównuje tylko kilka obiektów, a nie wszystkie.
+ * UWAGA: obiektu (wartości w SetStrict, klucza w MapStrict) nie wolno zmieniać
+ * po dodaniu — skrót jest liczony przy dodaniu. W kodzie używane są obiekty zamrożone.
  */
 
+/** Obiekt (nie wartość prosta): tylko takie idą przez indeks skrótów. */
+const isObject = (x: unknown): x is object =>
+  typeof x === "object" && x !== null;
+
+/** Indeks: skrót → obiekty o tym skrócie. */
+class HashIndex<T> {
+  readonly #byHash = new Map<string, T[]>();
+
+  /** Zapisany obiekt równy `value` (equalDeep) albo undefined. */
+  find(value: T): T | undefined {
+    return this.#byHash.get(hashDeep(value))?.find((s) => equalDeep(s, value));
+  }
+
+  add(value: T): void {
+    const hash = hashDeep(value);
+    const bucket = this.#byHash.get(hash);
+    if (bucket === undefined) this.#byHash.set(hash, [value]);
+    else bucket.push(value);
+  }
+
+  /** Usuwa i zwraca zapisany obiekt równy `value` albo undefined. */
+  take(value: T): T | undefined {
+    const hash = hashDeep(value);
+    const bucket = this.#byHash.get(hash);
+    const i = bucket?.findIndex((s) => equalDeep(s, value)) ?? -1;
+    if (bucket === undefined || i < 0) return undefined;
+    const [stored] = bucket.splice(i, 1);
+    if (bucket.length === 0) this.#byHash.delete(hash);
+    return stored;
+  }
+
+  clear(): void {
+    this.#byHash.clear();
+  }
+}
+
 export class SetStrict<T> extends Set<T> {
+  readonly #index = new HashIndex<T>();
+
   constructor(iterable?: Iterable<T> | null) {
     super();
 
@@ -62,34 +109,26 @@ export class SetStrict<T> extends Set<T> {
   }
 
   override add(value: T): this {
-    for (const storedValue of super.values()) {
-      if (equalDeep(storedValue, value)) {
-        return this;
-      }
-    }
-
-    super.add(value);
-    return this;
+    if (!isObject(value)) return super.add(value);
+    if (this.#index.find(value) !== undefined) return this;
+    this.#index.add(value);
+    return super.add(value);
   }
 
   override has(value: T): boolean {
-    for (const storedValue of super.values()) {
-      if (equalDeep(storedValue, value)) {
-        return true;
-      }
-    }
-
-    return false;
+    if (!isObject(value)) return super.has(value);
+    return this.#index.find(value) !== undefined;
   }
 
   override delete(value: T): boolean {
-    for (const storedValue of super.values()) {
-      if (equalDeep(storedValue, value)) {
-        return super.delete(storedValue);
-      }
-    }
+    if (!isObject(value)) return super.delete(value);
+    const stored = this.#index.take(value);
+    return stored !== undefined && super.delete(stored);
+  }
 
-    return false;
+  override clear(): void {
+    this.#index.clear();
+    super.clear();
   }
 }
 
@@ -145,11 +184,12 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
     return this.#set.values();
   }
 
-  // ── działania na zbiorach (equalDeep) ───────────────────────────
+  // ═══ działania na zbiorach (equalDeep) ═════════════════════════════════════════════════════════
 
-  #inOther<U>(other: ReadonlySetLike<U>): (value: T) => boolean {
-    const others = valuesOf(other);
-    return (value) => others.some((o) => equalDeep(o, value));
+  /** Czy wartość jest w drugim zbiorze (porównanie przez equalDeep). */
+  #inOther<U>(other: ReadonlySetLike<U>): (value: unknown) => boolean {
+    const others = new SetStrict<unknown>(valuesOf(other));
+    return (value) => others.has(value);
   }
 
   union<U>(other: ReadonlySetLike<U>): SetStrict<T | U> {
@@ -170,12 +210,10 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
 
   symmetricDifference<U>(other: ReadonlySetLike<U>): SetStrict<T | U> {
     const inOther = this.#inOther(other);
-    const onlyOther = valuesOf(other).filter((o) =>
-      ![...this.#set].some((v) => equalDeep(v, o))
-    );
+    const own = new SetStrict<unknown>(this.#set);
     return new SetStrict<T | U>([
       ...[...this.#set].filter((v) => !inOther(v)),
-      ...onlyOther,
+      ...valuesOf(other).filter((o) => !own.has(o)),
     ]);
   }
 
@@ -185,14 +223,18 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
   }
 
   isSupersetOf(other: ReadonlySetLike<unknown>): boolean {
-    return valuesOf(other).every((o) =>
-      [...this.#set].some((v) => equalDeep(v, o))
-    );
+    const own = new SetStrict<unknown>(this.#set);
+    return valuesOf(other).every((o) => own.has(o));
   }
 
   isDisjointFrom(other: ReadonlySetLike<unknown>): boolean {
     const inOther = this.#inOther(other);
     return ![...this.#set].some(inOther);
+  }
+
+  /** Zawartość dla equalDeep (pola prywatne są dla niego niewidoczne). */
+  [EQUAL_DEEP_CONTENT](): readonly T[] {
+    return [...this.#set];
   }
 
   /** console.log w Deno: „ReadonlySetStrict(n) { … }” — prawdziwa nazwa i zawartość. */
@@ -206,6 +248,8 @@ export class ReadonlySetStrict<T> implements ReadonlySet<T> {
 }
 
 export class MapStrict<K, V> extends Map<K, V> {
+  readonly #index = new HashIndex<K>();
+
   constructor(iterable?: Iterable<readonly [K, V]> | null) {
     super();
 
@@ -217,45 +261,33 @@ export class MapStrict<K, V> extends Map<K, V> {
   }
 
   override set(key: K, value: V): this {
-    for (const storedKey of super.keys()) {
-      if (equalDeep(storedKey, key)) {
-        super.set(storedKey, value);
-        return this;
-      }
-    }
-
-    super.set(key, value);
-    return this;
+    if (!isObject(key)) return super.set(key, value);
+    const stored = this.#index.find(key);
+    if (stored !== undefined) return super.set(stored, value);
+    this.#index.add(key);
+    return super.set(key, value);
   }
 
   override get(key: K): V | undefined {
-    for (const [storedKey, value] of super.entries()) {
-      if (equalDeep(storedKey, key)) {
-        return value;
-      }
-    }
-
-    return undefined;
+    if (!isObject(key)) return super.get(key);
+    const stored = this.#index.find(key);
+    return stored === undefined ? undefined : super.get(stored);
   }
 
   override has(key: K): boolean {
-    for (const storedKey of super.keys()) {
-      if (equalDeep(storedKey, key)) {
-        return true;
-      }
-    }
-
-    return false;
+    if (!isObject(key)) return super.has(key);
+    return this.#index.find(key) !== undefined;
   }
 
   override delete(key: K): boolean {
-    for (const storedKey of super.keys()) {
-      if (equalDeep(storedKey, key)) {
-        return super.delete(storedKey);
-      }
-    }
+    if (!isObject(key)) return super.delete(key);
+    const stored = this.#index.take(key);
+    return stored !== undefined && super.delete(stored);
+  }
 
-    return false;
+  override clear(): void {
+    this.#index.clear();
+    super.clear();
   }
 }
 
@@ -305,6 +337,11 @@ export class ReadonlyMapStrict<K, V> implements ReadonlyMap<K, V> {
 
   [Symbol.iterator](): MapIterator<[K, V]> {
     return this.#map.entries();
+  }
+
+  /** Zawartość dla equalDeep (pola prywatne są dla niego niewidoczne). */
+  [EQUAL_DEEP_CONTENT](): readonly (readonly [K, V])[] {
+    return [...this.#map];
   }
 
   /** console.log w Deno: „ReadonlyMapStrict(n) { … }” — prawdziwa nazwa i zawartość. */

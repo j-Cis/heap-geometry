@@ -7,10 +7,10 @@
   ],
   "tasks": {
     "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
-    "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ ",
-    "fmt": "deno fmt --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ ",
-    "lint": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ ",
-    "test": "deno test --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt --ignore=types/ "
+    "check": "deno check --unstable-tsgo",
+    "fmt": "deno fmt --unstable-tsgo --ignore=*.md",
+    "lint": "deno lint --unstable-tsgo",
+    "test": "deno test --unstable-tsgo"
   },
   "imports": {
     "@/": "./",
@@ -23,15 +23,16 @@
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "noImplicitOverride": true,
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "dom.asynciterable",
-      "deno.ns"
-    ],
-    "jsx": "react-jsx",
-    "jsxImportSource": "preact"
+    "noImplicitOverride": true
+    // dla preact — na później (obecnie nieużywane):
+    // "lib": [
+    //   "dom",
+    //   "dom.iterable",
+    //   "dom.asynciterable",
+    //   "deno.ns"
+    // ],
+    // "jsx": "react-jsx",
+    // "jsxImportSource": "preact"
   },
   "test": {
     "include": [
