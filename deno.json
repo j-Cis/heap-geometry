@@ -1,5 +1,7 @@
 {
   "lock": "deno.lock",
+  "vendor": true,
+  "exclude": ["types/"],
   "tasks": {
     "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
     "check": "deno lint --unstable-tsgo --ignore=*.lock --ignore=*.md --ignore=*.txt ",

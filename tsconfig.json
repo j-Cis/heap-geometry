@@ -1,18 +1,25 @@
 {
+  // Config for the editor's TypeScript (tsgo) only. Deno itself uses deno.json.
+  // Deno types: types/deno.d.ts = output of `deno types` with the "/// <reference" lines removed.
+  // JSR packages: resolved from ./vendor (deno.json "vendor": true + `deno install`).
   "compilerOptions": {
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["esnext"],
+    "types": [],
+    "skipLibCheck": true,
     "paths": {
-      "$TypeScriptExtend$": [
-        "./plugin/_.ts"
-      ],
-      "$CoreHeap$": [
-        "./core/controller/heap.ts"
-      ],
-      "$CoreHeap$/*": [
-        "./core/controller/heap/*"
-      ],
-      "@/*": [
-        "./*"
-      ]
+      "$TypeScriptExtend$": ["./plugin/_.ts"],
+      "$CoreHeap$": ["./core/controller/heap.ts"],
+      "$CoreHeap$/*": ["./core/controller/heap/*"],
+      "@/*": ["./*"],
+      "@std/assert": ["./vendor/jsr.io/@std/assert/1.0.19/mod.ts"],
+      "jsr:@std/internal@^1.0.12/build-message": ["./vendor/jsr.io/@std/internal/1.0.14/build_message.ts"],
+      "jsr:@std/internal@^1.0.12/diff": ["./vendor/jsr.io/@std/internal/1.0.14/diff.ts"],
+      "jsr:@std/internal@^1.0.12/diff-str": ["./vendor/jsr.io/@std/internal/1.0.14/diff_str.ts"],
+      "jsr:@std/internal@^1.0.12/format": ["./vendor/jsr.io/@std/internal/1.0.14/format.ts"],
+      "jsr:@std/internal@^1.0.12/styles": ["./vendor/jsr.io/@std/internal/1.0.14/styles.ts"]
     },
     "strict": true,
     "noUncheckedIndexedAccess": true,
@@ -21,7 +28,6 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "exclude": [
-    "**/*.spec.ts"
-  ]
+  "include": ["**/*.ts", "types/deno.d.ts"],
+  "exclude": ["vendor", "__to_delete"]
 }
