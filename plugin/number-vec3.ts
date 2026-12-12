@@ -1,4 +1,4 @@
-// ./drafts/d3/vec3.ts
+// ./plugin/number-vec3.ts
 //
 // Działania na wektorach liczb dokładnych — bez zaokrągleń.
 
@@ -16,15 +16,8 @@ import {
 } from "./number-exact.ts";
 import { type Fraction, frAdd } from "./number-fraction.ts";
 
-/** Współrzędne: liczby całkowite albo zapis dokładny ("-1/3", "√2/2"). */
+/** Wektor 3D: składowe — liczby całkowite albo zapis dokładny ("-1/3", "√2/2"). */
 export type Vec3XYZ = [x: Exact, y: Exact, z: Exact];
-export type Vec3XYZXYZ<A extends Vec3XYZ, B extends Vec3XYZ> = A extends B
-  ? never
-  : [A, B];
-export function vec3XYZXYZ(a: Vec3XYZ, b: Vec3XYZ): [Vec3XYZ, Vec3XYZ] {
-  if (a === b) throw new Error("Points must be different");
-  return [a, b];
-}
 export type ExactRawVec3 = readonly [x: ExactRaw, y: ExactRaw, z: ExactRaw];
 
 export const vec3ToRaw = (v: Readonly<Vec3XYZ>): ExactRawVec3 => [
@@ -61,7 +54,7 @@ export const cross = (a: ExactRawVec3, b: ExactRawVec3): ExactRawVec3 => [
 export const isZero = (a: ExactRawVec3): boolean =>
   eRawIsZero(a[0]) && eRawIsZero(a[1]) && eRawIsZero(a[2]);
 
-/** Punkt dzielący a→b w stosunku t (ułamek zwykły): a·(1−t) + b·t, dokładnie. */
+/** Wektor dzielący a→b w stosunku t (ułamek zwykły): a·(1−t) + b·t, dokładnie. */
 export const lerp = (
   a: ExactRawVec3,
   b: ExactRawVec3,

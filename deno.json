@@ -15,7 +15,7 @@
     "jsxImportSource": "preact"
   },
   "tasks": {
-    "playground": "deno run -A --watch=drafts/,core/,plugin/ playground.ts",
+    "playground": "deno run -A --watch=core/,plugin/ playground.ts",
     "check": "deno lint --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
     "fmt": "deno fmt --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
     "lint": "deno lint --ignore=*.json --ignore=*.lock --ignore=*.md --ignore=*.txt ",
@@ -24,8 +24,8 @@
   "imports": {
     "@/": "./",
     "$TypeScriptExtend$": "./plugin/_.ts",
-    "$CoreHeap$": "./Core/controller/heap.ts",
-    "$CoreHeap$/": "./Core/controller/heap/",
+    "$CoreHeap$": "./core/controller/heap.ts",
+    "$CoreHeap$/": "./core/controller/heap/",
     "@std/assert": "jsr:@std/assert@1"
   }
 }

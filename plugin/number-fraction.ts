@@ -1,4 +1,4 @@
-// ./drafts/d3/exact/rational.ts
+// ./plugin/number-fraction.ts
 
 /** Ułamek zwykły: licznik / mianownik, zawsze skrócony, mianownik > 0. */
 export type Fraction = readonly [num: bigint, den: bigint];

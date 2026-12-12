@@ -1,11 +1,11 @@
-// ./drafts/d3/exact/exact.ts
+// ./plugin/number-exact.ts
 //
 // Dwie postacie liczby dokładnej:
 // - Exact    — dla człowieka: liczba całkowita albo tekst ("-1/3", "√2/2", "1+∛2").
 // - ExactRaw — dla komputera, do liczenia: mapa pierwiastek → ułamek zwykły,
 //   np. 1 + √2/2 → { "" => [1n, 1n], "2^6" => [1n, 2n] }. Zero = pusta mapa.
 
-import { MapStrict, SetStrict } from "./collections.ts";
+import { MapStrict } from "./collections.ts";
 import {
   fr,
   type Fraction,
@@ -106,7 +106,7 @@ export const eRawIntegerOf = (a: ExactRaw): bigint | undefined => {
 };
 
 //--------------------------------------------------------------------------------------------------------------------
-// ./drafts/d3/exact/exact_text.ts
+// ── zapis tekstowy ExactRaw
 //
 // Zapis tekstowy liczby dokładnej, np. "-1/3", "√2", "2√3/5", "1+√2/2", "∛4".
 // Ten sam zapis służy do wczytania i do wypisania; wypisany jest jednoznaczny.
@@ -185,7 +185,7 @@ export const exactRawText = (a: ExactRaw): string => {
 
 //--------------------------------------------------------------------------------------------------------------------
 
-// ./drafts/d3/exact/coord.ts
+// ── Exact (dla człowieka) ↔ ExactRaw (dla komputera)
 
 /**
  * Liczba dokładna dla człowieka: liczba całkowita (1) albo tekst
@@ -197,7 +197,7 @@ export type Exact = number | string;
 export const exactToRaw = (c: Exact): ExactRaw => {
   if (typeof c === "string") return exactRawParse(c);
   if (!Number.isFinite(c)) {
-    throw new RangeError(`Współrzędna ${c} nie jest liczbą`);
+    throw new RangeError(`Wartość ${c} nie jest liczbą skończoną`);
   }
   return Number.isInteger(c)
     ? exactRawInt(BigInt(c))

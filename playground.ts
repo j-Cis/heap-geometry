@@ -1,12 +1,8 @@
 // ./drafts/d3_segments.ts
 
 import { HeapPoints, HeapSegments } from "$CoreHeap$/impl.ts";
-import {
-  MapStrict,
-  SetStrict,
-  type Vec3XYZ,
-  vec3XYZXYZ,
-} from "$TypeScriptExtend$";
+import { MapStrict, SetStrict, type Vec3XYZ } from "$TypeScriptExtend$";
+import { vec3XYZXYZ } from "@/core/types.ts";
 import { type EqualDivisor, type PointKey, type SegmentKey } from "$CoreHeap$";
 
 const points = new HeapPoints();

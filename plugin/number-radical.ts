@@ -1,10 +1,10 @@
-// ./drafts/d3/exact/radical.ts
+// ./plugin/number-radical.ts
 //
 // Pierwiastek niewymierny zapisany jako iloczyn liczb pierwszych w potęgach
 // e/12 (0 < e < 12). Wspólny mianownik 12 obejmuje √ (6/12), ∛ (4/12),
 // ∜ (3/12) i ich iloczyny. Postać kanoniczna: każda wartość ma jeden zapis.
 
-import { MapStrict, SetStrict } from "./collections.ts";
+import { MapStrict } from "./collections.ts";
 
 /** Stopnie pierwiastka, które umiemy zapisać znakiem. */
 export type RootDegree = 2 | 3 | 4 | 6 | 12;

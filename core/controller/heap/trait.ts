@@ -1,4 +1,4 @@
-// ./drafts/d3/heap_trait.ts
+// ./core/controller/heap/trait.ts
 
 import {
   type Exact,
@@ -15,6 +15,11 @@ export type HeapKey = string;
  * `Value` — co podajemy do `set`, `Entry` — co zwraca `get`.
  */
 export abstract class HeapTrait<Value, Entry> {
+  // TODO: wersje zbiorcze (lista zamiast jednej wartości) w get / del itp.
+  //       — zastanowić się nad potrzebą.
+  // TODO: blokada usuwania punktu, który należy do odcinka w podpiętym stosie
+  //       odcinków (dawne addDelGuard) — zachowanie do ustalenia.
+
   #idByKey = new MapStrict<HeapKey, HeapId>();
   #keyByID = new MapStrict<HeapId, SetStrict<HeapKey>>();
 

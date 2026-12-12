@@ -1,27 +1,20 @@
-// ./drafts/d3/types.ts
+// ./core/controller/heap/types.ts
+//
+// Typy używane przez core/controller/heap/**.
 
 import {
   type Exact,
   exactFromRaw,
   exactKey,
   exactRawParse,
-  ReadonlyMapStrict,
-  SetStrict,
   type Vec3XYZ,
 } from "$TypeScriptExtend$";
 
-export type EqualDivisors = SetStrict<EqualDivisor>;
-export type EqualDivisor = number;
-export type PointId = number;
+// ── punkty ────────────────────────────────────────────────────────
+
 /** Klucz punktu: jednoznaczne zapisy trzech współrzędnych, np. "0,-1/3,√2". */
 export type PointXYZ = `${string},${string},${string}`;
 export type PointKey = string;
-export type PointKeys = SetStrict<PointKey>;
-export type PointEntry = {
-  readonly id: PointId;
-  readonly xyz: Readonly<Vec3XYZ>;
-  readonly keys: readonly PointKey[];
-};
 
 export const toPointXYZ = (x: Exact, y: Exact, z: Exact): PointXYZ =>
   `${exactKey(x)},${exactKey(y)},${exactKey(z)}`;
@@ -35,25 +28,10 @@ export const fromPointXYZ = (xyz: PointXYZ): Readonly<Vec3XYZ> => {
 /** Początek układu: punkt [0, 0, 0], tworzony w każdym magazynie punktów. */
 export const ORIGIN: Readonly<Vec3XYZ> = Object.freeze<Vec3XYZ>([0, 0, 0]);
 
-/** Zwraca powód, dla którego punktu nie wolno usunąć, albo undefined. */
-export type PointDelGuard = (id: PointId) => string | undefined;
+// ── odcinki ───────────────────────────────────────────────────────
 
-//------------------
-
-// ./drafts/d3/segment_types.ts
-
-export type SegmentId = number;
+export type EqualDivisor = number;
 export type SegmentKey = string;
-export type SegmentKeys = SetStrict<SegmentKey>;
-
-/** Para końców bez zwrotu: mniejsze ID pierwsze. Klucz unikalności odcinka. */
-export type SegmentPair = `${number}-${number}`;
-
-/**
- * Końce odcinka: [pierwszy, ostatni] — punkty pod kluczami `FIRST_KEY` i `LAST_KEY`.
- * Nie zmieniają się przy zmianie zwrotu.
- */
-export type SegmentEnds = readonly [first: PointId, last: PointId];
 
 /**
  * Zwrot wektora odcinka:
@@ -65,12 +43,6 @@ export type VectorSense = "inc" | "dec";
 export type SegmentXYZ = readonly [
   start: Readonly<Vec3XYZ>,
   end: Readonly<Vec3XYZ>,
-];
-
-/** Prosta nośna odcinka: punkt początkowy i wektor kierunku (end − start). */
-export type SegmentLine = readonly [
-  origin: Readonly<Vec3XYZ>,
-  direction: Readonly<Vec3XYZ>,
 ];
 
 /**
@@ -88,22 +60,6 @@ export const FIRST_KEY: InnerKey = Object.freeze({ inc: 0, dec: 1 });
 
 /** Klucz ostatniego punktu odcinka. */
 export const LAST_KEY: InnerKey = Object.freeze({ inc: 1, dec: 0 });
-
-/** Punkt leżący na odcinku. */
-export type InnerPoint = {
-  readonly id: PointId;
-  readonly xyz: Readonly<Vec3XYZ>;
-};
-
-/** Wszystkie punkty odcinka razem z końcami: { inc, dec } → punkt, od pierwszego do ostatniego. */
-export type InnerPoints = ReadonlyMapStrict<InnerKey, InnerPoint>;
-
-export type SegmentEntry = {
-  readonly id: SegmentId;
-  readonly inner: InnerPoints;
-  readonly keys: readonly SegmentKey[];
-  readonly vectorSense: VectorSense;
-};
 
 /** Dzielniki z etykietą (jedną albo kilkoma): [dzielniki, etykiety]. */
 export type DivisorsWithKeys = readonly [
@@ -125,6 +81,3 @@ export const hasKeys = (
   value: Iterable<EqualDivisor> | DivisorsWithKeys,
 ): value is DivisorsWithKeys =>
   Array.isArray(value) && value.length === 2 && typeof value[0] !== "number";
-
-export const toSegmentPair = (a: PointId, b: PointId): SegmentPair =>
-  a < b ? `${a}-${b}` : `${b}-${a}`;

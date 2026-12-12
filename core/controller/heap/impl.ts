@@ -1,4 +1,4 @@
-// ./drafts/d3/heap.ts
+// ./core/controller/heap/impl.ts
 
 import {
   eRawApprox,
@@ -177,9 +177,18 @@ export type HeapSegmentEntry = {
   readonly inner: ReadonlyMapStrict<InnerKey, SegmentPoint>;
   readonly keys: readonly HeapKey[];
   readonly vectorSense: VectorSense;
+  /**
+   * Odwraca zwrot tego odcinka w stosie ("inc" ↔ "dec") i zwraca odcinek
+   * już ze zmienionym zwrotem: `segments.get(id).vectorSenseReverse`.
+   */
+  readonly vectorSenseReverse: HeapSegmentEntry;
 };
 
 export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
+  // TODO (niski priorytet): dodawanie / odłączanie punktu na istniejącym
+  //       odcinku (dawne setInnerByID, delInnerByID) — zastanowić się.
+  // TODO: prosta nośna odcinka (dawne getLineByID) — zastanowić się.
+
   /** Podpięty stos punktów — ustalany przy tworzeniu, nie do podmiany. */
   #points: HeapPoints;
 
@@ -194,7 +203,7 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
    * `points` — podpięty stos punktów (obowiązkowy); jeden stos punktów
    * może być podpięty do wielu stosów odcinków.
    * `init` — opcjonalnie odcinki: końce → dzielniki albo końce → [dzielniki, klucz]
-   * (np. `addSegmentsWithPointsEqualDivisor(1)` z data.ts).
+   * (np. Map z końcami → [dzielniki, klucz]).
    * Każdy dzielnik n dzieli odcinek na n równych części i dodaje punkty podziału;
    * brakujące punkty trafiają do `points`.
    */
@@ -354,12 +363,23 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
     const inner = [...this.#innerByID.get(id)!].map(([key, pid]) =>
       [key, Object.freeze({ id: pid, xyz: this.#points.get(pid).xyz })] as const
     );
-    return Object.freeze({
+    const entry = {
       id,
       inner: new ReadonlyMapStrict(inner),
       keys: this.keysOf(id),
       vectorSense: this.#senseByID.get(id)!,
+    } as HeapSegmentEntry;
+    // getter niewidoczny w console.log (enumerable: false)
+    Object.defineProperty(entry, "vectorSenseReverse", {
+      enumerable: false,
+      get: (): HeapSegmentEntry => {
+        this.requireID(id);
+        const sense = this.#senseByID.get(id) === "inc" ? "dec" : "inc";
+        this.#senseByID.set(id, sense);
+        return this.get(id);
+      },
     });
+    return Object.freeze(entry);
   }
 
   /** Usuwa odcinek; jego punkty zostają w `points`. */
