@@ -4,19 +4,21 @@ import { HeapPoints, HeapSegments, HeapSymbols } from "$CoreHeap$/impl.ts";
 
 /**
  * Klucze: symbole z etykietami (etykieta = tekst w `Symbol(…)`).
- * Nazwa = etykieta bez kolorów; ⁺ → `_c`, ⁻ → `_a`, np. `K.pZ_c` = Symbol("🔵pZ⁺").
+ * Nazwa = etykieta bez kolorów; ⁺ → `_c`, ⁻ → `_a`, ⁰ → `_b`, np. `K.pZ_c` = Symbol("🔵pZ⁺").
  * Szukanie po etykiecie: `segments.getByKeyOne("🔵z")` (to samo co `K.z`).
  * Pula kluczy: `keys.add({…})` w dowolnej chwili; słownik nazw: `keys.K()` (to samo co `keys.dict()`).
  */
 const keys: HeapSymbols = new HeapSymbols(); // typ po dwukropku: bez niego edytor nie zna nazw z `keys.add`
 keys.add({
   // ścianki
+  // SZEŚCIAN FOREMNY: ścianki fh1–fh6
   fh1_Z_c: Symbol("🔵fh1 Z⁺ hex"), // kwadrat-rogi: `🟨pW⁻`, `🟫pV⁺`, `⬜pU⁻`, `🟪pT⁺`; punkt-środek: `🔵pZ⁺`; krawędzie: `🟢🟫yv hex`,`🟢🟪yt hex`,`🔴🟫xv hex`,`🔴🟪xt hex`; śródfazy:
   fh2_Z_a: Symbol("🔵fh2 Z⁻ hex"), // kwadrat-rogi: `🟨pW⁺`, `🟫pV⁻`, `⬜pU⁺`, `🟪pT⁻`; punkt-środek: `🔵pZ⁻`; krawędzie: `🟢🟨yw hex`,`🟢⬜yu hex`,`🔴🟨xw hex`,`🔴⬜xu hex`; śródfazy:
   fh3_Y_c: Symbol("🟢fh3 Y⁺ hex"), // kwadrat-rogi: `🟨pW⁻`, `🟫pV⁻`, `⬜pU⁺`, `🟪pT⁺`; punkt-środek: `🟢pY⁺`; krawędzie: `🔵⬜zu hex`,`🔵🟪zt hex`,`🔴⬜xu hex`,`🔴🟪xt hex`; śródfazy:
   fh4_Y_a: Symbol("🟢fh4 Y⁻ hex"), // kwadrat-rogi: `🟨pW⁺`, `🟫pV⁺`, `⬜pU⁻`, `🟪pT⁻`; punkt-środek: `🟢pY⁻`; krawędzie: `🔵🟨zw hex`,`🔵🟫zv hex`,`🔴🟨xw hex`,`🔴🟫xv hex`; śródfazy:
   fh5_X_c: Symbol("🔴fh5 X⁺ hex"), // kwadrat-rogi: `🟨pW⁺`, `🟫pV⁻`, `⬜pU⁻`, `🟪pT⁺`; punkt-środek: `🔴pX⁺`; krawędzie: `🔵🟨zw hex`,`🔵🟪zt hex`,`🟢🟨yw hex`,`🟢🟪yt hex`; śródfazy:
   fh6_X_a: Symbol("🔴fh6 X⁻ hex"), // kwadrat-rogi: `🟨pW⁻`, `🟫pV⁺`, `⬜pU⁺`, `🟪pT⁻`; punkt-środek: `🔴pX⁻`; krawędzie: `🔵🟫zv hex`,`🔵⬜zu hex`,`🟢🟫yv hex`,`🟢⬜yu hex`; śródfazy:
+  // OŚMIOŚCIAN FOREMNY: ścianki fo1–fo8
   fo1_T_c: Symbol("🟪fo1 T⁺ oct"), // trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟪pT⁺`; krawędzie: `🟪🔵🟢tzy⁺⁺⁺ oct`=`🟪🟢🔵tyz⁺⁺⁺ oct`, `🟪🟢🔴tyx⁺⁺⁺ oct`=`🟪🔴🟢txy⁺⁺⁺ oct`, `🟪🔴🔵txz⁺⁺⁺ oct`=`🟪🔵🔴tzx⁺⁺⁺ oct`;
   fo2_T_a: Symbol("🟪fo2 T⁻ oct"), // trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟪pT⁻`; krawędzie: `🟪🔵🟢tzy⁻⁻⁻ oct`=`🟪🟢🔵tyz⁻⁻⁻ oct`, `🟪🟢🔴tyx⁻⁻⁻ oct`=`🟪🔴🟢txy⁻⁻⁻ oct`, `🟪🔴🔵txz⁻⁻⁻ oct`=`🟪🔵🔴tzx⁻⁻⁻ oct`;
   fo3_U_c: Symbol("⬜fo3 U⁺ oct"), // trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `⬜pU⁺`; krawędzie: `⬜🔵🟢uzy⁺⁻⁺ oct`=`⬜🟢🔵uyz⁺⁺⁻ oct`, `⬜🟢🔴uyx⁺⁺⁻ oct`=`⬜🔴🟢uxy⁺⁻⁺ oct`, `⬜🔴🔵uxz⁺⁻⁻ oct`=`⬜🔵🔴uzx⁺⁻⁻ oct`;
@@ -25,21 +27,23 @@ keys.add({
   fo6_V_a: Symbol("🟫fo6 V⁻ oct"), // trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟫pV⁻`; krawędzie: `🟫🔵🟢vzy⁻⁻⁺ oct`=`🟫🟢🔵vyz⁻⁺⁻ oct`, `🟫🟢🔴vyx⁻⁺⁺ oct`=`🟫🔴🟢vxy⁻⁺⁺ oct`, `🟫🔴🔵vxz⁻⁺⁻ oct`=`🟫🔵🔴vzx⁻⁻⁺ oct`;
   fo7_W_c: Symbol("🟨fo7 W⁺ oct"), // trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `🟨pW⁺`; krawędzie: `🟨🔵🟢wzy⁺⁻⁻ oct`=`🟨🟢🔵wyz⁺⁻⁻ oct`, `🟨🟢🔴wyx⁺⁻⁺ oct`=`🟨🔴🟢wxy⁺⁺⁻ oct`, `🟨🔴🔵wxz⁺⁺⁻ oct`=`🟨🔵🔴wzx⁺⁻⁺ oct`;
   fo8_W_a: Symbol("🟨fo8 W⁻ oct"), // trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `🟨pW⁻`; krawędzie: `🟨🔵🟢wzy⁻⁺⁺ oct`=`🟨🟢🔵wyz⁻⁺⁺ oct`, `🟨🟢🔴wyx⁻⁺⁻ oct`=`🟨🔴🟢wxy⁻⁻⁺ oct`, `🟨🔴🔵wxz⁻⁻⁺ oct`=`🟨🔵🔴wzx⁻⁺⁻ oct`;
-  ffh1_T_c: Symbol("🟪ffh1 T⁺ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟪pT⁺`;
-  ffh2_T_a: Symbol("🟪ffh2 T⁻ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟪pT⁻`;
-  ffh3_U_c: Symbol("⬜ffh3 U⁺ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `⬜pU⁺`;
-  ffh4_U_a: Symbol("⬜ffh4 U⁻ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `⬜pU⁻`;
-  ffh5_V_c: Symbol("🟫ffh5 V⁺ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟫pV⁺`;
-  ffh6_V_a: Symbol("🟫ffh6 V⁻ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟫pV⁻`;
-  ffh7_W_c: Symbol("🟨ffh7 W⁺ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟨pW⁺`;
-  ffh8_W_a: Symbol("🟨ffh8 W⁻ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟨pW⁻`;
-  fhZ_Z_b: Symbol("🔵fhZ Z⁰ hex"), // kwadrat-rogi: `🔵pP⁻`, `🔵pQ⁺`, `🔵pP⁺`, `🔵pQ⁻`; punkt-środek: `p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`;
-  fhY_Y_b: Symbol("🟢fhY Y⁰ hex"), // kwadrat-rogi: `🟢pN⁻`, `🟢pM⁻`, `🟢pN⁺`, `🟢pM⁺`; punkt-środek: `p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`;
-  fhX_X_b: Symbol("🔴fhX X⁰ hex"), // kwadrat-rogi: `🔴pJ⁺`, `🔴pI⁻`, `🔴pJ⁻`, `🔴pI⁺`; punkt-środek: `p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`;
-  foT_T_b: Symbol("🟪foT T⁰ oct"), // sześciokąt-rogi: `🔵pQ⁻`, `🟢pM⁻`, `🔴pJ⁺`, `🔵pQ⁺`, `🟢pM⁺`, `🔴pJ⁻`; punkt-środek: `p0`; krawędzie: `🟨🔴wx⁺⁺ ffh`,`🟫🔵vz⁻⁻ ffh`,`⬜🟢uy⁺⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟫🔵vz⁺⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
-  foU_U_b: Symbol("⬜foU U⁰ oct"), // sześciokąt-rogi: `🔵pP⁺`, `🔴pI⁺`, `🟢pM⁺`, `🔵pP⁻`, `🔴pI⁻`, `🟢pM⁻`; punkt-środek: `p0`; krawędzie: `🟪🟢ty⁺⁺ ffh`,`🟨🔵wz⁻⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟪🟢ty⁻⁻ ffh`,`🟨🔵wz⁺⁻ ffh`,`🟫🔴vx⁻⁺ ffh`;
-  foV_V_b: Symbol("🟫foV V⁰ oct"), // sześciokąt-rogi: `🔵pQ⁺`, `🟢pN⁻`, `🔴pI⁻`, `🔵pQ⁻`, `🟢pN⁺`, `🔴pI⁺`; punkt-środek: `p0`; krawędzie: `⬜🔴ux⁺⁻ ffh`,`🟪🔵tz⁻⁻ ffh`,`🟨🟢wy⁺⁻ ffh`,`⬜🔴ux⁻⁺ ffh`,`🟪🔵tz⁺⁺ ffh`,`🟨🟢wy⁻⁺ ffh`;
-  foW_W_b: Symbol("🟨foW W⁰ oct"), // sześciokąt-rogi: `🔵pP⁺`, `🟢pN⁺`, `🔴pJ⁻`, `🔵pP⁻`, `🟢pN⁻`, `🔴pJ⁺`; punkt-środek: `p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
+  // SZEŚCIAN FOREMNY: ROGI Z FAZAMI ffh1–ffh8
+  ffh1_T_c: Symbol("🟪ffh1 T⁺ ..."), // trójkąt-rogi: `🔴pI⁺`,`🟢pN⁺`,`🔵pP⁺`; punkt-róg: `🟪pT⁺`; krawędzie-fazy: `🟪🔵tz⁺⁺ ffh`,`🟪🔴tx⁺⁺ ffh`,`🟪🟢ty⁺⁺ ffh`;
+  ffh2_T_a: Symbol("🟪ffh2 T⁻ ..."), // trójkąt-rogi: `🔴pI⁻`,`🟢pN⁻`,`🔵pP⁻`; punkt-róg: `🟪pT⁻`; krawędzie-fazy: `🟪🔵tz⁻⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`🟪🟢ty⁻⁻ ffh`;
+  ffh3_U_c: Symbol("⬜ffh3 U⁺ ..."), // trójkąt-rogi: `🔴pJ⁺`,`🟢pN⁻`,`🔵pQ⁺`; punkt-róg: `⬜pU⁺`; krawędzie-fazy: `⬜🔵uz⁺⁻ ffh`,`⬜🔴ux⁺⁻ ffh`,`⬜🟢uy⁺⁺ ffh`;
+  ffh4_U_a: Symbol("⬜ffh4 U⁻ ..."), // trójkąt-rogi: `🔴pJ⁻`,`🟢pN⁺`,`🔵pQ⁻`; punkt-róg: `⬜pU⁻`; krawędzie-fazy: `⬜🔵uz⁻⁺ ffh`,`⬜🔴ux⁻⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
+  ffh5_V_c: Symbol("🟫ffh5 V⁺ ..."), // trójkąt-rogi: `🔴pJ⁻`,`🟢pM⁺`,`🔵pP⁻`; punkt-róg: `🟫pV⁺`; krawędzie-fazy: `🟫🔵vz⁺⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟫🟢vy⁺⁻ ffh`;
+  ffh6_V_a: Symbol("🟫ffh6 V⁻ ..."), // trójkąt-rogi: `🔴pJ⁺`,`🟢pM⁻`,`🔵pP⁺`; punkt-róg: `🟫pV⁻`; krawędzie-fazy: `🟫🔵vz⁻⁻ ffh`,`🟫🔴vx⁻⁺ ffh`,`🟫🟢vy⁻⁺ ffh`;
+  ffh7_W_c: Symbol("🟨ffh7 W⁺ ..."), // trójkąt-rogi: `🔴pI⁻`,`🟢pM⁻`,`🔵pQ⁻`; punkt-róg: `🟨pW⁺`; krawędzie-fazy: `🟨🔵wz⁺⁻ ffh`,`🟨🔴wx⁺⁺ ffh`,`🟨🟢wy⁺⁻ ffh`;
+  ffh8_W_a: Symbol("🟨ffh8 W⁻ ..."), // trójkąt-rogi: `🔴pI⁺`,`🟢pM⁺`,`🔵pQ⁺`; punkt-róg: `🟨pW⁻`; krawędzie-fazy: `🟨🔵wz⁻⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟨🟢wy⁻⁺ ffh`;
+  // SYMETRALNE POWIERZCHNIE OGRANICZONE SZEŚCIANEM: fhZ, fhY, fhX (sześcian), foT, foU, foV, foW (ośmiościan i rogi z fazami)
+  fhZ_Z_b: Symbol("🔵fhZ Z⁰ hex"), // symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pP⁻`, `🔵pQ⁺`, `🔵pP⁺`, `🔵pQ⁻`; punkt-środek: `p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`;
+  fhY_Y_b: Symbol("🟢fhY Y⁰ hex"), // symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pN⁻`, `🟢pM⁻`, `🟢pN⁺`, `🟢pM⁺`; punkt-środek: `p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`;
+  fhX_X_b: Symbol("🔴fhX X⁰ hex"), // symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pJ⁺`, `🔴pI⁻`, `🔴pJ⁻`, `🔴pI⁺`; punkt-środek: `p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`;
+  foT_T_b: Symbol("🟪foT T⁰ oct"), // symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ffh1 T⁺ ...` i `🟪ffh2 T⁻ ...`; sześciokąt-rogi: `🔵pQ⁻`, `🟢pM⁻`, `🔴pJ⁺`, `🔵pQ⁺`, `🟢pM⁺`, `🔴pJ⁻`; punkt-środek: `p0`; krawędzie: `🟨🔴wx⁺⁺ ffh`,`🟫🔵vz⁻⁻ ffh`,`⬜🟢uy⁺⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟫🔵vz⁺⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
+  foU_U_b: Symbol("⬜foU U⁰ oct"), // symetralna `⬜fo3 U⁺ oct` i `⬜fo4 U⁻ oct` oraz `⬜ffh3 U⁺ ...` i `⬜ffh4 U⁻ ...`; sześciokąt-rogi: `🔵pP⁺`, `🔴pI⁺`, `🟢pM⁺`, `🔵pP⁻`, `🔴pI⁻`, `🟢pM⁻`; punkt-środek: `p0`; krawędzie: `🟪🟢ty⁺⁺ ffh`,`🟨🔵wz⁻⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟪🟢ty⁻⁻ ffh`,`🟨🔵wz⁺⁻ ffh`,`🟫🔴vx⁻⁺ ffh`;
+  foV_V_b: Symbol("🟫foV V⁰ oct"), // symetralna `🟫fo5 V⁺ oct` i `🟫fo6 V⁻ oct` oraz `🟫ffh5 V⁺ ...` i `🟫ffh6 V⁻ ...`; sześciokąt-rogi: `🔵pQ⁺`, `🟢pN⁻`, `🔴pI⁻`, `🔵pQ⁻`, `🟢pN⁺`, `🔴pI⁺`; punkt-środek: `p0`; krawędzie: `⬜🔴ux⁺⁻ ffh`,`🟪🔵tz⁻⁻ ffh`,`🟨🟢wy⁺⁻ ffh`,`⬜🔴ux⁻⁺ ffh`,`🟪🔵tz⁺⁺ ffh`,`🟨🟢wy⁻⁺ ffh`;
+  foW_W_b: Symbol("🟨foW W⁰ oct"), // symetralna `🟨fo7 W⁺ oct` i `🟨fo8 W⁻ oct` oraz `🟨ffh7 W⁺ ...` i `🟨ffh8 W⁻ ...`; sześciokąt-rogi: `🔵pP⁺`, `🟢pN⁺`, `🔴pJ⁻`, `🔵pP⁻`, `🟢pN⁻`, `🔴pJ⁺`; punkt-środek: `p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
   // punkty
   p0: Symbol("p0"),
   pZ_c: Symbol("🔵pZ⁺"),

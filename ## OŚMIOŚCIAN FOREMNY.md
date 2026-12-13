@@ -39,7 +39,3 @@
 * 7|8 : ściana: `🟨foW W⁰ oct`; sześciokąt-rogi: `🔵pP⁺`, `🟢pN⁺`, `🔴pJ⁻`, `🔵pP⁻`, `🟢pN⁻`, `🔴pJ⁺`; punkt-środek: `p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
 * 7   : ściana: `🟨ffh7 W⁺ ...`;   trójkąt-rogi: `🔴pI⁻`,`🟢pM⁻`,`🔵pQ⁻`;                               punkt-róg: `🟨pW⁺`; krawędzie-fazy: `🟨🔵wz⁺⁻ ffh`,`🟨🔴wx⁺⁺ ffh`,`🟨🟢wy⁺⁻ ffh`;
 * 8   : ściana: `🟨ffh8 W⁻ ...`;   trójkąt-rogi: `🔴pI⁺`,`🟢pM⁺`,`🔵pQ⁺`;                               punkt-róg: `🟨pW⁻`; krawędzie-fazy: `🟨🔵wz⁻⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟨🟢wy⁻⁺ ffh`;
-
-to teraz dodaj nasze fazy sięgające połowy każdej wchodzącej w róg krawędzi, czyli to co miałeś dodać;
-pokaż propozycje nazewnictwa przyjmując podobną zasadę jak nazwy krawędzi w sześcianie, nazwa muszi być logiczna ale zwięzła
-powinna zawierać naz
