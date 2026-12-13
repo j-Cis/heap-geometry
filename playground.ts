@@ -33,7 +33,13 @@ keys.add({
   ffh6_V_a: Symbol("🟫ffh6 V⁻ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟫pV⁻`;
   ffh7_W_c: Symbol("🟨ffh7 W⁺ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟨pW⁺`;
   ffh8_W_a: Symbol("🟨ffh8 W⁻ ..."), // trójkąt-rogi: `?`, `?`, `?`; punkt-naprzeciw: `🟨pW⁻`;
-
+  fhZ_Z_b: Symbol("🔵fhZ Z⁰ hex"), // kwadrat-rogi: `🔵pP⁻`, `🔵pQ⁺`, `🔵pP⁺`, `🔵pQ⁻`; punkt-środek: `p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`;
+  fhY_Y_b: Symbol("🟢fhY Y⁰ hex"), // kwadrat-rogi: `🟢pN⁻`, `🟢pM⁻`, `🟢pN⁺`, `🟢pM⁺`; punkt-środek: `p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`;
+  fhX_X_b: Symbol("🔴fhX X⁰ hex"), // kwadrat-rogi: `🔴pJ⁺`, `🔴pI⁻`, `🔴pJ⁻`, `🔴pI⁺`; punkt-środek: `p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`;
+  foT_T_b: Symbol("🟪foT T⁰ oct"), // sześciokąt-rogi: `🔵pQ⁻`, `🟢pM⁻`, `🔴pJ⁺`, `🔵pQ⁺`, `🟢pM⁺`, `🔴pJ⁻`; punkt-środek: `p0`; krawędzie: `🟨🔴wx⁺⁺ ffh`,`🟫🔵vz⁻⁻ ffh`,`⬜🟢uy⁺⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟫🔵vz⁺⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
+  foU_U_b: Symbol("⬜foU U⁰ oct"), // sześciokąt-rogi: `🔵pP⁺`, `🔴pI⁺`, `🟢pM⁺`, `🔵pP⁻`, `🔴pI⁻`, `🟢pM⁻`; punkt-środek: `p0`; krawędzie: `🟪🟢ty⁺⁺ ffh`,`🟨🔵wz⁻⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟪🟢ty⁻⁻ ffh`,`🟨🔵wz⁺⁻ ffh`,`🟫🔴vx⁻⁺ ffh`;
+  foV_V_b: Symbol("🟫foV V⁰ oct"), // sześciokąt-rogi: `🔵pQ⁺`, `🟢pN⁻`, `🔴pI⁻`, `🔵pQ⁻`, `🟢pN⁺`, `🔴pI⁺`; punkt-środek: `p0`; krawędzie: `⬜🔴ux⁺⁻ ffh`,`🟪🔵tz⁻⁻ ffh`,`🟨🟢wy⁺⁻ ffh`,`⬜🔴ux⁻⁺ ffh`,`🟪🔵tz⁺⁺ ffh`,`🟨🟢wy⁻⁺ ffh`;
+  foW_W_b: Symbol("🟨foW W⁰ oct"), // sześciokąt-rogi: `🔵pP⁺`, `🟢pN⁺`, `🔴pJ⁻`, `🔵pP⁻`, `🟢pN⁻`, `🔴pJ⁺`; punkt-środek: `p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
   // punkty
   p0: Symbol("p0"),
   pZ_c: Symbol("🔵pZ⁺"),
@@ -173,6 +179,31 @@ keys.add({
   vzx_cca_oct_rev: Symbol("🟫🔵🔴vzx⁺⁺⁻ oct"),
   vzx_aac_oct_rev: Symbol("🟫🔵🔴vzx⁻⁻⁺ oct"),
   tzx_aaa_oct_rev: Symbol("🟪🔵🔴tzx⁻⁻⁻ oct"),
+
+  tz_cc_ffh: Symbol("🟪🔵tz⁺⁺ ffh"),
+  tx_cc_ffh: Symbol("🟪🔴tx⁺⁺ ffh"),
+  ty_cc_ffh: Symbol("🟪🟢ty⁺⁺ ffh"),
+  tz_aa_ffh: Symbol("🟪🔵tz⁻⁻ ffh"),
+  tx_aa_ffh: Symbol("🟪🔴tx⁻⁻ ffh"),
+  ty_aa_ffh: Symbol("🟪🟢ty⁻⁻ ffh"),
+  uz_ca_ffh: Symbol("⬜🔵uz⁺⁻ ffh"),
+  ux_ca_ffh: Symbol("⬜🔴ux⁺⁻ ffh"),
+  uy_cc_ffh: Symbol("⬜🟢uy⁺⁺ ffh"),
+  uz_ac_ffh: Symbol("⬜🔵uz⁻⁺ ffh"),
+  ux_ac_ffh: Symbol("⬜🔴ux⁻⁺ ffh"),
+  uy_aa_ffh: Symbol("⬜🟢uy⁻⁻ ffh"),
+  vz_cc_ffh: Symbol("🟫🔵vz⁺⁺ ffh"),
+  vx_ca_ffh: Symbol("🟫🔴vx⁺⁻ ffh"),
+  vy_ca_ffh: Symbol("🟫🟢vy⁺⁻ ffh"),
+  vz_aa_ffh: Symbol("🟫🔵vz⁻⁻ ffh"),
+  vx_ac_ffh: Symbol("🟫🔴vx⁻⁺ ffh"),
+  vy_ac_ffh: Symbol("🟫🟢vy⁻⁺ ffh"),
+  wz_ca_ffh: Symbol("🟨🔵wz⁺⁻ ffh"),
+  wx_cc_ffh: Symbol("🟨🔴wx⁺⁺ ffh"),
+  wy_ca_ffh: Symbol("🟨🟢wy⁺⁻ ffh"),
+  wz_ac_ffh: Symbol("🟨🔵wz⁻⁺ ffh"),
+  wx_aa_ffh: Symbol("🟨🔴wx⁻⁻ ffh"),
+  wy_ac_ffh: Symbol("🟨🟢wy⁻⁺ ffh"),
 });
 const K = keys.K();
 
@@ -294,7 +325,34 @@ segments.add((a: number) => [
   [[-a,  0,  0], [ 0,  0,  a], [4, 6], [K.wxz_aac_oct, K.vxz_cac_oct, K.wzx_aca_oct_rev, K.vzx_cca_oct_rev] ], //Symbol("🟨🔴🔵wxz⁻⁻⁺ oct"), Symbol("🟫🔴🔵vxz⁺⁻⁺ oct"), Symbol("🟨🔵🔴wzx⁻⁺⁻ oct"), Symbol("🟫🔵🔴vzx⁺⁺⁻ oct"),
   [[ a,  0,  0], [ 0,  0, -a], [4, 6], [K.wxz_cca_oct, K.vxz_aca_oct, K.wzx_cac_oct_rev, K.vzx_aac_oct_rev] ], //Symbol("🟨🔴🔵wxz⁺⁺⁻ oct"), Symbol("🟫🔴🔵vxz⁻⁺⁻ oct"), Symbol("🟨🔵🔴wzx⁺⁻⁺ oct"), Symbol("🟫🔵🔴vzx⁻⁻⁺ oct"),
   [[-a,  0,  0], [ 0,  0, -a], [4, 6], [K.uxz_caa_oct, K.txz_aaa_oct, K.uzx_caa_oct_rev, K.tzx_aaa_oct_rev] ], //Symbol("⬜🔴🔵uxz⁺⁻⁻ oct"), Symbol("🟪🔴🔵txz⁻⁻⁻ oct"), Symbol("⬜🔵🔴uzx⁺⁻⁻ oct"), Symbol("🟪🔵🔴tzx⁻⁻⁻ oct"),
-  
+
+    [[ 0,  a,  a], [ a,  0,  a], [4, 6], K.tz_cc_ffh], //Symbol("🟪🔵tz⁺⁺ ffh"),
+  [[ a,  0,  a], [ a,  a,  0], [4, 6], K.tx_cc_ffh], //Symbol("🟪🔴tx⁺⁺ ffh"),
+  [[ a,  a,  0], [ 0,  a,  a], [4, 6], K.ty_cc_ffh], //Symbol("🟪🟢ty⁺⁺ ffh"),
+  [[ 0, -a, -a], [-a,  0, -a], [4, 6], K.tz_aa_ffh], //Symbol("🟪🔵tz⁻⁻ ffh"),
+  [[-a,  0, -a], [-a, -a,  0], [4, 6], K.tx_aa_ffh], //Symbol("🟪🔴tx⁻⁻ ffh"),
+  [[-a, -a,  0], [ 0, -a, -a], [4, 6], K.ty_aa_ffh], //Symbol("🟪🟢ty⁻⁻ ffh"),
+
+  [[ 0,  a, -a], [-a,  0, -a], [4, 6], K.uz_ca_ffh], //Symbol("⬜🔵uz⁺⁻ ffh"),
+  [[-a,  0, -a], [-a,  a,  0], [4, 6], K.ux_ca_ffh], //Symbol("⬜🔴ux⁺⁻ ffh"),
+  [[-a,  a,  0], [ 0,  a, -a], [4, 6], K.uy_cc_ffh], //Symbol("⬜🟢uy⁺⁺ ffh"),
+  [[ 0, -a,  a], [ a,  0,  a], [4, 6], K.uz_ac_ffh], //Symbol("⬜🔵uz⁻⁺ ffh"),
+  [[ a,  0,  a], [ a, -a,  0], [4, 6], K.ux_ac_ffh], //Symbol("⬜🔴ux⁻⁺ ffh"),
+  [[ a, -a,  0], [ 0, -a,  a], [4, 6], K.uy_aa_ffh], //Symbol("⬜🟢uy⁻⁻ ffh"),
+
+  [[ 0, -a,  a], [-a,  0,  a], [4, 6], K.vz_cc_ffh], //Symbol("🟫🔵vz⁺⁺ ffh"),
+  [[-a,  0,  a], [-a, -a,  0], [4, 6], K.vx_ca_ffh], //Symbol("🟫🔴vx⁺⁻ ffh"),
+  [[-a, -a,  0], [ 0, -a,  a], [4, 6], K.vy_ca_ffh], //Symbol("🟫🟢vy⁺⁻ ffh"),
+  [[ 0,  a, -a], [ a,  0, -a], [4, 6], K.vz_aa_ffh], //Symbol("🟫🔵vz⁻⁻ ffh"),
+  [[ a,  0, -a], [ a,  a,  0], [4, 6], K.vx_ac_ffh], //Symbol("🟫🔴vx⁻⁺ ffh"),
+  [[ a,  a,  0], [ 0,  a, -a], [4, 6], K.vy_ac_ffh], //Symbol("🟫🟢vy⁻⁺ ffh"),
+
+  [[ 0, -a, -a], [ a,  0, -a], [4, 6], K.wz_ca_ffh], //Symbol("🟨🔵wz⁺⁻ ffh"),
+  [[ a,  0, -a], [ a, -a,  0], [4, 6], K.wx_cc_ffh], //Symbol("🟨🔴wx⁺⁺ ffh"),
+  [[ a, -a,  0], [ 0, -a, -a], [4, 6], K.wy_ca_ffh], //Symbol("🟨🟢wy⁺⁻ ffh"),
+  [[ 0,  a,  a], [-a,  0,  a], [4, 6], K.wz_ac_ffh], //Symbol("🟨🔵wz⁻⁺ ffh"),
+  [[-a,  0,  a], [-a,  a,  0], [4, 6], K.wx_aa_ffh], //Symbol("🟨🔴wx⁻⁻ ffh"),
+  [[-a,  a,  0], [ 0,  a,  a], [4, 6], K.wy_ac_ffh], //Symbol("🟨🟢wy⁻⁺ ffh"),
 ], SKALA);
 segments.printHeap;
 points.printHeap;
