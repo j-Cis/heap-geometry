@@ -1,6 +1,11 @@
 // ./playground.ts
 
-import { HeapPoints, HeapSegments, HeapSymbols } from "$CoreHeap$/impl.ts";
+import {
+  HeapPoints,
+  HeapPolygons,
+  HeapSegments,
+  HeapSymbols,
+} from "$CoreHeap$/impl.ts";
 
 /**
  * Klucze: symbole z etykietami (etykieta = tekst w `Symbol(…)`).
@@ -14,10 +19,10 @@ keys.add({
   // SZEŚCIAN FOREMNY: ścianki fh1–fh6
   fh1_Z_c: Symbol("🔵fh1 Z⁺ hex"), // kwadrat-rogi: `🟨pR⁻`, `🟫pK⁺`, `⬜pG⁻`, `🟪pE⁺`; punkt-środek: `🔵pZ⁺`; krawędzie: `🟢🟫yv hex`,`🟢🟪yt hex`,`🔴🟫xv hex`,`🔴🟪xt hex`; śródfazy:
   fh2_Z_a: Symbol("🔵fh2 Z⁻ hex"), // kwadrat-rogi: `🟨pR⁺`, `🟫pK⁻`, `⬜pG⁺`, `🟪pE⁻`; punkt-środek: `🔵pZ⁻`; krawędzie: `🟢🟨yw hex`,`🟢⬜yu hex`,`🔴🟨xw hex`,`🔴⬜xu hex`; śródfazy:
-  fh3_Y_c: Symbol("🟢fh3 Y⁺ hex"), // kwadrat-rogi: `🟨pR⁻`, `🟫pK⁻`, `⬜pG⁺`, `🟪pE⁺`; punkt-środek: `🟢pY⁺`; krawędzie: `🔵⬜zu hex`,`🔵🟪zt hex`,`🔴⬜xu hex`,`🔴🟪xt hex`; śródfazy:
-  fh4_Y_a: Symbol("🟢fh4 Y⁻ hex"), // kwadrat-rogi: `🟨pR⁺`, `🟫pK⁺`, `⬜pG⁻`, `🟪pE⁻`; punkt-środek: `🟢pY⁻`; krawędzie: `🔵🟨zw hex`,`🔵🟫zv hex`,`🔴🟨xw hex`,`🔴🟫xv hex`; śródfazy:
-  fh5_X_c: Symbol("🔴fh5 X⁺ hex"), // kwadrat-rogi: `🟨pR⁺`, `🟫pK⁻`, `⬜pG⁻`, `🟪pE⁺`; punkt-środek: `🔴pX⁺`; krawędzie: `🔵🟨zw hex`,`🔵🟪zt hex`,`🟢🟨yw hex`,`🟢🟪yt hex`; śródfazy:
-  fh6_X_a: Symbol("🔴fh6 X⁻ hex"), // kwadrat-rogi: `🟨pR⁻`, `🟫pK⁺`, `⬜pG⁺`, `🟪pE⁻`; punkt-środek: `🔴pX⁻`; krawędzie: `🔵🟫zv hex`,`🔵⬜zu hex`,`🟢🟫yv hex`,`🟢⬜yu hex`; śródfazy:
+  fh3_Y_c: Symbol("🟢fh3 Y⁺ hex"), // kwadrat-rogi: `🟨pR⁻`, `⬜pG⁺`, `🟫pK⁻`, `🟪pE⁺`; punkt-środek: `🟢pY⁺`; krawędzie: `🔵⬜zu hex`,`🔵🟪zt hex`,`🔴⬜xu hex`,`🔴🟪xt hex`; śródfazy:
+  fh4_Y_a: Symbol("🟢fh4 Y⁻ hex"), // kwadrat-rogi: `🟨pR⁺`, `⬜pG⁻`, `🟫pK⁺`, `🟪pE⁻`; punkt-środek: `🟢pY⁻`; krawędzie: `🔵🟨zw hex`,`🔵🟫zv hex`,`🔴🟨xw hex`,`🔴🟫xv hex`; śródfazy:
+  fh5_X_c: Symbol("🔴fh5 X⁺ hex"), // kwadrat-rogi: `🟨pR⁺`, `🟫pK⁻`, `🟪pE⁺`, `⬜pG⁻`; punkt-środek: `🔴pX⁺`; krawędzie: `🔵🟨zw hex`,`🔵🟪zt hex`,`🟢🟨yw hex`,`🟢🟪yt hex`; śródfazy:
+  fh6_X_a: Symbol("🔴fh6 X⁻ hex"), // kwadrat-rogi: `🟨pR⁻`, `🟫pK⁺`, `🟪pE⁻`, `⬜pG⁺`; punkt-środek: `🔴pX⁻`; krawędzie: `🔵🟫zv hex`,`🔵⬜zu hex`,`🟢🟫yv hex`,`🟢⬜yu hex`; śródfazy:
   // OŚMIOŚCIAN FOREMNY: ścianki fo1–fo8
   fo1_T_c: Symbol("🟪fo1 T⁺ oct"), // trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟪pE⁺`; krawędzie: `🟪🔵🟢tzy⁺⁺⁺ oct`=`🟪🟢🔵tyz⁺⁺⁺ oct`, `🟪🟢🔴tyx⁺⁺⁺ oct`=`🟪🔴🟢txy⁺⁺⁺ oct`, `🟪🔴🔵txz⁺⁺⁺ oct`=`🟪🔵🔴tzx⁺⁺⁺ oct`;
   fo2_T_a: Symbol("🟪fo2 T⁻ oct"), // trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟪pE⁻`; krawędzie: `🟪🔵🟢tzy⁻⁻⁻ oct`=`🟪🟢🔵tyz⁻⁻⁻ oct`, `🟪🟢🔴tyx⁻⁻⁻ oct`=`🟪🔴🟢txy⁻⁻⁻ oct`, `🟪🔴🔵txz⁻⁻⁻ oct`=`🟪🔵🔴tzx⁻⁻⁻ oct`;
@@ -270,6 +275,7 @@ const K = keys.K();
 
 const points = new HeapPoints({ keys });
 const segments = new HeapSegments({ points, keys });
+const polygons = new HeapPolygons({ keys, points, segments });
 
 const SKALA = 1;
 
@@ -452,6 +458,61 @@ segments.add((a: number) => [
   [[-a,  0,  a], [-a,  a,  0], [4, 6], K.wx_aa_ffh], //Symbol("🟨🔴wx⁻⁻ ffh"),
   [[-a,  a,  0], [ 0,  a,  a], [4, 6], K.wy_ac_ffh], //Symbol("🟨🟢wy⁻⁺ ffh"),
 ], SKALA);
+// ─── PROBLEM W CZTERECH ŚCIANKACH SZEŚCIANU: fh3–fh6 ───
+// Rogi wielokąta w `polygons.add` muszą iść po obwodzie: róg po rogu, wzdłuż boków.
+// Stos wielokątów sprawdza to przy dodawaniu: wielokąt musi być wypukły i jego boki nie mogą się przecinać.
+//
+// W komentarzach kluczy ścianek sześcianu rogi były wypisane zawsze w kolejności liter R, K, G, E.
+// W "🔵fh1 Z⁺ hex" i "🔵fh2 Z⁻ hex" ta kolejność przypadkiem idzie po obwodzie.
+// W "🟢fh3 Y⁺ hex", "🟢fh4 Y⁻ hex", "🔴fh5 X⁺ hex" i "🔴fh6 X⁻ hex" — nie idzie.
+// Wielokąt w tej kolejności miałby dwa boki będące przekątnymi kwadratu ("kokardka"),
+// które przecinają się w punkcie-środku ścianki ("🟢pY⁺", "🟢pY⁻", "🔴pX⁺", "🔴pX⁻"), więc stos zgłosiłby błąd.
+//
+// W wierszach `polygons.add` użyto kolejności po obwodzie, z tym samym pierwszym rogiem.
+// Kolejność w komentarzach kluczy fh3–fh6 poprawiono tak samo:
+//   ścianka          dawniej (R, K, G, E)              teraz (po obwodzie)
+//   "🟢fh3 Y⁺ hex"   🟨pR⁻, 🟫pK⁻, ⬜pG⁺, 🟪pE⁺   →   🟨pR⁻, ⬜pG⁺, 🟫pK⁻, 🟪pE⁺   (zamienione 🟫pK⁻ i ⬜pG⁺)
+//   "🟢fh4 Y⁻ hex"   🟨pR⁺, 🟫pK⁺, ⬜pG⁻, 🟪pE⁻   →   🟨pR⁺, ⬜pG⁻, 🟫pK⁺, 🟪pE⁻   (zamienione 🟫pK⁺ i ⬜pG⁻)
+//   "🔴fh5 X⁺ hex"   🟨pR⁺, 🟫pK⁻, ⬜pG⁻, 🟪pE⁺   →   🟨pR⁺, 🟫pK⁻, 🟪pE⁺, ⬜pG⁻   (zamienione ⬜pG⁻ i 🟪pE⁺)
+//   "🔴fh6 X⁻ hex"   🟨pR⁻, 🟫pK⁺, ⬜pG⁺, 🟪pE⁻   →   🟨pR⁻, 🟫pK⁺, 🟪pE⁻, ⬜pG⁺   (zamienione ⬜pG⁺ i 🟪pE⁻)
+// [rogi po obwodzie, klucz?]; więcej zmiennych — więcej parametrów:
+// deno-fmt-ignore
+polygons.add((a: number) => [
+  [[[-a,  a,  a], [-a, -a,  a], [ a, -a,  a], [ a,  a,  a]], K.fh1_Z_c], //Symbol("🔵fh1 Z⁺ hex"),
+  [[[ a, -a, -a], [ a,  a, -a], [-a,  a, -a], [-a, -a, -a]], K.fh2_Z_a], //Symbol("🔵fh2 Z⁻ hex"),
+  [[[-a,  a,  a], [-a,  a, -a], [ a,  a, -a], [ a,  a,  a]], K.fh3_Y_c], //Symbol("🟢fh3 Y⁺ hex"),
+  [[[ a, -a, -a], [ a, -a,  a], [-a, -a,  a], [-a, -a, -a]], K.fh4_Y_a], //Symbol("🟢fh4 Y⁻ hex"),
+  [[[ a, -a, -a], [ a,  a, -a], [ a,  a,  a], [ a, -a,  a]], K.fh5_X_c], //Symbol("🔴fh5 X⁺ hex"),
+  [[[-a,  a,  a], [-a, -a,  a], [-a, -a, -a], [-a,  a, -a]], K.fh6_X_a], //Symbol("🔴fh6 X⁻ hex"),
+
+  [[[ 0,  0,  a], [ 0,  a,  0], [ a,  0,  0]], K.fo1_T_c], //Symbol("🟪fo1 T⁺ oct"),
+  [[[ 0,  0, -a], [ 0, -a,  0], [-a,  0,  0]], K.fo2_T_a], //Symbol("🟪fo2 T⁻ oct"),
+  [[[ 0,  0, -a], [ 0,  a,  0], [-a,  0,  0]], K.fo3_U_c], //Symbol("⬜fo3 U⁺ oct"),
+  [[[ 0,  0,  a], [ 0, -a,  0], [ a,  0,  0]], K.fo4_U_a], //Symbol("⬜fo4 U⁻ oct"),
+  [[[ 0,  0,  a], [ 0, -a,  0], [-a,  0,  0]], K.fo5_V_c], //Symbol("🟫fo5 V⁺ oct"),
+  [[[ 0,  0, -a], [ 0,  a,  0], [ a,  0,  0]], K.fo6_V_a], //Symbol("🟫fo6 V⁻ oct"),
+  [[[ 0,  0, -a], [ 0, -a,  0], [ a,  0,  0]], K.fo7_W_c], //Symbol("🟨fo7 W⁺ oct"),
+  [[[ 0,  0,  a], [ 0,  a,  0], [-a,  0,  0]], K.fo8_W_a], //Symbol("🟨fo8 W⁻ oct"),
+
+  [[[ 0,  a,  a], [ a,  0,  a], [ a,  a,  0]], K.ffh1_T_c], //Symbol("🟪ffh1 T⁺ ..."),
+  [[[ 0, -a, -a], [-a,  0, -a], [-a, -a,  0]], K.ffh2_T_a], //Symbol("🟪ffh2 T⁻ ..."),
+  [[[ 0,  a, -a], [-a,  0, -a], [-a,  a,  0]], K.ffh3_U_c], //Symbol("⬜ffh3 U⁺ ..."),
+  [[[ 0, -a,  a], [ a,  0,  a], [ a, -a,  0]], K.ffh4_U_a], //Symbol("⬜ffh4 U⁻ ..."),
+  [[[ 0, -a,  a], [-a,  0,  a], [-a, -a,  0]], K.ffh5_V_c], //Symbol("🟫ffh5 V⁺ ..."),
+  [[[ 0,  a, -a], [ a,  0, -a], [ a,  a,  0]], K.ffh6_V_a], //Symbol("🟫ffh6 V⁻ ..."),
+  [[[ 0, -a, -a], [ a,  0, -a], [ a, -a,  0]], K.ffh7_W_c], //Symbol("🟨ffh7 W⁺ ..."),
+  [[[ 0,  a,  a], [-a,  0,  a], [-a,  a,  0]], K.ffh8_W_a], //Symbol("🟨ffh8 W⁻ ..."),
+
+  [[[-a, -a,  0], [-a,  a,  0], [ a,  a,  0], [ a, -a,  0]], K.fhZ_Z_b], //Symbol("🔵fhZ Z⁰ hex"),
+  [[[-a,  0, -a], [ a,  0, -a], [ a,  0,  a], [-a,  0,  a]], K.fhY_Y_b], //Symbol("🟢fhY Y⁰ hex"),
+  [[[ 0,  a, -a], [ 0, -a, -a], [ 0, -a,  a], [ 0,  a,  a]], K.fhX_X_b], //Symbol("🔴fhX X⁰ hex"),
+
+  [[[ a, -a,  0], [ a,  0, -a], [ 0,  a, -a], [-a,  a,  0], [-a,  0,  a], [ 0, -a,  a]], K.foT_T_b], //Symbol("🟪foT T⁰ oct"),
+  [[[ a,  a,  0], [ 0,  a,  a], [-a,  0,  a], [-a, -a,  0], [ 0, -a, -a], [ a,  0, -a]], K.foU_U_b], //Symbol("⬜foU U⁰ oct"),
+  [[[-a,  a,  0], [-a,  0, -a], [ 0, -a, -a], [ a, -a,  0], [ a,  0,  a], [ 0,  a,  a]], K.foV_V_b], //Symbol("🟫foV V⁰ oct"),
+  [[[ a,  a,  0], [ a,  0,  a], [ 0, -a,  a], [-a, -a,  0], [-a,  0, -a], [ 0,  a, -a]], K.foW_W_b], //Symbol("🟨foW W⁰ oct"),
+], SKALA);
+polygons.printHeap.printCount;
 segments.printHeap.printCount;
 points.printHeap.printCount;
 keys.printCount;

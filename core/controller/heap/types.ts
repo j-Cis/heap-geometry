@@ -147,3 +147,49 @@ export type HeapSegmentEntry = {
    */
   readonly vectorSenseReverse: HeapSegmentEntry;
 };
+
+// ═══ wielokąty ═══════════════════════════════════════════════════════════════════════════════════
+
+/**
+ * Zwrot wektora normalnego wielokąta:
+ * "inc" — zgodny z kolejnością rogów (reguła prawej dłoni),
+ * "dec" — przeciwny.
+ */
+export type NormalSense = "inc" | "dec";
+
+/** Rogi podane współrzędnymi, po kolei (co najmniej 3). */
+export type PolygonXYZ = readonly Readonly<Vec3XYZ>[];
+
+/** Wielokąt do dodania przez `set`: rogi po kolei (to samo co PolygonXYZ). */
+export type PolygonValue = PolygonXYZ;
+
+/**
+ * Wielokąt do utworzenia: `[rogi, klucz?]`, np.
+ * `[[[a, a, a], [-a, a, a], [-a, -a, a], [a, -a, a]], K.fh1_Z_c]`.
+ * Klucz: jeden albo kilka.
+ */
+export type PolygonSpec = readonly [
+  corners: PolygonXYZ,
+  keys?: UniqKey | readonly UniqKey[],
+];
+
+/** Róg wielokąta: punkt z podpiętego stosu punktów. */
+export type PolygonCorner = { readonly id: UniqNum; readonly xyz: XYZ };
+
+/**
+ * Wielokąt: id, rogi po kolei, boki, klucze, zwrot normalnej.
+ * `edges[i]` — id odcinka (w podpiętym stosie odcinków) od rogu i do rogu i+1;
+ * ostatni bok łączy ostatni róg z pierwszym.
+ */
+export type HeapPolygonEntry = {
+  readonly id: UniqNum;
+  readonly corners: readonly PolygonCorner[];
+  readonly edges: readonly UniqNum[];
+  readonly keys: readonly UniqKey[];
+  readonly normalSense: NormalSense;
+  /**
+   * Odwraca zwrot normalnej tego wielokąta w stosie ("inc" ↔ "dec") i zwraca
+   * wielokąt już ze zmienionym zwrotem: `polygons.get(id).normalSenseReverse`.
+   */
+  readonly normalSenseReverse: HeapPolygonEntry;
+};

@@ -3,10 +3,14 @@
 import { assert, assertEquals, assertFalse, assertThrows } from "@std/assert";
 import { equalDeep, SetStrict } from "$TypeScriptExtend$";
 import {
+  FIRST_KEY,
   HeapPoints,
+  HeapPolygons,
   HeapSegments,
   HeapSymbols,
+  LAST_KEY,
   type PointSpec,
+  type PolygonValue,
   type SegmentSpec,
 } from "./heap.ts";
 
@@ -694,4 +698,135 @@ Deno.test("printCount — wypisuje count i zwraca ten sam stos (punkty, odcinki,
   });
   assert(back?.[0] === points && back[1] === s && back[2] === k);
   assertEquals(out, [[3], [1], [1]]);
+});
+
+// ═══ HeapPolygons ════════════════════════════════════════════════════════════════════════════════
+
+/** Nowy stos wielokątów z własnymi punktami i odcinkami (wspólna pula kluczy). */
+const newPolygons = (): HeapPolygons => {
+  const points = newPoints();
+  const segments = newSegments(points);
+  return new HeapPolygons({ keys: points.keys, points, segments });
+};
+
+/** Kwadrat na z = 1, rogi po kolei. */
+const square: PolygonValue = [[1, 1, 1], [-1, 1, 1], [-1, -1, 1], [1, -1, 1]];
+
+Deno.test("HeapPolygons.set — dodaje brakujące rogi i boki; zwrot normalnej inc", () => {
+  const pg = newPolygons();
+  const id = pg.set(square);
+  assertEquals(pg.count, 1);
+  assertEquals(pg.points.count, 5);
+  assertEquals(pg.segments.count, 4);
+  const e = pg.get(id);
+  assertEquals(e.corners.map((c) => c.xyz), square);
+  assertEquals(e.edges.length, 4);
+  e.edges.forEach((sid, i) => {
+    const s = pg.segments.get(sid);
+    const ends = [s.inner.get(FIRST_KEY)?.id, s.inner.get(LAST_KEY)?.id];
+    const want = [e.corners[i]!.id, e.corners[(i + 1) % 4]!.id];
+    assert(equalDeep(ends, want) || equalDeep(ends, want.toReversed()));
+  });
+  assertEquals(e.normalSense, "inc");
+  assertEquals(e.keys, []);
+});
+
+Deno.test("HeapPolygons — używa istniejących boków (także odwróconych)", () => {
+  const pg = newPolygons();
+  const s0 = pg.segments.set([[-1, 1, 1], [1, 1, 1]]);
+  const e = pg.get(pg.set(square));
+  assertEquals(e.edges[0], s0);
+  assertEquals(pg.segments.count, 4);
+  // drugi wielokąt ze wspólnym bokiem [1, 1, 1]–[-1, 1, 1]
+  pg.set([[1, 1, 1], [-1, 1, 1], [-1, 1, -1], [1, 1, -1]]);
+  assertEquals(pg.segments.count, 7);
+});
+
+Deno.test("HeapPolygons — ten sam wielokąt (inny róg startowy, odwrotny obieg) → błąd", () => {
+  const pg = newPolygons();
+  pg.set(square);
+  const [a, b, c, d] = square;
+  assertThrows(() => pg.set([c!, d!, a!, b!]), Error);
+  assertThrows(() => pg.set([d!, c!, b!, a!]), Error);
+  // na jednej liście
+  const pg2 = newPolygons();
+  assertThrows(() => pg2.add(() => [[square], [[b!, a!, d!, c!]]]), Error);
+  assertEquals(pg2.count, 0);
+});
+
+Deno.test("HeapPolygons — błędne rogi → błąd, nic nie dodane", () => {
+  const pg = newPolygons();
+  // mniej niż 3 rogi
+  assertThrows(() => pg.set([[0, 0, 0], [1, 0, 0]]), RangeError);
+  // powtórzony róg (także zapisany inaczej)
+  assertThrows(() => pg.set([[0, 0, 0], [1, 0, 0], ["0", 0, 0]]), Error);
+  // wszystkie na jednej prostej
+  assertThrows(() => pg.set([[0, 0, 0], [1, 0, 0], [2, 0, 0]]), Error);
+  // nie w jednej płaszczyźnie
+  assertThrows(
+    () => pg.set([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 1]]),
+    Error,
+    "płaszczyźnie",
+  );
+  // wklęsły
+  assertThrows(
+    () => pg.set([[0, 0, 0], [4, 0, 0], [4, 4, 0], [2, 1, 0], [0, 4, 0]]),
+    Error,
+    "wypukły",
+  );
+  // trzy kolejne rogi na jednej prostej
+  assertThrows(
+    () => pg.set([[0, 0, 0], [1, 0, 0], [2, 0, 0], [2, 2, 0]]),
+    Error,
+    "trzy kolejne",
+  );
+  // przecinające się boki (gwiazda: wszystkie skręty w tę samą stronę)
+  assertThrows(
+    () => pg.set([[0, 0, 0], [3, 2, 0], [-1, 2, 0], [2, 0, 0], [1, 3, 0]]),
+    Error,
+    "przecinające",
+  );
+  assertEquals(pg.count, 0);
+  assertEquals(pg.points.count, 1);
+  assertEquals(pg.segments.count, 0);
+});
+
+Deno.test("HeapPolygons.getByXyzAll — róg, bok, środek, powierzchnia; poza → nic", () => {
+  const pg = newPolygons();
+  const a = pg.set(square);
+  const b = pg.set([[1, 1, 1], [-1, 1, 1], [-1, 1, -1], [1, 1, -1]]);
+  const ids = (x: number | string, y: number | string, z: number | string) =>
+    pg.getByXyzAll(x, y, z).map((e) => e.id);
+  assertEquals(ids(1, 1, 1), [a, b]); // wspólny róg
+  assertEquals(ids(0, 1, 1), [a, b]); // wspólny bok
+  assertEquals(ids(0, 0, 1), [a]); // środek
+  assertEquals(ids("1/2", "-1/2", 1), [a]); // powierzchnia
+  assertEquals(ids(2, 0, 1), []); // w płaszczyźnie, poza wielokątem
+  assertEquals(ids(2, 1, 1), []); // na przedłużeniu boku
+  assertEquals(ids(0, 0, 0), []); // poza płaszczyzną
+});
+
+Deno.test("HeapPolygons — normalSenseReverse, del, klucze", () => {
+  const pg = newPolygons();
+  const id = pg.set(square);
+  assertEquals(pg.get(id).normalSenseReverse.normalSense, "dec");
+  assertEquals(pg.get(id).normalSense, "dec");
+  pg.keyByUniqNum = [id, K.a];
+  assertEquals(pg.getByKeyOne(K.a).id, id);
+  pg.del(id);
+  assertEquals(pg.count, 0);
+  assertEquals(pg.points.count, 5); // rogi zostają
+  assertEquals(pg.segments.count, 4); // boki zostają
+  const again = pg.add(() => [[square, K.a]]);
+  assertEquals(again.count, 1);
+  assertEquals(pg.segments.count, 4); // boki użyte ponownie
+});
+
+Deno.test("HeapPolygons — stos odcinków z innym stosem punktów → błąd", () => {
+  const points = newPoints();
+  assertThrows(
+    () =>
+      new HeapPolygons({ keys: points.keys, points, segments: newSegments() }),
+    TypeError,
+  );
 });
