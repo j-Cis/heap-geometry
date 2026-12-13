@@ -358,8 +358,9 @@ segments.add((a: number) => [
   [[-a,  0,  a], [-a,  a,  0], [4, 6], K.wx_aa_ffh], //Symbol("🟨🔴wx⁻⁻ ffh"),
   [[-a,  a,  0], [ 0,  a,  a], [4, 6], K.wy_ac_ffh], //Symbol("🟨🟢wy⁻⁺ ffh"),
 ], SKALA);
-segments.printHeap;
+segments.printHeap.printCount;
 points.printHeap.printCount;
+keys.printCount;
 // const pt = new HeapPoints({ keys: new HeapSymbols() });
 
 // [0, 0, 0] jest od startu — klucz przez addKeys; [cel, klucz], cel: id albo współrzędne:
