@@ -83,6 +83,58 @@ keys.add({
   vx_c_rev: Symbol("🟫🔴vx⁺"),
   ux_a_rev: Symbol("⬜🔴ux⁻"),
   tx_a_rev: Symbol("🟪🔴tx⁻"),
+
+  wzy_acc_oct: Symbol("🟨🔵🟢wzy⁻⁺⁺ oct"),
+  vzy_cca_oct: Symbol("🟫🔵🟢vzy⁺⁺⁻ oct"),
+  vzy_aac_oct: Symbol("🟫🔵🟢vzy⁻⁻⁺ oct"),
+  wzy_caa_oct: Symbol("🟨🔵🟢wzy⁺⁻⁻ oct"),
+  tyx_ccc_oct: Symbol("🟪🟢🔴tyx⁺⁺⁺ oct"),
+  wyx_aca_oct: Symbol("🟨🟢🔴wyx⁻⁺⁻ oct"),
+  uyx_aac_oct: Symbol("⬜🟢🔴uyx⁻⁻⁺ oct"),
+  vyx_caa_oct: Symbol("🟫🟢🔴vyx⁺⁻⁻ oct"),
+  uxz_acc_oct: Symbol("⬜🔴🔵uxz⁻⁺⁺ oct"),
+  wxz_aac_oct: Symbol("🟨🔴🔵wxz⁻⁻⁺ oct"),
+  wxz_cca_oct: Symbol("🟨🔴🔵wxz⁺⁺⁻ oct"),
+  uxz_caa_oct: Symbol("⬜🔴🔵uxz⁺⁻⁻ oct"),
+
+  tzy_ccc_oct: Symbol("🟪🔵🟢tzy⁺⁺⁺ oct"),
+  uzy_aca_oct: Symbol("⬜🔵🟢uzy⁻⁺⁻ oct"),
+  uzy_cac_oct: Symbol("⬜🔵🟢uzy⁺⁻⁺ oct"),
+  tzy_aaa_oct: Symbol("🟪🔵🟢tzy⁻⁻⁻ oct"),
+  vyx_acc_oct: Symbol("🟫🟢🔴vyx⁻⁺⁺ oct"),
+  uyx_cca_oct: Symbol("⬜🟢🔴uyx⁺⁺⁻ oct"),
+  wyx_cac_oct: Symbol("🟨🟢🔴wyx⁺⁻⁺ oct"),
+  tyx_aaa_oct: Symbol("🟪🟢🔴tyx⁻⁻⁻ oct"),
+  txz_ccc_oct: Symbol("🟪🔴🔵txz⁺⁺⁺ oct"),
+  vxz_cac_oct: Symbol("🟫🔴🔵vxz⁺⁻⁺ oct"),
+  vxz_aca_oct: Symbol("🟫🔴🔵vxz⁻⁺⁻ oct"),
+  txz_aaa_oct: Symbol("🟪🔴🔵txz⁻⁻⁻ oct"),
+
+  wyz_acc_oct_rev: Symbol("🟨🟢🔵wyz⁻⁺⁺ oct"),
+  vyz_cac_oct_rev: Symbol("🟫🟢🔵vyz⁺⁻⁺ oct"),
+  vyz_aca_oct_rev: Symbol("🟫🟢🔵vyz⁻⁺⁻ oct"),
+  wyz_caa_oct_rev: Symbol("🟨🟢🔵wyz⁺⁻⁻ oct"),
+  txy_ccc_oct_rev: Symbol("🟪🔴🟢txy⁺⁺⁺ oct"),
+  wxy_aac_oct_rev: Symbol("🟨🔴🟢wxy⁻⁻⁺ oct"),
+  uxy_aca_oct_rev: Symbol("⬜🔴🟢uxy⁻⁺⁻ oct"),
+  vxy_caa_oct_rev: Symbol("🟫🔴🟢vxy⁺⁻⁻ oct"),
+  uzx_acc_oct_rev: Symbol("⬜🔵🔴uzx⁻⁺⁺ oct"),
+  wzx_aca_oct_rev: Symbol("🟨🔵🔴wzx⁻⁺⁻ oct"),
+  wzx_cac_oct_rev: Symbol("🟨🔵🔴wzx⁺⁻⁺ oct"),
+  uzx_caa_oct_rev: Symbol("⬜🔵🔴uzx⁺⁻⁻ oct"),
+
+  tyz_ccc_oct_rev: Symbol("🟪🟢🔵tyz⁺⁺⁺ oct"),
+  uyz_aac_oct_rev: Symbol("⬜🟢🔵uyz⁻⁻⁺ oct"),
+  uyz_cca_oct_rev: Symbol("⬜🟢🔵uyz⁺⁺⁻ oct"),
+  tyz_aaa_oct_rev: Symbol("🟪🟢🔵tyz⁻⁻⁻ oct"),
+  vxy_acc_oct_rev: Symbol("🟫🔴🟢vxy⁻⁺⁺ oct"),
+  uxy_cac_oct_rev: Symbol("⬜🔴🟢uxy⁺⁻⁺ oct"),
+  wxy_cca_oct_rev: Symbol("🟨🔴🟢wxy⁺⁺⁻ oct"),
+  txy_aaa_oct_rev: Symbol("🟪🔴🟢txy⁻⁻⁻ oct"),
+  tzx_ccc_oct_rev: Symbol("🟪🔵🔴tzx⁺⁺⁺ oct"),
+  vzx_cca_oct_rev: Symbol("🟫🔵🔴vzx⁺⁺⁻ oct"),
+  vzx_aac_oct_rev: Symbol("🟫🔵🔴vzx⁻⁻⁺ oct"),
+  tzx_aaa_oct_rev: Symbol("🟪🔵🔴tzx⁻⁻⁻ oct"),
 });
 const K = keys.K();
 
@@ -180,46 +232,19 @@ segments.add((a: number) => [
   [[ a,  a, -a], [ a, -a,  a], [4, 6], [K.ux_c, K.vx_c_rev] ], //Symbol("⬜🔴ux⁺"), Symbol("🟫🔴vx⁺"), //⬜🟫
   [[ a,  a,  a], [ a, -a, -a], [4, 6], [K.tx_c, K.wx_c_rev] ], //Symbol("🟪🔴tx⁺"), Symbol("🟨🔴wx⁺"), //🟪🟨
 
-
-  //// propozycja
-  // [[ 0,  0,  a], [ 0,  a,  0], [4, 6], [K.oZ_pY_c, K.oY_pZ_c_rev] ], //Symbol("🔵🟢Z⁺Y⁺ oct"), Symbol("🟢🔵Y⁺Z⁺ oct"), //🔵🟢
-  // [[ 0,  0,  a], [ 0, -a,  0], [4, 6], [K.oZ_pY_a, K.oY_nZ_c_rev] ], //Symbol("🔵🟢Z⁺Y⁻ oct"), Symbol("🟢🔵Y⁻Z⁺ oct"), //🔵🟢
-  // [[ 0,  0, -a], [ 0,  a,  0], [4, 6], [K.oZ_nY_c, K.oY_pZ_a_rev] ], //Symbol("🔵🟢Z⁻Y⁺ oct"), Symbol("🟢🔵Y⁺Z⁻ oct"), //🔵🟢
-  // [[ 0,  0, -a], [ 0, -a,  0], [4, 6], [K.oZ_nY_a, K.oY_nZ_a_rev] ], //Symbol("🔵🟢Z⁻Y⁻ oct"), Symbol("🟢🔵Y⁻Z⁻ oct"), //🔵🟢
-  // [[ 0,  a,  0], [ a,  0,  0], [4, 6], [K.oY_pX_c, K.oX_pY_c_rev] ], //Symbol("🟢🔴Y⁺X⁺ oct"), Symbol("🔴🟢X⁺Y⁺ oct"), //🟢🔴
-  // [[ 0,  a,  0], [-a,  0,  0], [4, 6], [K.oY_pX_a, K.oX_nY_c_rev] ], //Symbol("🟢🔴Y⁺X⁻ oct"), Symbol("🔴🟢X⁻Y⁺ oct"), //🟢🔴
-  // [[ 0, -a,  0], [ a,  0,  0], [4, 6], [K.oY_nX_c, K.oX_pY_a_rev] ], //Symbol("🟢🔴Y⁻X⁺ oct"), Symbol("🔴🟢X⁺Y⁻ oct"), //🟢🔴
-  // [[ 0, -a,  0], [-a,  0,  0], [4, 6], [K.oY_nX_a, K.oX_nY_a_rev] ], //Symbol("🟢🔴Y⁻X⁻ oct"), Symbol("🔴🟢X⁻Y⁻ oct"), //🟢🔴
-  // [[ a,  0,  0], [ 0,  0,  a], [4, 6], [K.oX_pZ_c, K.oZ_pX_c_rev] ], //Symbol("🔴🔵X⁺Z⁺ oct"), Symbol("🔵🔴Z⁺X⁺ oct"), //🔴🔵
-  // [[ a,  0,  0], [ 0,  0, -a], [4, 6], [K.oX_pZ_a, K.oZ_nX_c_rev] ], //Symbol("🔴🔵X⁺Z⁻ oct"), Symbol("🔵🔴Z⁻X⁺ oct"), //🔴🔵
-  // [[-a,  0,  0], [ 0,  0,  a], [4, 6], [K.oX_nZ_c, K.oZ_pX_a_rev] ], //Symbol("🔴🔵X⁻Z⁺ oct"), Symbol("🔵🔴Z⁺X⁻ oct"), //🔴🔵
-  // [[-a,  0,  0], [ 0,  0, -a], [4, 6], [K.oX_nZ_a, K.oZ_nX_a_rev] ], //Symbol("🔴🔵X⁻Z⁻ oct"), Symbol("🔵🔴Z⁻X⁻ oct"), //🔴🔵
-
-  //// propozycja
-  // [[ 0,  a,  a], [ a,  0,  a], [4, 6], K.oY_pX_pz_p], //Symbol("🟢🔴🔵oY⁺X⁺z⁺"),
-  // [[ 0,  a,  a], [-a,  0,  a], [4, 6], K.oY_pX_nz_p], //Symbol("🟢🔴🔵oY⁺X⁻z⁺"),
-  // [[ 0, -a,  a], [ a,  0,  a], [4, 6], K.oY_nX_pz_p], //Symbol("🟢🔴🔵oY⁻X⁺z⁺"),
-  // [[ 0, -a,  a], [-a,  0,  a], [4, 6], K.oY_nX_nz_p], //Symbol("🟢🔴🔵oY⁻X⁻z⁺"),
-  // [[ 0,  a, -a], [ a,  0, -a], [4, 6], K.oY_pX_pz_n], //Symbol("🟢🔴🔵oY⁺X⁺z⁻"),
-  // [[ 0,  a, -a], [-a,  0, -a], [4, 6], K.oY_pX_nz_n], //Symbol("🟢🔴🔵oY⁺X⁻z⁻"),
-  // [[ 0, -a, -a], [ a,  0, -a], [4, 6], K.oY_nX_pz_n], //Symbol("🟢🔴🔵oY⁻X⁺z⁻"),
-  // [[ 0, -a, -a], [-a,  0, -a], [4, 6], K.oY_nX_nz_n], //Symbol("🟢🔴🔵oY⁻X⁻z⁻"),
-  // [[ a,  a,  0], [ 0,  a,  a], [4, 6], K.oX_pZ_py_p], //Symbol("🔴🔵🟢oX⁺Z⁺y⁺"),
-  // [[ a,  a,  0], [ 0,  a, -a], [4, 6], K.oX_pZ_ny_p], //Symbol("🔴🔵🟢oX⁺Z⁻y⁺"),
-  // [[-a,  a,  0], [ 0,  a,  a], [4, 6], K.oX_nZ_py_p], //Symbol("🔴🔵🟢oX⁻Z⁺y⁺"),
-  // [[-a,  a,  0], [ 0,  a, -a], [4, 6], K.oX_nZ_ny_p], //Symbol("🔴🔵🟢oX⁻Z⁻y⁺"),
-  // [[ a, -a,  0], [ 0, -a,  a], [4, 6], K.oX_pZ_py_n], //Symbol("🔴🔵🟢oX⁺Z⁺y⁻"),
-  // [[ a, -a,  0], [ 0, -a, -a], [4, 6], K.oX_pZ_ny_n], //Symbol("🔴🔵🟢oX⁺Z⁻y⁻"),
-  // [[-a, -a,  0], [ 0, -a,  a], [4, 6], K.oX_nZ_py_n], //Symbol("🔴🔵🟢oX⁻Z⁺y⁻"),
-  // [[-a, -a,  0], [ 0, -a, -a], [4, 6], K.oX_nZ_ny_n], //Symbol("🔴🔵🟢oX⁻Z⁻y⁻"),
-  // [[ a,  0,  a], [ a,  a,  0], [4, 6], K.oZ_pY_px_p], //Symbol("🔵🟢🔴oZ⁺Y⁺x⁺"),
-  // [[ a,  0,  a], [ a, -a,  0], [4, 6], K.oZ_pY_nx_p], //Symbol("🔵🟢🔴oZ⁺Y⁻x⁺"),
-  // [[ a,  0, -a], [ a,  a,  0], [4, 6], K.oZ_nY_px_p], //Symbol("🔵🟢🔴oZ⁻Y⁺x⁺"),
-  // [[ a,  0, -a], [ a, -a,  0], [4, 6], K.oZ_nY_nx_p], //Symbol("🔵🟢🔴oZ⁻Y⁻x⁺"),
-  // [[-a,  0,  a], [-a,  a,  0], [4, 6], K.oZ_pY_px_n], //Symbol("🔵🟢🔴oZ⁺Y⁺x⁻"),
-  // [[-a,  0,  a], [-a, -a,  0], [4, 6], K.oZ_pY_nx_n], //Symbol("🔵🟢🔴oZ⁺Y⁻x⁻"),
-  // [[-a,  0, -a], [-a,  a,  0], [4, 6], K.oZ_nY_px_n], //Symbol("🔵🟢🔴oZ⁻Y⁺x⁻"),
-  // [[-a,  0, -a], [-a, -a,  0], [4, 6], K.oZ_nY_nx_n], //Symbol("🔵🟢🔴oZ⁻Y⁻x⁻"),
+  [[ 0,  0,  a], [ 0,  a,  0], [4, 6], [K.wzy_acc_oct, K.tzy_ccc_oct, K.wyz_acc_oct_rev, K.tyz_ccc_oct_rev] ], //Symbol("🟨🔵🟢wzy⁻⁺⁺ oct"), Symbol("🟪🔵🟢tzy⁺⁺⁺ oct"), Symbol("🟨🟢🔵wyz⁻⁺⁺ oct"), Symbol("🟪🟢🔵tyz⁺⁺⁺ oct"),
+  [[ 0,  0,  a], [ 0, -a,  0], [4, 6], [K.vzy_cca_oct, K.uzy_aca_oct, K.vyz_cac_oct_rev, K.uyz_aac_oct_rev] ], //Symbol("🟫🔵🟢vzy⁺⁺⁻ oct"), Symbol("⬜🔵🟢uzy⁻⁺⁻ oct"), Symbol("🟫🟢🔵vyz⁺⁻⁺ oct"), Symbol("⬜🟢🔵uyz⁻⁻⁺ oct"),
+  [[ 0,  0, -a], [ 0,  a,  0], [4, 6], [K.vzy_aac_oct, K.uzy_cac_oct, K.vyz_aca_oct_rev, K.uyz_cca_oct_rev] ], //Symbol("🟫🔵🟢vzy⁻⁻⁺ oct"), Symbol("⬜🔵🟢uzy⁺⁻⁺ oct"), Symbol("🟫🟢🔵vyz⁻⁺⁻ oct"), Symbol("⬜🟢🔵uyz⁺⁺⁻ oct"),
+  [[ 0,  0, -a], [ 0, -a,  0], [4, 6], [K.wzy_caa_oct, K.tzy_aaa_oct, K.wyz_caa_oct_rev, K.tyz_aaa_oct_rev] ], //Symbol("🟨🔵🟢wzy⁺⁻⁻ oct"), Symbol("🟪🔵🟢tzy⁻⁻⁻ oct"), Symbol("🟨🟢🔵wyz⁺⁻⁻ oct"), Symbol("🟪🟢🔵tyz⁻⁻⁻ oct"),
+  [[ 0,  a,  0], [ a,  0,  0], [4, 6], [K.tyx_ccc_oct, K.vyx_acc_oct, K.txy_ccc_oct_rev, K.vxy_acc_oct_rev] ], //Symbol("🟪🟢🔴tyx⁺⁺⁺ oct"), Symbol("🟫🟢🔴vyx⁻⁺⁺ oct"), Symbol("🟪🔴🟢txy⁺⁺⁺ oct"), Symbol("🟫🔴🟢vxy⁻⁺⁺ oct"),
+  [[ 0,  a,  0], [-a,  0,  0], [4, 6], [K.wyx_aca_oct, K.uyx_cca_oct, K.wxy_aac_oct_rev, K.uxy_cac_oct_rev] ], //Symbol("🟨🟢🔴wyx⁻⁺⁻ oct"), Symbol("⬜🟢🔴uyx⁺⁺⁻ oct"), Symbol("🟨🔴🟢wxy⁻⁻⁺ oct"), Symbol("⬜🔴🟢uxy⁺⁻⁺ oct"),
+  [[ 0, -a,  0], [ a,  0,  0], [4, 6], [K.uyx_aac_oct, K.wyx_cac_oct, K.uxy_aca_oct_rev, K.wxy_cca_oct_rev] ], //Symbol("⬜🟢🔴uyx⁻⁻⁺ oct"), Symbol("🟨🟢🔴wyx⁺⁻⁺ oct"), Symbol("⬜🔴🟢uxy⁻⁺⁻ oct"), Symbol("🟨🔴🟢wxy⁺⁺⁻ oct"),
+  [[ 0, -a,  0], [-a,  0,  0], [4, 6], [K.vyx_caa_oct, K.tyx_aaa_oct, K.vxy_caa_oct_rev, K.txy_aaa_oct_rev] ], //Symbol("🟫🟢🔴vyx⁺⁻⁻ oct"), Symbol("🟪🟢🔴tyx⁻⁻⁻ oct"), Symbol("🟫🔴🟢vxy⁺⁻⁻ oct"), Symbol("🟪🔴🟢txy⁻⁻⁻ oct"),
+  [[ a,  0,  0], [ 0,  0,  a], [4, 6], [K.uxz_acc_oct, K.txz_ccc_oct, K.uzx_acc_oct_rev, K.tzx_ccc_oct_rev] ], //Symbol("⬜🔴🔵uxz⁻⁺⁺ oct"), Symbol("🟪🔴🔵txz⁺⁺⁺ oct"), Symbol("⬜🔵🔴uzx⁻⁺⁺ oct"), Symbol("🟪🔵🔴tzx⁺⁺⁺ oct"),
+  [[-a,  0,  0], [ 0,  0,  a], [4, 6], [K.wxz_aac_oct, K.vxz_cac_oct, K.wzx_aca_oct_rev, K.vzx_cca_oct_rev] ], //Symbol("🟨🔴🔵wxz⁻⁻⁺ oct"), Symbol("🟫🔴🔵vxz⁺⁻⁺ oct"), Symbol("🟨🔵🔴wzx⁻⁺⁻ oct"), Symbol("🟫🔵🔴vzx⁺⁺⁻ oct"),
+  [[ a,  0,  0], [ 0,  0, -a], [4, 6], [K.wxz_cca_oct, K.vxz_aca_oct, K.wzx_cac_oct_rev, K.vzx_aac_oct_rev] ], //Symbol("🟨🔴🔵wxz⁺⁺⁻ oct"), Symbol("🟫🔴🔵vxz⁻⁺⁻ oct"), Symbol("🟨🔵🔴wzx⁺⁻⁺ oct"), Symbol("🟫🔵🔴vzx⁻⁻⁺ oct"),
+  [[-a,  0,  0], [ 0,  0, -a], [4, 6], [K.uxz_caa_oct, K.txz_aaa_oct, K.uzx_caa_oct_rev, K.tzx_aaa_oct_rev] ], //Symbol("⬜🔴🔵uxz⁺⁻⁻ oct"), Symbol("🟪🔴🔵txz⁻⁻⁻ oct"), Symbol("⬜🔵🔴uzx⁺⁻⁻ oct"), Symbol("🟪🔵🔴tzx⁻⁻⁻ oct"),
+  
 ], SKALA);
 segments.printHeap;
 points.printHeap;
