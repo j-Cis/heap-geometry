@@ -1,14 +1,14 @@
 // ./core/controller/heap/trait.ts
 
 import type { Exact, ReadonlyMapStrict } from "$TypeScriptExtend$";
-import type { HeapKeys } from "./impl-keys.ts";
-import type { UniqKey, UniqNum } from "./types.ts";
+import type { HeapSymbols } from "./impl-keys.ts";
+import type { UniqKey, UniqLabel, UniqNum } from "./types.ts";
 
 /**
  * Wspólny wzór stosu pozycji (punktów, odcinków, …).
  * `Value` — co podajemy do `set`, `Entry` — co zwraca `get`.
- * Klucze pozycji trzyma podpięty stos kluczy (HeapKeys): klucz jest unikalny
- * we wszystkich stosach, które mają podpięty ten sam HeapKeys.
+ * Klucze pozycji trzyma podpięta pula kluczy (HeapSymbols): klucz jest unikalny
+ * we wszystkich stosach, które mają podpiętą tę samą pulę.
  */
 export abstract class HeapTrait<Value, Entry> {
   // TODO: wersje zbiorcze (lista zamiast jednej wartości) w get / del itp.,
@@ -17,16 +17,16 @@ export abstract class HeapTrait<Value, Entry> {
   // TODO: blokada usuwania punktu, który należy do odcinka w podpiętym stosie
   //       odcinków (dawne addDelGuard) — zachowanie do ustalenia.
 
-  /** Podpięty stos kluczy — ustalany przy tworzeniu, nie do podmiany. */
-  readonly #keys: HeapKeys;
+  /** Podpięta pula kluczy — ustalana przy tworzeniu, nie do podmiany. */
+  readonly #keys: HeapSymbols;
   #nextUniqNum: UniqNum = 0;
 
-  constructor(keys: HeapKeys) {
+  constructor(keys: HeapSymbols) {
     this.#keys = keys;
   }
 
-  /** Podpięty stos kluczy (tylko odczyt). */
-  get keys(): HeapKeys {
+  /** Podpięta pula kluczy (tylko odczyt). */
+  get keys(): HeapSymbols {
     return this.#keys;
   }
 
@@ -73,13 +73,13 @@ export abstract class HeapTrait<Value, Entry> {
   protected keyList(
     keys: UniqKey | readonly UniqKey[] = [],
   ): readonly UniqKey[] {
-    return typeof keys === "string" ? [keys] : [...keys];
+    return typeof keys === "symbol" ? [keys] : [...keys];
   }
 
-  /** Dodaje klucz do id: `heap.keyByUniqNum = [id, klucz]`. Klucz zajęty → błąd. */
+  /** Przypina klucz do id: `heap.keyByUniqNum = [id, klucz]`. Klucz zajęty → błąd. */
   set keyByUniqNum([id, key]: readonly [id: UniqNum, key: UniqKey]) {
     this.requireUniqNum(id);
-    this.#keys.set(this, id, key);
+    this.#keys.attach(this, id, key);
   }
 
   /** Klucze wszystkich id tego stosu, które je mają: id → klucze. */
@@ -99,28 +99,33 @@ export abstract class HeapTrait<Value, Entry> {
     this.#keys.check(this, pairs);
   }
 
-  /** Usuwa wszystkie klucze danego id; gdy nie ma takiego id → błąd. */
+  /** Odpina wszystkie klucze danego id (zostają w puli); gdy nie ma takiego id → błąd. */
   delKeysByUniqNum(id: UniqNum): void {
     this.requireUniqNum(id);
     this.dropKeysOf(id);
   }
 
-  /** Usuwa podane klucze tego stosu (klucz, którego ten stos nie ma, jest pomijany). */
+  /** Odpina podane klucze od tego stosu (zostają w puli; klucz, którego ten stos nie ma, jest pomijany). */
   delKeys(keys: UniqKey | readonly UniqKey[]): void {
-    for (const key of this.keyList(keys)) this.#keys.del(this, key);
+    for (const key of this.keyList(keys)) this.#keys.detach(this, key);
   }
 
-  /** Pozycja o danym kluczu; gdy w tym stosie nikt nie ma tego klucza → błąd. */
-  getByKeyOne(key: UniqKey): Entry {
-    const owner = this.#keys.ownerOf(key);
+  /**
+   * Pozycja o danym kluczu — podanym jako symbol albo jego etykieta
+   * (np. `K.z` albo "🔵z"); gdy w tym stosie nikt nie ma tego klucza → błąd.
+   */
+  getByKeyOne(key: UniqKey | UniqLabel): Entry {
+    const sym = typeof key === "symbol" ? key : this.#keys.byLabel(key);
+    const owner = sym === undefined ? undefined : this.#keys.ownerOf(sym);
     if (owner === undefined || owner[0] !== this) {
-      throw new RangeError(`Nie ma pozycji z kluczem "${key}" w tym stosie`);
+      const label = typeof key === "symbol" ? key.description : key;
+      throw new RangeError(`Nie ma pozycji z kluczem "${label}" w tym stosie`);
     }
     return this.get(owner[1]);
   }
 
-  /** Dla `del` w klasach pochodnych: usuwa klucze bez sprawdzania id. */
+  /** Dla `del` w klasach pochodnych: odpina klucze bez sprawdzania id. */
   protected dropKeysOf(id: UniqNum): void {
-    this.#keys.delAllOf(this, id);
+    this.#keys.detachAllOf(this, id);
   }
 }

@@ -17,10 +17,17 @@ import {
 export type UniqNum = number;
 
 /**
- * Klucz pozycji (punktu, odcinka, …): unikalny we wszystkich stosach,
- * które mają podpięty ten sam stos kluczy (HeapKeys).
+ * Klucz pozycji (punktu, odcinka, …): symbol z obowiązkową etykietą,
+ * np. `Symbol("🔵z")`. Klucz i jego etykieta są unikalne w puli kluczy
+ * (HeapSymbols), wspólnej dla stosów, które mają ją podpiętą.
  */
-export type UniqKey = string;
+export type UniqKey = symbol;
+
+/** Etykieta klucza: tekst podany w `Symbol(…)`, np. "🔵z" (`key.description`). */
+export type UniqLabel = string;
+
+/** Słownik kluczy z nazwami: nazwa → klucz, np. `{ z: Symbol("🔵z") }`. */
+export type UniqKeyDict = Readonly<Record<string, UniqKey>>;
 
 /** Współrzędne punktu (tylko do odczytu). */
 export type XYZ = Readonly<Vec3XYZ>;
@@ -43,7 +50,7 @@ export const fromPointXYZ = (xyz: PointXYZ): Readonly<Vec3XYZ> => {
 };
 
 /**
- * Punkt do utworzenia: `[punkt, klucz?]`, np. `[[0, 0, a], "pZ⁺"]`.
+ * Punkt do utworzenia: `[punkt, klucz?]`, np. `[[0, 0, a], K.pZ_p]`.
  * Klucz: jeden albo kilka.
  */
 export type PointSpec = readonly [
@@ -114,7 +121,7 @@ export const vec3XYZXYZ = (
 
 /**
  * Odcinek do utworzenia: `[początek, koniec, dzielniki?, klucz?]`, np.
- * `[[0, 0, -a], [0, 0, a], [4, 6], "🔵z"]`.
+ * `[[0, 0, -a], [0, 0, a], [4, 6], K.z]`.
  * Każdy dzielnik (liczba całkowita ≥ 1) n dzieli odcinek na n równych części
  * i dodaje punkty podziału. Klucz: jeden albo kilka.
  */

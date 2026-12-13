@@ -1,11 +1,11 @@
 // ./core/controller/heap.spec.ts
 
 import { assert, assertEquals, assertFalse, assertThrows } from "@std/assert";
-import { equalDeep } from "$TypeScriptExtend$";
+import { equalDeep, SetStrict } from "$TypeScriptExtend$";
 import {
-  HeapKeys,
   HeapPoints,
   HeapSegments,
+  HeapSymbols,
   type PointSpec,
   type SegmentSpec,
 } from "./heap.ts";
@@ -23,39 +23,78 @@ const captureLog = (f: () => void): unknown[][] => {
   return out;
 };
 
-/** Nowy stos punktów z własnym stosem kluczy. */
-const newPoints = (): HeapPoints => new HeapPoints({ keys: new HeapKeys() });
+/** Klucze do testów: symbole z etykietami (stosy w testach mają osobne HeapSymbols). */
+const K = {
+  pZ_p: Symbol("pZ⁺"),
+  pZ_n: Symbol("pZ⁻"),
+  pY_p: Symbol("pY⁺"),
+  pY_n: Symbol("pY⁻"),
+  pX_p: Symbol("pX⁺"),
+  pX_n: Symbol("pX⁻"),
+  pW_p: Symbol("pW⁺"),
+  pW_n: Symbol("pW⁻"),
+  pV_p: Symbol("pV⁺"),
+  pV_n: Symbol("pV⁻"),
+  pU_p: Symbol("pU⁺"),
+  pU_n: Symbol("pU⁻"),
+  pT_p: Symbol("pT⁺"),
+  pT_n: Symbol("pT⁻"),
+  z: Symbol("🔵z"),
+  y: Symbol("🟢y"),
+  x: Symbol("🔴x"),
+  w: Symbol("🟡w"),
+  v: Symbol("🟤v"),
+  u: Symbol("⚪u"),
+  t: Symbol("🟣t"),
+  k1: Symbol("k1"),
+  k2: Symbol("k2"),
+  zajety: Symbol("zajęty"),
+  k: Symbol("k"),
+  p0: Symbol("p0"),
+  pT_p_bis: Symbol("pT⁺bis"),
+  extra: Symbol("x"),
+  a: Symbol("a"),
+  b: Symbol("b"),
+  o: Symbol("o"),
+  c: Symbol("c"),
+  brak: Symbol("brak"),
+  p: Symbol("p"),
+  nowy: Symbol("nowy"),
+} as const;
 
-/** Nowy stos odcinków; stos kluczy ten sam co w stosie punktów. */
+/** Nowy stos punktów z własną pulą kluczy. */
+const newPoints = (): HeapPoints => new HeapPoints({ keys: new HeapSymbols() });
+
+/** Nowy stos odcinków; pula kluczy ta sama co w stosie punktów. */
 const newSegments = (points: HeapPoints = newPoints()): HeapSegments =>
   new HeapSegments({ points, keys: points.keys });
 
 // dane z playground.ts
 const points14 = (a: number): PointSpec[] => [
-  [[0, 0, a], "pZ⁺"],
-  [[0, 0, -a], "pZ⁻"],
-  [[0, a, 0], "pY⁺"],
-  [[0, -a, 0], "pY⁻"],
-  [[a, 0, 0], "pX⁺"],
-  [[-a, 0, 0], "pX⁻"],
-  [[a, -a, -a], "pW⁺"],
-  [[-a, a, a], "pW⁻"],
-  [[-a, -a, a], "pV⁺"],
-  [[a, a, -a], "pV⁻"],
-  [[-a, a, -a], "pU⁺"],
-  [[a, -a, a], "pU⁻"],
-  [[a, a, a], "pT⁺"],
-  [[-a, -a, -a], "pT⁻"],
+  [[0, 0, a], K.pZ_p],
+  [[0, 0, -a], K.pZ_n],
+  [[0, a, 0], K.pY_p],
+  [[0, -a, 0], K.pY_n],
+  [[a, 0, 0], K.pX_p],
+  [[-a, 0, 0], K.pX_n],
+  [[a, -a, -a], K.pW_p],
+  [[-a, a, a], K.pW_n],
+  [[-a, -a, a], K.pV_p],
+  [[a, a, -a], K.pV_n],
+  [[-a, a, -a], K.pU_p],
+  [[a, -a, a], K.pU_n],
+  [[a, a, a], K.pT_p],
+  [[-a, -a, -a], K.pT_n],
 ];
 
 const segments7 = (a: number): SegmentSpec[] => [
-  [[0, 0, -a], [0, 0, a], [4, 6], "🔵z"],
-  [[0, -a, 0], [0, a, 0], [4, 6], "🟢y"],
-  [[-a, 0, 0], [a, 0, 0], [4, 6], "🔴x"],
-  [[-a, a, a], [a, -a, -a], [4, 6], "🟡w"],
-  [[a, a, -a], [-a, -a, a], [4, 6], "🟤v"],
-  [[a, -a, a], [-a, a, -a], [4, 6], "⚪u"],
-  [[-a, -a, -a], [a, a, a], [4, 6], "🟣t"],
+  [[0, 0, -a], [0, 0, a], [4, 6], K.z],
+  [[0, -a, 0], [0, a, 0], [4, 6], K.y],
+  [[-a, 0, 0], [a, 0, 0], [4, 6], K.x],
+  [[-a, a, a], [a, -a, -a], [4, 6], K.w],
+  [[a, a, -a], [-a, -a, a], [4, 6], K.v],
+  [[a, -a, a], [-a, a, -a], [4, 6], K.u],
+  [[-a, -a, -a], [a, a, a], [4, 6], K.t],
 ];
 
 // ═══ HeapPoints ══════════════════════════════════════════════════════════════════════════════════
@@ -116,30 +155,30 @@ Deno.test("HeapPoints.add — punkty z kluczami z callbacka", () => {
   assert(p.has(14));
   assertFalse(p.has(15));
   assertEquals(p.get(13).xyz, [1, 1, 1]);
-  assertEquals(p.getByKeyOne("pZ⁺").xyz, [0, 0, 1]);
-  assertEquals(p.getByKeyOne("pT⁻").id, 14);
+  assertEquals(p.getByKeyOne(K.pZ_p).xyz, [0, 0, 1]);
+  assertEquals(p.getByKeyOne(K.pT_n).id, 14);
 });
 
 Deno.test("HeapPoints.add — klucz opcjonalny, kilka kluczy, kilka zmiennych", () => {
   const p = newPoints().add(
-    (a: number, b: number) => [[[a, 0, 0]], [[0, b, 0], ["k1", "k2"]]],
+    (a: number, b: number) => [[[a, 0, 0]], [[0, b, 0], [K.k1, K.k2]]],
     1,
     2,
   );
   assertEquals(p.get(1), { id: 1, xyz: [1, 0, 0], keys: [] });
-  assertEquals(p.get(2), { id: 2, xyz: [0, 2, 0], keys: ["k1", "k2"] });
+  assertEquals(p.get(2), { id: 2, xyz: [0, 2, 0], keys: [K.k1, K.k2] });
 });
 
 Deno.test("HeapPoints.add — wszystkie albo żaden", () => {
-  const p = newPoints().add(() => [[[1, 1, 1], "zajęty"]]);
+  const p = newPoints().add(() => [[[1, 1, 1], K.zajety]]);
   // punkt już jest
   assertThrows(() => p.add(() => [[[5, 5, 5]], [[0, 0, 0]]]), Error);
   // punkt powtórzony na liście (także zapisany inaczej)
   assertThrows(() => p.add(() => [[["1/2", 0, 0]], [[0.5, 0, 0]]]), Error);
   // klucz zajęty
-  assertThrows(() => p.add(() => [[[5, 5, 5], "zajęty"]]), Error);
+  assertThrows(() => p.add(() => [[[5, 5, 5], K.zajety]]), Error);
   // klucz powtórzony na liście
-  assertThrows(() => p.add(() => [[[5, 5, 5], "k"], [[6, 6, 6], "k"]]), Error);
+  assertThrows(() => p.add(() => [[[5, 5, 5], K.k], [[6, 6, 6], K.k]]), Error);
   assertEquals(p.getByXyzAll(5, 5, 5), []);
   assertEquals(p.getByXyzAll(6, 6, 6), []);
   assertFalse(p.has(2));
@@ -147,28 +186,28 @@ Deno.test("HeapPoints.add — wszystkie albo żaden", () => {
 
 Deno.test("HeapPoints.addKeys — klucze dla istniejących punktów", () => {
   const p = newPoints().add(points14, 1).addKeys(
-    (a: number) => [[[0, 0, 0], "p0"], [[a, a, a], ["pT⁺bis", "x"]]],
+    (a: number) => [[[0, 0, 0], K.p0], [[a, a, a], [K.pT_p_bis, K.extra]]],
     1,
   );
-  assertEquals(p.get(0).keys, ["p0"]);
-  assertEquals(p.get(13).keys, ["pT⁺", "pT⁺bis", "x"]);
+  assertEquals(p.get(0).keys, [K.p0]);
+  assertEquals(p.get(13).keys, [K.pT_p, K.pT_p_bis, K.extra]);
 });
 
 Deno.test("HeapPoints.addKeys — po id albo po współrzędnych, w jednej liście", () => {
   const p = newPoints().add(points14, 1).addKeys(
-    () => [[0, "p0"], [13, "pT⁺bis"], [[1, 1, 1], "x"]],
+    () => [[0, K.p0], [13, K.pT_p_bis], [[1, 1, 1], K.extra]],
   );
-  assertEquals(p.get(0).keys, ["p0"]);
-  assertEquals(p.get(13).keys, ["pT⁺", "pT⁺bis", "x"]);
+  assertEquals(p.get(0).keys, [K.p0]);
+  assertEquals(p.get(13).keys, [K.pT_p, K.pT_p_bis, K.extra]);
 });
 
 Deno.test("HeapPoints.addKeys — brak punktu → błąd, nic nie dodane", () => {
   const p = newPoints();
   assertThrows(
-    () => p.addKeys(() => [[[0, 0, 0], "p0"], [[7, 7, 7], "x"]]),
+    () => p.addKeys(() => [[[0, 0, 0], K.p0], [[7, 7, 7], K.extra]]),
     RangeError,
   );
-  assertThrows(() => p.addKeys(() => [[0, "p0"], [9, "x"]]), RangeError);
+  assertThrows(() => p.addKeys(() => [[0, K.p0], [9, K.extra]]), RangeError);
   assertEquals([...p.keyByUniqNum], []);
 });
 
@@ -177,36 +216,36 @@ Deno.test("HeapPoints.addKeys — brak punktu → błąd, nic nie dodane", () =>
 Deno.test("keyByUniqNum — setter dodaje, getter zwraca id → klucze", () => {
   const p = newPoints();
   p.set([1, 0, 0]);
-  p.keyByUniqNum = [1, "a"];
-  p.keyByUniqNum = [1, "b"];
-  p.keyByUniqNum = [0, "o"];
-  assertEquals([...p.keyByUniqNum], [[1, ["a", "b"]], [0, ["o"]]]);
-  assertEquals(p.get(1).keys, ["a", "b"]);
+  p.keyByUniqNum = [1, K.a];
+  p.keyByUniqNum = [1, K.b];
+  p.keyByUniqNum = [0, K.o];
+  assertEquals([...p.keyByUniqNum], [[1, [K.a, K.b]], [0, [K.o]]]);
+  assertEquals(p.get(1).keys, [K.a, K.b]);
 });
 
 Deno.test("keyByUniqNum — klucz zajęty przez inne id albo brak id → błąd", () => {
   const p = newPoints();
   p.set([1, 0, 0]);
-  p.keyByUniqNum = [0, "a"];
-  assertThrows(() => (p.keyByUniqNum = [1, "a"]), Error);
-  assertThrows(() => (p.keyByUniqNum = [9, "b"]), RangeError);
+  p.keyByUniqNum = [0, K.a];
+  assertThrows(() => (p.keyByUniqNum = [1, K.a]), Error);
+  assertThrows(() => (p.keyByUniqNum = [9, K.b]), RangeError);
 });
 
 Deno.test("delKeys i delKeysByUniqNum", () => {
   const p = newPoints();
   p.set([1, 0, 0]);
-  p.keyByUniqNum = [0, "a"];
-  p.keyByUniqNum = [0, "b"];
-  p.keyByUniqNum = [1, "c"];
-  p.delKeys(["a", "brak"]);
-  assertEquals(p.get(0).keys, ["b"]);
+  p.keyByUniqNum = [0, K.a];
+  p.keyByUniqNum = [0, K.b];
+  p.keyByUniqNum = [1, K.c];
+  p.delKeys([K.a, K.brak]);
+  assertEquals(p.get(0).keys, [K.b]);
   p.delKeysByUniqNum(1);
   assertEquals(p.get(1).keys, []);
   assertThrows(() => p.delKeysByUniqNum(9), RangeError);
 });
 
 Deno.test("getByKeyOne — brak klucza → błąd", () => {
-  assertThrows(() => newPoints().getByKeyOne("brak"), RangeError);
+  assertThrows(() => newPoints().getByKeyOne(K.brak), RangeError);
 });
 
 Deno.test("printHeap — wypisuje wszystkie pozycje i zwraca ten sam stos", () => {
@@ -231,13 +270,13 @@ Deno.test("HeapSegments — stos punktów podpięty na stałe", () => {
 });
 
 Deno.test("keys — stos kluczy podpięty na stałe, ten sam w punktach i odcinkach", () => {
-  const keys = new HeapKeys();
+  const keys = new HeapSymbols();
   const points = new HeapPoints({ keys });
   const s = new HeapSegments({ points, keys });
   assert(points.keys === keys);
   assert(s.keys === keys);
   // @ts-expect-error: keys jest tylko do odczytu
-  assertThrows(() => (s.keys = new HeapKeys()), TypeError);
+  assertThrows(() => (s.keys = new HeapSymbols()), TypeError);
 });
 
 Deno.test("HeapSegments.set — końce trafiają do podpiętego stosu punktów", () => {
@@ -270,12 +309,12 @@ Deno.test("HeapSegments — init: dzielniki 4 i 6, klucze", () => {
   // 1 + 14 końców + 7 odcinków × 6 punktów podziału (środek to [0, 0, 0])
   assert(points.has(56));
   assertFalse(points.has(57));
-  assertEquals(s.getByKeyOne("🟡w").id, 3);
+  assertEquals(s.getByKeyOne(K.w).id, 3);
 });
 
 Deno.test("HeapSegments.add — to samo co init, przez callback", () => {
   const s = newSegments().add(segments7, 1);
-  assertEquals(s.get(0).keys, ["🔵z"]);
+  assertEquals(s.get(0).keys, [K.z]);
   assertEquals(s.getByXyzAll(0, 0, 0).length, 7);
 });
 
@@ -283,19 +322,19 @@ Deno.test("HeapSegments.add — dzielniki i klucz opcjonalne; kilka zmiennych", 
   const s = newSegments().add(
     (a: number, b: number) => [
       [[0, 0, 0], [a, 0, 0]],
-      [[0, 0, 0], [0, b, 0], [2], ["k1", "k2"]],
+      [[0, 0, 0], [0, b, 0], [2], [K.k1, K.k2]],
     ],
     1,
     2,
   );
   assertEquals(s.get(0).inner.size, 2);
-  assertEquals(s.get(1).keys, ["k1", "k2"]);
+  assertEquals(s.get(1).keys, [K.k1, K.k2]);
   assertEquals(s.get(1).inner.get({ inc: "1/2", dec: "1/2" })?.xyz, [0, 1, 0]);
 });
 
 Deno.test("HeapSegments.get — inner: { inc, dec } → punkt, od pierwszego do ostatniego", () => {
   const s = newSegments().add(segments7, 1);
-  const inner = s.getByKeyOne("🟡w").inner;
+  const inner = s.getByKeyOne(K.w).inner;
   assertEquals([...inner.keys()], [
     { inc: 0, dec: 1 },
     { inc: "1/6", dec: "5/6" },
@@ -329,7 +368,7 @@ Deno.test("HeapSegments.add — wszystkie albo żaden", () => {
   const points = newPoints();
   const s = newSegments(points).add(segments7, 1);
   // zajęty klucz
-  assertThrows(() => s.add(() => [[[5, 5, 5], [6, 6, 6], [2], "🔵z"]]), Error);
+  assertThrows(() => s.add(() => [[[5, 5, 5], [6, 6, 6], [2], K.z]]), Error);
   // zły dzielnik
   assertThrows(() => s.add(() => [[[5, 5, 5], [6, 6, 6], [2.5]]]), RangeError);
   // odcinek powtórzony na liście
@@ -376,11 +415,11 @@ Deno.test("HeapSegments.del — usuwa odcinek, punkty zostają; id nie wraca", (
   const points = newPoints();
   const s = newSegments(points);
   s.set([[0, 0, 0], [1, 0, 0]]);
-  s.keyByUniqNum = [0, "k"];
+  s.keyByUniqNum = [0, K.k];
   s.del(0);
   assertFalse(s.has(0));
   assert(points.has(1));
-  assertThrows(() => s.getByKeyOne("k"), RangeError);
+  assertThrows(() => s.getByKeyOne(K.k), RangeError);
   assertEquals(s.set([[0, 0, 0], [1, 0, 0]]), 1);
 });
 
@@ -395,64 +434,64 @@ Deno.test("HeapSegments — jeden stos punktów, wiele stosów odcinków", () =>
   assertFalse(points.has(3));
 });
 
-// ═══ wspólny stos kluczy (HeapKeys) ══════════════════════════════════════════════════════════════
+// ═══ wspólna pula kluczy (HeapSymbols) ═══════════════════════════════════════════════════════════
 
-Deno.test("HeapKeys — klucz unikalny w punktach i odcinkach z tym samym HeapKeys", () => {
-  const keys = new HeapKeys();
+Deno.test("HeapSymbols — klucz unikalny w punktach i odcinkach z tym samym HeapSymbols", () => {
+  const keys = new HeapSymbols();
   const points = new HeapPoints({ keys });
   const s = new HeapSegments({ points, keys });
-  points.keyByUniqNum = [0, "a"];
+  points.keyByUniqNum = [0, K.a];
   s.set([[0, 0, 0], [1, 0, 0]]);
-  assertThrows(() => (s.keyByUniqNum = [0, "a"]), Error);
-  assertThrows(() => s.add(() => [[[2, 0, 0], [3, 0, 0], [], "a"]]), Error);
-  assertThrows(() => points.add(() => [[[5, 5, 5], "a"]]), Error);
+  assertThrows(() => (s.keyByUniqNum = [0, K.a]), Error);
+  assertThrows(() => s.add(() => [[[2, 0, 0], [3, 0, 0], [], K.a]]), Error);
+  assertThrows(() => points.add(() => [[[5, 5, 5], K.a]]), Error);
   // nic nie dodane
   assertFalse(s.has(1));
   assertEquals(points.getByXyzAll(5, 5, 5), []);
   assertEquals([...s.keyByUniqNum], []);
 });
 
-Deno.test("HeapKeys — różne HeapKeys: ten sam klucz dozwolony", () => {
+Deno.test("HeapSymbols — różne HeapSymbols: ten sam klucz dozwolony", () => {
   const a = newPoints();
   const b = newPoints();
-  a.keyByUniqNum = [0, "k"];
-  b.keyByUniqNum = [0, "k"];
-  assertEquals(a.getByKeyOne("k").id, 0);
-  assertEquals(b.getByKeyOne("k").id, 0);
+  a.keyByUniqNum = [0, K.k];
+  b.keyByUniqNum = [0, K.k];
+  assertEquals(a.getByKeyOne(K.k).id, 0);
+  assertEquals(b.getByKeyOne(K.k).id, 0);
 });
 
-Deno.test("getByKeyOne — klucz z innego stosu (ten sam HeapKeys) → błąd", () => {
+Deno.test("getByKeyOne — klucz z innego stosu (ten sam HeapSymbols) → błąd", () => {
   const points = newPoints();
   const s = newSegments(points);
-  points.keyByUniqNum = [0, "p"];
-  assertThrows(() => s.getByKeyOne("p"), RangeError);
+  points.keyByUniqNum = [0, K.p];
+  assertThrows(() => s.getByKeyOne(K.p), RangeError);
 });
 
 Deno.test("delKeys — nie usuwa kluczy innego stosu", () => {
   const points = newPoints();
   const s = newSegments(points);
-  points.keyByUniqNum = [0, "p"];
-  s.delKeys("p");
-  assertEquals(points.get(0).keys, ["p"]);
+  points.keyByUniqNum = [0, K.p];
+  s.delKeys(K.p);
+  assertEquals(points.get(0).keys, [K.p]);
 });
 
 Deno.test("del — klucz usuniętej pozycji znowu wolny", () => {
   const points = newPoints();
   const s = newSegments(points);
   s.set([[0, 0, 0], [1, 0, 0]]);
-  s.keyByUniqNum = [0, "k"];
+  s.keyByUniqNum = [0, K.k];
   s.del(0);
-  points.keyByUniqNum = [1, "k"];
-  assertEquals(points.getByKeyOne("k").id, 1);
+  points.keyByUniqNum = [1, K.k];
+  assertEquals(points.getByKeyOne(K.k).id, 1);
 });
 
 // ═══ uzupełnienia ════════════════════════════════════════════════════════════════════════════════
 
 Deno.test("HeapPoints.addKeys — klucz innego punktu → błąd, nic nie dodane", () => {
-  const p = newPoints().add(() => [[[1, 1, 1], "zajęty"]]);
-  assertThrows(() => p.addKeys(() => [[0, "nowy"], [0, "zajęty"]]), Error);
+  const p = newPoints().add(() => [[[1, 1, 1], K.zajety]]);
+  assertThrows(() => p.addKeys(() => [[0, K.nowy], [0, K.zajety]]), Error);
   assertEquals(p.get(0).keys, []);
-  assertThrows(() => p.addKeys(() => [[0, "k"], [1, "k"]]), Error);
+  assertThrows(() => p.addKeys(() => [[0, K.k], [1, K.k]]), Error);
   assertEquals(p.get(0).keys, []);
 });
 
@@ -468,4 +507,141 @@ Deno.test("equalDeep — odcinek porównany sam ze sobą; zwrot bez zmian", () =
   assert(equalDeep(s.get(3), s.get(3)));
   assertEquals(s.get(3).vectorSense, "inc");
   assertFalse(equalDeep(s.get(3), s.get(4)));
+});
+
+// ═══ klucze-symbole i etykiety ═══════════════════════════════════════════════════════════════════
+
+Deno.test("klucz bez etykiety (także pustej) → błąd, nic nie dodane", () => {
+  const p = newPoints();
+  assertThrows(() => (p.keyByUniqNum = [0, Symbol()]), TypeError);
+  assertThrows(() => (p.keyByUniqNum = [0, Symbol("")]), TypeError);
+  assertThrows(() => p.add(() => [[[1, 1, 1], Symbol()]]), TypeError);
+  assertFalse(p.has(1));
+  assertEquals(p.get(0).keys, []);
+});
+
+Deno.test("ta sama etykieta, inny symbol → błąd (także w innym stosie z tym samym HeapSymbols)", () => {
+  const points = newPoints();
+  const s = newSegments(points);
+  s.set([[0, 0, 0], [1, 0, 0]]);
+  points.keyByUniqNum = [0, K.a];
+  assertThrows(() => (points.keyByUniqNum = [0, Symbol("a")]), Error);
+  assertThrows(() => (s.keyByUniqNum = [0, Symbol("a")]), Error);
+  assertEquals(points.get(0).keys, [K.a]);
+  assertEquals(s.get(0).keys, []);
+});
+
+Deno.test("ta sama etykieta dla różnych symboli na jednej liście → błąd, nic nie dodane", () => {
+  const p = newPoints();
+  assertThrows(
+    () => p.add(() => [[[1, 1, 1], Symbol("q")], [[2, 2, 2], Symbol("q")]]),
+    Error,
+  );
+  assertFalse(p.has(1));
+  assertEquals([...p.keyByUniqNum], []);
+});
+
+Deno.test("getByKeyOne — po etykiecie, tak samo jak po symbolu", () => {
+  const s = newSegments().add(segments7, 1);
+  assertEquals(s.getByKeyOne("🟡w").id, s.getByKeyOne(K.w).id);
+  assertThrows(() => s.getByKeyOne("brak"), RangeError);
+});
+
+Deno.test("po odpięciu klucz zostaje w puli: etykieta zajęta, ten sam klucz można przypiąć", () => {
+  const points = newPoints();
+  const s = newSegments(points);
+  points.keyByUniqNum = [0, K.a];
+  points.delKeys(K.a);
+  assertThrows(() => (points.keyByUniqNum = [0, Symbol("a")]), Error);
+  points.keyByUniqNum = [0, K.a];
+  assertEquals(points.getByKeyOne("a").keys, [K.a]);
+  s.set([[0, 0, 0], [1, 0, 0]]);
+  s.keyByUniqNum = [0, K.b];
+  s.del(0);
+  assertThrows(() => (points.keyByUniqNum = [1, Symbol("b")]), Error);
+  points.keyByUniqNum = [1, K.b];
+  assertEquals(points.getByKeyOne("b").id, 1);
+});
+
+// ═══ pula kluczy (HeapSymbols: add, dict, K, del) ════════════════════════════════════════════════
+
+Deno.test("HeapSymbols.add — słownik nazw: dict() i K(), całość albo wybrane nazwy", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const z = Symbol("🔵z");
+  const y = Symbol("🟢y");
+  k.add({ z, y });
+  const x = Symbol("🔴x");
+  k.add({ x });
+  assertEquals(k.dict(), { z, y, x });
+  assertEquals(k.K(), { z, y, x });
+  assertEquals(k.dict(["z", "x"]), { z, x });
+  assertEquals(k.K(new SetStrict(["y"] as const)), { y });
+  assertEquals(k.byLabel("🔴x"), x);
+});
+
+Deno.test("HeapSymbols.add — błędy, nic nie dodane", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const a = Symbol("a");
+  k.add({ a });
+  // nazwa zajęta (wyłapuje też edytor)
+  // @ts-expect-error nazwa "a" jest już w słowniku
+  assertThrows(() => k.add({ a: Symbol("a2") }), Error);
+  // bez etykiety
+  assertThrows(() => k.add({ b: Symbol() }), TypeError);
+  // klucz już w puli
+  assertThrows(() => k.add({ b: a }), Error);
+  // etykieta innego klucza
+  assertThrows(() => k.add({ b: Symbol("a") }), Error);
+  // klucz albo etykieta dwa razy w jednym słowniku
+  const c = Symbol("c");
+  assertThrows(() => k.add({ b: c, d: c }), Error);
+  assertThrows(() => k.add({ b: Symbol("e"), d: Symbol("e") }), Error);
+  // wszystkie albo żaden
+  assertThrows(() => k.add({ b: Symbol("b"), d: Symbol() }), TypeError);
+  assertEquals(k.dict(), { a });
+  assertEquals(k.byLabel("b"), undefined);
+});
+
+Deno.test("HeapSymbols — nowy klucz w stosie trafia do puli bez nazwy; po odpięciu zostaje", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const points = new HeapPoints({ keys: k });
+  const s = new HeapSegments({ points, keys: k });
+  const nowy = Symbol("nowy");
+  points.add(() => [[[1, 1, 1], nowy]]);
+  assertEquals(k.byLabel("nowy"), nowy);
+  assertEquals(k.dict(), {});
+  points.delKeys(nowy);
+  assertEquals(k.byLabel("nowy"), nowy);
+  assertThrows(() => (points.keyByUniqNum = [0, Symbol("nowy")]), Error);
+  s.set([[0, 0, 0], [1, 0, 0]]);
+  s.keyByUniqNum = [0, nowy];
+  assertEquals(s.getByKeyOne("nowy").id, 0);
+});
+
+Deno.test("HeapSymbols.del — usuwa z puli razem z nazwą; etykieta znowu wolna", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const points = new HeapPoints({ keys: k });
+  k.add({ a: Symbol("a"), b: Symbol("b") });
+  const K1 = k.K();
+  k.del(K1.a);
+  assertEquals(Object.entries(k.dict()), [["b", K1.b]]);
+  assertEquals(k.byLabel("a"), undefined);
+  assertThrows(() => k.dict(["a"]), RangeError);
+  points.keyByUniqNum = [0, Symbol("a")];
+  assertEquals(points.getByKeyOne("a").id, 0);
+});
+
+Deno.test("HeapSymbols.del — klucz przypięty albo spoza puli → błąd, nic nie usunięte", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const points = new HeapPoints({ keys: k });
+  k.add({ a: Symbol("a"), b: Symbol("b") });
+  const K1 = k.K();
+  points.keyByUniqNum = [0, K1.b];
+  assertThrows(() => k.del([K1.a, K1.b]), Error);
+  assertThrows(() => k.del([K1.a, Symbol("x")]), RangeError);
+  assertEquals(k.dict(), K1);
+  // odpięty — można usunąć
+  points.delKeys(K1.b);
+  k.del([K1.a, K1.b]);
+  assertEquals(Object.keys(k.dict()), []);
 });

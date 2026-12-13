@@ -14,7 +14,7 @@ import {
   vec3Lerp,
   vec3ToRaw,
 } from "$TypeScriptExtend$";
-import type { HeapKeys } from "./impl-keys.ts";
+import type { HeapSymbols } from "./impl-keys.ts";
 import type { HeapPoints } from "./impl-points.ts";
 import { HeapTrait } from "./trait.ts";
 import {
@@ -55,7 +55,7 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
    * `points` — podpięty stos punktów (obowiązkowy); jeden stos punktów
    * może być podpięty do wielu stosów odcinków.
    * `keys` — podpięty stos kluczy (obowiązkowy); klucze są unikalne we
-   * wszystkich stosach z tym samym HeapKeys (np. w punktach i odcinkach).
+   * wszystkich stosach z tym samym HeapSymbols (np. w punktach i odcinkach).
    * `init` — opcjonalnie odcinki `[początek, koniec, dzielniki?, klucz?]`.
    * Każdy dzielnik n dzieli odcinek na n równych części i dodaje punkty podziału;
    * brakujące punkty trafiają do `points`.
@@ -63,7 +63,7 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   constructor(
     { points, keys, init = [] }: {
       readonly points: HeapPoints;
-      readonly keys: HeapKeys;
+      readonly keys: HeapSymbols;
       readonly init?: Iterable<SegmentSpec>;
     },
   ) {
@@ -80,7 +80,7 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
   /**
    * Dodaje odcinki z callbacka: `segments.add(budowa, ...zmienne)`.
    * Callback zwraca listę `[początek, koniec, dzielniki?, klucz?]`, np.
-   * `segments.add((a: number) => [[[0, 0, -a], [0, 0, a], [4, 6], "🔵z"]], 1)`.
+   * `segments.add((a: number) => [[[0, 0, -a], [0, 0, a], [4, 6], K.z]], 1)`.
    * Wszystkie albo żaden. Zwraca ten sam stos.
    */
   add<Args extends readonly unknown[]>(

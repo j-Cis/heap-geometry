@@ -1,7 +1,7 @@
 // ./core/controller/heap/impl-points.ts
 
 import { type Exact, MapStrict, SetStrict } from "$TypeScriptExtend$";
-import type { HeapKeys } from "./impl-keys.ts";
+import type { HeapSymbols } from "./impl-keys.ts";
 import { HeapTrait } from "./trait.ts";
 import {
   fromPointXYZ,
@@ -26,7 +26,7 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
    * podpięty do wielu stosów (punktów, odcinków, …).
    * Zaczyna od punktu [0, 0, 0] (id 0).
    */
-  constructor({ keys }: { readonly keys: HeapKeys }) {
+  constructor({ keys }: { readonly keys: HeapSymbols }) {
     super(keys);
     this.set(ORIGIN);
   }
@@ -79,9 +79,9 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
   /**
    * Dodaje punkty z callbacka: `points.add(budowa, ...zmienne)`.
    * Callback zwraca listę `[punkt, klucz?]`, np.
-   * `points.add((a: number) => [[[0, 0, a], "pZ⁺"], [[0, 0, -a]]], 1)`.
+   * `points.add((a: number) => [[[0, 0, a], K.pZ_p], [[0, 0, -a]]], 1)`.
    * Punkt, który już jest, albo powtórzony na liście → błąd;
-   * klucz zajęty (także w innym stosie z tym samym HeapKeys) albo powtórzony
+   * klucz zajęty (także w innym stosie z tym samym HeapSymbols) albo powtórzony
    * na liście → błąd; wszystkie albo żaden. Zwraca ten sam stos.
    */
   add<Args extends readonly unknown[]>(
@@ -119,9 +119,9 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
   /**
    * Dodaje klucze istniejącym punktom z callbacka: `points.addKeys(budowa, ...zmienne)`.
    * Callback zwraca listę `[cel, klucz]`; cel to id punktu albo jego współrzędne,
-   * np. `[[0, "p0"], [[1, 1, 1], "pT⁺"]]`.
+   * np. `[[0, K.p0], [[1, 1, 1], K.pT_p]]`.
    * Brak punktu o tym id / tych współrzędnych albo klucz zajęty przez inną
-   * pozycję (także w innym stosie z tym samym HeapKeys) → błąd;
+   * pozycję (także w innym stosie z tym samym HeapSymbols) → błąd;
    * wszystkie albo żaden. Zwraca ten sam stos.
    */
   addKeys<Args extends readonly unknown[]>(
