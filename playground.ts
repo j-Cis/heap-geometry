@@ -26,6 +26,19 @@ keys.add({
   pU_a: Symbol("⬜pU⁻"),
   pT_c: Symbol("🟪pT⁺"),
   pT_a: Symbol("🟪pT⁻"),
+  // jeszcze nie pewne NAZWY i KOLORY NAZW, ALE!! KOMENTARZ POPRAWNY Z POŁOŻENIEM;
+  pP_c: Symbol("🔵pP⁺"), // między "🟪pT⁺" a "⬜pU⁻"; obok "🔵pZ⁺" i "🔴pX⁺";
+  pP_a: Symbol("🔵pP⁻"), // między "🟪pT⁻" a "⬜pU⁺"; obok "🔵pZ⁻" i "🔴pX⁻";
+  pQ_c: Symbol("🔵pQ⁺"), // między "🟫pV⁺" a "⬜pU⁻"; obok "🔵pZ⁺" i "🟢pY⁻";
+  pQ_a: Symbol("🔵pQ⁻"), // między "🟫pV⁻" a "⬜pU⁺"; obok "🔵pZ⁻" i "🟢pY⁺";
+  pJ_c: Symbol("🔴pJ⁺"), // między "🟫pV⁻" a "🟨pW⁺"; obok "🔵pZ⁻" i "🔴pX⁺";
+  pJ_a: Symbol("🔴pJ⁻"), // między "🟫pV⁺" a "🟨pW⁻"; obok "🔵pZ⁺" i "🔴pX⁻";
+  pM_c: Symbol("🟢pM⁺"), // między "🟪pT⁺" a "🟨pW⁻"; obok "🔵pZ⁺" i "🟢pY⁺";
+  pM_a: Symbol("🟢pM⁻"), // między "🟪pT⁻" a "🟨pW⁺"; obok "🔵pZ⁻" i "🟢pY⁻";
+  pN_c: Symbol("🟢pN⁺"), // między "⬜pU⁺" a "🟨pW⁻"; obok "🟢pY⁺" i "🔴pX⁺";
+  pN_a: Symbol("🟢pN⁻"), // między "⬜pU⁻" a "🟨pW⁺"; obok "🟢pY⁻" i "🔴pX⁻";
+  pI_c: Symbol("🔴pI⁺"), // między "🟫pV⁻" a "🟪pT⁺"; obok "🟢pY⁺" i "🔴pX⁻";
+  pI_a: Symbol("🔴pI⁻"), // między "🟫pV⁺" a "🟪pT⁻"; obok "🟢pY⁻" i "🔴pX⁺";
   // odcinki
   z: Symbol("🔵z"),
   y: Symbol("🟢y"),
