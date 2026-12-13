@@ -6,11 +6,10 @@
     "__to_delete/"
   ],
   "tasks": {
-    "playground": "deno run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
-    "check": "deno check --unstable-tsgo",
-    "fmt": "deno fmt --unstable-tsgo --ignore=*.md",
-    "lint": "deno lint --unstable-tsgo",
-    "test": "deno test --unstable-tsgo"
+    "playground": "deno --unstable-tsgo run -A --watch=core/,plugin/ playground.ts",
+    "C": "deno  fmt --unstable-tsgo --ignore=*.md --check && deno lint --unstable-tsgo  && deno check --unstable-tsgo ",
+    "F": "deno  fmt --unstable-tsgo --ignore=*.md",
+    "T": "deno test --unstable-tsgo "
   },
   "imports": {
     "@/": "./",
