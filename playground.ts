@@ -74,6 +74,23 @@ keys.add({
   pP_c: Symbol("🔵pP⁺"), //dawniej:"🔴pI⁺" // między "🟫pV⁻" a "🟪pT⁺"; obok "🟢pY⁺" i "🔴pX⁺";
   pP_a: Symbol("🔵pP⁻"), //dawniej:"🔴pI⁻" // między "🟫pV⁺" a "🟪pT⁻"; obok "🟢pY⁻" i "🔴pX⁻";
 
+  pR_c: Symbol("🟨pR⁺"), // środek "🟨fo7 W⁺ oct"; na "🟨w" między "p0" a "🟨pW⁺" (1/3 drogi);
+  pR_a: Symbol("🟨pR⁻"), // środek "🟨fo8 W⁻ oct"; na "🟨w" między "p0" a "🟨pW⁻" (1/3 drogi);
+  pS_c: Symbol("🟨pS⁺"), // środek "🟨ffh7 W⁺ ..."; na "🟨w" między "🟨pR⁺" a "🟨pW⁺" (2/3 drogi od "p0");
+  pS_a: Symbol("🟨pS⁻"), // środek "🟨ffh8 W⁻ ..."; na "🟨w" między "🟨pR⁻" a "🟨pW⁻" (2/3 drogi od "p0");
+  pK_c: Symbol("🟫pK⁺"), // środek "🟫fo5 V⁺ oct"; na "🟫v" między "p0" a "🟫pV⁺" (1/3 drogi);
+  pK_a: Symbol("🟫pK⁻"), // środek "🟫fo6 V⁻ oct"; na "🟫v" między "p0" a "🟫pV⁻" (1/3 drogi);
+  pL_c: Symbol("🟫pL⁺"), // środek "🟫ffh5 V⁺ ..."; na "🟫v" między "🟫pK⁺" a "🟫pV⁺" (2/3 drogi od "p0");
+  pL_a: Symbol("🟫pL⁻"), // środek "🟫ffh6 V⁻ ..."; na "🟫v" między "🟫pK⁻" a "🟫pV⁻" (2/3 drogi od "p0");
+  pG_c: Symbol("⬜pG⁺"), // środek "⬜fo3 U⁺ oct"; na "⬜u" między "p0" a "⬜pU⁺" (1/3 drogi);
+  pG_a: Symbol("⬜pG⁻"), // środek "⬜fo4 U⁻ oct"; na "⬜u" między "p0" a "⬜pU⁻" (1/3 drogi);
+  pH_c: Symbol("⬜pH⁺"), // środek "⬜ffh3 U⁺ ..."; na "⬜u" między "⬜pG⁺" a "⬜pU⁺" (2/3 drogi od "p0");
+  pH_a: Symbol("⬜pH⁻"), // środek "⬜ffh4 U⁻ ..."; na "⬜u" między "⬜pG⁻" a "⬜pU⁻" (2/3 drogi od "p0");
+  pE_c: Symbol("🟪pE⁺"), // środek "🟪fo1 T⁺ oct"; na "🟪t" między "p0" a "🟪pT⁺" (1/3 drogi);
+  pE_a: Symbol("🟪pE⁻"), // środek "🟪fo2 T⁻ oct"; na "🟪t" między "p0" a "🟪pT⁻" (1/3 drogi);
+  pF_c: Symbol("🟪pF⁺"), // środek "🟪ffh1 T⁺ ..."; na "🟪t" między "🟪pE⁺" a "🟪pT⁺" (2/3 drogi od "p0");
+  pF_a: Symbol("🟪pF⁻"), // środek "🟪ffh2 T⁻ ..."; na "🟪t" między "🟪pE⁻" a "🟪pT⁻" (2/3 drogi od "p0");
+
   // odcinki
   z: Symbol("🔵z"),
   y: Symbol("🟢y"),
@@ -259,7 +276,23 @@ points.add((a: number) => [
   [[a , a , 0 ], K.pP_c], //Symbol("🔵pP⁺"),
   [[-a, -a, 0 ], K.pP_a], //Symbol("🔵pP⁻"),
   [[-a, a , 0 ], K.pQ_c], //Symbol("🔵pQ⁺"),
-  [[a , -a, 0 ], K.pQ_a], //Symbol("🔵pQ⁻"),
+  [[a, -a, 0], K.pQ_a], //Symbol("🔵pQ⁻"),
+  [[`${a}/3`   , `-${a}/3`  , `-${a}/3`  ], K.pR_c], //Symbol("🟨pR⁺"),
+  [[`-${a}/3`  , `${a}/3`   , `${a}/3`   ], K.pR_a], //Symbol("🟨pR⁻"),
+  [[`${2*a}/3` , `-${2*a}/3`, `-${2*a}/3`], K.pS_c], //Symbol("🟨pS⁺"),
+  [[`-${2*a}/3`, `${2*a}/3` , `${2*a}/3` ], K.pS_a], //Symbol("🟨pS⁻"),
+  [[`-${a}/3`  , `-${a}/3`  , `${a}/3`   ], K.pK_c], //Symbol("🟫pK⁺"),
+  [[`${a}/3`   , `${a}/3`   , `-${a}/3`  ], K.pK_a], //Symbol("🟫pK⁻"),
+  [[`-${2*a}/3`, `-${2*a}/3`, `${2*a}/3` ], K.pL_c], //Symbol("🟫pL⁺"),
+  [[`${2*a}/3` , `${2*a}/3` , `-${2*a}/3`], K.pL_a], //Symbol("🟫pL⁻"),
+  [[`-${a}/3`  , `${a}/3`   , `-${a}/3`  ], K.pG_c], //Symbol("⬜pG⁺"),
+  [[`${a}/3`   , `-${a}/3`  , `${a}/3`   ], K.pG_a], //Symbol("⬜pG⁻"),
+  [[`-${2*a}/3`, `${2*a}/3` , `-${2*a}/3`], K.pH_c], //Symbol("⬜pH⁺"),
+  [[`${2*a}/3` , `-${2*a}/3`, `${2*a}/3` ], K.pH_a], //Symbol("⬜pH⁻"),
+  [[`${a}/3`   , `${a}/3`   , `${a}/3`   ], K.pE_c], //Symbol("🟪pE⁺"),
+  [[`-${a}/3`  , `-${a}/3`  , `-${a}/3`  ], K.pE_a], //Symbol("🟪pE⁻"),
+  [[`${2*a}/3` , `${2*a}/3` , `${2*a}/3` ], K.pF_c], //Symbol("🟪pF⁺"),
+  [[`-${2*a}/3`, `-${2*a}/3`, `-${2*a}/3`], K.pF_a], //Symbol("🟪pF⁻"),
 ], SKALA);
 points.addKeys(() => [[0, K.p0]]); // pt0 (to samo: [[0, 0, 0], K.p0])
 // [początek, koniec, dzielniki?, klucz?]; więcej zmiennych — więcej parametrów: (co z lambda?)
