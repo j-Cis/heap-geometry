@@ -135,6 +135,17 @@ export class HeapSymbols<Names extends UniqKeyDict = Record<never, never>> {
     }
   }
 
+  /** Liczba kluczy w puli (z nazwą i bez): `keys.count`. */
+  get count(): number {
+    return this.#keyByLabel.size;
+  }
+
+  /** Wypisuje liczbę kluczy w puli i zwraca tę samą pulę: `keys.printCount`. */
+  get printCount(): this {
+    console.log(this.count);
+    return this;
+  }
+
   /** Klucz o tej etykiecie (z puli) albo undefined. */
   byLabel(label: UniqLabel): UniqKey | undefined {
     return this.#keyByLabel.get(label);

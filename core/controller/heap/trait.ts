@@ -36,6 +36,9 @@ export abstract class HeapTrait<Value, Entry> {
   /** Czy istnieje pozycja o tym id. */
   abstract has(id: UniqNum): boolean;
 
+  /** Liczba pozycji w stosie: `points.count`. */
+  abstract get count(): number;
+
   /** Pozycja o tym id; gdy takiej nie ma → błąd. */
   abstract get(id: UniqNum): Entry;
 
@@ -51,6 +54,12 @@ export abstract class HeapTrait<Value, Entry> {
   /** Wypisuje wszystkie pozycje i zwraca ten sam stos: `points.printHeap`. */
   get printHeap(): this {
     console.log([...this.ids()].map((id) => this.get(id)));
+    return this;
+  }
+
+  /** Wypisuje liczbę pozycji i zwraca ten sam stos: `points.printCount`. */
+  get printCount(): this {
+    console.log(this.count);
     return this;
   }
 

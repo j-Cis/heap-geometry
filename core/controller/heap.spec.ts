@@ -645,3 +645,53 @@ Deno.test("HeapSymbols.del — klucz przypięty albo spoza puli → błąd, nic 
   k.del([K1.a, K1.b]);
   assertEquals(Object.keys(k.dict()), []);
 });
+
+// ═══ count ═══════════════════════════════════════════════════════════════════════════════════════
+
+Deno.test("count — punkty: [0, 0, 0] od startu, dodawanie i usuwanie", () => {
+  const p = newPoints();
+  assertEquals(p.count, 1);
+  p.add(() => [[[1, 1, 1]], [[2, 2, 2]]]);
+  assertEquals(p.count, 3);
+  p.del(1);
+  assertEquals(p.count, 2);
+});
+
+Deno.test("count — odcinki: punkty podziału liczą się w punktach, nie w odcinkach", () => {
+  const points = newPoints();
+  const s = newSegments(points);
+  assertEquals(s.count, 0);
+  s.add(() => [[[0, 0, 0], [4, 0, 0], [4]]]);
+  assertEquals(s.count, 1);
+  assertEquals(points.count, 5);
+  s.del(0);
+  assertEquals(s.count, 0);
+  assertEquals(points.count, 5);
+});
+
+Deno.test("count — pula kluczy: z nazwą i bez; odpięcie nie zmienia, del zmniejsza", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const points = new HeapPoints({ keys: k });
+  assertEquals(k.count, 0);
+  k.add({ a: Symbol("a"), b: Symbol("b") });
+  const nowy = Symbol("nowy");
+  points.keyByUniqNum = [0, nowy];
+  assertEquals(k.count, 3);
+  points.delKeys(nowy);
+  assertEquals(k.count, 3);
+  k.del(nowy);
+  assertEquals(k.count, 2);
+});
+
+Deno.test("printCount — wypisuje count i zwraca ten sam stos (punkty, odcinki, pula)", () => {
+  const k: HeapSymbols = new HeapSymbols();
+  const points = new HeapPoints({ keys: k });
+  const s = new HeapSegments({ points, keys: k });
+  s.add(() => [[[0, 0, 0], [2, 0, 0], [2], K.x]]);
+  let back: [HeapPoints, HeapSegments, HeapSymbols] | undefined;
+  const out = captureLog(() => {
+    back = [points.printCount, s.printCount, k.printCount];
+  });
+  assert(back?.[0] === points && back[1] === s && back[2] === k);
+  assertEquals(out, [[3], [1], [1]]);
+});

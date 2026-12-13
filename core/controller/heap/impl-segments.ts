@@ -201,6 +201,10 @@ export class HeapSegments extends HeapTrait<SegmentValue, HeapSegmentEntry> {
     return this.#innerByUniqNum.has(id);
   }
 
+  get count(): number {
+    return this.#innerByUniqNum.size;
+  }
+
   protected ids(): Iterable<UniqNum> {
     return this.#innerByUniqNum.keys();
   }

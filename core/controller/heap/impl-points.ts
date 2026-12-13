@@ -47,6 +47,10 @@ export class HeapPoints extends HeapTrait<XYZ, HeapPointEntry> {
     return this.#xyzByUniqNum.has(id);
   }
 
+  get count(): number {
+    return this.#xyzByUniqNum.size;
+  }
+
   protected ids(): Iterable<UniqNum> {
     return this.#xyzByUniqNum.keys();
   }
