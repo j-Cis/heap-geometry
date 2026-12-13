@@ -360,7 +360,7 @@ segments.add((a: number) => [
 ], SKALA);
 segments.printHeap;
 points.printHeap;
-const pt = new HeapPoints({ keys: new HeapSymbols() });
+// const pt = new HeapPoints({ keys: new HeapSymbols() });
 
 // [0, 0, 0] jest od startu — klucz przez addKeys; [cel, klucz], cel: id albo współrzędne:
-pt.printHeap;
+// pt.printHeap;

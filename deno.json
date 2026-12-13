@@ -6,7 +6,7 @@
     "__to_delete/"
   ],
   "tasks": {
-    "playground": "deno --unstable-tsgo run -A --watch=core/,plugin/ playground.ts",
+    "R": "deno  run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
     "C": "deno  fmt --unstable-tsgo --ignore=*.md --check && deno lint --unstable-tsgo  && deno check --unstable-tsgo ",
     "F": "deno  fmt --unstable-tsgo --ignore=*.md",
     "T": "deno test --unstable-tsgo "
