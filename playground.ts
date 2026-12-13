@@ -244,22 +244,7 @@ const K = keys.K();
 
 const points = new HeapPoints({ keys });
 const segments = new HeapSegments({ points, keys });
-/* PRZYJETA ZASADA ETYKIET
- * - wzór `🔵pZ*` oraz `🔵*z*` takż `🔵z` i :
- *   - `🔵*z*` sa rownolegle do `🔵z`
- * - wzór `🟢pY*` oraz `🟢*y*` takż `🟢y` i :
- *   - `🟢*y*` sa rownolegle do `🟢y`
- * - wzór `🔴pX*` oraz `🔴*x*` takż `🔴x` i :
- *   - `🔴*x*` sa rownolegle do `🔴x`
- * - wzór `🟨pW*` oraz `*🟨*w` takż `🟨w`:
- *   - `*🟨*w` oraz `🟨w` wychodzą z `🟨pR⁺`
- * - wzór `🟫pV*` oraz `*🟫*v` takż `🟫v`:
- *   - `*🟫*v` oraz `🟫v` wychodzą z `🟫pK⁺`
- * - wzór `⬜pU*` oraz `*⬜*u` takż `⬜u`:
- *   - `*⬜*u` oraz `⬜u` wychodzą z `⬜pG⁺`
- * - wzór `🟪pT*` oraz `*🟪*t` takż `🟪t`:
- *   - `*🟪*t` oraz `🟪t` wychodzą z `🟪pE⁺`
- */
+
 const SKALA = 1;
 
 // [punkt, klucz?]; więcej zmiennych — więcej parametrów:

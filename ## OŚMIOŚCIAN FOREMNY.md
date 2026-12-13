@@ -39,3 +39,23 @@
 * 7|8 : ściana: `🟨foW W⁰ oct`; sześciokąt-rogi: `🔵pP⁺`, `🟢pN⁺`, `🔴pJ⁻`, `🔵pP⁻`, `🟢pN⁻`, `🔴pJ⁺`; punkt-środek: `p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
 * 7   : ściana: `🟨ffh7 W⁺ ...`;   trójkąt-rogi: `🔴pI⁻`,`🟢pM⁻`,`🔵pQ⁻`;                               punkt-róg: `🟨pW⁺`; krawędzie-fazy: `🟨🔵wz⁺⁻ ffh`,`🟨🔴wx⁺⁺ ffh`,`🟨🟢wy⁺⁻ ffh`;
 * 8   : ściana: `🟨ffh8 W⁻ ...`;   trójkąt-rogi: `🔴pI⁺`,`🟢pM⁺`,`🔵pQ⁺`;                               punkt-róg: `🟨pW⁻`; krawędzie-fazy: `🟨🔵wz⁻⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟨🟢wy⁻⁺ ffh`;
+
+
+old
+
+/* PRZYJETA ZASADA ETYKIET
+ * - wzór `🔵pZ*` oraz `🔵*z*` takż `🔵z` i :
+ *   - `🔵*z*` sa rownolegle do `🔵z`
+ * - wzór `🟢pY*` oraz `🟢*y*` takż `🟢y` i :
+ *   - `🟢*y*` sa rownolegle do `🟢y`
+ * - wzór `🔴pX*` oraz `🔴*x*` takż `🔴x` i :
+ *   - `🔴*x*` sa rownolegle do `🔴x`
+ * - wzór `🟨pW*` oraz `*🟨*w` takż `🟨w`:
+ *   - `*🟨*w` oraz `🟨w` wychodzą z `🟨pR⁺`
+ * - wzór `🟫pV*` oraz `*🟫*v` takż `🟫v`:
+ *   - `*🟫*v` oraz `🟫v` wychodzą z `🟫pK⁺`
+ * - wzór `⬜pU*` oraz `*⬜*u` takż `⬜u`:
+ *   - `*⬜*u` oraz `⬜u` wychodzą z `⬜pG⁺`
+ * - wzór `🟪pT*` oraz `*🟪*t` takż `🟪t`:
+ *   - `*🟪*t` oraz `🟪t` wychodzą z `🟪pE⁺`
+ */
