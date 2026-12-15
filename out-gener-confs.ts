@@ -48,10 +48,10 @@ export type ViewType = "ORT" | "IZO";
  */
 export const SETTINGS = {
   ORT: {
-    pointRadius: 20,
-    pointLabelFont: 34,
+    pointRadius: 14,
+    pointLabelFont: 24,
     axisLabelFont: 40,
-    faceLabelFont: 24,
+    faceLabelFont: 18,
     panel: 900,
     gap_hor: 100,
     gap_ver: 100,
