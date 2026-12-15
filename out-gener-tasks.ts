@@ -46,11 +46,11 @@ export const TASKS: readonly Task[] = [
     name: "02 HEX IZO",
     file: "02_HEX_IZO",
     type: "IZO",
-    panels: "U- U+ | W- W+ | T- T+ | V- V+",
+    panels: "V- V+ | U- U+ | T- T+ | W- W+",
     axes:
-      "U- [r- w-] U+ [r- w-] | W- [r- u-] W+ [r- u-] | T- [s+ v+] T+ [s+ v+] | V- [s+ t+] V+ [s+ t+]",
+      "V- [r- u-] V+ [r- u-] | U- [r- v-] U+ [r- v-] | T- [s+ w+] T+ [s+ w+] | W- [s+ t+] W+ [s+ t+]",
     show: { points: "na-ściankach", axes: "na-ściankach" },
     faces:
-      "U- [Z+ X+ Y-] U+ [Z- X- Y+] | W- [Z+ X- Y+] W+ [Z- X+ Y-] | T- [Z- X- Y-] T+ [Z+ X+ Y+] | V- [Z- X+ Y+] V+ [Z+ X- Y-]",
+      "V- [Z+ X+ Y-] V+ [Z- X- Y+] | U- [Z+ X- Y+] U+ [Z- X+ Y-] | T- [Z- X- Y-] T+ [Z+ X+ Y+] | W- [Z- X+ Y+] W+ [Z+ X- Y-]",
   },
 ];

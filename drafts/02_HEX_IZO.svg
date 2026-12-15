@@ -49,11 +49,11 @@
 <circle cx="630.0" cy="615.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="952.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="952.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="1290.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="390.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1019.7" cy="615.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="240.3" cy="1065.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="840.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1019.7" cy="615.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="240.3" cy="1065.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="840.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="1290.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="390.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="240.3" cy="615.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1019.7" cy="1065.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="727.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -65,15 +65,15 @@
 <circle cx="630.0" cy="1065.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="240.3" cy="840.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1019.7" cy="840.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="727.4" cy="1121.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="532.6" cy="1121.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="502.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="615.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="922.3" cy="783.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="337.7" cy="1008.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="727.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="727.4" cy="896.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="532.6" cy="896.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="727.4" cy="1121.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="532.6" cy="1121.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="502.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="615.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="337.7" cy="783.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="922.3" cy="1008.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -83,11 +83,11 @@
 <g><rect x="600.5" y="561.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁺</text></g>
 <g><rect x="795.3" y="898.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="824.9" y="926.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁻</text></g>
 <g><rect x="405.6" y="898.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="435.1" y="926.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁺</text></g>
-<g><rect x="592.6" y="1236.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="630.0" y="1263.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="592.6" y="336.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="630.0" y="363.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="982.4" y="561.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1019.7" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="202.9" y="1011.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="240.3" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="592.6" y="786.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="630.0" y="813.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="982.4" y="561.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1019.7" y="588.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="202.9" y="1011.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="240.3" y="1038.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="592.6" y="786.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="630.0" y="813.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="592.6" y="1236.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="630.0" y="1263.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="592.6" y="336.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="630.0" y="363.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="202.9" y="561.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="240.3" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="982.4" y="1011.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1019.7" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="405.6" y="673.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="435.1" y="701.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁺</text></g>
@@ -99,15 +99,15 @@
 <g><rect x="600.5" y="1011.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="630.0" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁺</text></g>
 <g><rect x="210.8" y="786.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="240.3" y="813.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁺</text></g>
 <g><rect x="990.2" y="786.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="1019.7" y="813.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁻</text></g>
-<g><rect x="697.9" y="1067.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="1094.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
-<g><rect x="503.1" y="1067.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="1094.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
-<g><rect x="600.5" y="448.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="476.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
-<g><rect x="795.3" y="561.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
-<g><rect x="892.8" y="729.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
-<g><rect x="308.2" y="954.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="982.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
-<g><rect x="600.5" y="673.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="701.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
-<g><rect x="697.9" y="842.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
-<g><rect x="503.1" y="842.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
+<g><rect x="795.3" y="561.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
+<g><rect x="892.8" y="729.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
+<g><rect x="308.2" y="954.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="982.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
+<g><rect x="600.5" y="673.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="701.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
+<g><rect x="697.9" y="842.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
+<g><rect x="503.1" y="842.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
+<g><rect x="697.9" y="1067.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="1094.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
+<g><rect x="503.1" y="1067.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="1094.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
+<g><rect x="600.5" y="448.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="476.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
 <g><rect x="405.6" y="561.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="435.1" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁺</text></g>
 <g><rect x="308.2" y="729.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁺</text></g>
 <g><rect x="892.8" y="954.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="982.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁻</text></g>
@@ -115,10 +115,10 @@
 <text x="650.0" y="546.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2f6fc4">z</text>
 <text x="371.8" y="990.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">x</text>
 <text x="371.8" y="990.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#c8323f">x</text>
-<text x="618.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="618.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="1060.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="1060.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="1060.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="1060.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="618.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="618.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="177.0" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="177.0" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="392.7" y="433.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">e</text>
@@ -179,11 +179,11 @@
 <circle cx="1710.0" cy="1065.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="727.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="727.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="1290.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="390.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2099.7" cy="615.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1320.3" cy="1065.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="840.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2099.7" cy="615.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1320.3" cy="1065.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="840.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="1290.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="390.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1320.3" cy="615.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2099.7" cy="1065.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="952.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -195,15 +195,15 @@
 <circle cx="1710.0" cy="615.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1320.3" cy="840.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2099.7" cy="840.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="1177.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1612.6" cy="558.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1807.4" cy="558.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2002.3" cy="671.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="1065.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1417.7" cy="896.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="952.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1612.6" cy="783.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1807.4" cy="783.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="1177.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1612.6" cy="558.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1807.4" cy="558.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1417.7" cy="671.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="1065.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2002.3" cy="896.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -213,11 +213,11 @@
 <g><rect x="1680.5" y="1011.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁻</text></g>
 <g><rect x="1485.6" y="673.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1515.1" y="701.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁺</text></g>
 <g><rect x="1875.3" y="673.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1904.9" y="701.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁻</text></g>
-<g><rect x="1672.6" y="1236.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1710.0" y="1263.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="1672.6" y="336.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1710.0" y="363.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="2062.4" y="561.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="2099.7" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="1282.9" y="1011.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1320.3" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="1672.6" y="786.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1710.0" y="813.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="2062.4" y="561.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="2099.7" y="588.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="1282.9" y="1011.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1320.3" y="1038.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="1672.6" y="786.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1710.0" y="813.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="1672.6" y="1236.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1710.0" y="1263.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="1672.6" y="336.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1710.0" y="363.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="1282.9" y="561.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1320.3" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="2062.4" y="1011.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="2099.7" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="1875.3" y="898.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="1904.9" y="926.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁻</text></g>
@@ -229,26 +229,26 @@
 <g><rect x="1680.5" y="561.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="1710.0" y="588.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁻</text></g>
 <g><rect x="1290.8" y="786.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="1320.3" y="813.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁺</text></g>
 <g><rect x="2070.2" y="786.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="2099.7" y="813.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁻</text></g>
-<g><rect x="1680.5" y="1123.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="1151.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
-<g><rect x="1583.1" y="504.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="532.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
-<g><rect x="1777.9" y="504.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="532.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
-<g><rect x="1972.8" y="617.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="644.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
-<g><rect x="1485.6" y="1011.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
-<g><rect x="1388.2" y="842.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
-<g><rect x="1680.5" y="898.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="926.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
-<g><rect x="1583.1" y="729.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
-<g><rect x="1777.9" y="729.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
+<g><rect x="1972.8" y="617.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="644.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
+<g><rect x="1485.6" y="1011.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
+<g><rect x="1388.2" y="842.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
+<g><rect x="1680.5" y="898.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="926.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
+<g><rect x="1583.1" y="729.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
+<g><rect x="1777.9" y="729.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="757.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
+<g><rect x="1680.5" y="1123.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="1151.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
+<g><rect x="1583.1" y="504.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="532.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
+<g><rect x="1777.9" y="504.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="532.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
 <g><rect x="1388.2" y="617.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="644.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁺</text></g>
 <g><rect x="1875.3" y="1011.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1904.9" y="1038.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁻</text></g>
 <g><rect x="1972.8" y="842.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="869.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁻</text></g>
 <text x="1451.8" y="716.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">y</text>
 <text x="1451.8" y="716.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2e8b3c">y</text>
-<text x="1698.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="1698.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="2140.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="2140.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
-<text x="1646.7" y="878.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="1646.7" y="878.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="2140.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="2140.6" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="1646.7" y="878.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="1646.7" y="878.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="1698.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="1698.8" y="1342.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="1257.0" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="1257.0" y="604.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="1472.7" y="433.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">e</text>
@@ -307,11 +307,11 @@
 <circle cx="630.0" cy="1815.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="2152.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="2152.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="2040.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1019.7" cy="1815.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="240.3" cy="2265.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="2490.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="1590.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1019.7" cy="1815.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="240.3" cy="2265.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="2490.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="1590.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="2040.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="240.3" cy="1815.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1019.7" cy="2265.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="1702.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -323,15 +323,15 @@
 <circle cx="630.0" cy="2265.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="240.3" cy="2040.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1019.7" cy="2040.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="1927.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="532.6" cy="2096.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="727.4" cy="2096.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="1815.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="922.3" cy="1983.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="337.7" cy="2208.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="532.6" cy="2321.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="727.4" cy="2321.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="1702.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="1927.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="532.6" cy="2096.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="727.4" cy="2096.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="1815.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="337.7" cy="1983.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="922.3" cy="2208.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -341,11 +341,11 @@
 <g><rect x="600.5" y="1761.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁺</text></g>
 <g><rect x="405.6" y="2098.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="435.1" y="2126.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁺</text></g>
 <g><rect x="795.3" y="2098.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="824.9" y="2126.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁻</text></g>
-<g><rect x="592.6" y="1986.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="630.0" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="982.4" y="1761.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1019.7" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="202.9" y="2211.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="240.3" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="592.6" y="2436.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="630.0" y="2463.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
-<g><rect x="592.6" y="1536.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="630.0" y="1563.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="982.4" y="1761.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1019.7" y="1788.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="202.9" y="2211.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="240.3" y="2238.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="592.6" y="2436.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="630.0" y="2463.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="592.6" y="1536.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="630.0" y="1563.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="592.6" y="1986.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="630.0" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="202.9" y="1761.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="240.3" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="982.4" y="2211.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1019.7" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="405.6" y="1648.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="435.1" y="1676.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁺</text></g>
@@ -357,15 +357,15 @@
 <g><rect x="600.5" y="2211.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="630.0" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁻</text></g>
 <g><rect x="210.8" y="1986.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="240.3" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁺</text></g>
 <g><rect x="990.2" y="1986.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="1019.7" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁻</text></g>
-<g><rect x="600.5" y="1873.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="1901.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
-<g><rect x="503.1" y="2042.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
-<g><rect x="697.9" y="2042.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
-<g><rect x="795.3" y="1761.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
-<g><rect x="892.8" y="1929.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
-<g><rect x="308.2" y="2154.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="2182.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
-<g><rect x="503.1" y="2267.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="2294.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
-<g><rect x="697.9" y="2267.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="2294.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
-<g><rect x="600.5" y="1648.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="1676.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
+<g><rect x="795.3" y="1761.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
+<g><rect x="892.8" y="1929.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
+<g><rect x="308.2" y="2154.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="2182.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
+<g><rect x="503.1" y="2267.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="2294.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
+<g><rect x="697.9" y="2267.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="2294.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
+<g><rect x="600.5" y="1648.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="1676.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
+<g><rect x="600.5" y="1873.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="1901.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
+<g><rect x="503.1" y="2042.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
+<g><rect x="697.9" y="2042.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
 <g><rect x="405.6" y="1761.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="435.1" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁺</text></g>
 <g><rect x="308.2" y="1929.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁺</text></g>
 <g><rect x="892.8" y="2154.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="2182.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁻</text></g>
@@ -373,10 +373,10 @@
 <text x="650.0" y="1746.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2f6fc4">z</text>
 <text x="371.8" y="2190.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">y</text>
 <text x="371.8" y="2190.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2e8b3c">y</text>
-<text x="1060.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="1060.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
-<text x="618.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="618.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="1060.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="1060.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="618.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="618.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
 <text x="177.0" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="177.0" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="371.8" y="1916.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">e</text>
@@ -437,11 +437,11 @@
 <circle cx="1710.0" cy="2265.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="1927.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="1927.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="2040.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2099.7" cy="1815.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1320.3" cy="2265.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="2490.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="1590.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2099.7" cy="1815.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1320.3" cy="2265.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="2490.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="1590.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="2040.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1320.3" cy="1815.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2099.7" cy="2265.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="1702.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -453,15 +453,15 @@
 <circle cx="1710.0" cy="1815.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1320.3" cy="2040.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2099.7" cy="2040.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="2152.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1807.4" cy="1983.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1612.6" cy="1983.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2002.3" cy="1871.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="2265.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1417.7" cy="2096.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="2377.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1807.4" cy="1758.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1612.6" cy="1758.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="2152.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1807.4" cy="1983.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1612.6" cy="1983.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1417.7" cy="1871.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="2265.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2002.3" cy="2096.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -471,11 +471,11 @@
 <g><rect x="1680.5" y="2211.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁻</text></g>
 <g><rect x="1875.3" y="1873.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1904.9" y="1901.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁻</text></g>
 <g><rect x="1485.6" y="1873.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1515.1" y="1901.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁺</text></g>
-<g><rect x="1672.6" y="1986.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1710.0" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="2062.4" y="1761.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="2099.7" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="1282.9" y="2211.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1320.3" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="1672.6" y="2436.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1710.0" y="2463.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
-<g><rect x="1672.6" y="1536.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1710.0" y="1563.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="2062.4" y="1761.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="2099.7" y="1788.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="1282.9" y="2211.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1320.3" y="2238.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="1672.6" y="2436.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1710.0" y="2463.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="1672.6" y="1536.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1710.0" y="1563.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="1672.6" y="1986.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1710.0" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
 <g><rect x="1282.9" y="1761.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1320.3" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="2062.4" y="2211.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="2099.7" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="1485.6" y="1648.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="1515.1" y="1676.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁺</text></g>
@@ -487,26 +487,26 @@
 <g><rect x="1680.5" y="1761.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="1710.0" y="1788.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁺</text></g>
 <g><rect x="1290.8" y="1986.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="1320.3" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁺</text></g>
 <g><rect x="2070.2" y="1986.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="2099.7" y="2013.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁻</text></g>
-<g><rect x="1680.5" y="2098.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2126.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
-<g><rect x="1777.9" y="1929.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
-<g><rect x="1583.1" y="1929.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
-<g><rect x="1972.8" y="1817.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="1844.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
-<g><rect x="1485.6" y="2211.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
-<g><rect x="1388.2" y="2042.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
-<g><rect x="1680.5" y="2323.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2351.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
-<g><rect x="1777.9" y="1704.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="1732.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
-<g><rect x="1583.1" y="1704.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="1732.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
+<g><rect x="1972.8" y="1817.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="1844.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
+<g><rect x="1485.6" y="2211.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
+<g><rect x="1388.2" y="2042.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
+<g><rect x="1680.5" y="2323.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2351.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
+<g><rect x="1777.9" y="1704.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="1732.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
+<g><rect x="1583.1" y="1704.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="1732.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
+<g><rect x="1680.5" y="2098.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2126.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
+<g><rect x="1777.9" y="1929.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
+<g><rect x="1583.1" y="1929.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="1957.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
 <g><rect x="1388.2" y="1817.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="1844.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁺</text></g>
 <g><rect x="1875.3" y="2211.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1904.9" y="2238.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁻</text></g>
 <g><rect x="1972.8" y="2042.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="2069.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁻</text></g>
 <text x="1451.8" y="1916.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">x</text>
 <text x="1451.8" y="1916.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#c8323f">x</text>
-<text x="1646.7" y="2078.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="1646.7" y="2078.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="2140.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="2140.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
-<text x="1698.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="1698.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="2140.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="2140.6" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="1698.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="1698.8" y="2542.6" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="1646.7" y="2078.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="1646.7" y="2078.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="1257.0" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="1257.0" y="1804.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="1503.9" y="2430.1" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">f</text>
@@ -565,12 +565,12 @@
 <circle cx="630.0" cy="3465.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="3127.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="3127.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1019.7" cy="3465.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="240.3" cy="3015.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="2790.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="3690.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="240.3" cy="3465.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1019.7" cy="3015.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="2790.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="3690.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="240.3" cy="3465.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1019.7" cy="3015.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1019.7" cy="3465.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="240.3" cy="3015.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="3240.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="3352.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="2902.5" r="15" fill="#8c232c" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -581,15 +581,15 @@
 <circle cx="1019.7" cy="3240.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="240.3" cy="3240.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="3015.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="824.9" cy="3465.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="922.3" cy="3296.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="337.7" cy="3071.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="727.4" cy="2958.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="532.6" cy="2958.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="3577.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="3465.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="337.7" cy="3296.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="922.3" cy="3071.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="824.9" cy="3465.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="922.3" cy="3296.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="337.7" cy="3071.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="3352.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="727.4" cy="3183.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="532.6" cy="3183.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -599,12 +599,12 @@
 <g><rect x="600.5" y="3411.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁻</text></g>
 <g><rect x="795.3" y="3073.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="824.9" y="3101.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁻</text></g>
 <g><rect x="405.6" y="3073.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="435.1" y="3101.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁻</text></g>
-<g><rect x="982.4" y="3411.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1019.7" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="202.9" y="2961.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="240.3" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="592.6" y="2736.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="630.0" y="2763.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="592.6" y="3636.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="630.0" y="3663.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="202.9" y="3411.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="240.3" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
-<g><rect x="982.4" y="2961.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1019.7" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="592.6" y="2736.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="630.0" y="2763.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="592.6" y="3636.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="630.0" y="3663.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="202.9" y="3411.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="240.3" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="982.4" y="2961.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1019.7" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="982.4" y="3411.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1019.7" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="202.9" y="2961.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="240.3" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="592.6" y="3186.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="630.0" y="3213.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="405.6" y="3298.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="435.1" y="3326.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁻</text></g>
 <g><rect x="795.3" y="2848.5" width="59.0" height="36.0" rx="5" fill="#8c232c" stroke="#00000066"/><text x="824.9" y="2876.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pF⁻</text></g>
@@ -615,24 +615,24 @@
 <g><rect x="990.2" y="3186.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="1019.7" y="3213.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁺</text></g>
 <g><rect x="210.8" y="3186.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="240.3" y="3213.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁻</text></g>
 <g><rect x="600.5" y="2961.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="630.0" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁻</text></g>
-<g><rect x="795.3" y="3411.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
-<g><rect x="892.8" y="3242.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="3269.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
-<g><rect x="308.2" y="3017.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="3044.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
-<g><rect x="697.9" y="2904.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="2932.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
-<g><rect x="503.1" y="2904.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="2932.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
-<g><rect x="600.5" y="3523.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="3551.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
-<g><rect x="405.6" y="3411.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="435.1" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
-<g><rect x="308.2" y="3242.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="3269.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
-<g><rect x="892.8" y="3017.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="3044.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
+<g><rect x="697.9" y="2904.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="2932.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
+<g><rect x="503.1" y="2904.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="2932.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
+<g><rect x="600.5" y="3523.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="3551.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
+<g><rect x="405.6" y="3411.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="435.1" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
+<g><rect x="308.2" y="3242.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="3269.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
+<g><rect x="892.8" y="3017.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="3044.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
+<g><rect x="795.3" y="3411.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
+<g><rect x="892.8" y="3242.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="922.3" y="3269.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
+<g><rect x="308.2" y="3017.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="337.7" y="3044.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
 <g><rect x="600.5" y="3298.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="3326.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁻</text></g>
 <g><rect x="697.9" y="3129.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="727.4" y="3157.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁻</text></g>
 <g><rect x="503.1" y="3129.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="532.6" y="3157.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁻</text></g>
-<text x="1060.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="1060.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="618.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="618.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
-<text x="177.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="177.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="618.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="618.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="177.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="177.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="1060.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="1060.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="423.9" y="3630.1" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">f</text>
 <text x="423.9" y="3630.1" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#c8323f">f</text>
 <text x="392.7" y="2833.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">l</text>
@@ -687,12 +687,12 @@
 <circle cx="1710.0" cy="3015.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="3352.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="3352.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2099.7" cy="3465.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1320.3" cy="3015.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="2790.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="3690.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1320.3" cy="3465.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2099.7" cy="3015.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="2790.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="3690.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1320.3" cy="3465.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2099.7" cy="3015.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2099.7" cy="3465.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1320.3" cy="3015.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="3240.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="3127.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="2902.5" r="15" fill="#8c232c" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -703,15 +703,15 @@
 <circle cx="2099.7" cy="3240.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1320.3" cy="3240.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="3465.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2002.3" cy="3408.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1515.1" cy="3015.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1417.7" cy="3183.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="2902.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1612.6" cy="3521.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1807.4" cy="3521.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1417.7" cy="3408.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="3015.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2002.3" cy="3183.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2002.3" cy="3408.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1515.1" cy="3015.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1417.7" cy="3183.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="3127.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1612.6" cy="3296.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1807.4" cy="3296.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -721,12 +721,12 @@
 <g><rect x="1680.5" y="2961.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁺</text></g>
 <g><rect x="1485.6" y="3298.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1515.1" y="3326.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁺</text></g>
 <g><rect x="1875.3" y="3298.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1904.9" y="3326.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁺</text></g>
-<g><rect x="2062.4" y="3411.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="2099.7" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="1282.9" y="2961.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1320.3" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="1672.6" y="2736.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1710.0" y="2763.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="1672.6" y="3636.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1710.0" y="3663.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="1282.9" y="3411.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1320.3" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
-<g><rect x="2062.4" y="2961.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="2099.7" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="1672.6" y="2736.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1710.0" y="2763.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="1672.6" y="3636.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1710.0" y="3663.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="1282.9" y="3411.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1320.3" y="3438.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="2062.4" y="2961.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="2099.7" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="2062.4" y="3411.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="2099.7" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="1282.9" y="2961.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1320.3" y="2988.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="1672.6" y="3186.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1710.0" y="3213.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="1875.3" y="3073.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="1904.9" y="3101.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁺</text></g>
 <g><rect x="1875.3" y="2848.5" width="59.0" height="36.0" rx="5" fill="#8c232c" stroke="#00000066"/><text x="1904.9" y="2876.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pF⁻</text></g>
@@ -737,15 +737,15 @@
 <g><rect x="2070.2" y="3186.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="2099.7" y="3213.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁺</text></g>
 <g><rect x="1290.8" y="3186.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="1320.3" y="3213.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁻</text></g>
 <g><rect x="1680.5" y="3411.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="1710.0" y="3438.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁺</text></g>
-<g><rect x="1972.8" y="3354.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="3382.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
-<g><rect x="1485.6" y="2961.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
-<g><rect x="1388.2" y="3129.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="3157.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
-<g><rect x="1680.5" y="2848.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2876.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
-<g><rect x="1583.1" y="3467.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="3494.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
-<g><rect x="1777.9" y="3467.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="3494.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
-<g><rect x="1388.2" y="3354.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="3382.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
-<g><rect x="1875.3" y="2961.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1904.9" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
-<g><rect x="1972.8" y="3129.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="3157.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
+<g><rect x="1680.5" y="2848.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="2876.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
+<g><rect x="1583.1" y="3467.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="3494.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
+<g><rect x="1777.9" y="3467.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="3494.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
+<g><rect x="1388.2" y="3354.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="3382.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
+<g><rect x="1875.3" y="2961.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1904.9" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
+<g><rect x="1972.8" y="3129.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="3157.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
+<g><rect x="1972.8" y="3354.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="2002.3" y="3382.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
+<g><rect x="1485.6" y="2961.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="2988.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
+<g><rect x="1388.2" y="3129.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1417.7" y="3157.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
 <g><rect x="1680.5" y="3073.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="3101.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁺</text></g>
 <g><rect x="1583.1" y="3242.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1612.6" y="3269.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁺</text></g>
 <g><rect x="1777.9" y="3242.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1807.4" y="3269.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁺</text></g>
@@ -755,12 +755,12 @@
 <text x="1451.8" y="3390.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2e8b3c">y</text>
 <text x="1945.8" y="3390.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">x</text>
 <text x="1945.8" y="3390.7" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#c8323f">x</text>
-<text x="2140.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="2140.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="1698.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="1698.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
-<text x="1257.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="1257.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="1698.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="1698.8" y="2714.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="1257.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="1257.0" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="2140.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="2140.6" y="3503.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="1658.9" y="3299.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="1658.9" y="3299.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="1451.8" y="3116.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">e</text>
@@ -823,11 +823,11 @@
 <circle cx="630.0" cy="4665.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="4327.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="4327.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1019.7" cy="4665.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="240.3" cy="4215.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="630.0" cy="4440.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="240.3" cy="4665.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1019.7" cy="4215.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="630.0" cy="4440.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="240.3" cy="4665.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1019.7" cy="4215.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1019.7" cy="4665.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="240.3" cy="4215.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="3990.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="4890.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="824.9" cy="4102.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -839,15 +839,15 @@
 <circle cx="1019.7" cy="4440.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="240.3" cy="4440.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="4215.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="824.9" cy="4665.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="922.3" cy="4496.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="337.7" cy="4271.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="4552.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="532.6" cy="4383.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="727.4" cy="4383.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="435.1" cy="4665.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="337.7" cy="4496.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="922.3" cy="4271.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="824.9" cy="4665.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="922.3" cy="4496.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="337.7" cy="4271.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="532.6" cy="4158.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="727.4" cy="4158.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="630.0" cy="4777.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -857,11 +857,11 @@
 <g><rect x="600.5" y="4611.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁻</text></g>
 <g><rect x="405.6" y="4273.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="435.1" y="4301.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁺</text></g>
 <g><rect x="795.3" y="4273.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="824.9" y="4301.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁺</text></g>
-<g><rect x="982.4" y="4611.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1019.7" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="202.9" y="4161.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="240.3" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="592.6" y="4386.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="630.0" y="4413.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
-<g><rect x="202.9" y="4611.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="240.3" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
-<g><rect x="982.4" y="4161.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1019.7" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="592.6" y="4386.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="630.0" y="4413.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
+<g><rect x="202.9" y="4611.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="240.3" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="982.4" y="4161.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1019.7" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="982.4" y="4611.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1019.7" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="202.9" y="4161.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="240.3" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="592.6" y="3936.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="630.0" y="3963.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="592.6" y="4836.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="630.0" y="4863.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="795.3" y="4048.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="824.9" y="4076.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁺</text></g>
@@ -873,15 +873,15 @@
 <g><rect x="990.2" y="4386.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="1019.7" y="4413.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁺</text></g>
 <g><rect x="210.8" y="4386.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="240.3" y="4413.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁻</text></g>
 <g><rect x="600.5" y="4161.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="630.0" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁺</text></g>
-<g><rect x="795.3" y="4611.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
-<g><rect x="892.8" y="4442.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
-<g><rect x="308.2" y="4217.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="4244.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
-<g><rect x="600.5" y="4498.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="4526.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
-<g><rect x="503.1" y="4329.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
-<g><rect x="697.9" y="4329.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
-<g><rect x="405.6" y="4611.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="435.1" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
-<g><rect x="308.2" y="4442.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
-<g><rect x="892.8" y="4217.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="4244.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
+<g><rect x="600.5" y="4498.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="4526.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
+<g><rect x="503.1" y="4329.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁻</text></g>
+<g><rect x="697.9" y="4329.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
+<g><rect x="405.6" y="4611.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="435.1" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
+<g><rect x="308.2" y="4442.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
+<g><rect x="892.8" y="4217.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="4244.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁻</text></g>
+<g><rect x="795.3" y="4611.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="824.9" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁺</text></g>
+<g><rect x="892.8" y="4442.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="922.3" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
+<g><rect x="308.2" y="4217.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="337.7" y="4244.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
 <g><rect x="503.1" y="4104.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="532.6" y="4132.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁺</text></g>
 <g><rect x="697.9" y="4104.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="727.4" y="4132.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁺</text></g>
 <g><rect x="600.5" y="4723.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="630.0" y="4751.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁻</text></g>
@@ -889,10 +889,10 @@
 <text x="371.8" y="4316.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2e8b3c">y</text>
 <text x="865.8" y="4316.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">x</text>
 <text x="865.8" y="4316.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#c8323f">x</text>
-<text x="1060.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="1060.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="177.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="177.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="177.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="177.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="1060.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="1060.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="618.8" y="3914.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="618.8" y="3914.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="392.7" y="4033.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">e</text>
@@ -953,11 +953,11 @@
 <circle cx="1710.0" cy="4215.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="4552.5" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1515.1" cy="4552.5" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2099.7" cy="4665.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1320.3" cy="4215.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1710.0" cy="4440.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1320.3" cy="4665.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2099.7" cy="4215.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1710.0" cy="4440.0" r="15" fill="#e4b21e" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1320.3" cy="4665.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2099.7" cy="4215.0" r="15" fill="#8b5534" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2099.7" cy="4665.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1320.3" cy="4215.0" r="15" fill="#e8e8e8" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="3990.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="4890.0" r="15" fill="#8e1fd4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="4102.5" r="15" fill="#77b480" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -969,15 +969,15 @@
 <circle cx="2099.7" cy="4440.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1320.3" cy="4440.0" r="15" fill="#214e89" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="4665.0" r="15" fill="#78a1d9" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="2002.3" cy="4608.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1515.1" cy="4215.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
-<circle cx="1417.7" cy="4383.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="4327.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1807.4" cy="4496.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1612.6" cy="4496.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1417.7" cy="4608.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1904.9" cy="4215.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="2002.3" cy="4383.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="2002.3" cy="4608.8" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1515.1" cy="4215.0" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
+<circle cx="1417.7" cy="4383.8" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1710.0" cy="4102.5" r="15" fill="#2f6fc4" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1807.4" cy="4721.3" r="15" fill="#2e8b3c" stroke="#ffffffcc" stroke-width="2.5"/>
 <circle cx="1612.6" cy="4721.3" r="15" fill="#c8323f" stroke="#ffffffcc" stroke-width="2.5"/>
@@ -987,11 +987,11 @@
 <g><rect x="1680.5" y="4161.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pZ⁺</text></g>
 <g><rect x="1875.3" y="4498.5" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1904.9" y="4526.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pY⁻</text></g>
 <g><rect x="1485.6" y="4498.5" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1515.1" y="4526.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pX⁻</text></g>
-<g><rect x="2062.4" y="4611.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="2099.7" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
-<g><rect x="1282.9" y="4161.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1320.3" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁻</text></g>
-<g><rect x="1672.6" y="4386.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1710.0" y="4413.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
-<g><rect x="1282.9" y="4611.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1320.3" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
-<g><rect x="2062.4" y="4161.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="2099.7" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
+<g><rect x="1672.6" y="4386.0" width="74.7" height="36.0" rx="5" fill="#e4b21e" stroke="#00000066"/><text x="1710.0" y="4413.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pW″⁺</text></g>
+<g><rect x="1282.9" y="4611.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="1320.3" y="4638.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁺</text></g>
+<g><rect x="2062.4" y="4161.0" width="74.7" height="36.0" rx="5" fill="#8b5534" stroke="#00000066"/><text x="2099.7" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pV″⁻</text></g>
+<g><rect x="2062.4" y="4611.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="2099.7" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁺</text></g>
+<g><rect x="1282.9" y="4161.0" width="74.7" height="36.0" rx="5" fill="#e8e8e8" stroke="#00000066"/><text x="1320.3" y="4188.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pU″⁻</text></g>
 <g><rect x="1672.6" y="3936.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1710.0" y="3963.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁺</text></g>
 <g><rect x="1672.6" y="4836.0" width="74.7" height="36.0" rx="5" fill="#8e1fd4" stroke="#00000066"/><text x="1710.0" y="4863.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pT″⁻</text></g>
 <g><rect x="1875.3" y="4048.5" width="59.0" height="36.0" rx="5" fill="#77b480" stroke="#00000066"/><text x="1904.9" y="4076.0" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pK⁺</text></g>
@@ -1003,26 +1003,26 @@
 <g><rect x="2070.2" y="4386.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="2099.7" y="4413.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁺</text></g>
 <g><rect x="1290.8" y="4386.0" width="59.0" height="36.0" rx="5" fill="#214e89" stroke="#00000066"/><text x="1320.3" y="4413.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pS⁻</text></g>
 <g><rect x="1680.5" y="4611.0" width="59.0" height="36.0" rx="5" fill="#78a1d9" stroke="#00000066"/><text x="1710.0" y="4638.5" font-size="28" text-anchor="middle" fill="#1a1a1a" font-family="'Times New Roman', serif" font-style="italic">pR⁻</text></g>
-<g><rect x="1972.8" y="4554.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="4582.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
-<g><rect x="1485.6" y="4161.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁻</text></g>
-<g><rect x="1388.2" y="4329.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁻</text></g>
-<g><rect x="1680.5" y="4273.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="4301.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁺</text></g>
-<g><rect x="1777.9" y="4442.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁺</text></g>
-<g><rect x="1583.1" y="4442.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
-<g><rect x="1388.2" y="4554.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="4582.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁺</text></g>
-<g><rect x="1875.3" y="4161.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1904.9" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
-<g><rect x="1972.8" y="4329.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁻</text></g>
+<g><rect x="1680.5" y="4273.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="4301.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pQ⁺</text></g>
+<g><rect x="1777.9" y="4442.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pJ⁺</text></g>
+<g><rect x="1583.1" y="4442.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="4469.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pD⁺</text></g>
+<g><rect x="1388.2" y="4554.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="4582.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pC⁺</text></g>
+<g><rect x="1875.3" y="4161.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1904.9" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pP⁻</text></g>
+<g><rect x="1972.8" y="4329.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pI⁻</text></g>
+<g><rect x="1972.8" y="4554.8" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="2002.3" y="4582.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pH⁺</text></g>
+<g><rect x="1485.6" y="4161.0" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1515.1" y="4188.5" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pN⁻</text></g>
+<g><rect x="1388.2" y="4329.8" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1417.7" y="4357.3" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pB⁻</text></g>
 <g><rect x="1680.5" y="4048.5" width="59.0" height="36.0" rx="5" fill="#2f6fc4" stroke="#00000066"/><text x="1710.0" y="4076.0" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pM⁺</text></g>
 <g><rect x="1777.9" y="4667.3" width="59.0" height="36.0" rx="5" fill="#2e8b3c" stroke="#00000066"/><text x="1807.4" y="4694.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pG⁻</text></g>
 <g><rect x="1583.1" y="4667.3" width="59.0" height="36.0" rx="5" fill="#c8323f" stroke="#00000066"/><text x="1612.6" y="4694.8" font-size="28" text-anchor="middle" fill="#ffffff" font-family="'Times New Roman', serif" font-style="italic">pA⁻</text></g>
 <text x="1730.0" y="4146.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">z</text>
 <text x="1730.0" y="4146.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#2f6fc4">z</text>
-<text x="2140.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
-<text x="2140.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
-<text x="1658.9" y="4499.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
-<text x="1658.9" y="4499.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
-<text x="1257.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
-<text x="1257.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
+<text x="1658.9" y="4499.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">w</text>
+<text x="1658.9" y="4499.0" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e4b21e">w</text>
+<text x="1257.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">v</text>
+<text x="1257.0" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8b5534">v</text>
+<text x="2140.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">u</text>
+<text x="2140.6" y="4703.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#e8e8e8">u</text>
 <text x="1698.8" y="3914.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">t</text>
 <text x="1698.8" y="3914.2" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#8e1fd4">t</text>
 <text x="1472.7" y="4033.5" font-size="40" font-family="'Times New Roman', serif" font-style="italic" fill="#13141b" stroke="#13141b" stroke-width="5" stroke-linejoin="round">e</text>
