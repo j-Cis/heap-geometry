@@ -1,6 +1,7 @@
 // ./out-gener-confs.ts
 //
-// Ustawienia wyglądu dla `out-gener.ts` (osobno dla rzutów ORT i IZO).
+// Ustawienia wyglądu dla `out-gener.ts` (osobno dla rzutów ORT i IZO; każdy może mieć
+// warianty z przyrostkiem "__<liczba>", np. "ORT__2", wybierane w zadaniu polem `conf`).
 
 // ═══ ustawienia wyglądu ═════════════════════════════════════════════════════════════════════════
 
@@ -15,9 +16,9 @@ export type ViewSettings = {
   /** czcionka etykiet ścianek (np. "Z⁻"); przy punkcie środka ścianki, zachodzi na niego tylko częściowo */
   readonly faceLabelFont: number;
   /**
-   * rozmiar jednego panelu (ORT: 6 paneli, IZO: 8 paneli) — średnica okręgu
-   * o środku w ⚫p0; rogi sześcianu leżą na tym okręgu, czyli wpisany jest w niego
-   * kwadrat ścianki (ORT) albo sześciokąt (IZO)
+   * rozmiar jednego panelu — średnica okręgu o środku w ⚫p0; rogi sześcianu leżą
+   * na tym okręgu, czyli wpisany jest w niego kwadrat ścianki (ORT) albo sześciokąt
+   * (IZO) — tak samo przy pokazanych ścianach ośmiościanu (one leżą wewnątrz)
    */
   readonly panel: number;
   /** odstęp między panelami w poziomie (także od lewego i prawego brzegu) */
@@ -38,16 +39,37 @@ export type ViewSettings = {
   readonly showAxes: boolean;
 };
 
-/** ORT — rzuty prostokątne, IZO — rzuty izometryczne (rodzaj rzutu wybiera zadanie w TASKS). */
-export const SETTINGS: Readonly<Record<"ORT" | "IZO", ViewSettings>> = {
+/** Rodzaj rzutu: ORT — prostokątny, IZO — izometryczny (wybiera zadanie w TASKS). */
+export type ViewType = "ORT" | "IZO";
+
+/**
+ * Ustawienia: obowiązkowo "ORT" i "IZO"; dodatkowo warianty "<rodzaj>__<liczba>",
+ * np. "ORT__2" — zadanie wybiera je polem `conf: 2`.
+ */
+export const SETTINGS = {
   ORT: {
-    pointRadius: 24,
+    pointRadius: 20,
     pointLabelFont: 34,
     axisLabelFont: 40,
     faceLabelFont: 24,
     panel: 900,
     gap_hor: 100,
     gap_ver: 100,
+    showAxisLabels: true,
+    showFaceLabels: true,
+    showPointLabels: true,
+    showPoints: true,
+    showFaces: true,
+    showAxes: false,
+  },
+  ORT__2: {
+    pointRadius: 24,
+    pointLabelFont: 34,
+    axisLabelFont: 40,
+    faceLabelFont: 24,
+    panel: 900,
+    gap_hor: 130,
+    gap_ver: 130,
     showAxisLabels: true,
     showFaceLabels: true,
     showPointLabels: true,
@@ -70,4 +92,10 @@ export const SETTINGS: Readonly<Record<"ORT" | "IZO", ViewSettings>> = {
     showFaces: true,
     showAxes: false,
   },
-};
+} as const satisfies
+  & Readonly<Record<ViewType, ViewSettings>>
+  & Readonly<Partial<Record<`${ViewType}__${number}`, ViewSettings>>>;
+
+/** Numery wariantów ustawień dla rodzaju rzutu `T`, np. ConfVariant<"ORT"> = 2. */
+export type ConfVariant<T extends ViewType> = keyof typeof SETTINGS extends
+  infer K ? K extends `${T}__${infer N extends number}` ? N : never : never;
