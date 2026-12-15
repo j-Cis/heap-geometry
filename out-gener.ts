@@ -234,12 +234,15 @@ const mix = (hex: string, to: number, t: number): string => {
     c.map((v) => Math.round(v + (to - v) * t).toString(16).padStart(2, "0"))
       .join("");
 };
-/** Kolor punktu: środki krawędzi sześcianu — pierwsza litera pary jaśniejsza, druga ciemniejsza. */
+/**
+ * Kolor punktu: środki krawędzi ośmiościanu (np. "pE⁺") i sześcianu (np. "pE′⁺") —
+ * pierwsza litera pary (E K R) jaśniejsza, druga (F L S) ciemniejsza.
+ */
 const colorOf = (p: NamedPoint): string => {
   const base = BASE[p[1]];
-  const letter = p[0][1] ?? "";
-  if (p[0].length === 3 && "EKR".includes(letter)) return mix(base, 255, 0.35);
-  if (p[0].length === 3 && "FLS".includes(letter)) return mix(base, 0, 0.3);
+  const letter = /^p([EFKLRS])′?[⁺⁻]$/.exec(p[0])?.[1] ?? "";
+  if ("EKR".includes(letter) && letter !== "") return mix(base, 255, 0.35);
+  if ("FLS".includes(letter) && letter !== "") return mix(base, 0, 0.3);
   return base;
 };
 const textOn = (hex: string): string => {
