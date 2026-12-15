@@ -85,6 +85,6 @@ export const TASKS: readonly Task[] = [
       "Z- [x+ y+] Z+ [x+ y+] | X- [y+ z+] X+ [y+ z+] | Y- [x+ z+] Y+ [x+ z+]",
     show: { points: "na-ściankach", axes: "wszystkie" },
     faces:
-      "Z- [V++ T-- U++ W--] Z+ [U-- W++ V-- T++] | X- [W++ T-- V++ U--] X+ [V-- U++ W-- T++] | Y- [W++ T-- U++ V--] Y+ [U-- V++ W-- T++]",
+      "Z- [pZ- V++ T-- U++ W--] Z+ [pZ+ U-- W++ V-- T++] | X- [pX- W++ T-- V++ U--] X+ [pX+ V-- U++ W-- T++] | Y- [pY- W++ T-- U++ V--] Y+ [pY+ U-- V++ W-- T++]",
   },
 ];
