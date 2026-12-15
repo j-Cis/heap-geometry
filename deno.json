@@ -9,7 +9,10 @@
     "R": "deno  run --unstable-tsgo -A --watch=core/,plugin/ playground.ts",
     "C": "deno  fmt --unstable-tsgo --ignore=*.md --check && deno lint --unstable-tsgo  && deno check --unstable-tsgo ",
     "F": "deno  fmt --unstable-tsgo --ignore=*.md",
-    "T": "deno test --unstable-tsgo "
+    "T": "deno test --unstable-tsgo ",
+    "S": "deno run -A --unstable-tsgo out-gener.ts --webp ",
+    "S_HEX_ORT": "deno run -A --unstable-tsgo out-gener.ts '01 HEX ORT' --webp ",
+    "S_HEX_IZO": "deno run -A --unstable-tsgo out-gener.ts '02 HEX IZO' --webp "
   },
   "imports": {
     "@/": "./",

@@ -13,7 +13,7 @@ import {
  * Szukanie po etykiecie: `segments.getByKeyOne("🔵z")` (to samo co `K.z`).
  * Pula kluczy: `keys.add({…})` w dowolnej chwili; słownik nazw: `keys.K()` (to samo co `keys.dict()`).
  */
-const keys: HeapSymbols = new HeapSymbols(); // typ po dwukropku: bez niego edytor nie zna nazw z `keys.add`
+export const keys: HeapSymbols = new HeapSymbols(); // typ po dwukropku: bez niego edytor nie zna nazw z `keys.add`
 keys.add({
   // ścianki
   // SZEŚCIAN FOREMNY: ścianki fh1–fh6
@@ -33,22 +33,22 @@ keys.add({
   fo7_W_c: Symbol("🟨fo7 W⁺ oct"), // trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `🟨pW″⁺`; krawędzie: `🟨🔵🟢wzy⁺⁻⁻ oct`=`🟨🟢🔵wyz⁺⁻⁻ oct`, `🟨🟢🔴wyx⁺⁻⁺ oct`=`🟨🔴🟢wxy⁺⁺⁻ oct`, `🟨🔴🔵wxz⁺⁺⁻ oct`=`🟨🔵🔴wzx⁺⁻⁺ oct`;
   fo8_W_a: Symbol("🟨fo8 W⁻ oct"), // trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `🟨pW″⁻`; krawędzie: `🟨🔵🟢wzy⁻⁺⁺ oct`=`🟨🟢🔵wyz⁻⁺⁺ oct`, `🟨🟢🔴wyx⁻⁺⁻ oct`=`🟨🔴🟢wxy⁻⁻⁺ oct`, `🟨🔴🔵wxz⁻⁻⁺ oct`=`🟨🔵🔴wzx⁻⁺⁻ oct`;
   // SZEŚCIAN FOREMNY: ROGI Z FAZAMI ffh1–ffh8
-  ffh1_T_1_c: Symbol("🟪ffh1 T′⁺ faz"), // trójkąt-rogi: `🔴pE⁺`,`🟢pL⁺`,`🔵pR⁺`; punkt-róg: `🟪pT″⁺`; krawędzie-fazy: `🟪🔵tz⁺⁺ ffh`,`🟪🔴tx⁺⁺ ffh`,`🟪🟢ty⁺⁺ ffh`;
-  ffh2_T_1_a: Symbol("🟪ffh2 T′⁻ faz"), // trójkąt-rogi: `🔴pE⁻`,`🟢pL⁻`,`🔵pR⁻`; punkt-róg: `🟪pT″⁻`; krawędzie-fazy: `🟪🔵tz⁻⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`🟪🟢ty⁻⁻ ffh`;
-  ffh3_U_1_c: Symbol("⬜ffh3 U′⁺ faz"), // trójkąt-rogi: `🔴pF⁺`,`🟢pL⁻`,`🔵pS⁺`; punkt-róg: `⬜pU″⁺`; krawędzie-fazy: `⬜🔵uz⁺⁻ ffh`,`⬜🔴ux⁺⁻ ffh`,`⬜🟢uy⁺⁺ ffh`;
-  ffh4_U_1_a: Symbol("⬜ffh4 U′⁻ faz"), // trójkąt-rogi: `🔴pF⁻`,`🟢pL⁺`,`🔵pS⁻`; punkt-róg: `⬜pU″⁻`; krawędzie-fazy: `⬜🔵uz⁻⁺ ffh`,`⬜🔴ux⁻⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
-  ffh5_V_1_c: Symbol("🟫ffh5 V′⁺ faz"), // trójkąt-rogi: `🔴pF⁻`,`🟢pK⁺`,`🔵pR⁻`; punkt-róg: `🟫pV″⁺`; krawędzie-fazy: `🟫🔵vz⁺⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟫🟢vy⁺⁻ ffh`;
-  ffh6_V_1_a: Symbol("🟫ffh6 V′⁻ faz"), // trójkąt-rogi: `🔴pF⁺`,`🟢pK⁻`,`🔵pR⁺`; punkt-róg: `🟫pV″⁻`; krawędzie-fazy: `🟫🔵vz⁻⁻ ffh`,`🟫🔴vx⁻⁺ ffh`,`🟫🟢vy⁻⁺ ffh`;
-  ffh7_W_1_c: Symbol("🟨ffh7 W′⁺ faz"), // trójkąt-rogi: `🔴pE⁻`,`🟢pK⁻`,`🔵pS⁻`; punkt-róg: `🟨pW″⁺`; krawędzie-fazy: `🟨🔵wz⁺⁻ ffh`,`🟨🔴wx⁺⁺ ffh`,`🟨🟢wy⁺⁻ ffh`;
-  ffh8_W_1_a: Symbol("🟨ffh8 W′⁻ faz"), // trójkąt-rogi: `🔴pE⁺`,`🟢pK⁺`,`🔵pS⁺`; punkt-róg: `🟨pW″⁻`; krawędzie-fazy: `🟨🔵wz⁻⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟨🟢wy⁻⁺ ffh`;
+  ffh1_T_1_c: Symbol("🟪ffh1 T′⁺ faz"), // trójkąt-rogi: `🔴pE⁺`,`🟢pK⁺`,`🔵pR⁺`; punkt-róg: `🟪pT″⁺`; krawędzie-fazy: `🟪🔵tz⁺⁺ ffh`,`🟪🔴tx⁺⁺ ffh`,`🟪🟢ty⁺⁺ ffh`;
+  ffh2_T_1_a: Symbol("🟪ffh2 T′⁻ faz"), // trójkąt-rogi: `🔴pE⁻`,`🟢pK⁻`,`🔵pR⁻`; punkt-róg: `🟪pT″⁻`; krawędzie-fazy: `🟪🔵tz⁻⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`🟪🟢ty⁻⁻ ffh`;
+  ffh3_U_1_c: Symbol("⬜ffh3 U′⁺ faz"), // trójkąt-rogi: `🔴pF⁺`,`🟢pK⁻`,`🔵pS⁺`; punkt-róg: `⬜pU″⁺`; krawędzie-fazy: `⬜🔵uz⁺⁻ ffh`,`⬜🔴ux⁺⁻ ffh`,`⬜🟢uy⁺⁺ ffh`;
+  ffh4_U_1_a: Symbol("⬜ffh4 U′⁻ faz"), // trójkąt-rogi: `🔴pF⁻`,`🟢pK⁺`,`🔵pS⁻`; punkt-róg: `⬜pU″⁻`; krawędzie-fazy: `⬜🔵uz⁻⁺ ffh`,`⬜🔴ux⁻⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
+  ffh5_V_1_c: Symbol("🟫ffh5 V′⁺ faz"), // trójkąt-rogi: `🔴pF⁻`,`🟢pL⁺`,`🔵pR⁻`; punkt-róg: `🟫pV″⁺`; krawędzie-fazy: `🟫🔵vz⁺⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟫🟢vy⁺⁻ ffh`;
+  ffh6_V_1_a: Symbol("🟫ffh6 V′⁻ faz"), // trójkąt-rogi: `🔴pF⁺`,`🟢pL⁻`,`🔵pR⁺`; punkt-róg: `🟫pV″⁻`; krawędzie-fazy: `🟫🔵vz⁻⁻ ffh`,`🟫🔴vx⁻⁺ ffh`,`🟫🟢vy⁻⁺ ffh`;
+  ffh7_W_1_c: Symbol("🟨ffh7 W′⁺ faz"), // trójkąt-rogi: `🔴pE⁻`,`🟢pL⁻`,`🔵pS⁻`; punkt-róg: `🟨pW″⁺`; krawędzie-fazy: `🟨🔵wz⁺⁻ ffh`,`🟨🔴wx⁺⁺ ffh`,`🟨🟢wy⁺⁻ ffh`;
+  ffh8_W_1_a: Symbol("🟨ffh8 W′⁻ faz"), // trójkąt-rogi: `🔴pE⁺`,`🟢pL⁺`,`🔵pS⁺`; punkt-róg: `🟨pW″⁻`; krawędzie-fazy: `🟨🔵wz⁻⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟨🟢wy⁻⁺ ffh`;
   // SYMETRALNE POWIERZCHNIE OGRANICZONE SZEŚCIANEM: fhZ, fhY, fhX (sześcian), foT, foU, foV, foW (ośmiościan i rogi z fazami)
   fhZ_Z_b: Symbol("🔵fhZ Z⁰ hex"), // symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR⁻`, `🔵pS⁺`, `🔵pR⁺`, `🔵pS⁻`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`;
-  fhY_Y_b: Symbol("🟢fhY Y⁰ hex"), // symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pL⁻`, `🟢pK⁻`, `🟢pL⁺`, `🟢pK⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`;
+  fhY_Y_b: Symbol("🟢fhY Y⁰ hex"), // symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK⁻`, `🟢pL⁻`, `🟢pK⁺`, `🟢pL⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`;
   fhX_X_b: Symbol("🔴fhX X⁰ hex"), // symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pF⁺`, `🔴pE⁻`, `🔴pF⁻`, `🔴pE⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`;
-  foT_T_b: Symbol("🟪foT T⁰ oct"), // symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ffh1 T′⁺ faz` i `🟪ffh2 T′⁻ faz`; sześciokąt-rogi: `🔵pS⁻`, `🟢pK⁻`, `🔴pF⁺`, `🔵pS⁺`, `🟢pK⁺`, `🔴pF⁻`; punkt-środek: `⚫p0`; krawędzie: `🟨🔴wx⁺⁺ ffh`,`🟫🔵vz⁻⁻ ffh`,`⬜🟢uy⁺⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟫🔵vz⁺⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
-  foU_U_b: Symbol("⬜foU U⁰ oct"), // symetralna `⬜fo3 U⁺ oct` i `⬜fo4 U⁻ oct` oraz `⬜ffh3 U′⁺ faz` i `⬜ffh4 U′⁻ faz`; sześciokąt-rogi: `🔵pR⁺`, `🔴pE⁺`, `🟢pK⁺`, `🔵pR⁻`, `🔴pE⁻`, `🟢pK⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ ffh`,`🟨🔵wz⁻⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟪🟢ty⁻⁻ ffh`,`🟨🔵wz⁺⁻ ffh`,`🟫🔴vx⁻⁺ ffh`;
-  foV_V_b: Symbol("🟫foV V⁰ oct"), // symetralna `🟫fo5 V⁺ oct` i `🟫fo6 V⁻ oct` oraz `🟫ffh5 V′⁺ faz` i `🟫ffh6 V′⁻ faz`; sześciokąt-rogi: `🔵pS⁺`, `🟢pL⁻`, `🔴pE⁻`, `🔵pS⁻`, `🟢pL⁺`, `🔴pE⁺`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁻ ffh`,`🟪🔵tz⁻⁻ ffh`,`🟨🟢wy⁺⁻ ffh`,`⬜🔴ux⁻⁺ ffh`,`🟪🔵tz⁺⁺ ffh`,`🟨🟢wy⁻⁺ ffh`;
-  foW_W_b: Symbol("🟨foW W⁰ oct"), // symetralna `🟨fo7 W⁺ oct` i `🟨fo8 W⁻ oct` oraz `🟨ffh7 W′⁺ faz` i `🟨ffh8 W′⁻ faz`; sześciokąt-rogi: `🔵pR⁺`, `🟢pL⁺`, `🔴pF⁻`, `🔵pR⁻`, `🟢pL⁻`, `🔴pF⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
+  foT_T_b: Symbol("🟪foT T⁰ oct"), // symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ffh1 T′⁺ faz` i `🟪ffh2 T′⁻ faz`; sześciokąt-rogi: `🔵pS⁻`, `🟢pL⁻`, `🔴pF⁺`, `🔵pS⁺`, `🟢pL⁺`, `🔴pF⁻`; punkt-środek: `⚫p0`; krawędzie: `🟨🔴wx⁺⁺ ffh`,`🟫🔵vz⁻⁻ ffh`,`⬜🟢uy⁺⁺ ffh`,`🟨🔴wx⁻⁻ ffh`,`🟫🔵vz⁺⁺ ffh`,`⬜🟢uy⁻⁻ ffh`;
+  foU_U_b: Symbol("⬜foU U⁰ oct"), // symetralna `⬜fo3 U⁺ oct` i `⬜fo4 U⁻ oct` oraz `⬜ffh3 U′⁺ faz` i `⬜ffh4 U′⁻ faz`; sześciokąt-rogi: `🔵pR⁺`, `🔴pE⁺`, `🟢pL⁺`, `🔵pR⁻`, `🔴pE⁻`, `🟢pL⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ ffh`,`🟨🔵wz⁻⁺ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟪🟢ty⁻⁻ ffh`,`🟨🔵wz⁺⁻ ffh`,`🟫🔴vx⁻⁺ ffh`;
+  foV_V_b: Symbol("🟫foV V⁰ oct"), // symetralna `🟫fo5 V⁺ oct` i `🟫fo6 V⁻ oct` oraz `🟫ffh5 V′⁺ faz` i `🟫ffh6 V′⁻ faz`; sześciokąt-rogi: `🔵pS⁺`, `🟢pK⁻`, `🔴pE⁻`, `🔵pS⁻`, `🟢pK⁺`, `🔴pE⁺`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁻ ffh`,`🟪🔵tz⁻⁻ ffh`,`🟨🟢wy⁺⁻ ffh`,`⬜🔴ux⁻⁺ ffh`,`🟪🔵tz⁺⁺ ffh`,`🟨🟢wy⁻⁺ ffh`;
+  foW_W_b: Symbol("🟨foW W⁰ oct"), // symetralna `🟨fo7 W⁺ oct` i `🟨fo8 W⁻ oct` oraz `🟨ffh7 W′⁺ faz` i `🟨ffh8 W′⁻ faz`; sześciokąt-rogi: `🔵pR⁺`, `🟢pK⁺`, `🔴pF⁻`, `🔵pR⁻`, `🟢pK⁻`, `🔴pF⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟫🟢vy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟫🟢vy⁻⁺ ffh`;
   // punkty
   p0: Symbol("⚫p0"),
   pZ_c: Symbol("🔵pZ⁺"),
@@ -66,12 +66,12 @@ keys.add({
   pT_2_c: Symbol("🟪pT″⁺"),
   pT_2_a: Symbol("🟪pT″⁻"),
 
-  pL_c: Symbol("🟢pL⁺"), //dawniej:"🔵pP⁺" // między "🟪pT″⁺" a "⬜pU″⁻"; obok "🔵pZ⁺" i "🔴pX⁺";
-  pL_a: Symbol("🟢pL⁻"), //dawniej:"🔵pP⁻" // między "🟪pT″⁻" a "⬜pU″⁺"; obok "🔵pZ⁻" i "🔴pX⁻";
+  pK_c: Symbol("🟢pK⁺"), //dawniej:"🔵pP⁺" // między "🟪pT″⁺" a "⬜pU″⁻"; obok "🔵pZ⁺" i "🔴pX⁺";
+  pK_a: Symbol("🟢pK⁻"), //dawniej:"🔵pP⁻" // między "🟪pT″⁻" a "⬜pU″⁺"; obok "🔵pZ⁻" i "🔴pX⁻";
   pF_a: Symbol("🔴pF⁻"), //dawniej:"🔵pQ⁺" // między "🟫pV″⁺" a "⬜pU″⁻"; obok "🔵pZ⁺" i "🟢pY⁻";
   pF_c: Symbol("🔴pF⁺"), //dawniej:"🔵pQ⁻" // między "🟫pV″⁻" a "⬜pU″⁺"; obok "🔵pZ⁻" i "🟢pY⁺";
-  pK_a: Symbol("🟢pK⁻"), //dawniej:"🔴pJ⁺" // między "🟫pV″⁻" a "🟨pW″⁺"; obok "🔵pZ⁻" i "🔴pX⁺";
-  pK_c: Symbol("🟢pK⁺"), //dawniej:"🔴pJ⁻" // między "🟫pV″⁺" a "🟨pW″⁻"; obok "🔵pZ⁺" i "🔴pX⁻";
+  pL_a: Symbol("🟢pL⁻"), //dawniej:"🔴pJ⁺" // między "🟫pV″⁻" a "🟨pW″⁺"; obok "🔵pZ⁻" i "🔴pX⁺";
+  pL_c: Symbol("🟢pL⁺"), //dawniej:"🔴pJ⁻" // między "🟫pV″⁺" a "🟨pW″⁻"; obok "🔵pZ⁺" i "🔴pX⁻";
   pE_c: Symbol("🔴pE⁺"), //dawniej:"🟢pM⁺" // między "🟪pT″⁺" a "🟨pW″⁻"; obok "🔵pZ⁺" i "🟢pY⁺";
   pE_a: Symbol("🔴pE⁻"), //dawniej:"🟢pM⁻" // między "🟪pT″⁻" a "🟨pW″⁺"; obok "🔵pZ⁻" i "🟢pY⁻";
   pS_c: Symbol("🔵pS⁺"), //dawniej:"🟢pN⁺" // między "⬜pU″⁺" a "🟨pW″⁻"; obok "🟢pY⁺" i "🔴pX⁻";
@@ -98,43 +98,43 @@ keys.add({
 
   // środki krawędzi ośmiościanu: litera = ściana ⁺ ośmiościanu, na której krawędzi leży punkt; ˣ ʸ ᶻ = oś, na której punkt ma 0 (stąd ⁰)
   pW_x_b: Symbol("🟨pWˣ⁰"), // środek krawędzi "🔵pZ⁻"–"🟢pY⁻" ściany "🟨fo7 W⁺ oct"; w połowie drogi od "⚫p0" do "🔴pE⁻";
-  pW_y_b: Symbol("🟨pWʸ⁰"), // środek krawędzi "🔵pZ⁻"–"🔴pX⁺" ściany "🟨fo7 W⁺ oct"; w połowie drogi od "⚫p0" do "🟢pK⁻";
+  pW_y_b: Symbol("🟨pWʸ⁰"), // środek krawędzi "🔵pZ⁻"–"🔴pX⁺" ściany "🟨fo7 W⁺ oct"; w połowie drogi od "⚫p0" do "🟢pL⁻";
   pW_z_b: Symbol("🟨pWᶻ⁰"), // środek krawędzi "🟢pY⁻"–"🔴pX⁺" ściany "🟨fo7 W⁺ oct"; w połowie drogi od "⚫p0" do "🔵pS⁻";
   pV_x_b: Symbol("🟫pVˣ⁰"), // środek krawędzi "🔵pZ⁺"–"🟢pY⁻" ściany "🟫fo5 V⁺ oct"; w połowie drogi od "⚫p0" do "🔴pF⁻";
-  pV_y_b: Symbol("🟫pVʸ⁰"), // środek krawędzi "🔵pZ⁺"–"🔴pX⁻" ściany "🟫fo5 V⁺ oct"; w połowie drogi od "⚫p0" do "🟢pK⁺";
+  pV_y_b: Symbol("🟫pVʸ⁰"), // środek krawędzi "🔵pZ⁺"–"🔴pX⁻" ściany "🟫fo5 V⁺ oct"; w połowie drogi od "⚫p0" do "🟢pL⁺";
   pV_z_b: Symbol("🟫pVᶻ⁰"), // środek krawędzi "🟢pY⁻"–"🔴pX⁻" ściany "🟫fo5 V⁺ oct"; w połowie drogi od "⚫p0" do "🔵pR⁻";
   pU_x_b: Symbol("⬜pUˣ⁰"), // środek krawędzi "🔵pZ⁻"–"🟢pY⁺" ściany "⬜fo3 U⁺ oct"; w połowie drogi od "⚫p0" do "🔴pF⁺";
-  pU_y_b: Symbol("⬜pUʸ⁰"), // środek krawędzi "🔵pZ⁻"–"🔴pX⁻" ściany "⬜fo3 U⁺ oct"; w połowie drogi od "⚫p0" do "🟢pL⁻";
+  pU_y_b: Symbol("⬜pUʸ⁰"), // środek krawędzi "🔵pZ⁻"–"🔴pX⁻" ściany "⬜fo3 U⁺ oct"; w połowie drogi od "⚫p0" do "🟢pK⁻";
   pU_z_b: Symbol("⬜pUᶻ⁰"), // środek krawędzi "🟢pY⁺"–"🔴pX⁻" ściany "⬜fo3 U⁺ oct"; w połowie drogi od "⚫p0" do "🔵pS⁺";
   pT_x_b: Symbol("🟪pTˣ⁰"), // środek krawędzi "🔵pZ⁺"–"🟢pY⁺" ściany "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🔴pE⁺";
-  pT_y_b: Symbol("🟪pTʸ⁰"), // środek krawędzi "🔵pZ⁺"–"🔴pX⁺" ściany "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🟢pL⁺";
+  pT_y_b: Symbol("🟪pTʸ⁰"), // środek krawędzi "🔵pZ⁺"–"🔴pX⁺" ściany "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🟢pK⁺";
   pT_z_b: Symbol("🟪pTᶻ⁰"), // środek krawędzi "🟢pY⁺"–"🔴pX⁺" ściany "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🔵pR⁺";
 
   // środki krawędzi faz: kolor ścianki sześcianu; litera = oś przez punkt i ⚫p0 (🔴 A B C D, 🟢 G H I J, 🔵 M N P Q); ⁺ ⁻ = koniec osi
-  pQ_c: Symbol("🔵pQ⁺"), // środek "🟨🔵wz⁺⁻ ffh" (między "🔴pE⁻" a "🟢pK⁻"); faza "🟨ffh7 W′⁺ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟨pW″⁺" a "🔵pZ⁻";
+  pQ_c: Symbol("🔵pQ⁺"), // środek "🟨🔵wz⁺⁻ ffh" (między "🔴pE⁻" a "🟢pL⁻"); faza "🟨ffh7 W′⁺ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟨pW″⁺" a "🔵pZ⁻";
   pJ_c: Symbol("🟢pJ⁺"), // środek "🟨🟢wy⁺⁻ ffh" (między "🔴pE⁻" a "🔵pS⁻"); faza "🟨ffh7 W′⁺ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟨pW″⁺" a "🟢pY⁻";
-  pD_c: Symbol("🔴pD⁺"), // środek "🟨🔴wx⁺⁺ ffh" (między "🟢pK⁻" a "🔵pS⁻"); faza "🟨ffh7 W′⁺ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟨pW″⁺" a "🔴pX⁺";
-  pQ_a: Symbol("🔵pQ⁻"), // środek "🟨🔵wz⁻⁺ ffh" (między "🔴pE⁺" a "🟢pK⁺"); faza "🟨ffh8 W′⁻ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟨pW″⁻" a "🔵pZ⁺";
+  pD_c: Symbol("🔴pD⁺"), // środek "🟨🔴wx⁺⁺ ffh" (między "🟢pL⁻" a "🔵pS⁻"); faza "🟨ffh7 W′⁺ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟨pW″⁺" a "🔴pX⁺";
+  pQ_a: Symbol("🔵pQ⁻"), // środek "🟨🔵wz⁻⁺ ffh" (między "🔴pE⁺" a "🟢pL⁺"); faza "🟨ffh8 W′⁻ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟨pW″⁻" a "🔵pZ⁺";
   pJ_a: Symbol("🟢pJ⁻"), // środek "🟨🟢wy⁻⁺ ffh" (między "🔴pE⁺" a "🔵pS⁺"); faza "🟨ffh8 W′⁻ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "🟨pW″⁻" a "🟢pY⁺";
-  pD_a: Symbol("🔴pD⁻"), // środek "🟨🔴wx⁻⁻ ffh" (między "🟢pK⁺" a "🔵pS⁺"); faza "🟨ffh8 W′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟨pW″⁻" a "🔴pX⁻";
-  pP_c: Symbol("🔵pP⁺"), // środek "🟫🔵vz⁺⁺ ffh" (między "🔴pF⁻" a "🟢pK⁺"); faza "🟫ffh5 V′⁺ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟫pV″⁺" a "🔵pZ⁺";
+  pD_a: Symbol("🔴pD⁻"), // środek "🟨🔴wx⁻⁻ ffh" (między "🟢pL⁺" a "🔵pS⁺"); faza "🟨ffh8 W′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟨pW″⁻" a "🔴pX⁻";
+  pP_c: Symbol("🔵pP⁺"), // środek "🟫🔵vz⁺⁺ ffh" (między "🔴pF⁻" a "🟢pL⁺"); faza "🟫ffh5 V′⁺ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟫pV″⁺" a "🔵pZ⁺";
   pI_c: Symbol("🟢pI⁺"), // środek "🟫🟢vy⁺⁻ ffh" (między "🔴pF⁻" a "🔵pR⁻"); faza "🟫ffh5 V′⁺ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟫pV″⁺" a "🟢pY⁻";
-  pC_c: Symbol("🔴pC⁺"), // środek "🟫🔴vx⁺⁻ ffh" (między "🟢pK⁺" a "🔵pR⁻"); faza "🟫ffh5 V′⁺ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟫pV″⁺" a "🔴pX⁻";
-  pP_a: Symbol("🔵pP⁻"), // środek "🟫🔵vz⁻⁻ ffh" (między "🔴pF⁺" a "🟢pK⁻"); faza "🟫ffh6 V′⁻ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟫pV″⁻" a "🔵pZ⁻";
+  pC_c: Symbol("🔴pC⁺"), // środek "🟫🔴vx⁺⁻ ffh" (między "🟢pL⁺" a "🔵pR⁻"); faza "🟫ffh5 V′⁺ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟫pV″⁺" a "🔴pX⁻";
+  pP_a: Symbol("🔵pP⁻"), // środek "🟫🔵vz⁻⁻ ffh" (między "🔴pF⁺" a "🟢pL⁻"); faza "🟫ffh6 V′⁻ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟫pV″⁻" a "🔵pZ⁻";
   pI_a: Symbol("🟢pI⁻"), // środek "🟫🟢vy⁻⁺ ffh" (między "🔴pF⁺" a "🔵pR⁺"); faza "🟫ffh6 V′⁻ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "🟫pV″⁻" a "🟢pY⁺";
-  pC_a: Symbol("🔴pC⁻"), // środek "🟫🔴vx⁻⁺ ffh" (między "🟢pK⁻" a "🔵pR⁺"); faza "🟫ffh6 V′⁻ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟫pV″⁻" a "🔴pX⁺";
-  pN_c: Symbol("🔵pN⁺"), // środek "⬜🔵uz⁺⁻ ffh" (między "🔴pF⁺" a "🟢pL⁻"); faza "⬜ffh3 U′⁺ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "⬜pU″⁺" a "🔵pZ⁻";
+  pC_a: Symbol("🔴pC⁻"), // środek "🟫🔴vx⁻⁺ ffh" (między "🟢pL⁻" a "🔵pR⁺"); faza "🟫ffh6 V′⁻ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟫pV″⁻" a "🔴pX⁺";
+  pN_c: Symbol("🔵pN⁺"), // środek "⬜🔵uz⁺⁻ ffh" (między "🔴pF⁺" a "🟢pK⁻"); faza "⬜ffh3 U′⁺ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "⬜pU″⁺" a "🔵pZ⁻";
   pH_c: Symbol("🟢pH⁺"), // środek "⬜🟢uy⁺⁺ ffh" (między "🔴pF⁺" a "🔵pS⁺"); faza "⬜ffh3 U′⁺ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "⬜pU″⁺" a "🟢pY⁺";
-  pB_c: Symbol("🔴pB⁺"), // środek "⬜🔴ux⁺⁻ ffh" (między "🟢pL⁻" a "🔵pS⁺"); faza "⬜ffh3 U′⁺ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "⬜pU″⁺" a "🔴pX⁻";
-  pN_a: Symbol("🔵pN⁻"), // środek "⬜🔵uz⁻⁺ ffh" (między "🔴pF⁻" a "🟢pL⁺"); faza "⬜ffh4 U′⁻ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "⬜pU″⁻" a "🔵pZ⁺";
+  pB_c: Symbol("🔴pB⁺"), // środek "⬜🔴ux⁺⁻ ffh" (między "🟢pK⁻" a "🔵pS⁺"); faza "⬜ffh3 U′⁺ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "⬜pU″⁺" a "🔴pX⁻";
+  pN_a: Symbol("🔵pN⁻"), // środek "⬜🔵uz⁻⁺ ffh" (między "🔴pF⁻" a "🟢pK⁺"); faza "⬜ffh4 U′⁻ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "⬜pU″⁻" a "🔵pZ⁺";
   pH_a: Symbol("🟢pH⁻"), // środek "⬜🟢uy⁻⁻ ffh" (między "🔴pF⁻" a "🔵pS⁻"); faza "⬜ffh4 U′⁻ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "⬜pU″⁻" a "🟢pY⁻";
-  pB_a: Symbol("🔴pB⁻"), // środek "⬜🔴ux⁻⁺ ffh" (między "🟢pL⁺" a "🔵pS⁻"); faza "⬜ffh4 U′⁻ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "⬜pU″⁻" a "🔴pX⁺";
-  pM_c: Symbol("🔵pM⁺"), // środek "🟪🔵tz⁺⁺ ffh" (między "🔴pE⁺" a "🟢pL⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🔵pZ⁺";
+  pB_a: Symbol("🔴pB⁻"), // środek "⬜🔴ux⁻⁺ ffh" (między "🟢pK⁺" a "🔵pS⁻"); faza "⬜ffh4 U′⁻ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "⬜pU″⁻" a "🔴pX⁺";
+  pM_c: Symbol("🔵pM⁺"), // środek "🟪🔵tz⁺⁺ ffh" (między "🔴pE⁺" a "🟢pK⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🔵pZ⁺";
   pG_c: Symbol("🟢pG⁺"), // środek "🟪🟢ty⁺⁺ ffh" (między "🔴pE⁺" a "🔵pR⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🟢pY⁺";
-  pA_c: Symbol("🔴pA⁺"), // środek "🟪🔴tx⁺⁺ ffh" (między "🟢pL⁺" a "🔵pR⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🔴pX⁺";
-  pM_a: Symbol("🔵pM⁻"), // środek "🟪🔵tz⁻⁻ ffh" (między "🔴pE⁻" a "🟢pL⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔵pZ⁻";
+  pA_c: Symbol("🔴pA⁺"), // środek "🟪🔴tx⁺⁺ ffh" (między "🟢pK⁺" a "🔵pR⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🔴pX⁺";
+  pM_a: Symbol("🔵pM⁻"), // środek "🟪🔵tz⁻⁻ ffh" (między "🔴pE⁻" a "🟢pK⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔵pZ⁻";
   pG_a: Symbol("🟢pG⁻"), // środek "🟪🟢ty⁻⁻ ffh" (między "🔴pE⁻" a "🔵pR⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🟢pY⁻";
-  pA_a: Symbol("🔴pA⁻"), // środek "🟪🔴tx⁻⁻ ffh" (między "🟢pL⁻" a "🔵pR⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔴pX⁻";
+  pA_a: Symbol("🔴pA⁻"), // środek "🟪🔴tx⁻⁻ ffh" (między "🟢pK⁻" a "🔵pR⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔴pX⁻";
 
   // odcinki
   z: Symbol("🔵z"),
@@ -290,11 +290,11 @@ keys.add({
   wx_aa_ffh: Symbol("🟨🔴wx⁻⁻ ffh"),
   wy_ac_ffh: Symbol("🟨🟢wy⁻⁺ ffh"),
 });
-const K = keys.K();
+export const K = keys.K();
 
-const points = new HeapPoints({ keys });
-const segments = new HeapSegments({ points, keys });
-const polygons = new HeapPolygons({ keys, points, segments });
+export const points = new HeapPoints({ keys });
+export const segments = new HeapSegments({ points, keys });
+export const polygons = new HeapPolygons({ keys, points, segments });
 
 const SKALA = 1;
 
@@ -319,10 +319,10 @@ points.add((λ: number) => [
   [[0 , -λ, -λ], K.pE_a], //Symbol("🔴pE⁻"),
   [[0 , λ , -λ], K.pF_c], //Symbol("🔴pF⁺"),
   [[0 , -λ, λ ], K.pF_a], //Symbol("🔴pF⁻"),
-  [[-λ, 0 , λ ], K.pK_c], //Symbol("🟢pK⁺"),
-  [[λ , 0 , -λ], K.pK_a], //Symbol("🟢pK⁻"),
-  [[λ , 0 , λ ], K.pL_c], //Symbol("🟢pL⁺"),
-  [[-λ, 0 , -λ], K.pL_a], //Symbol("🟢pL⁻"),
+  [[λ , 0 , λ ], K.pK_c], //Symbol("🟢pK⁺"),
+  [[-λ, 0 , -λ], K.pK_a], //Symbol("🟢pK⁻"),
+  [[-λ, 0 , λ ], K.pL_c], //Symbol("🟢pL⁺"),
+  [[λ , 0 , -λ], K.pL_a], //Symbol("🟢pL⁻"),
   [[λ , λ , 0 ], K.pR_c], //Symbol("🔵pR⁺"),
   [[-λ, -λ, 0 ], K.pR_a], //Symbol("🔵pR⁻"),
   [[-λ, λ , 0 ], K.pS_c], //Symbol("🔵pS⁺"),
@@ -403,8 +403,8 @@ segments.add((λ: number) => [
   [[`${λ}/2` , -λ       , `${λ}/2` ], [`-${λ}/2`, λ        , `-${λ}/2`], [4, 6], K.h], //Symbol("🟢h"),
   [[`${λ}/2` , λ        , `-${λ}/2`], [`-${λ}/2`, -λ       , `${λ}/2` ], [4, 6], K.i], //Symbol("🟢i"),
   [[`-${λ}/2`, λ        , `${λ}/2` ], [`${λ}/2` , -λ       , `-${λ}/2`], [4, 6], K.j], //Symbol("🟢j"),
-  [[λ        , 0        , -λ       ], [-λ       , 0        , λ        ], [4, 6], K.k], //Symbol("🟢k"),
-  [[-λ       , 0        , -λ       ], [λ        , 0        , λ        ], [4, 6], K.l], //Symbol("🟢l"),
+  [[-λ       , 0        , -λ       ], [λ        , 0        , λ        ], [4, 6], K.k], //Symbol("🟢k"),
+  [[λ        , 0        , -λ       ], [-λ       , 0        , λ        ], [4, 6], K.l], //Symbol("🟢l"),
   [[`-${λ}/2`, `-${λ}/2`, -λ       ], [`${λ}/2` , `${λ}/2` , λ        ], [4, 6], K.m], //Symbol("🔵m"),
   [[`${λ}/2` , `-${λ}/2`, λ        ], [`-${λ}/2`, `${λ}/2` , -λ       ], [4, 6], K.n], //Symbol("🔵n"),
   [[`${λ}/2` , `${λ}/2` , -λ       ], [`-${λ}/2`, `-${λ}/2`, λ        ], [4, 6], K.p], //Symbol("🔵p"),
@@ -550,10 +550,13 @@ polygons.add((λ: number) => [
   [[[-λ,  λ,  0], [-λ,  0, -λ], [ 0, -λ, -λ], [ λ, -λ,  0], [ λ,  0,  λ], [ 0,  λ,  λ]], K.foV_V_b], //Symbol("🟫foV V⁰ oct"),
   [[[ λ,  λ,  0], [ λ,  0,  λ], [ 0, -λ,  λ], [-λ, -λ,  0], [-λ,  0, -λ], [ 0,  λ, -λ]], K.foW_W_b], //Symbol("🟨foW W⁰ oct"),
 ], SKALA);
-polygons.printHeap.printCount;
-segments.printHeap.printCount;
-points.printHeap.printCount;
-keys.printCount;
+// wypisywanie tylko przy uruchomieniu tego pliku (nie przy imporcie, np. z out-gener.ts)
+if (import.meta.main) {
+  polygons.printHeap.printCount;
+  segments.printHeap.printCount;
+  points.printHeap.printCount;
+  keys.printCount;
+}
 // const pt = new HeapPoints({ keys: new HeapSymbols() });
 
 // [0, 0, 0] jest od startu — klucz przez addKeys; [cel, klucz], cel: id albo współrzędne:
