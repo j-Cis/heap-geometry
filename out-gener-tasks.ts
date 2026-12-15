@@ -53,4 +53,15 @@ export const TASKS: readonly Task[] = [
     faces:
       "V- [Z+ X+ Y-] V+ [Z- X- Y+] | U- [Z+ X- Y+] U+ [Z- X+ Y-] | T- [Z- X- Y-] T+ [Z+ X+ Y+] | W- [Z- X+ Y+] W+ [Z+ X- Y-]",
   },
+  {
+    name: "03 OCT ORT",
+    file: "03_OCT_ORT",
+    type: "ORT",
+    panels: "Z- Z+ | X- X+ | Y- Y+",
+    axes:
+      "Z- [x+ y+] Z+ [x+ y+] | X- [y+ z+] X+ [y+ z+] | Y- [x+ z+] Y+ [x+ z+]",
+    show: { points: "na-ściankach", axes: "wszystkie" },
+    faces:
+      "Z- [V+ T- U+ W-] Z+ [U- W+ V- T+] | X- [W+ T- V+ U-] X+ [V- U+ W- T+] | Y- [W+ T- U+ V-] Y+ [U- V+ W- T+]",
+  },
 ];
