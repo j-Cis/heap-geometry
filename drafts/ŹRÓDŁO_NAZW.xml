@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ŹRÓDŁO_NAZW>
+ <geometry dim="0">
+  <point hue="🟪" let="pT″⁻" x="-λ" y="-λ" z="-λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="⬜" let="pU″⁻" x="-λ" y="λ" z="λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="🟫" let="pV″⁻" x="λ" y="-λ" z="λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="🟨" let="pW″⁻" x="λ" y="λ" z="-λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="🔴" let="pX⁻" x="-λ" y="0" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
+  <point hue="🟢" let="pY⁻" x="0" y="-λ" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
+  <point hue="🔵" let="pZ⁻" x="0" y="0" z="-λ" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
+  <point hue="🟪" let="pT″⁺" x="λ" y="λ" z="λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="⬜" let="pU″⁺" x="λ" y="-λ" z="-λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="🟫" let="pV″⁺" x="-λ" y="λ" z="-λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="🟨" let="pW″⁺" x="-λ" y="-λ" z="λ" role="wierzchołek" belongs="sześcian" />
+  <point hue="🔴" let="pX⁺" x="λ" y="0" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
+  <point hue="🟢" let="pY⁺" x="0" y="λ" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
+  <point hue="🔵" let="pZ⁺" x="0" y="0" z="λ" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
+  <point hue="🟪" let="pT⁻" x="-λ/3" y="-λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="⬜" let="pU⁻" x="-λ/3" y="λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="🟫" let="pV⁻" x="λ/3" y="-λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="🟨" let="pW⁻" x="λ/3" y="λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="🟪" let="pT⁺" x="λ/3" y="λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="⬜" let="pU⁺" x="λ/3" y="-λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="🟫" let="pV⁺" x="-λ/3" y="λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="🟨" let="pW⁺" x="-λ/3" y="-λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
+  <point hue="⚫" let="p0" x="0" y="0" z="0" role="środek" belongs="sześcian ośmiościan" />
+  <point hue="🔴" let="pE⁺" x="0" y="λ/2" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pE⁻" x="0" y="-λ/2" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pF⁺" x="0" y="λ/2" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pF⁻" x="0" y="-λ/2" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pE′⁻" x="0" y="-λ" z="-λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🟢" let="pK′⁻" x="-λ" y="0" z="-λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔵" let="pR′⁻" x="-λ" y="-λ" z="0" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔴" let="pE′⁺" x="0" y="λ" z="λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🟢" let="pK′⁺" x="λ" y="0" z="λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔵" let="pR′⁺" x="λ" y="λ" z="0" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🟢" let="pK⁺" x="λ/2" y="0" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pK⁻" x="-λ/2" y="0" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pL⁺" x="-λ/2" y="0" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pL⁻" x="λ/2" y="0" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pF′⁻" x="0" y="-λ" z="λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🟢" let="pL′⁻" x="λ" y="0" z="-λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔵" let="pS′⁻" x="-λ" y="λ" z="0" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔵" let="pR⁺" x="λ/2" y="λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pR⁻" x="-λ/2" y="-λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pS⁺" x="λ/2" y="-λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pS⁻" x="-λ/2" y="λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pF′⁺" x="0" y="λ" z="-λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🟢" let="pL′⁺" x="-λ" y="0" z="λ" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔵" let="pS′⁺" x="λ" y="-λ" z="0" role="środek-krawędzi" belongs="sześcian" />
+  <point hue="🔴" let="pA′⁻" x="-λ" y="-λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pB′⁻" x="-λ" y="λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pC′⁻" x="λ" y="-λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pD′⁻" x="λ" y="λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pG′⁻" x="-λ/2" y="-λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pH′⁻" x="-λ/2" y="λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pI′⁻" x="λ/2" y="-λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pJ′⁻" x="λ/2" y="λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pM′⁻" x="-λ/2" y="-λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pN′⁻" x="-λ/2" y="λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pP′⁻" x="λ/2" y="-λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pQ′⁻" x="λ/2" y="λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pA⁻" x="-λ/2" y="-λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pB⁻" x="-λ/2" y="λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pC⁻" x="λ/2" y="-λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pD⁻" x="λ/2" y="λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pG⁻" x="-λ/4" y="-λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pH⁻" x="-λ/4" y="λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pI⁻" x="λ/4" y="-λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pJ⁻" x="λ/4" y="λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pM⁻" x="-λ/4" y="-λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pN⁻" x="-λ/4" y="λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pP⁻" x="λ/4" y="-λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pQ⁻" x="λ/4" y="λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pA⁺" x="λ/2" y="λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pB⁺" x="λ/2" y="-λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pC⁺" x="-λ/2" y="λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pD⁺" x="-λ/2" y="-λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pG⁺" x="λ/4" y="λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pH⁺" x="λ/4" y="-λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pI⁺" x="-λ/4" y="λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🟢" let="pJ⁺" x="-λ/4" y="-λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pM⁺" x="λ/4" y="λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pN⁺" x="λ/4" y="-λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pP⁺" x="-λ/4" y="λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔵" let="pQ⁺" x="-λ/4" y="-λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
+  <point hue="🔴" let="pA′⁺" x="λ" y="λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pB′⁺" x="λ" y="-λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pC′⁺" x="-λ" y="λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔴" let="pD′⁺" x="-λ" y="-λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pG′⁺" x="λ/2" y="λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pH′⁺" x="λ/2" y="-λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pI′⁺" x="-λ/2" y="λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟢" let="pJ′⁺" x="-λ/2" y="-λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pM′⁺" x="λ/2" y="λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pN′⁺" x="λ/2" y="-λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pP′⁺" x="-λ/2" y="λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🔵" let="pQ′⁺" x="-λ/2" y="-λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
+  <point hue="🟪" let="pT′⁻" x="-⅔λ" y="-⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="⬜" let="pU′⁻" x="-⅔λ" y="⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="🟫" let="pV′⁻" x="⅔λ" y="-⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="🟨" let="pW′⁻" x="⅔λ" y="⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="🟪" let="pT′⁺" x="⅔λ" y="⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="⬜" let="pU′⁺" x="⅔λ" y="-⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="🟫" let="pV′⁺" x="-⅔λ" y="⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="🟨" let="pW′⁺" x="-⅔λ" y="-⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
+ </geometry>
+
+ <geometry dim="1">
+  <axis hue="🟪" let="t" role="oś" belongs="ośmiościan" />
+  <axis hue="⬜" let="u" role="oś" belongs="ośmiościan" />
+  <axis hue="🟫" let="v" role="oś" belongs="ośmiościan" />
+  <axis hue="🟨" let="w" role="oś" belongs="ośmiościan" />
+  <axis hue="🔴" let="x" role="oś" belongs="sześcian" />
+  <axis hue="🟢" let="y" role="oś" belongs="sześcian" />
+  <axis hue="🔵" let="z" role="oś" belongs="sześcian" />
+  <axis hue="🔴" let="e" role="oś" belongs="sześcian ośmiościan" />
+  <axis hue="🔴" let="f" role="oś" belongs="sześcian ośmiościan" />
+  <axis hue="🟢" let="k" role="oś" belongs="sześcian ośmiościan" />
+  <axis hue="🔵" let="r" role="oś" belongs="sześcian ośmiościan" />
+  <axis hue="🟢" let="l" role="oś" belongs="sześcian ośmiościan" />
+  <axis hue="🔵" let="s" role="oś" belongs="sześcian ośmiościan" />
+  <axis hue="🔴" let="a" role="oś" belongs="faza" />
+  <axis hue="🔴" let="b" role="oś" belongs="faza" />
+  <axis hue="🔴" let="c" role="oś" belongs="faza" />
+  <axis hue="🔴" let="d" role="oś" belongs="faza" />
+  <axis hue="🟢" let="g" role="oś" belongs="faza" />
+  <axis hue="🟢" let="h" role="oś" belongs="faza" />
+  <axis hue="🟢" let="i" role="oś" belongs="faza" />
+  <axis hue="🟢" let="j" role="oś" belongs="faza" />
+  <axis hue="🔵" let="m" role="oś" belongs="faza" />
+  <axis hue="🔵" let="n" role="oś" belongs="faza" />
+  <axis hue="🔵" let="p" role="oś" belongs="faza" />
+  <axis hue="🔵" let="q" role="oś" belongs="faza" />
+  <line hue="🟪🔵🟢" let="tzy⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" />
+  <line hue="⬜🔵🟢" let="uzy⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="tzy⁻⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" />
+  <line hue="🟫🔵🟢" let="vzy⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" />
+  <line hue="🟨🔵🟢" let="wzy⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="vzy⁻⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" />
+  <line hue="🔴🟪" let="xt" role="krawędź" belongs="sześcian" />
+  <line hue="🟢🟪" let="yt" role="krawędź" belongs="sześcian" />
+  <line hue="🔵🟪" let="zt" role="krawędź" belongs="sześcian" />
+  <line hue="🟪🟢🔵" let="tyz⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺" />
+  <line hue="⬜🟢🔵" let="uyz⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="uzy⁺⁻⁻ tzy⁻⁻⁻ tyz⁻⁻⁻" />
+  <line hue="🟫🟢🔵" let="vyz⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻" />
+  <line hue="🟨🟢🔵" let="wyz⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁺⁺⁻ vzy⁻⁺⁻ vyz⁻⁻⁺" />
+  <line hue="⬜🔵🟢" let="uzy⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="tzy⁺⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" />
+  <line hue="🟪🔵🟢" let="tzy⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="uzy⁺⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" />
+  <line hue="🟨🔵🟢" let="wzy⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="vzy⁺⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" />
+  <line hue="🟫🔵🟢" let="vzy⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="wzy⁺⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" />
+  <line hue="⬜🟢🔵" let="uyz⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ tzy⁺⁺⁺ tyz⁺⁺⁺" />
+  <line hue="🟪🟢🔵" let="tyz⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻" />
+  <line hue="🟨🟢🔵" let="wyz⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ vzy⁺⁻⁺ vyz⁺⁺⁻" />
+  <line hue="🟫🟢🔵" let="vyz⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺" />
+  <line hue="🔴⬜" let="xu" role="krawędź" belongs="sześcian" />
+  <line hue="🟢⬜" let="yu" role="krawędź" belongs="sześcian" />
+  <line hue="🔵⬜" let="zu" role="krawędź" belongs="sześcian" />
+  <line hue="🟪🔴🔵" let="txz⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="vxz⁻⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" />
+  <line hue="⬜🔴🔵" let="uxz⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="wxz⁻⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" />
+  <line hue="🟫🔴🔵" let="vxz⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="txz⁻⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" />
+  <line hue="🟨🔴🔵" let="wxz⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="uxz⁻⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" />
+  <line hue="🟪🔵🔴" let="tzx⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺" />
+  <line hue="⬜🔵🔴" let="uzx⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="uxz⁺⁺⁻ wxz⁻⁺⁻ wzx⁻⁻⁺" />
+  <line hue="🟫🔵🔴" let="vzx⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="vxz⁺⁻⁻ txz⁻⁻⁻ tzx⁻⁻⁻" />
+  <line hue="🟨🔵🔴" let="wzx⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻" />
+  <line hue="🟫🔴🔵" let="vxz⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="txz⁺⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" />
+  <line hue="🟨🔴🔵" let="wxz⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="uxz⁺⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" />
+  <line hue="🟪🔴🔵" let="txz⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="vxz⁺⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" />
+  <line hue="⬜🔴🔵" let="uxz⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="wxz⁺⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" />
+  <line hue="🔴🟫" let="xv" role="krawędź" belongs="sześcian" />
+  <line hue="🟢🟫" let="yv" role="krawędź" belongs="sześcian" />
+  <line hue="🔵🟫" let="zv" role="krawędź" belongs="sześcian" />
+  <line hue="🟫🔵🔴" let="vzx⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="vxz⁻⁺⁺ txz⁺⁺⁺ tzx⁺⁺⁺" />
+  <line hue="🟨🔵🔴" let="wzx⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺" />
+  <line hue="🟪🔵🔴" let="tzx⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻" />
+  <line hue="⬜🔵🔴" let="uzx⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="uxz⁻⁻⁺ wxz⁺⁻⁺ wzx⁺⁺⁻" />
+  <line hue="🟪🟢🔴" let="tyx⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="wyx⁻⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" />
+  <line hue="⬜🟢🔴" let="uyx⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="vyx⁻⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" />
+  <line hue="🟫🟢🔴" let="vyx⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="uyx⁻⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" />
+  <line hue="🟨🟢🔴" let="wyx⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="tyx⁻⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" />
+  <line hue="🟪🔴🟢" let="txy⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="tyx⁺⁺⁺ wyx⁻⁺⁺ wxy⁻⁺⁺" />
+  <line hue="⬜🔴🟢" let="uxy⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻" />
+  <line hue="🟫🔴🟢" let="vxy⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺" />
+  <line hue="🟨🔴🟢" let="wxy⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="wyx⁺⁻⁻ tyx⁻⁻⁻ txy⁻⁻⁻" />
+  <line hue="🔴🟨" let="xw" role="krawędź" belongs="sześcian" />
+  <line hue="🟢🟨" let="yw" role="krawędź" belongs="sześcian" />
+  <line hue="🔵🟨" let="zw" role="krawędź" belongs="sześcian" />
+  <line hue="🟨🟢🔴" let="wyx⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="tyx⁺⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" />
+  <line hue="🟫🟢🔴" let="vyx⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="uyx⁺⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" />
+  <line hue="⬜🟢🔴" let="uyx⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="vyx⁺⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" />
+  <line hue="🟪🟢🔴" let="tyx⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="wyx⁺⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" />
+  <line hue="🟨🔴🟢" let="wxy⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺" />
+  <line hue="🟫🔴🟢" let="vxy⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="vyx⁻⁻⁺ uyx⁺⁻⁺ uxy⁺⁺⁻" />
+  <line hue="⬜🔴🟢" let="uxy⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="uyx⁻⁺⁻ vyx⁺⁺⁻ vxy⁺⁻⁺" />
+  <line hue="🟪🔴🟢" let="txy⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻" />
+  <line hue="🟪🔴" let="tx⁺" role="przekątna" belongs="sześcian" alias="ux⁺" />
+  <line hue="⬜🔴" let="ux⁺" role="przekątna" belongs="sześcian" alias="tx⁺" />
+  <line hue="🟫🔴" let="vx⁺" role="przekątna" belongs="sześcian" alias="wx⁺" />
+  <line hue="🟨🔴" let="wx⁺" role="przekątna" belongs="sześcian" alias="vx⁺" />
+  <line hue="🟪🟢" let="ty⁺" role="przekątna" belongs="sześcian" alias="vy⁺" />
+  <line hue="🟫🟢" let="vy⁺" role="przekątna" belongs="sześcian" alias="ty⁺" />
+  <line hue="🟪🔵" let="tz⁺" role="przekątna" belongs="sześcian" alias="wz⁺" />
+  <line hue="🟨🔵" let="wz⁺" role="przekątna" belongs="sześcian" alias="tz⁺" />
+  <line hue="🟪🔴" let="tx⁻" role="przekątna" belongs="sześcian" alias="ux⁻" />
+  <line hue="⬜🔴" let="ux⁻" role="przekątna" belongs="sześcian" alias="tx⁻" />
+  <line hue="🟫🔴" let="vx⁻" role="przekątna" belongs="sześcian" alias="wx⁻" />
+  <line hue="🟨🔴" let="wx⁻" role="przekątna" belongs="sześcian" alias="vx⁻" />
+  <line hue="🟨🟢" let="wy⁺" role="przekątna" belongs="sześcian" alias="uy⁺" />
+  <line hue="⬜🟢" let="uy⁺" role="przekątna" belongs="sześcian" alias="wy⁺" />
+  <line hue="🟫🔵" let="vz⁺" role="przekątna" belongs="sześcian" alias="uz⁺" />
+  <line hue="⬜🔵" let="uz⁺" role="przekątna" belongs="sześcian" alias="vz⁺" />
+  <line hue="🟪🟢" let="ty⁻" role="przekątna" belongs="sześcian" alias="vy⁻" />
+  <line hue="⬜🟢" let="uy⁻" role="przekątna" belongs="sześcian" alias="wy⁻" />
+  <line hue="🟫🟢" let="vy⁻" role="przekątna" belongs="sześcian" alias="ty⁻" />
+  <line hue="🟨🟢" let="wy⁻" role="przekątna" belongs="sześcian" alias="uy⁻" />
+  <line hue="⬜🔵" let="uz⁻" role="przekątna" belongs="sześcian" alias="vz⁻" />
+  <line hue="🟫🔵" let="vz⁻" role="przekątna" belongs="sześcian" alias="uz⁻" />
+  <line hue="🟨🔵" let="wz⁻" role="przekątna" belongs="sześcian" alias="tz⁻" />
+  <line hue="🟪🔵" let="tz⁻" role="przekątna" belongs="sześcian" alias="wz⁻" />
+  <line hue="⬜🔴" let="ux⁺⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟪🔴" let="tx⁺⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟪🟢" let="ty⁺⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟫🔴" let="vx⁺⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🔵🟢" let="zy⁺" role="krawędź" belongs="symetralna" />
+  <line hue="🔵🔴" let="zx⁺" role="krawędź" belongs="symetralna" />
+  <line hue="🟢🔴" let="yx⁺" role="krawędź" belongs="symetralna" />
+  <line hue="🟨🔵" let="wz⁻⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟫🔵" let="vz⁻⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="⬜🔵" let="uz⁻⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟪🔵" let="tz⁻⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🔵🟢" let="zy⁻" role="krawędź" belongs="symetralna" />
+  <line hue="🔵🔴" let="zx⁻" role="krawędź" belongs="symetralna" />
+  <line hue="🟢🔴" let="yx⁻" role="krawędź" belongs="symetralna" />
+  <line hue="🟫🟢" let="vy⁺⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟨🟢" let="wy⁺⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟨🔴" let="wx⁺⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="⬜🟢" let="uy⁺⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="⬜🔴" let="ux⁻⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟪🔴" let="tx⁻⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟪🟢" let="ty⁻⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟫🔴" let="vx⁻⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟢🔵" let="yz⁺" role="krawędź" belongs="symetralna" />
+  <line hue="🔴🔵" let="xz⁺" role="krawędź" belongs="symetralna" />
+  <line hue="🔴🟢" let="xy⁺" role="krawędź" belongs="symetralna" />
+  <line hue="🟨🔵" let="wz⁺⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟫🔵" let="vz⁺⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="⬜🔵" let="uz⁺⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟪🔵" let="tz⁺⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟢🔵" let="yz⁻" role="krawędź" belongs="symetralna" />
+  <line hue="🔴🔵" let="xz⁻" role="krawędź" belongs="symetralna" />
+  <line hue="🔴🟢" let="xy⁻" role="krawędź" belongs="symetralna" />
+  <line hue="🟫🟢" let="vy⁻⁻" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟨🟢" let="wy⁻⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="🟨🔴" let="wx⁻⁺" role="krawędź" belongs="faza symetralna" />
+  <line hue="⬜🟢" let="uy⁻⁺" role="krawędź" belongs="faza symetralna" />
+ </geometry>
+
+ <geometry dim="2">
+  <symmetry hue="💜" let="T⁰" role="symetralna" belongs="ośmiościan" />
+  <symmetry hue="🤍" let="U⁰" role="symetralna" belongs="ośmiościan" />
+  <symmetry hue="🤎" let="V⁰" role="symetralna" belongs="ośmiościan" />
+  <symmetry hue="💛" let="W⁰" role="symetralna" belongs="ośmiościan" />
+  <symmetry hue="❤️" let="X⁰" role="symetralna" belongs="sześcian" />
+  <symmetry hue="💚" let="Y⁰" role="symetralna" belongs="sześcian" />
+  <symmetry hue="💙" let="Z⁰" role="symetralna" belongs="sześcian" />
+  <face hue="🟪" let="T⁻" role="ściana" belongs="ośmiościan" />
+  <face hue="⬜" let="U⁻" role="ściana" belongs="ośmiościan" />
+  <face hue="🟫" let="V⁻" role="ściana" belongs="ośmiościan" />
+  <face hue="🟨" let="W⁻" role="ściana" belongs="ośmiościan" />
+  <face hue="🔴" let="X⁻" role="ściana" belongs="sześcian" />
+  <face hue="🟢" let="Y⁻" role="ściana" belongs="sześcian" />
+  <face hue="🔵" let="Z⁻" role="ściana" belongs="sześcian" />
+  <face hue="🟪" let="T⁺" role="ściana" belongs="ośmiościan" />
+  <face hue="⬜" let="U⁺" role="ściana" belongs="ośmiościan" />
+  <face hue="🟫" let="V⁺" role="ściana" belongs="ośmiościan" />
+  <face hue="🟨" let="W⁺" role="ściana" belongs="ośmiościan" />
+  <face hue="🔴" let="X⁺" role="ściana" belongs="sześcian" />
+  <face hue="🟢" let="Y⁺" role="ściana" belongs="sześcian" />
+  <face hue="🔵" let="Z⁺" role="ściana" belongs="sześcian" />
+  <face hue="🟪" let="T′⁻" role="ściana" belongs="faza" />
+  <face hue="⬜" let="U′⁻" role="ściana" belongs="faza" />
+  <face hue="🟫" let="V′⁻" role="ściana" belongs="faza" />
+  <face hue="🟨" let="W′⁻" role="ściana" belongs="faza" />
+  <face hue="🟪" let="T′⁺" role="ściana" belongs="faza" />
+  <face hue="⬜" let="U′⁺" role="ściana" belongs="faza" />
+  <face hue="🟫" let="V′⁺" role="ściana" belongs="faza" />
+  <face hue="🟨" let="W′⁺" role="ściana" belongs="faza" />
+ </geometry>
+</ŹRÓDŁO_NAZW>
