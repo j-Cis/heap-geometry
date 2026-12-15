@@ -79,6 +79,17 @@ export const TASKS: readonly Task[] = [
       "Z- [V+ T- U+ W-] Z+ [U- W+ V- T+] | X- [W+ T- V+ U-] X+ [V- U+ W- T+] | Y- [W+ T- U+ V-] Y+ [U- V+ W- T+]",
   },
   {
+    name: "04 OCT IZO",
+    file: "04_OCT_IZO",
+    type: "IZO",
+    panels: "V- V+ | U- U+ | T- T+ | W- W+",
+    axes:
+      "V- [r- u-] V+ [r- u-] | U- [r- v-] U+ [r- v-] | T- [s+ w+] T+ [s+ w+] | W- [s+ t+] W+ [s+ t+]",
+    show: { points: "na-ściankach", axes: "na-ściankach" },
+    faces:
+      "V- [V- T+ W+ U+] V+ [V+ T- W- U-] | U- [U- T+ V+ W+] U+ [U+ T- V- W-] | T- [T- V+ W+ U+] T+ [T+ V- W- U-] | W- [W- T+ V+ U+] W+ [W+ T- V- U-]",
+  },
+  {
     name: "05 FAZ ORT",
     file: "05_FAZ_ORT",
     type: "ORT",
@@ -88,5 +99,16 @@ export const TASKS: readonly Task[] = [
     show: { points: "na-ściankach", axes: "wszystkie" },
     faces:
       "Z- [pZ- V++ T-- U++ W--] Z+ [pZ+ U-- W++ V-- T++] | X- [pX- W++ T-- V++ U--] X+ [pX+ V-- U++ W-- T++] | Y- [pY- W++ T-- U++ V--] Y+ [pY+ U-- V++ W-- T++]",
+  },
+  {
+    name: "06 FAZ IZO",
+    file: "06_FAZ_IZO",
+    type: "IZO",
+    panels: "V- V+ | U- U+ | T- T+ | W- W+",
+    axes:
+      "V- [r- u-] V+ [r- u-] | U- [r- v-] U+ [r- v-] | T- [s+ w+] T+ [s+ w+] | W- [s+ t+] W+ [s+ t+]",
+    show: { points: "na-ściankach", axes: "na-ściankach" },
+    faces:
+      "V- [V-- T++ W++ U++] V+ [V++ T-- W-- U--] | U- [U-- T++ V++ W++] U+ [U++ T-- V-- W--] | T- [T-- V++ W++ U++] T+ [T++ V-- W-- U--] | W- [W-- T++ V++ U++] W+ [W++ T-- V-- U--]",
   },
 ];
