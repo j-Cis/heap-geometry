@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>README</title>
+  <style>
+    table,
+    th {
+      border: 2px grey solid;
+    }
+
+    td {
+      border: 0.5px grey solid;
+    }
+
+    td,
+    th {
+      text-align: center;
+    }
+
+    .separator {
+      background-color: lightgray;
+    }
+
+    .minWidth9 {
+      min-width: 9em;
+    }
+
+    .minWidth7 {
+      min-width: 7em;
+    }
+
+    /* Wymuszenie wyświetlania w jednej linii dla komórki i znaczników pre */
+
+    [CSysRH="xyz"] pre {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      font-family: inherit;
+      white-space: normal
+        /* Opcjonalnie: jeśli chcesz, aby czcionka w <pre> była taka sama jak w <td> */
+      ;
+    }
+
+    /* Kolory dla poszczególnych osi */
+    pre[CSysRH="x"] {
+      color: #cc354c;
+    }
+
+    pre[CSysRH="y"] {
+      color: #54a393;
+    }
+
+    pre[CSysRH="z"] {
+      color: #3d63c1;
+    }
+
+    pre[CSysRH="x"],
+    pre[CSysRH="y"],
+    pre[CSysRH="z"] {
+      font-weight: bold;
+    }
+
+    *:has(> [GeomDim="0"]) {
+      background-color: #fee;
+    }
+
+    *:has(> [GeomDim="2"]) {
+      background-color: #eef;
+    }
+  </style>
+</head>
+
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th colspan="2" rowspan="3">WIERZCHOŁKI</th>
+        <th colspan="8">SZEŚCIAN<br />FOREMNY</th>
+        <th colspan="6">OŚMIOŚCIAN<br />FOREMNY</th>
+      </tr>
+      <tr>
+        <th class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pT″⁻" GeomAlias="" GeomBelongs="sześcian">🟪pT″⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">-λ </pre>)
+          </span>
+        </th>
+        <th class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pU″⁻" GeomAlias="" GeomBelongs="sześcian">⬜pU″⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">λ </pre>)
+          </span>
+        </th>
+        <th class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pV″⁻" GeomAlias="" GeomBelongs="sześcian">🟫pV″⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">-λ </pre>)
+          </span>
+        </th>
+        <th class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pW″⁻" GeomAlias="" GeomBelongs="sześcian">🟨pW″⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">λ </pre>)
+          </span>
+        </th>
+        <td class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pX⁻" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔴pX⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+          </th>
+        <td class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pY⁻" GeomAlias="" GeomBelongs="ośmiościan sześcian">🟢pY⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+          </th>
+        <td class="minWidth9" colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pZ⁻" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔵pZ⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+          </th>
+      </tr>
+      <tr>
+        <th colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pT″⁺" GeomAlias="" GeomBelongs="sześcian">🟪pT″⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">λ </pre>)
+          </span>
+        </th>
+        <th colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pU″⁺" GeomAlias="" GeomBelongs="sześcian">⬜pU″⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">-λ </pre>)
+          </span>
+        </th>
+        <th colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pV″⁺" GeomAlias="" GeomBelongs="sześcian">🟫pV″⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">λ </pre>)
+          </span>
+        </th>
+        <th colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="wierzchołek" GeomLet="pW″⁺" GeomAlias="" GeomBelongs="sześcian">🟨pW″⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">-λ </pre>)
+          </span>
+        </th>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pX⁺" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔴pX⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+          </th>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pY⁺" GeomAlias="" GeomBelongs="ośmiościan sześcian">🟢pY⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+          </th>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pZ⁺" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔵pZ⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+          </th>
+      </tr>
+      <tr>
+        <th colspan="2" rowspan="2">OSIE</th>
+        <th colspan="8">OŚMIOŚCIAN<br />FOREMNY</th>
+        <th colspan="6">SZEŚCIAN<br />FOREMNY</th>
+      </tr>
+      <tr>
+        <th colspan="2"><span GeomDim="1" GeomHue="🟪" GeomType="prosta" GeomRole="oś" GeomLet="t" GeomAlias="" GeomBelongs="ośmiościan">🟪t</span></th>
+        <th colspan="2"><span GeomDim="1" GeomHue="⬜" GeomType="prosta" GeomRole="oś" GeomLet="u" GeomAlias="" GeomBelongs="ośmiościan">⬜u</span></th>
+        <th colspan="2"><span GeomDim="1" GeomHue="🟫" GeomType="prosta" GeomRole="oś" GeomLet="v" GeomAlias="" GeomBelongs="ośmiościan">🟫v</span></th>
+        <th colspan="2"><span GeomDim="1" GeomHue="🟨" GeomType="prosta" GeomRole="oś" GeomLet="w" GeomAlias="" GeomBelongs="ośmiościan">🟨w</span></th>
+        <th colspan="2"><span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="x" GeomAlias="" GeomBelongs="sześcian">🔴x</span></th>
+        <th colspan="2"><span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="y" GeomAlias="" GeomBelongs="sześcian">🟢y</span></th>
+        <th colspan="2"><span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="z" GeomAlias="" GeomBelongs="sześcian">🔵z</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th rowspan="16">(BOKI)<br />ŚCIANY</th>
+        <th rowspan="2">PŁASZC-<br />-ZYZNY</th>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T⁻" GeomAlias="" GeomBelongs="ośmiościan">🟪T⁻</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U⁻" GeomAlias="" GeomBelongs="ośmiościan">⬜U⁻</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V⁻" GeomAlias="" GeomBelongs="ośmiościan">🟫V⁻</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W⁻" GeomAlias="" GeomBelongs="ośmiościan">🟨W⁻</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🔴" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="X⁻" GeomAlias="" GeomBelongs="sześcian">🔴X⁻</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟢" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="Y⁻" GeomAlias="" GeomBelongs="sześcian">🟢Y⁻</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🔵" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="Z⁻" GeomAlias="" GeomBelongs="sześcian">🔵Z⁻</span></td>
+      </tr>
+      <tr>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T⁺" GeomAlias="" GeomBelongs="ośmiościan">🟪T⁺</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U⁺" GeomAlias="" GeomBelongs="ośmiościan">⬜U⁺</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V⁺" GeomAlias="" GeomBelongs="ośmiościan">🟫V⁺</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W⁺" GeomAlias="" GeomBelongs="ośmiościan">🟨W⁺</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🔴" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="X⁺" GeomAlias="" GeomBelongs="sześcian">🔴X⁺</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟢" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="Y⁺" GeomAlias="" GeomBelongs="sześcian">🟢Y⁺</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🔵" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="Z⁺" GeomAlias="" GeomBelongs="sześcian">🔵Z⁺</span></td>
+      </tr>
+      <tr>
+        <th rowspan="2">ŚRODKI</th>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT⁻" GeomAlias="" GeomBelongs="ośmiościan">🟪pT⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/3</pre>,
+            <pre CSysRH="y">-λ/3</pre>,
+            <pre CSysRH="z">-λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU⁻" GeomAlias="" GeomBelongs="ośmiościan">⬜pU⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/3</pre>,
+            <pre CSysRH="y">-λ/3</pre>,
+            <pre CSysRH="z">λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV⁻" GeomAlias="" GeomBelongs="ośmiościan">🟫pV⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/3</pre>,
+            <pre CSysRH="y">λ/3</pre>,
+            <pre CSysRH="z">-λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW⁻" GeomAlias="" GeomBelongs="ośmiościan">🟨pW⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/3</pre>,
+            <pre CSysRH="y">λ/3</pre>,
+            <pre CSysRH="z">λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pX⁻" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔴pX⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pY⁻" GeomAlias="" GeomBelongs="ośmiościan sześcian">🟢pY⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pZ⁻" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔵pZ⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT⁺" GeomAlias="" GeomBelongs="ośmiościan">🟪pT⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/3</pre>,
+            <pre CSysRH="y">λ/3</pre>,
+            <pre CSysRH="z">λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU⁺" GeomAlias="" GeomBelongs="ośmiościan">⬜pU⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/3</pre>,
+            <pre CSysRH="y">λ/3</pre>,
+            <pre CSysRH="z">-λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV⁺" GeomAlias="" GeomBelongs="ośmiościan">🟫pV⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/3</pre>,
+            <pre CSysRH="y">-λ/3</pre>,
+            <pre CSysRH="z">λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW⁺" GeomAlias="" GeomBelongs="ośmiościan">🟨pW⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/3</pre>,
+            <pre CSysRH="y">-λ/3</pre>,
+            <pre CSysRH="z">-λ/3</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pX⁺" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔴pX⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pY⁺" GeomAlias="" GeomBelongs="ośmiościan sześcian">🟢pY⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+        <td colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="wierzchołek środek-ściany" GeomLet="pZ⁺" GeomAlias="" GeomBelongs="ośmiościan sześcian">🔵pZ⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+      </tr>
+
+      <!-- Wiersz 1: startuje nagłówek główny (12w), 4 pojedyncze komórki lewe oraz 1. blok prawy (3w) -->
+      <tr>
+        <th rowspan="12">KRAW-<br />-ĘDZIE</th>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="tzy⁺⁺⁺" GeomAlias="wzy⁻⁺⁺ wyz⁻⁺⁺ tyz⁺⁺⁺" GeomBelongs="ośmiościan">🟪🔵🟢tzy⁺⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uzy⁺⁻⁺" GeomAlias="vzy⁻⁻⁺ vyz⁻⁺⁻ uyz⁺⁺⁻" GeomBelongs="ośmiościan">⬜🔵🟢uzy⁺⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vzy⁺⁺⁻" GeomAlias="uzy⁻⁺⁻ vyz⁺⁻⁺ uyz⁻⁻⁺" GeomBelongs="ośmiościan">🟫🔵🟢vzy⁺⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wzy⁺⁻⁻" GeomAlias="tzy⁻⁻⁻ wyz⁺⁻⁻ tyz⁻⁻⁻" GeomBelongs="ośmiościan">🟨🔵🟢wzy⁺⁻⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔴🟪" GeomType="odcinek" GeomRole="krawędź" GeomLet="xt" GeomAlias="" GeomBelongs="sześcian">🔴🟪xt</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟢🟪" GeomType="odcinek" GeomRole="krawędź" GeomLet="yt" GeomAlias="" GeomBelongs="sześcian">🟢🟪yt</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔵🟪" GeomType="odcinek" GeomRole="krawędź" GeomLet="zt" GeomAlias="" GeomBelongs="sześcian">🔵🟪zt</span></td>
+      </tr>
+
+      <!-- Wiersz 2 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="tyz⁺⁺⁺" GeomAlias="wzy⁻⁺⁺ tzy⁺⁺⁺ wyz⁻⁺⁺" GeomBelongs="ośmiościan">🟪🟢🔵tyz⁺⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uyz⁺⁺⁻" GeomAlias="vzy⁻⁻⁺ uzy⁺⁻⁺ vyz⁻⁺⁻" GeomBelongs="ośmiościan">⬜🟢🔵uyz⁺⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vyz⁺⁻⁺" GeomAlias="vzy⁺⁺⁻ uzy⁻⁺⁻ uyz⁻⁻⁺" GeomBelongs="ośmiościan">🟫🟢🔵vyz⁺⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wyz⁺⁻⁻" GeomAlias="wzy⁺⁻⁻ tzy⁻⁻⁻ tyz⁻⁻⁻" GeomBelongs="ośmiościan">🟨🟢🔵wyz⁺⁻⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 3 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wzy⁻⁺⁺" GeomAlias="tzy⁺⁺⁺ wyz⁻⁺⁺ tyz⁺⁺⁺" GeomBelongs="ośmiościan">🟨🔵🟢wzy⁻⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vzy⁻⁻⁺" GeomAlias="uzy⁺⁻⁺ vyz⁻⁺⁻ uyz⁺⁺⁻" GeomBelongs="ośmiościan">🟫🔵🟢vzy⁻⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uzy⁻⁺⁻" GeomAlias="vzy⁺⁺⁻ vyz⁺⁻⁺ uyz⁻⁻⁺" GeomBelongs="ośmiościan">⬜🔵🟢uzy⁻⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="tzy⁻⁻⁻" GeomAlias="wzy⁺⁻⁻ wyz⁺⁻⁻ tyz⁻⁻⁻" GeomBelongs="ośmiościan">🟪🔵🟢tzy⁻⁻⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 4: startuje 2. blok prawy (3w) -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wyz⁻⁺⁺" GeomAlias="wzy⁻⁺⁺ tzy⁺⁺⁺ tyz⁺⁺⁺" GeomBelongs="ośmiościan">🟨🟢🔵wyz⁻⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vyz⁻⁺⁻" GeomAlias="vzy⁻⁻⁺ uzy⁺⁻⁺ uyz⁺⁺⁻" GeomBelongs="ośmiościan">🟫🟢🔵vyz⁻⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uyz⁻⁻⁺" GeomAlias="vzy⁺⁺⁻ uzy⁻⁺⁻ vyz⁺⁻⁺" GeomBelongs="ośmiościan">⬜🟢🔵uyz⁻⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="tyz⁻⁻⁻" GeomAlias="wzy⁺⁻⁻ tzy⁻⁻⁻ wyz⁺⁻⁻" GeomBelongs="ośmiościan">🟪🟢🔵tyz⁻⁻⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔴⬜" GeomType="odcinek" GeomRole="krawędź" GeomLet="xu" GeomAlias="" GeomBelongs="sześcian">🔴⬜xu</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟢⬜" GeomType="odcinek" GeomRole="krawędź" GeomLet="yu" GeomAlias="" GeomBelongs="sześcian">🟢⬜yu</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔵⬜" GeomType="odcinek" GeomRole="krawędź" GeomLet="zu" GeomAlias="" GeomBelongs="sześcian">🔵⬜zu</span></td>
+      </tr>
+
+      <!-- Wiersz 5 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="txz⁺⁺⁺" GeomAlias="uxz⁻⁺⁺ uzx⁻⁺⁺ tzx⁺⁺⁺" GeomBelongs="ośmiościan">🟪🔴🔵txz⁺⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uxz⁺⁻⁻" GeomAlias="txz⁻⁻⁻ uzx⁺⁻⁻ tzx⁻⁻⁻" GeomBelongs="ośmiościan">⬜🔴🔵uxz⁺⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vxz⁺⁻⁺" GeomAlias="wxz⁻⁻⁺ wzx⁻⁺⁻ vzx⁺⁺⁻" GeomBelongs="ośmiościan">🟫🔴🔵vxz⁺⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wxz⁺⁺⁻" GeomAlias="vxz⁻⁺⁻ wzx⁺⁻⁺ vzx⁻⁻⁺" GeomBelongs="ośmiościan">🟨🔴🔵wxz⁺⁺⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 6 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tzx⁺⁺⁺" GeomAlias="uxz⁻⁺⁺ txz⁺⁺⁺ uzx⁻⁺⁺" GeomBelongs="ośmiościan">🟪🔵🔴tzx⁺⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="uzx⁺⁻⁻" GeomAlias="uxz⁺⁻⁻ txz⁻⁻⁻ tzx⁻⁻⁻" GeomBelongs="ośmiościan">⬜🔵🔴uzx⁺⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vzx⁺⁺⁻" GeomAlias="wxz⁻⁻⁺ vxz⁺⁻⁺ wzx⁻⁺⁻" GeomBelongs="ośmiościan">🟫🔵🔴vzx⁺⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wzx⁺⁻⁺" GeomAlias="wxz⁺⁺⁻ vxz⁻⁺⁻ vzx⁻⁻⁺" GeomBelongs="ośmiościan">🟨🔵🔴wzx⁺⁻⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 7: startuje 3. blok prawy (3w) -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uxz⁻⁺⁺" GeomAlias="txz⁺⁺⁺ uzx⁻⁺⁺ tzx⁺⁺⁺" GeomBelongs="ośmiościan">⬜🔴🔵uxz⁻⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="txz⁻⁻⁻" GeomAlias="uxz⁺⁻⁻ uzx⁺⁻⁻ tzx⁻⁻⁻" GeomBelongs="ośmiościan">🟪🔴🔵txz⁻⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wxz⁻⁻⁺" GeomAlias="vxz⁺⁻⁺ wzx⁻⁺⁻ vzx⁺⁺⁻" GeomBelongs="ośmiościan">🟨🔴🔵wxz⁻⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vxz⁻⁺⁻" GeomAlias="wxz⁺⁺⁻ wzx⁺⁻⁺ vzx⁻⁻⁺" GeomBelongs="ośmiościan">🟫🔴🔵vxz⁻⁺⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔴🟫" GeomType="odcinek" GeomRole="krawędź" GeomLet="xv" GeomAlias="" GeomBelongs="sześcian">🔴🟫xv</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟢🟫" GeomType="odcinek" GeomRole="krawędź" GeomLet="yv" GeomAlias="" GeomBelongs="sześcian">🟢🟫yv</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔵🟫" GeomType="odcinek" GeomRole="krawędź" GeomLet="zv" GeomAlias="" GeomBelongs="sześcian">🔵🟫zv</span></td>
+      </tr>
+
+      <!-- Wiersz 8 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="uzx⁻⁺⁺" GeomAlias="uxz⁻⁺⁺ txz⁺⁺⁺ tzx⁺⁺⁺" GeomBelongs="ośmiościan">⬜🔵🔴uzx⁻⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tzx⁻⁻⁻" GeomAlias="uxz⁺⁻⁻ txz⁻⁻⁻ uzx⁺⁻⁻" GeomBelongs="ośmiościan">🟪🔵🔴tzx⁻⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wzx⁻⁺⁻" GeomAlias="wxz⁻⁻⁺ vxz⁺⁻⁺ vzx⁺⁺⁻" GeomBelongs="ośmiościan">🟨🔵🔴wzx⁻⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vzx⁻⁻⁺" GeomAlias="wxz⁺⁺⁻ vxz⁻⁺⁻ wzx⁺⁻⁺" GeomBelongs="ośmiościan">🟫🔵🔴vzx⁻⁻⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 9 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tyx⁺⁺⁺" GeomAlias="vyx⁻⁺⁺ txy⁺⁺⁺ vxy⁻⁺⁺" GeomBelongs="ośmiościan">🟪🟢🔴tyx⁺⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="uyx⁺⁺⁻" GeomAlias="wyx⁻⁺⁻ wxy⁻⁻⁺ uxy⁺⁻⁺" GeomBelongs="ośmiościan">⬜🟢🔴uyx⁺⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vyx⁺⁻⁻" GeomAlias="tyx⁻⁻⁻ vxy⁺⁻⁻ txy⁻⁻⁻" GeomBelongs="ośmiościan">🟫🟢🔴vyx⁺⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wyx⁺⁻⁺" GeomAlias="uyx⁻⁻⁺ uxy⁻⁺⁻ wxy⁺⁺⁻" GeomBelongs="ośmiościan">🟨🟢🔴wyx⁺⁻⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 10: startuje 4. blok prawy (3w) -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="txy⁺⁺⁺" GeomAlias="tyx⁺⁺⁺ vyx⁻⁺⁺ vxy⁻⁺⁺" GeomBelongs="ośmiościan">🟪🔴🟢txy⁺⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uxy⁺⁻⁺" GeomAlias="wyx⁻⁺⁻ uyx⁺⁺⁻ wxy⁻⁻⁺" GeomBelongs="ośmiościan">⬜🔴🟢uxy⁺⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vxy⁺⁻⁻" GeomAlias="vyx⁺⁻⁻ tyx⁻⁻⁻ txy⁻⁻⁻" GeomBelongs="ośmiościan">🟫🔴🟢vxy⁺⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wxy⁺⁺⁻" GeomAlias="uyx⁻⁻⁺ wyx⁺⁻⁺ uxy⁻⁺⁻" GeomBelongs="ośmiościan">🟨🔴🟢wxy⁺⁺⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔴🟨" GeomType="odcinek" GeomRole="krawędź" GeomLet="xw" GeomAlias="" GeomBelongs="sześcian">🔴🟨xw</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟢🟨" GeomType="odcinek" GeomRole="krawędź" GeomLet="yw" GeomAlias="" GeomBelongs="sześcian">🟢🟨yw</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🔵🟨" GeomType="odcinek" GeomRole="krawędź" GeomLet="zw" GeomAlias="" GeomBelongs="sześcian">🔵🟨zw</span></td>
+      </tr>
+
+      <!-- Wiersz 11 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vyx⁻⁺⁺" GeomAlias="tyx⁺⁺⁺ txy⁺⁺⁺ vxy⁻⁺⁺" GeomBelongs="ośmiościan">🟫🟢🔴vyx⁻⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wyx⁻⁺⁻" GeomAlias="uyx⁺⁺⁻ wxy⁻⁻⁺ uxy⁺⁻⁺" GeomBelongs="ośmiościan">🟨🟢🔴wyx⁻⁺⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tyx⁻⁻⁻" GeomAlias="vyx⁺⁻⁻ vxy⁺⁻⁻ txy⁻⁻⁻" GeomBelongs="ośmiościan">🟪🟢🔴tyx⁻⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="uyx⁻⁻⁺" GeomAlias="wyx⁺⁻⁺ uxy⁻⁺⁻ wxy⁺⁺⁻" GeomBelongs="ośmiościan">⬜🟢🔴uyx⁻⁻⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 12 -->
+      <tr>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟫🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vxy⁻⁺⁺" GeomAlias="tyx⁺⁺⁺ vyx⁻⁺⁺ txy⁺⁺⁺" GeomBelongs="ośmiościan">🟫🔴🟢vxy⁻⁺⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟨🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wxy⁻⁻⁺" GeomAlias="wyx⁻⁺⁻ uyx⁺⁺⁻ uxy⁺⁻⁺" GeomBelongs="ośmiościan">🟨🔴🟢wxy⁻⁻⁺</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="🟪🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="txy⁻⁻⁻" GeomAlias="vyx⁺⁻⁻ tyx⁻⁻⁻ vxy⁺⁻⁻" GeomBelongs="ośmiościan">🟪🔴🟢txy⁻⁻⁻</span></td>
+        <td colspan="2"><span GeomDim="1" GeomHue="⬜🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uxy⁻⁺⁻" GeomAlias="uyx⁻⁻⁺ wyx⁺⁻⁺ wxy⁺⁺⁻" GeomBelongs="ośmiościan">⬜🔴🟢uxy⁻⁺⁻</span></td>
+      </tr>
+    </tbody>
+    <tbody>
+      <tr>
+        <th colspan="2" rowspan="12">RZUTY<br />PRZEKĄTNYCH<br />NA ŚCIANY</th>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="tx⁺" GeomAlias="wx⁺" GeomBelongs="sześcian">🟪🔴tx⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="ux⁺" GeomAlias="vx⁺" GeomBelongs="sześcian">⬜🔴ux⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="vx⁺" GeomAlias="ux⁺" GeomBelongs="sześcian">🟫🔴vx⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="wx⁺" GeomAlias="tx⁺" GeomBelongs="sześcian">🟨🔴wx⁺</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="tx⁺" GeomAlias="wx⁺" GeomBelongs="sześcian">🟪🔴tx⁺</span>=<span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="wx⁺" GeomAlias="tx⁺" GeomBelongs="sześcian">🟨🔴wx⁺</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="ty⁺" GeomAlias="uy⁺" GeomBelongs="sześcian">🟪🟢ty⁺</span>=<span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="uy⁺" GeomAlias="ty⁺" GeomBelongs="sześcian">⬜🟢uy⁺</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="tz⁺" GeomAlias="vz⁺" GeomBelongs="sześcian">🟪🔵tz⁺</span>=<span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="vz⁺" GeomAlias="tz⁺" GeomBelongs="sześcian">🟫🔵vz⁺</span></td>
+      </tr>
+      <tr></tr>
+      <tr>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="tx⁻" GeomAlias="wx⁻" GeomBelongs="sześcian">🟪🔴tx⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="ux⁻" GeomAlias="vx⁻" GeomBelongs="sześcian">⬜🔴ux⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="vx⁻" GeomAlias="ux⁻" GeomBelongs="sześcian">🟫🔴vx⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="wx⁻" GeomAlias="tx⁻" GeomBelongs="sześcian">🟨🔴wx⁻</span></td>
+      </tr>
+      <tr>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="ux⁺" GeomAlias="vx⁺" GeomBelongs="sześcian">⬜🔴ux⁺</span>=<span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="vx⁺" GeomAlias="ux⁺" GeomBelongs="sześcian">🟫🔴vx⁺</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="vy⁺" GeomAlias="wy⁺" GeomBelongs="sześcian">🟫🟢vy⁺</span>=<span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="wy⁺" GeomAlias="vy⁺" GeomBelongs="sześcian">🟨🟢wy⁺</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="uz⁺" GeomAlias="wz⁺" GeomBelongs="sześcian">⬜🔵uz⁺</span>=<span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="wz⁺" GeomAlias="uz⁺" GeomBelongs="sześcian">🟨🔵wz⁺</span></td>
+      </tr>
+      <tr>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="ty⁺" GeomAlias="uy⁺" GeomBelongs="sześcian">🟪🟢ty⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="uy⁺" GeomAlias="ty⁺" GeomBelongs="sześcian">⬜🟢uy⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="vy⁺" GeomAlias="wy⁺" GeomBelongs="sześcian">🟫🟢vy⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="wy⁺" GeomAlias="vy⁺" GeomBelongs="sześcian">🟨🟢wy⁺</span></td>
+      </tr>
+      <tr></tr>
+      <tr>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="ty⁻" GeomAlias="uy⁻" GeomBelongs="sześcian">🟪🟢ty⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="uy⁻" GeomAlias="ty⁻" GeomBelongs="sześcian">⬜🟢uy⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="vy⁻" GeomAlias="wy⁻" GeomBelongs="sześcian">🟫🟢vy⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="wy⁻" GeomAlias="vy⁻" GeomBelongs="sześcian">🟨🟢wy⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="wx⁻" GeomAlias="tx⁻" GeomBelongs="sześcian">🟨🔴wx⁻</span>=<span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="tx⁻" GeomAlias="wx⁻" GeomBelongs="sześcian">🟪🔴tx⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="wy⁻" GeomAlias="vy⁻" GeomBelongs="sześcian">🟨🟢wy⁻</span>=<span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="vy⁻" GeomAlias="wy⁻" GeomBelongs="sześcian">🟫🟢vy⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="wz⁻" GeomAlias="uz⁻" GeomBelongs="sześcian">🟨🔵wz⁻</span>=<span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="uz⁻" GeomAlias="wz⁻" GeomBelongs="sześcian">⬜🔵uz⁻</span></td>
+      </tr>
+      <tr></tr>
+      <tr>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="tz⁺" GeomAlias="vz⁺" GeomBelongs="sześcian">🟪🔵tz⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="uz⁺" GeomAlias="wz⁺" GeomBelongs="sześcian">⬜🔵uz⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="vz⁺" GeomAlias="tz⁺" GeomBelongs="sześcian">🟫🔵vz⁺</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="wz⁺" GeomAlias="uz⁺" GeomBelongs="sześcian">🟨🔵wz⁺</span></td>
+      </tr>
+      <tr>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="vx⁻" GeomAlias="ux⁻" GeomBelongs="sześcian">🟫🔴vx⁻</span>=<span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="przekątna" GeomLet="ux⁻" GeomAlias="vx⁻" GeomBelongs="sześcian">⬜🔴ux⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="uy⁻" GeomAlias="ty⁻" GeomBelongs="sześcian">⬜🟢uy⁻</span>=<span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="przekątna" GeomLet="ty⁻" GeomAlias="uy⁻" GeomBelongs="sześcian">🟪🟢ty⁻</span></td>
+        <td rowspan="3" colspan="2"><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="vz⁻" GeomAlias="tz⁻" GeomBelongs="sześcian">🟫🔵vz⁻</span>=<span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="tz⁻" GeomAlias="vz⁻" GeomBelongs="sześcian">🟪🔵tz⁻</span></td>
+      </tr>
+      <tr>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="tz⁻" GeomAlias="vz⁻" GeomBelongs="sześcian">🟪🔵tz⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="uz⁻" GeomAlias="wz⁻" GeomBelongs="sześcian">⬜🔵uz⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="vz⁻" GeomAlias="tz⁻" GeomBelongs="sześcian">🟫🔵vz⁻</span></td>
+        <td rowspan="2" colspan="2"><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="przekątna" GeomLet="wz⁻" GeomAlias="uz⁻" GeomBelongs="sześcian">🟨🔵wz⁻</span></td>
+      </tr>
+      <tr></tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <th rowspan="14">SYMET-<br />-RALNE<br />ŚCIANY</th>
+        <th>PŁASZC-<br />-ZYZNY</th>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="T⁰" GeomAlias="" GeomBelongs="ośmiościan">🟪T⁰</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="U⁰" GeomAlias="" GeomBelongs="ośmiościan">⬜U⁰</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="V⁰" GeomAlias="" GeomBelongs="ośmiościan">🟫V⁰</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="W⁰" GeomAlias="" GeomBelongs="ośmiościan">🟨W⁰</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🔴" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="X⁰" GeomAlias="" GeomBelongs="sześcian">🔴X⁰</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🟢" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="Y⁰" GeomAlias="" GeomBelongs="sześcian">🟢Y⁰</span></td>
+        <td colspan="2"><span GeomDim="2" GeomHue="🔵" GeomType="płaszczyzna" GeomRole="symetralna" GeomLet="Z⁰" GeomAlias="" GeomBelongs="sześcian">🔵Z⁰</span></td>
+      </tr>
+      <tr>
+        <th>ŚRODKI</th>
+
+        <td colspan="14">
+          <span GeomDim="0" GeomHue="⚫" GeomType="punkt" GeomRole="środek" GeomLet="p0" GeomAlias="" GeomBelongs="sześcian ośmiościan">⚫p0</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+      </tr>
+      <!-- Wiersz 1: Nagłówek (12w), Środek Blok 1 (2w), Prawa Blok 1 (3w) -->
+      <tr>
+        <th rowspan="12">KRAW-<br />-ĘDZIE</th>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wx⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟨🔴wx⁺⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="ty⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟪🟢ty⁺⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="ux⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">⬜🔴ux⁺⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tx⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟪🔴tx⁺⁺</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="zy⁺" GeomAlias="" GeomBelongs="symetralna">🔵🟢zy⁺</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="zx⁺" GeomAlias="" GeomBelongs="symetralna">🔵🔴zx⁺</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="yx⁺" GeomAlias="" GeomBelongs="symetralna">🟢🔴yx⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 2: Trwają Środek 1 i Prawa 1 -->
+      <tr></tr>
+
+      <!-- Wiersz 3: Startuje Środek Blok 2 (2w). Prawa 1 trwa -->
+      <tr>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vz⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟫🔵vz⁻⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wz⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟨🔵wz⁻⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="tz⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟪🔵tz⁻⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uz⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">⬜🔵uz⁻⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 4: Startuje Prawa Blok 2 (3w). Środek 2 trwa -->
+      <tr>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔵🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="zy⁻" GeomAlias="" GeomBelongs="symetralna">🔵🟢zy⁻</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔵🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="zx⁻" GeomAlias="" GeomBelongs="symetralna">🔵🔴zx⁻</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🟢🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="yx⁻" GeomAlias="" GeomBelongs="symetralna">🟢🔴yx⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 5: Startuje Środek Blok 3 (2w). Prawa 2 trwa -->
+      <tr>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uy⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">⬜🟢uy⁺⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vx⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟫🔴vx⁺⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wy⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟨🟢wy⁺⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vy⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟫🟢vy⁺⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 6: Trwają Środek 3 i Prawa 2 -->
+      <tr></tr>
+
+      <!-- Wiersz 7: Startuje Środek Blok 4 (2w) ORAZ Prawa Blok 3 (3w) -->
+      <tr>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wx⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟨🔴wx⁻⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="ty⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟪🟢ty⁻⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="ux⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">⬜🔴ux⁻⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tx⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟪🔴tx⁻⁻</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="yz⁺" GeomAlias="" GeomBelongs="symetralna">🟢🔵yz⁺</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="xz⁺" GeomAlias="" GeomBelongs="symetralna">🔴🔵xz⁺</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="xy⁺" GeomAlias="" GeomBelongs="symetralna">🔴🟢xy⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 8: Trwają Środek 4 i Prawa 3 -->
+      <tr></tr>
+
+      <!-- Wiersz 9: Startuje Środek Blok 5 (2w). Prawa 3 trwa -->
+      <tr>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vz⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟫🔵vz⁺⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wz⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟨🔵wz⁺⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="tz⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟪🔵tz⁺⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uz⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">⬜🔵uz⁺⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 10: Startuje Prawa Blok 4 (3w). Środek 5 trwa -->
+      <tr>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🟢🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="yz⁻" GeomAlias="" GeomBelongs="symetralna">🟢🔵yz⁻</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔴🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="xz⁻" GeomAlias="" GeomBelongs="symetralna">🔴🔵xz⁻</span></td>
+        <td colspan="2" rowspan="3"><span GeomDim="1" GeomHue="🔴🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="xy⁻" GeomAlias="" GeomBelongs="symetralna">🔴🟢xy⁻</span></td>
+      </tr>
+
+      <!-- Wiersz 11: Startuje Środek Blok 6 (2w). Prawa 4 trwa -->
+      <tr>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uy⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">⬜🟢uy⁻⁻</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vx⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟫🔴vx⁻⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wy⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟨🟢wy⁻⁺</span></td>
+        <td colspan="2" rowspan="2"><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vy⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟫🟢vy⁻⁺</span></td>
+      </tr>
+
+      <!-- Wiersz 12: Trwają Środek 6 i Prawa 4 -->
+      <tr></tr>
+    </tbody>
+
+    <thead>
+      <tr>
+        <th colspan="16">ŚRODKI KRAWĘDZI i "→" ICH OSIE</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Wiersz 1: startuje 1. blok lewy (4w) i 1. blok prawy (3w) -->
+      <tr>
+        <th colspan="2" rowspan="12">SZEŚCIAN<br />i<br />OŚMIOŚCIAN</th>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pTˣ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟪pTˣ⁰</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="e" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴e</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pUˣ⁰" GeomAlias="" GeomBelongs="ośmiościan">⬜pUˣ⁰</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="f" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴f</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pVˣ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟫pVˣ⁰</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="f" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴f</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pWˣ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟨pWˣ⁰</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="e" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴e</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pE⁻" GeomAlias="" GeomBelongs="sześcian">🔴pE⁻</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="e" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴e</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pK⁻" GeomAlias="" GeomBelongs="sześcian">🟢pK⁻</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="k" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢k</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pR⁻" GeomAlias="" GeomBelongs="sześcian">🔵pR⁻</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="r" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵r</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr></tr>
+      <tr></tr>
+
+      <!-- Wiersz 4: startuje 2. blok prawy -->
+      <tr>
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pE⁺" GeomAlias="" GeomBelongs="sześcian">🔴pE⁺</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="e" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴e</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pK⁺" GeomAlias="" GeomBelongs="sześcian">🟢pK⁺</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="k" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢k</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pR⁺" GeomAlias="" GeomBelongs="sześcian">🔵pR⁺</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="r" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵r</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+      </tr>
+
+      <!-- Wiersz 5: startuje 2. blok lewy -->
+      <tr>
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pTʸ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟪pTʸ⁰</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="l" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢l</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pUʸ⁰" GeomAlias="" GeomBelongs="ośmiościan">⬜pUʸ⁰</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="l" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢l</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pVʸ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟫pVʸ⁰</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="k" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢k</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pWʸ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟨pWʸ⁰</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="k" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢k</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr></tr>
+
+      <!-- Wiersz 7: startuje 3. blok prawy -->
+      <tr>
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pF⁻" GeomAlias="" GeomBelongs="sześcian">🔴pF⁻</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="f" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴f</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pL⁻" GeomAlias="" GeomBelongs="sześcian">🟢pL⁻</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="l" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢l</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pS⁻" GeomAlias="" GeomBelongs="sześcian">🔵pS⁻</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="s" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵s</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr></tr>
+
+      <!-- Wiersz 9: startuje 3. blok lewy -->
+      <tr>
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pTᶻ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟪pTᶻ⁰</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="r" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵r</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pUᶻ⁰" GeomAlias="" GeomBelongs="ośmiościan">⬜pUᶻ⁰</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="s" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵s</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pVᶻ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟫pVᶻ⁰</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="r" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵r</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+
+        <td rowspan="4" colspan="2">
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pWᶻ⁰" GeomAlias="" GeomBelongs="ośmiościan">🟨pWᶻ⁰</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="s" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵s</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+      </tr>
+
+      <!-- Wiersz 10: startuje 4. blok prawy -->
+      <tr>
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pF⁺" GeomAlias="" GeomBelongs="sześcian">🔴pF⁺</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="f" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔴f</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">0</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pL⁺" GeomAlias="" GeomBelongs="sześcian">🟢pL⁺</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="l" GeomAlias="" GeomBelongs="sześcian ośmiościan">🟢l</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">0</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+
+        <td rowspan="3" colspan="2">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pS⁺" GeomAlias="" GeomBelongs="sześcian">🔵pS⁺</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="s" GeomAlias="" GeomBelongs="sześcian ośmiościan">🔵s</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">0</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr></tr>
+      <tr></tr>
+    </tbody>
+
+    <tbody>
+      <tr>
+        <th rowspan="9">FAZY/<br />ŚCIĘCIA</th>
+        <th colspan="15">FAZY/ŚCIĘCIA</th>
+      </tr>
+
+      <tr>
+        <th colspan="1" rowspan="2">ŚRODKI<br />KRAWĘDZI<br />i "→"<br />ICH
+          OSIE
+        </th>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pA⁻" GeomAlias="" GeomBelongs="faza">🔴pA⁻</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="a" GeomAlias="" GeomBelongs="faza">🔴a</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pB⁻" GeomAlias="" GeomBelongs="faza">🔴pB⁻</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="b" GeomAlias="" GeomBelongs="faza">🔴b</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pC⁻" GeomAlias="" GeomBelongs="faza">🔴pC⁻</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="c" GeomAlias="" GeomBelongs="faza">🔴c</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pD⁻" GeomAlias="" GeomBelongs="faza">🔴pD⁻</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="d" GeomAlias="" GeomBelongs="faza">🔴d</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td rowspan="8" class="separator">&#10240;</td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pG⁻" GeomAlias="" GeomBelongs="faza">🟢pG⁻</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="g" GeomAlias="" GeomBelongs="faza">🟢g</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pH⁻" GeomAlias="" GeomBelongs="faza">🟢pH⁻</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="h" GeomAlias="" GeomBelongs="faza">🟢h</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pI⁻" GeomAlias="" GeomBelongs="faza">🟢pI⁻</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="i" GeomAlias="" GeomBelongs="faza">🟢i</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pJ⁻" GeomAlias="" GeomBelongs="faza">🟢pJ⁻</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="j" GeomAlias="" GeomBelongs="faza">🟢j</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td rowspan="8" class="separator">&#10240;</td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pM⁻" GeomAlias="" GeomBelongs="faza">🔵pM⁻</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="m" GeomAlias="" GeomBelongs="faza">🔵m</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pN⁻" GeomAlias="" GeomBelongs="faza">🔵pN⁻</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="n" GeomAlias="" GeomBelongs="faza">🔵n</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pP⁻" GeomAlias="" GeomBelongs="faza">🔵pP⁻</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="p" GeomAlias="" GeomBelongs="faza">🔵p</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+        <td class="minWidth7">
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pQ⁻" GeomAlias="" GeomBelongs="faza">🔵pQ⁻</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="q" GeomAlias="" GeomBelongs="faza">🔵q</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pA⁺" GeomAlias="" GeomBelongs="faza">🔴pA⁺</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="a" GeomAlias="" GeomBelongs="faza">🔴a</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pB⁺" GeomAlias="" GeomBelongs="faza">🔴pB⁺</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="b" GeomAlias="" GeomBelongs="faza">🔴b</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pC⁺" GeomAlias="" GeomBelongs="faza">🔴pC⁺</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="c" GeomAlias="" GeomBelongs="faza">🔴c</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🔴" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pD⁺" GeomAlias="" GeomBelongs="faza">🔴pD⁺</span> → <span GeomDim="1" GeomHue="🔴" GeomType="prosta" GeomRole="oś" GeomLet="d" GeomAlias="" GeomBelongs="faza">🔴d</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+
+        <td>
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pG⁺" GeomAlias="" GeomBelongs="faza">🟢pG⁺</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="g" GeomAlias="" GeomBelongs="faza">🟢g</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pH⁺" GeomAlias="" GeomBelongs="faza">🟢pH⁺</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="h" GeomAlias="" GeomBelongs="faza">🟢h</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">λ</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pI⁺" GeomAlias="" GeomBelongs="faza">🟢pI⁺</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="i" GeomAlias="" GeomBelongs="faza">🟢i</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">λ/2</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟢" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pJ⁺" GeomAlias="" GeomBelongs="faza">🟢pJ⁺</span> → <span GeomDim="1" GeomHue="🟢" GeomType="prosta" GeomRole="oś" GeomLet="j" GeomAlias="" GeomBelongs="faza">🟢j</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">-λ</pre>,
+            <pre CSysRH="z">-λ/2</pre>)
+          </span>
+        </td>
+
+        <td>
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pM⁺" GeomAlias="" GeomBelongs="faza">🔵pM⁺</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="m" GeomAlias="" GeomBelongs="faza">🔵m</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pN⁺" GeomAlias="" GeomBelongs="faza">🔵pN⁺</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="n" GeomAlias="" GeomBelongs="faza">🔵n</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">λ/2</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pP⁺" GeomAlias="" GeomBelongs="faza">🔵pP⁺</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="p" GeomAlias="" GeomBelongs="faza">🔵p</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-λ/2</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🔵" GeomType="punkt" GeomRole="środek-krawędzi" GeomLet="pQ⁺" GeomAlias="" GeomBelongs="faza">🔵pQ⁺</span> → <span GeomDim="1" GeomHue="🔵" GeomType="prosta" GeomRole="oś" GeomLet="q" GeomAlias="" GeomBelongs="faza">🔵q</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">λ/2</pre>,
+            <pre CSysRH="y">-λ/2</pre>,
+            <pre CSysRH="z">-λ</pre>)
+          </span>
+        </td>
+      </tr>
+
+      <tr>
+        <th rowspan="2">PŁASZC-<br />-ZYZNY</th>
+        <td><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T′⁻" GeomAlias="" GeomBelongs="faza">🟪T′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U′⁻" GeomAlias="" GeomBelongs="faza">⬜U′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V′⁻" GeomAlias="" GeomBelongs="faza">🟫V′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W′⁻" GeomAlias="" GeomBelongs="faza">🟨W′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T′⁻" GeomAlias="" GeomBelongs="faza">🟪T′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U′⁻" GeomAlias="" GeomBelongs="faza">⬜U′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V′⁻" GeomAlias="" GeomBelongs="faza">🟫V′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W′⁻" GeomAlias="" GeomBelongs="faza">🟨W′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T′⁻" GeomAlias="" GeomBelongs="faza">🟪T′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U′⁻" GeomAlias="" GeomBelongs="faza">⬜U′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V′⁻" GeomAlias="" GeomBelongs="faza">🟫V′⁻</span></td>
+        <td><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W′⁻" GeomAlias="" GeomBelongs="faza">🟨W′⁻</span></td>
+      </tr>
+      <tr>
+        <td><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T′⁺" GeomAlias="" GeomBelongs="faza">🟪T′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U′⁺" GeomAlias="" GeomBelongs="faza">⬜U′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V′⁺" GeomAlias="" GeomBelongs="faza">🟫V′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W′⁺" GeomAlias="" GeomBelongs="faza">🟨W′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T′⁺" GeomAlias="" GeomBelongs="faza">🟪T′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U′⁺" GeomAlias="" GeomBelongs="faza">⬜U′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V′⁺" GeomAlias="" GeomBelongs="faza">🟫V′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W′⁺" GeomAlias="" GeomBelongs="faza">🟨W′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟪" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="T′⁺" GeomAlias="" GeomBelongs="faza">🟪T′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="⬜" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="U′⁺" GeomAlias="" GeomBelongs="faza">⬜U′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟫" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="V′⁺" GeomAlias="" GeomBelongs="faza">🟫V′⁺</span></td>
+        <td><span GeomDim="2" GeomHue="🟨" GeomType="płaszczyzna" GeomRole="ściana" GeomLet="W′⁺" GeomAlias="" GeomBelongs="faza">🟨W′⁺</span></td>
+      </tr>
+      <tr>
+        <th rowspan="2">ŚRODKI</th>
+        <td>
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT′⁻" GeomAlias="" GeomBelongs="faza">🟪pT′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU′⁻" GeomAlias="" GeomBelongs="faza">⬜pU′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV′⁻" GeomAlias="" GeomBelongs="faza">🟫pV′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW′⁻" GeomAlias="" GeomBelongs="faza">🟨pW′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT′⁻" GeomAlias="" GeomBelongs="faza">🟪pT′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU′⁻" GeomAlias="" GeomBelongs="faza">⬜pU′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV′⁻" GeomAlias="" GeomBelongs="faza">🟫pV′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW′⁻" GeomAlias="" GeomBelongs="faza">🟨pW′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT′⁻" GeomAlias="" GeomBelongs="faza">🟪pT′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU′⁻" GeomAlias="" GeomBelongs="faza">⬜pU′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV′⁻" GeomAlias="" GeomBelongs="faza">🟫pV′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW′⁻" GeomAlias="" GeomBelongs="faza">🟨pW′⁻</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT′⁺" GeomAlias="" GeomBelongs="faza">🟪pT′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU′⁺" GeomAlias="" GeomBelongs="faza">⬜pU′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV′⁺" GeomAlias="" GeomBelongs="faza">🟫pV′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW′⁺" GeomAlias="" GeomBelongs="faza">🟨pW′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT′⁺" GeomAlias="" GeomBelongs="faza">🟪pT′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU′⁺" GeomAlias="" GeomBelongs="faza">⬜pU′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV′⁺" GeomAlias="" GeomBelongs="faza">🟫pV′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW′⁺" GeomAlias="" GeomBelongs="faza">🟨pW′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟪" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pT′⁺" GeomAlias="" GeomBelongs="faza">🟪pT′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="⬜" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pU′⁺" GeomAlias="" GeomBelongs="faza">⬜pU′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟫" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pV′⁺" GeomAlias="" GeomBelongs="faza">🟫pV′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">-⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">⅔λ</pre>)
+          </span>
+        </td>
+        <td>
+          <span GeomDim="0" GeomHue="🟨" GeomType="punkt" GeomRole="środek-ściany" GeomLet="pW′⁺" GeomAlias="" GeomBelongs="faza">🟨pW′⁺</span>
+          <br />
+          <span CSysRH="xyz">(
+            <pre CSysRH="x">⅔λ</pre>,
+            <pre CSysRH="y">-⅔λ</pre>,
+            <pre CSysRH="z">-⅔λ</pre>)
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <th rowspan="2">KRAW-<br />-ĘDZIE</th>
+        <td><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tx⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟪🔴tx⁻⁻</span></td>
+        <td><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="ux⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">⬜🔴ux⁻⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vx⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟫🔴vx⁻⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wx⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟨🔴wx⁻⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="ty⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟪🟢ty⁻⁻</span></td>
+        <td><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uy⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">⬜🟢uy⁻⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vy⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟫🟢vy⁻⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wy⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟨🟢wy⁻⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="tz⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟪🔵tz⁻⁻</span></td>
+        <td><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uz⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">⬜🔵uz⁻⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vz⁻⁻" GeomAlias="" GeomBelongs="faza symetralna">🟫🔵vz⁻⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wz⁻⁺" GeomAlias="" GeomBelongs="faza symetralna">🟨🔵wz⁻⁺</span></td>
+      </tr>
+      <tr>
+        <td><span GeomDim="1" GeomHue="🟪🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="tx⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟪🔴tx⁺⁺</span></td>
+        <td><span GeomDim="1" GeomHue="⬜🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="ux⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">⬜🔴ux⁺⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟫🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="vx⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟫🔴vx⁺⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟨🔴" GeomType="odcinek" GeomRole="krawędź" GeomLet="wx⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟨🔴wx⁺⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟪🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="ty⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟪🟢ty⁺⁺</span></td>
+        <td><span GeomDim="1" GeomHue="⬜🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="uy⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">⬜🟢uy⁺⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟫🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="vy⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟫🟢vy⁺⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟨🟢" GeomType="odcinek" GeomRole="krawędź" GeomLet="wy⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟨🟢wy⁺⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟪🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="tz⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟪🔵tz⁺⁺</span></td>
+        <td><span GeomDim="1" GeomHue="⬜🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="uz⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">⬜🔵uz⁺⁻</span></td>
+        <td><span GeomDim="1" GeomHue="🟫🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="vz⁺⁺" GeomAlias="" GeomBelongs="faza symetralna">🟫🔵vz⁺⁺</span></td>
+        <td><span GeomDim="1" GeomHue="🟨🔵" GeomType="odcinek" GeomRole="krawędź" GeomLet="wz⁺⁻" GeomAlias="" GeomBelongs="faza symetralna">🟨🔵wz⁺⁻</span></td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+
+</html>
