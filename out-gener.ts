@@ -1,64 +1,19 @@
 // ./out-gener.ts
 //
 // Generator widoków sześcianu z nazwanymi punktami z `playground.ts`.
-// Zadania:
-//   "01 HEX ORT" — 6 rzutów prostokątnych ścian sześcianu (Z⁻ Z⁺ / X⁻ X⁺ / Y⁻ Y⁺),
-//   "02 HEX IZO" — 8 rzutów izometrycznych (po 2 na każdą przekątną: róg ⁻ i róg ⁺).
+// Zadania: TASKS w `out-gener-tasks.ts` (obecnie "01 HEX ORT" i "02 HEX IZO");
+// wygląd: SETTINGS w `out-gener-confs.ts` (osobno dla rzutów ORT i IZO).
 // Uruchomienie:
 //   deno run -A out-gener.ts                 → oba zadania, tylko SVG
 //   deno run -A out-gener.ts "01 HEX ORT"    → jedno zadanie
 //   deno run -A out-gener.ts --webp          → także WebP (przez `magick`, jeśli jest w PATH)
-// Wynik: ./drafts/01_HEX_ORT.svg, ./drafts/02_HEX_IZO.svg (i .webp obok).
+// Wynik: ./drafts/<file>.svg (i .webp obok), np. ./drafts/01_HEX_ORT.svg.
 
 import { eRawApprox, type Exact, exactToRaw } from "$TypeScriptExtend$";
 import { FIRST_KEY, LAST_KEY, type UniqKey } from "$CoreHeap$";
 import { K, keys, points, polygons, segments } from "./playground.ts";
-
-// ═══ ustawienia wyglądu ═════════════════════════════════════════════════════════════════════════
-
-/** Rozmiary w px. */
-type ViewSettings = {
-  /** promień kropki punktu */
-  readonly pointRadius: number;
-  /** czcionka etykiet punktów (np. "pE⁺"); etykieta nie zasłania żadnej kropki */
-  readonly pointLabelFont: number;
-  /** czcionka liter osi (np. "t r"); litery na zewnątrz zamalowanych ścianek, gdy się da */
-  readonly axisLabelFont: number;
-  /** czcionka etykiet ścianek (np. "Z⁻"); przy punkcie środka ścianki, zachodzi na niego tylko częściowo */
-  readonly faceLabelFont: number;
-  /**
-   * rozmiar jednego panelu (ORT: 6 paneli, IZO: 8 paneli) — średnica okręgu
-   * o środku w ⚫p0; rogi sześcianu leżą na tym okręgu, czyli wpisany jest w niego
-   * kwadrat ścianki (ORT) albo sześciokąt (IZO)
-   */
-  readonly panel: number;
-  /** odstęp między panelami w poziomie (także od lewego i prawego brzegu) */
-  readonly gap_hor: number;
-  /** odstęp między panelami w pionie (także od górnego i dolnego brzegu) */
-  readonly gap_ver: number;
-};
-
-/** ORT — "01 HEX ORT" (rzuty prostokątne), IZO — "02 HEX IZO" (rzuty izometryczne). */
-const SETTINGS: Readonly<Record<"ORT" | "IZO", ViewSettings>> = {
-  ORT: {
-    pointRadius: 24,
-    pointLabelFont: 34,
-    axisLabelFont: 40,
-    faceLabelFont: 24,
-    panel: 900,
-    gap_hor: 100,
-    gap_ver: 100,
-  },
-  IZO: {
-    pointRadius: 10,
-    pointLabelFont: 28,
-    axisLabelFont: 40,
-    faceLabelFont: 20,
-    panel: 900,
-    gap_hor: 250,
-    gap_ver: 400,
-  },
-};
+import { SETTINGS, type ViewSettings } from "./out-gener-confs.ts";
+import { type AxisScope, type Task, TASKS } from "./out-gener-tasks.ts";
 
 // ═══ typy ═══════════════════════════════════════════════════════════════════════════════════════
 
@@ -78,8 +33,7 @@ type CubeFace = readonly [
   sign: 1 | -1,
 ];
 /** Oś przez ⚫p0: litera, kolor, koniec ⁺. */
-type NamedAxis = readonly [letter: string, hue: Hue, plus: V3];
-type TaskName = "01 HEX ORT" | "02 HEX IZO";
+type NamedAxis = readonly [letter: string, hue: Hue, minus: V3, plus: V3];
 
 // ═══ dane z playground.ts ═══════════════════════════════════════════════════════════════════════
 
@@ -123,18 +77,25 @@ const ALL_SEGS: readonly Seg[] = ALL_KEYS
     ] as const;
   });
 
-/** Osie opisywane na rysunkach (jak na wzorach): x y z, t u v w, e f k l r s. */
-const AXIS_LETTERS = "xyztuvwefklrs";
-const NAMED_AXES: readonly NamedAxis[] = ALL_KEYS
+/** Wszystkie osie przez ⚫p0 (klucze z jedną literą): od końca ⁻ do końca ⁺. */
+const ALL_AXES: readonly NamedAxis[] = ALL_KEYS
   .filter((key) => keys.ownerOf(key)?.[0] === segments)
   .map((key) => labelOf(key))
-  .filter((label) =>
-    nameOf(label).length === 1 && AXIS_LETTERS.includes(nameOf(label))
-  )
+  .filter((label) => nameOf(label).length === 1)
   .map((label) => {
     const inner = segments.getByKeyOne(label).inner;
-    return [nameOf(label), hueOf(label), v3(inner.get(LAST_KEY)!.xyz)] as const;
+    return [
+      nameOf(label),
+      hueOf(label),
+      v3(inner.get(FIRST_KEY)!.xyz),
+      v3(inner.get(LAST_KEY)!.xyz),
+    ] as const;
   });
+/** Osie opisywane na rysunkach (jak na wzorach): x y z, t u v w, e f k l r s. */
+const AXIS_LETTERS = "xyztuvwefklrs";
+const NAMED_AXES: readonly NamedAxis[] = ALL_AXES.filter((a) =>
+  AXIS_LETTERS.includes(a[0])
+);
 
 /** Ścianki sześcianu: klucze fh1–fh6. */
 const CUBE_FACE_KEYS = [
@@ -323,60 +284,91 @@ const tagSvg = (b: Box, text: string, color: string, size: number): string =>
 // ═══ wspólny rysunek jednego widoku ═════════════════════════════════════════════════════════════
 
 /**
- * Rysuje widoczne ścianki (`faces`) w rzucie `proj` (współrzędne ekranu w px).
- * Punkty tylko na widocznych ściankach; litery osi (przy końcu ⁺) — wszystkie
- * albo tylko na widocznych ściankach (`allAxes`). Rozmiary z `set`.
+ * Rysuje pokazane ścianki (`faces`) w rzucie `proj` (współrzędne ekranu w px).
+ * Punkty tylko na pokazanych ściankach (także na ich krawędziach i rogach);
+ * osie i ich litery — wszystkie (`axisScope` "wszystkie") albo tylko z końcem ⁺
+ * na pokazanych ściankach ("na-ściankach"). Rozmiary i co pokazać — z `set`.
  */
 const drawView = (
   faces: readonly CubeFace[],
   proj: (p: V3) => V2,
   centre: V2,
-  allAxes: boolean,
+  axisScope: AxisScope,
   set: ViewSettings,
 ): string => {
   const out: string[] = [];
   const visible = (p: V3): boolean => faces.some((f) => onFace(f, p));
-  const polys = faces.map((f) => f[2].map(proj));
-  for (const [i, f] of faces.entries()) {
-    const pts = polys[i]!.map((c) => c.map(f1).join(",")).join(" ");
-    out.push(
-      `<polygon points="${pts}" fill="${
-        FILL[f[1] as "🔴" | "🟢" | "🔵"]
-      }" fill-opacity="0.9"/>`,
-    );
-  }
-  for (const f of faces) {
-    for (const s of ALL_SEGS) {
-      if (!onFace(f, s[0]) || !onFace(f, s[1]) || isCubeEdge(s)) continue;
-      const [a, b] = [proj(s[0]), proj(s[1])];
+  const polys = set.showFaces ? faces.map((f) => f[2].map(proj)) : [];
+  const axesShown = NAMED_AXES.filter((a) =>
+    axisScope === "wszystkie" || visible(a[3])
+  );
+  const line = (a: V2, b: V2, attrs: string): string =>
+    `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${
+      f1(b[1])
+    }" ${attrs}/>`;
+  if (set.showFaces) {
+    for (const [i, f] of faces.entries()) {
+      const pts = polys[i]!.map((c) => c.map(f1).join(",")).join(" ");
       out.push(
-        `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${
-          f1(b[1])
-        }" stroke="#9aa0b0" stroke-opacity="0.35" stroke-width="1.2"/>`,
+        `<polygon points="${pts}" fill="${
+          FILL[f[1] as "🔴" | "🟢" | "🔵"]
+        }" fill-opacity="0.9"/>`,
+      );
+    }
+    for (const f of faces) {
+      for (const s of ALL_SEGS) {
+        if (!onFace(f, s[0]) || !onFace(f, s[1]) || isCubeEdge(s)) continue;
+        out.push(
+          line(
+            proj(s[0]),
+            proj(s[1]),
+            `stroke="#9aa0b0" stroke-opacity="0.35" stroke-width="1.2"`,
+          ),
+        );
+      }
+    }
+  }
+  if (set.showAxes) {
+    for (const a of axesShown) {
+      const [m, p] = [proj(a[2]), proj(a[3])];
+      if (Math.hypot(p[0] - m[0], p[1] - m[1]) < 1) continue; // oś prostopadła do ekranu
+      out.push(
+        line(
+          m,
+          p,
+          `stroke="${
+            BASE[a[1]]
+          }" stroke-opacity="0.8" stroke-width="2" stroke-dasharray="10 6"`,
+        ),
       );
     }
   }
-  for (const f of faces) {
-    const c = f[2];
-    for (let i = 0; i < c.length; i++) {
-      const [a, b] = [proj(c[i]!), proj(c[(i + 1) % c.length]!)];
-      out.push(
-        `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${
-          f1(b[1])
-        }" stroke="${BASE[f[1]]}" stroke-width="7" stroke-linecap="round"/>`,
-      );
+  if (set.showFaces) {
+    for (const f of faces) {
+      const c = f[2];
+      for (let i = 0; i < c.length; i++) {
+        out.push(
+          line(
+            proj(c[i]!),
+            proj(c[(i + 1) % c.length]!),
+            `stroke="${BASE[f[1]]}" stroke-width="7" stroke-linecap="round"`,
+          ),
+        );
+      }
     }
   }
   const R = set.pointRadius;
   const shown = NAMED_POINTS.filter((p) => visible(p[2]));
   // kropki — przeszkody dla wszystkich etykiet
-  const taken: Box[] = shown.map((p) => {
-    const [x, y] = proj(p[2]);
-    return [x - R - 2, y - R - 2, x + R + 2, y + R + 2] as const;
-  });
+  const taken: Box[] = set.showPoints
+    ? shown.map((p) => {
+      const [x, y] = proj(p[2]);
+      return [x - R - 2, y - R - 2, x + R + 2, y + R + 2] as const;
+    })
+    : [];
   const labels: string[] = [];
   // etykiety ścianek: przy punkcie środka, zachodzą najwyżej na ćwiartkę kropki
-  for (const f of faces) {
+  for (const f of set.showFaceLabels ? faces : []) {
     const c = proj(pointByName("p" + f[0])[2]);
     const s = set.faceLabelFont;
     const w = textWidth(f[0], s) + 12, h = s + 8;
@@ -390,7 +382,7 @@ const drawView = (
     labels.push(tagSvg(b, f[0], BASE[f[1]], s));
   }
   // etykiety punktów: nie zasłaniają żadnej kropki; najchętniej nad punktem
-  for (const p of shown) {
+  for (const p of set.showPointLabels ? shown : []) {
     const at = proj(p[2]);
     const s = set.pointLabelFont;
     const w = textWidth(p[0], s) + 12, h = s + 8;
@@ -400,9 +392,8 @@ const drawView = (
   }
   // litery osi przy końcu ⁺: na zewnątrz zamalowanych ścianek, gdy się da
   const groups = new Map<string, [V2, [string, Hue][]]>();
-  for (const a of NAMED_AXES) {
-    if (!allAxes && !visible(a[2])) continue;
-    const s = proj(a[2]);
+  for (const a of set.showAxisLabels ? axesShown : []) {
+    const s = proj(a[3]);
     const k = `${Math.round(s[0])},${Math.round(s[1])}`;
     const g = groups.get(k) ?? [s, []];
     g[1].push([a[0], a[1]]);
@@ -434,7 +425,7 @@ const drawView = (
       );
     });
   }
-  for (const p of shown) {
+  for (const p of set.showPoints ? shown : []) {
     const [x, y] = proj(p[2]);
     out.push(
       `<circle cx="${f1(x)}" cy="${f1(y)}" r="${R}" fill="${
@@ -450,124 +441,127 @@ const svg = (w: number, h: number, body: string): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">\n` +
   `<rect width="${w}" height="${h}" fill="${BG}"/>\n${body}\n</svg>\n`;
 
-// ═══ 01 HEX ORT ═════════════════════════════════════════════════════════════════════════════════
+// ═══ odczyt konfiguracji zadania ════════════════════════════════════════════════════════════════
 
-/** Kolejność paneli (wiersz: ścianka ⁻, ścianka ⁺) i osie ekranu: [prawo, góra] jako indeksy x=0 y=1 z=2. */
-const ORT_ROWS: readonly (readonly [
-  minus: string,
-  plus: string,
-  right: 0 | 1 | 2,
-  up: 0 | 1 | 2,
-])[] = [
-  ["Z⁻", "Z⁺", 0, 1],
-  ["X⁻", "X⁺", 1, 2],
-  ["Y⁻", "Y⁺", 0, 2],
-];
+const supSign = (t: string): string => t.replace("-", "⁻").replace("+", "⁺");
 
-const hexOrt = (): string => {
-  const { panel, gap_hor, gap_ver } = SETTINGS.ORT;
-  // róg ścianki (λ = 1) leży √2 od środka — przekątna kwadratu = panel
-  const TOP = 90, HALF = panel / (2 * Math.SQRT2);
-  const parts: string[] = [];
-  ORT_ROWS.forEach(([minus, plus, right, up], row) => {
-    [minus, plus].forEach((name, col) => {
-      const cx = gap_hor + (panel + gap_hor) * col + panel / 2;
-      const cy = TOP + gap_ver + (panel + gap_ver) * row + panel / 2;
-      const proj = (p: V3): V2 => [cx + p[right] * HALF, cy - p[up] * HALF];
-      parts.push(
-        drawView([faceByName(name)], proj, [cx, cy], true, SETTINGS.ORT),
-      );
-    });
-  });
-  return svg(
-    gap_hor + (panel + gap_hor) * 2,
-    TOP + gap_ver + (panel + gap_ver) * ORT_ROWS.length,
-    `<text x="20" y="62" font-size="56" fill="#ffffff" ${FONT}>#01 HEX</text>\n` +
-      parts.join("\n"),
-  );
+/** "Z- Z+ | X- X+" → [["Z-", "Z+"], ["X-", "X+"]] */
+const parseGrid = (spec: string): string[][] =>
+  spec.split("|").map((row) => row.trim().split(/\s+/).filter((t) => t !== ""));
+
+/** "Z- [x+ y+] Z+ [x+ y+] | …" → mapa: panel → lista w nawiasie */
+const parseBrackets = (spec: string): Map<string, string[]> => {
+  const out = new Map<string, string[]>();
+  for (const m of spec.matchAll(/(\S+)\s*\[([^\]]*)\]/g)) {
+    out.set(m[1]!, m[2]!.trim().split(/\s+/).filter((t) => t !== ""));
+  }
+  return out;
 };
 
-// ═══ 02 HEX IZO ═════════════════════════════════════════════════════════════════════════════════
+/** Kierunek patrzenia: środek ścianki ("Z-" → 🔵pZ⁻) albo róg ("U-" → ⬜pU″⁻). */
+const panelDirection = (token: string): V3 => {
+  const letter = token[0] ?? "";
+  if ("XYZ".includes(letter)) return pointByName("p" + supSign(token))[2];
+  if ("TUVW".includes(letter)) {
+    return pointByName("p" + letter + "″" + supSign(token.slice(1)))[2];
+  }
+  throw new RangeError(`Nieznany panel "${token}"`);
+};
 
-/**
- * Pary widoków: róg w środku (lewy panel — ⁻, prawy — ⁺), róg u góry
- * i róg w lewym górnym narożniku (ustala stronę lewo/prawo).
- */
-const IZO_ROWS: readonly (readonly [
-  minus: string,
-  plus: string,
-  up: string,
-  upperLeft: string,
-])[] = [
-  ["pU″⁻", "pU″⁺", "pW″⁻", "pT″⁺"],
-  ["pW″⁻", "pW″⁺", "pU″⁻", "pT″⁺"],
-  ["pT″⁻", "pT″⁺", "pV″⁺", "pU″⁻"],
-  ["pV″⁻", "pV″⁺", "pT″⁺", "pU″⁻"],
-];
+/** "x+" → kierunek do końca ⁺ osi x */
+const axisDirection = (token: string): V3 => {
+  const a = ALL_AXES.find((q) => q[0] === token[0]);
+  if (a === undefined || (token[1] !== "+" && token[1] !== "-")) {
+    throw new RangeError(`Nieznana oś "${token}"`);
+  }
+  return token[1] === "+" ? a[3] : a[2];
+};
 
 const dot3 = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-const cross3 = (
-  a: V3,
-  b: V3,
-): V3 => [
-  a[1] * b[2] - a[2] * b[1],
-  a[2] * b[0] - a[0] * b[2],
-  a[0] * b[1] - a[1] * b[0],
-];
 const unit = (a: V3): V3 => {
   const l = Math.hypot(a[0], a[1], a[2]);
   return [a[0] / l, a[1] / l, a[2] / l];
 };
+/** część `a` prostopadła do kierunku jednostkowego `d` */
+const reject = (a: V3, d: V3): V3 => {
+  const k = dot3(a, d);
+  return [a[0] - k * d[0], a[1] - k * d[1], a[2] - k * d[2]];
+};
 
-const hexIzo = (): string => {
-  const { panel, gap_hor, gap_ver } = SETTINGS.IZO;
-  // róg sześcianu (λ = 1) leży √2 od środka — wysokość sześciokąta = panel
-  const TOP = 90, SCALE = panel / (2 * Math.SQRT2);
+// ═══ rysunek zadania ════════════════════════════════════════════════════════════════════════════
+
+const renderTask = (task: Task): string => {
+  const set = SETTINGS[task.type];
+  const { panel, gap_hor, gap_ver } = set;
+  const grid = parseGrid(task.panels);
+  const axes = parseBrackets(task.axes);
+  const faces = parseBrackets(task.faces);
+  const cols = Math.max(...grid.map((r) => r.length));
+  const TOP = 90;
   const parts: string[] = [];
-  IZO_ROWS.forEach(([minus, plus, upName, leftName], row) => {
-    const d = pointByName(minus)[2];
-    const upP = pointByName(upName)[2];
-    const k = dot3(upP, d) / dot3(d, d);
-    const u = unit([upP[0] - k * d[0], upP[1] - k * d[1], upP[2] - k * d[2]]);
-    const r0 = unit(cross3(d, u));
-    const r: V3 = dot3(pointByName(leftName)[2], r0) < 0
-      ? r0
-      : [-r0[0], -r0[1], -r0[2]];
-    [minus, plus].forEach((centre, col) => {
-      const cx = gap_hor + (panel + gap_hor) * col + panel / 2;
-      const cy = TOP + gap_ver + (panel + gap_ver) * row + panel / 2;
-      const proj = (
-        p: V3,
-      ): V2 => [cx + dot3(p, r) * SCALE, cy - dot3(p, u) * SCALE];
-      const c = pointByName(centre)[2];
+  grid.forEach((row, r) => {
+    row.forEach((token, c) => {
+      const ax = axes.get(token), fs = faces.get(token);
+      if (ax === undefined || ax.length !== 2) {
+        throw new RangeError(
+          `${task.name}: brak osi [w prawo, w górę] dla "${token}"`,
+        );
+      }
+      if (fs === undefined) {
+        throw new RangeError(`${task.name}: brak ścianek dla "${token}"`);
+      }
+      // osie ekranu: w prawo i w górę, obie prostopadłe do kierunku patrzenia
+      const d = unit(panelDirection(token));
+      const right = unit(reject(axisDirection(ax[0]!), d));
+      const up = unit(reject(axisDirection(ax[1]!), d));
+      if (Math.abs(dot3(axisDirection(ax[0]!), d)) > EPS) {
+        throw new RangeError(
+          `${task.name}: oś w prawo "${
+            ax[0]
+          }" nie leży w płaszczyźnie ekranu panelu "${token}"`,
+        );
+      }
+      if (Math.abs(dot3(right, up)) > EPS) {
+        throw new RangeError(
+          `${task.name}: osie "${ax[0]}" i "${
+            ax[1]
+          }" nie są prostopadłe na panelu "${token}"`,
+        );
+      }
+      // `panel` = średnica okręgu o środku w ⚫p0, na którym leżą rogi sześcianu
+      const corners = CUBE_FACES.flatMap((f) => f[2]);
+      const reach = Math.max(
+        ...corners.map((p) => Math.hypot(dot3(p, right), dot3(p, up))),
+      );
+      const scale = panel / 2 / reach;
+      const cx = gap_hor + (panel + gap_hor) * c + panel / 2;
+      const cy = TOP + gap_ver + (panel + gap_ver) * r + panel / 2;
+      const proj = (p: V3): V2 => [
+        cx + dot3(p, right) * scale,
+        cy - dot3(p, up) * scale,
+      ];
       parts.push(
         drawView(
-          CUBE_FACES.filter((f) => onFace(f, c)),
+          fs.map((t) => faceByName(supSign(t))),
           proj,
           [cx, cy],
-          false,
-          SETTINGS.IZO,
+          task.show.axes,
+          set,
         ),
       );
     });
   });
+  const title = "#" + task.name.replace(new RegExp(`\\s*${task.type}$`), "");
   return svg(
-    gap_hor + (panel + gap_hor) * 2,
-    TOP + gap_ver + (panel + gap_ver) * IZO_ROWS.length,
-    `<text x="20" y="62" font-size="56" fill="#ffffff" ${FONT}>#02 HEX</text>\n` +
-      parts.join("\n"),
+    gap_hor + (panel + gap_hor) * cols,
+    TOP + gap_ver + (panel + gap_ver) * grid.length,
+    `<text x="20" y="62" font-size="56" fill="#ffffff" ${FONT}>${
+      esc(title)
+    }</text>\n` + parts.join("\n"),
   );
 };
 
-// ═══ zadania ════════════════════════════════════════════════════════════════════════════════════
-
-const TASKS: Readonly<
-  Record<TaskName, readonly [file: string, build: () => string]>
-> = {
-  "01 HEX ORT": ["drafts/01_HEX_ORT", hexOrt],
-  "02 HEX IZO": ["drafts/02_HEX_IZO", hexIzo],
-};
-const isTask = (s: string): s is TaskName => Object.hasOwn(TASKS, s);
+// ═══ uruchomienie ═══════════════════════════════════════════════════════════════════════════════
 
 const toWebp = async (svgPath: string, webpPath: string): Promise<void> => {
   try {
@@ -588,18 +582,18 @@ if (import.meta.main) {
   const webp = Deno.args.includes("--webp");
   const asked = Deno.args.filter((a) => a !== "--webp");
   for (const a of asked) {
-    if (!isTask(a)) {
+    if (!TASKS.some((t) => t.name === a)) {
       throw new RangeError(
-        `Nieznane zadanie "${a}"; są: ${Object.keys(TASKS).join(", ")}`,
+        `Nieznane zadanie "${a}"; są: ${TASKS.map((t) => t.name).join(", ")}`,
       );
     }
   }
-  const names: readonly TaskName[] = asked.length > 0
-    ? asked.filter(isTask)
-    : ["01 HEX ORT", "02 HEX IZO"];
-  for (const name of names) {
-    const [file, build] = TASKS[name];
-    await Deno.writeTextFile(`${file}.svg`, build());
+  const chosen = asked.length > 0
+    ? TASKS.filter((t) => asked.includes(t.name))
+    : TASKS;
+  for (const task of chosen) {
+    const file = `drafts/${task.file}`;
+    await Deno.writeTextFile(`${file}.svg`, renderTask(task));
     console.log(`zapisano ${file}.svg`);
     if (webp) await toWebp(`${file}.svg`, `${file}.webp`);
   }
