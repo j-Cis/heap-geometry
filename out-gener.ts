@@ -14,6 +14,44 @@ import { eRawApprox, type Exact, exactToRaw } from "$TypeScriptExtend$";
 import { FIRST_KEY, LAST_KEY, type UniqKey } from "$CoreHeap$";
 import { K, keys, points, polygons, segments } from "./playground.ts";
 
+// ═══ ustawienia wyglądu ═════════════════════════════════════════════════════════════════════════
+
+/** Rozmiary w px. */
+type ViewSettings = {
+  /** promień kropki punktu */
+  readonly pointRadius: number;
+  /** czcionka etykiet punktów (np. "pE⁺"); etykieta nie zasłania żadnej kropki */
+  readonly pointLabelFont: number;
+  /** czcionka liter osi (np. "t r"); litery na zewnątrz zamalowanych ścianek, gdy się da */
+  readonly axisLabelFont: number;
+  /** czcionka etykiet ścianek (np. "Z⁻"); przy punkcie środka ścianki, zachodzi na niego tylko częściowo */
+  readonly faceLabelFont: number;
+  /** szerokość i wysokość jednego panelu */
+  readonly panel: number;
+  /** połowa krawędzi sześcianu na rysunku (λ = 1 → tyle px) */
+  readonly scale: number;
+};
+
+/** ORT — "01 HEX ORT" (rzuty prostokątne), IZO — "02 HEX IZO" (rzuty izometryczne). */
+const SETTINGS: Readonly<Record<"ORT" | "IZO", ViewSettings>> = {
+  ORT: {
+    pointRadius: 11,
+    pointLabelFont: 24,
+    axisLabelFont: 30,
+    faceLabelFont: 24,
+    panel: 900,
+    scale: 320,
+  },
+  IZO: {
+    pointRadius: 9,
+    pointLabelFont: 20,
+    axisLabelFont: 26,
+    faceLabelFont: 20,
+    panel: 1100,
+    scale: 300,
+  },
+};
+
 // ═══ typy ═══════════════════════════════════════════════════════════════════════════════════════
 
 type V3 = readonly [x: number, y: number, z: number];
@@ -183,46 +221,116 @@ const f1 = (n: number): string => n.toFixed(1);
 
 const FONT = `font-family="'Times New Roman', serif" font-style="italic"`;
 
-const tag = (
-  x: number,
-  y: number,
-  text: string,
-  color: string,
-  size = 22,
-): string => {
-  const w = text.length * size * 0.5 + 12;
-  const h = size + 8;
-  return `<g><rect x="${f1(x - w / 2)}" y="${f1(y - h / 2)}" width="${
-    f1(w)
-  }" height="${f1(h)}" rx="5" fill="${color}" stroke="#00000055"/>` +
-    `<text x="${f1(x)}" y="${
-      f1(y + size * 0.33)
-    }" font-size="${size}" text-anchor="middle" fill="${
-      textOn(color)
-    }" ${FONT}>${esc(text)}</text></g>`;
+// ═══ rozmieszczanie etykiet ═════════════════════════════════════════════════════════════════════
+
+/** Prostokąt: lewo, góra, prawo, dół (px). */
+type Box = readonly [l: number, t: number, r: number, b: number];
+
+const textWidth = (text: string, size: number): number =>
+  [...text].length * size * 0.56;
+const boxAt = (c: V2, w: number, h: number): Box => [
+  c[0] - w / 2,
+  c[1] - h / 2,
+  c[0] + w / 2,
+  c[1] + h / 2,
+];
+const overlaps = (a: Box, b: Box): boolean =>
+  a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+const insidePolygon = (p: V2, poly: readonly V2[]): boolean => {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i]!, [xj, yj] = poly[j]!;
+    if (
+      (yi > p[1]) !== (yj > p[1]) &&
+      p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi
+    ) inside = !inside;
+  }
+  return inside;
 };
-const dot = (x: number, y: number, color: string): string =>
-  `<circle cx="${f1(x)}" cy="${
-    f1(y)
-  }" r="10" fill="${color}" stroke="#ffffffcc" stroke-width="2.5"/>`;
+/** Ile rogów prostokąta i jego środek leży na zamalowanych ściankach (0–5). */
+const insideCount = (b: Box, polys: readonly (readonly V2[])[]): number =>
+  ([[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]], [
+    (b[0] + b[2]) / 2,
+    (b[1] + b[3]) / 2,
+  ]] as const)
+    .filter((p) => polys.some((poly) => insidePolygon(p, poly))).length;
+
+/** 16 kierunków, posortowanych od najbliższego do `prefer`. */
+const directions = (prefer: V2): V2[] =>
+  Array.from({ length: 16 }, (_, i): V2 => {
+    const a = i * Math.PI / 8;
+    return [Math.cos(a), Math.sin(a)];
+  }).sort((p, q) =>
+    (q[0] * prefer[0] + q[1] * prefer[1]) -
+    (p[0] * prefer[0] + p[1] * prefer[1])
+  );
+
+/**
+ * Wybiera środek etykiety w×h obok punktu `at` (odległość `gap` od brzegu kropki):
+ * bez nakładania na `taken`; wśród takich — najmniej na zamalowanych ściankach
+ * (gdy `outside`), potem najbliżej kierunku `prefer`.
+ */
+const place = (
+  at: V2,
+  w: number,
+  h: number,
+  gap: number,
+  prefer: V2,
+  taken: readonly Box[],
+  polys: readonly (readonly V2[])[],
+  outside: boolean,
+): Box => {
+  const all: [Box, number, number][] = [];
+  directions(prefer).forEach((d, rank) => {
+    for (const extra of [0, 0.6, 1.2]) {
+      const dist = gap + extra * h;
+      const c: V2 = [
+        at[0] + d[0] * (dist + w / 2),
+        at[1] + d[1] * (dist + h / 2),
+      ];
+      const b = boxAt(c, w, h);
+      if (taken.some((t) => overlaps(t, b))) continue;
+      all.push([b, outside ? insideCount(b, polys) : 0, rank + extra * 4]);
+    }
+  });
+  all.sort((p, q) => p[1] - q[1] || p[2] - q[2]);
+  return all[0]?.[0] ??
+    boxAt(
+      [at[0] + prefer[0] * (gap + w / 2), at[1] + prefer[1] * (gap + h / 2)],
+      w,
+      h,
+    );
+};
+
+const tagSvg = (b: Box, text: string, color: string, size: number): string =>
+  `<g><rect x="${f1(b[0])}" y="${f1(b[1])}" width="${
+    f1(b[2] - b[0])
+  }" height="${f1(b[3] - b[1])}" rx="5" fill="${color}" stroke="#00000066"/>` +
+  `<text x="${f1((b[0] + b[2]) / 2)}" y="${
+    f1((b[1] + b[3]) / 2 + size * 0.34)
+  }" font-size="${size}" text-anchor="middle" fill="${textOn(color)}" ${FONT}>${
+    esc(text)
+  }</text></g>`;
 
 // ═══ wspólny rysunek jednego widoku ═════════════════════════════════════════════════════════════
 
 /**
  * Rysuje widoczne ścianki (`faces`) w rzucie `proj` (współrzędne ekranu w px).
  * Punkty tylko na widocznych ściankach; litery osi (przy końcu ⁺) — wszystkie
- * albo tylko na widocznych ściankach (`allAxes`).
+ * albo tylko na widocznych ściankach (`allAxes`). Rozmiary z `set`.
  */
 const drawView = (
   faces: readonly CubeFace[],
   proj: (p: V3) => V2,
   centre: V2,
   allAxes: boolean,
+  set: ViewSettings,
 ): string => {
   const out: string[] = [];
   const visible = (p: V3): boolean => faces.some((f) => onFace(f, p));
-  for (const f of faces) {
-    const pts = f[2].map((c) => proj(c).map(f1).join(",")).join(" ");
+  const polys = faces.map((f) => f[2].map(proj));
+  for (const [i, f] of faces.entries()) {
+    const pts = polys[i]!.map((c) => c.map(f1).join(",")).join(" ");
     out.push(
       `<polygon points="${pts}" fill="${
         FILL[f[1] as "🔴" | "🟢" | "🔵"]
@@ -251,40 +359,75 @@ const drawView = (
       );
     }
   }
+  const R = set.pointRadius;
   const shown = NAMED_POINTS.filter((p) => visible(p[2]));
-  for (const p of shown) {
+  // kropki — przeszkody dla wszystkich etykiet
+  const taken: Box[] = shown.map((p) => {
     const [x, y] = proj(p[2]);
-    out.push(dot(x, y, colorOf(p)));
+    return [x - R - 2, y - R - 2, x + R + 2, y + R + 2] as const;
+  });
+  const labels: string[] = [];
+  // etykiety ścianek: przy punkcie środka, zachodzą najwyżej na ćwiartkę kropki
+  for (const f of faces) {
+    const c = proj(pointByName("p" + f[0])[2]);
+    const s = set.faceLabelFont;
+    const w = textWidth(f[0], s) + 12, h = s + 8;
+    const b: Box = [
+      c[0] + R * 0.1,
+      c[1] + R * 0.1,
+      c[0] + R * 0.1 + w,
+      c[1] + R * 0.1 + h,
+    ];
+    taken.push(b);
+    labels.push(tagSvg(b, f[0], BASE[f[1]], s));
   }
-  // litery osi przy końcu ⁺ (zebrane, gdy kilka wypada w tym samym miejscu)
-  const groups = new Map<string, [V2, string[]]>();
+  // etykiety punktów: nie zasłaniają żadnej kropki; najchętniej nad punktem
+  for (const p of shown) {
+    const at = proj(p[2]);
+    const s = set.pointLabelFont;
+    const w = textWidth(p[0], s) + 12, h = s + 8;
+    const b = place(at, w, h, R + 3, [0, -1], taken, polys, false);
+    taken.push(b);
+    labels.push(tagSvg(b, p[0], colorOf(p), s));
+  }
+  // litery osi przy końcu ⁺: na zewnątrz zamalowanych ścianek, gdy się da
+  const groups = new Map<string, [V2, [string, Hue][]]>();
   for (const a of NAMED_AXES) {
     if (!allAxes && !visible(a[2])) continue;
     const s = proj(a[2]);
     const k = `${Math.round(s[0])},${Math.round(s[1])}`;
     const g = groups.get(k) ?? [s, []];
-    g[1].push(`<tspan fill="${BASE[a[1]]}">${a[0]}</tspan>`);
+    g[1].push([a[0], a[1]]);
     groups.set(k, g);
   }
-  for (const [s, letters] of groups.values()) {
-    const right = s[0] > centre[0] + 1;
-    const x = right ? s[0] + 16 : s[0] - 16;
-    out.push(
-      `<text x="${f1(x)}" y="${f1(s[1] + 8)}" font-size="26" text-anchor="${
-        right ? "start" : "end"
-      }" stroke="${BG}" stroke-width="5" paint-order="stroke" ${FONT}>${
-        letters.join(" ")
-      }</text>`,
+  for (const [at, letters] of groups.values()) {
+    const s = set.axisLabelFont;
+    const text = letters.map((l) => l[0]).join(" ");
+    const w = textWidth(text, s) + 4, h = s + 2;
+    const dx = at[0] - centre[0], dy = at[1] - centre[1];
+    const len = Math.hypot(dx, dy);
+    const prefer: V2 = len < 1 ? [-1, 1] : [dx / len, dy / len];
+    const b = place(at, w, h, R + 3, prefer, taken, polys, true);
+    taken.push(b);
+    const spans = letters.map((l) =>
+      `<tspan fill="${BASE[l[1]]}">${l[0]}</tspan>`
+    ).join(" ");
+    labels.push(
+      `<text x="${f1((b[0] + b[2]) / 2)}" y="${
+        f1((b[1] + b[3]) / 2 + s * 0.34)
+      }" font-size="${s}" ` +
+        `text-anchor="middle" stroke="${BG}" stroke-width="5" paint-order="stroke" ${FONT}>${spans}</text>`,
     );
-  }
-  for (const f of faces) {
-    const c = proj(pointByName("p" + f[0])[2]);
-    out.push(tag(c[0] + 10, c[1] + 18, f[0], BASE[f[1]], 20));
   }
   for (const p of shown) {
     const [x, y] = proj(p[2]);
-    out.push(tag(x, y - 30, p[0], colorOf(p)));
+    out.push(
+      `<circle cx="${f1(x)}" cy="${f1(y)}" r="${R}" fill="${
+        colorOf(p)
+      }" stroke="#ffffffcc" stroke-width="2.5"/>`,
+    );
   }
+  out.push(...labels);
   return out.join("\n");
 };
 
@@ -307,13 +450,15 @@ const ORT_ROWS: readonly (readonly [
 ];
 
 const hexOrt = (): string => {
-  const PANEL = 760, HALF = 270, TOP = 90;
+  const PANEL = SETTINGS.ORT.panel, HALF = SETTINGS.ORT.scale, TOP = 90;
   const parts: string[] = [];
   ORT_ROWS.forEach(([minus, plus, right, up], row) => {
     [minus, plus].forEach((name, col) => {
       const cx = PANEL * col + PANEL / 2, cy = TOP + PANEL * row + PANEL / 2;
       const proj = (p: V3): V2 => [cx + p[right] * HALF, cy - p[up] * HALF];
-      parts.push(drawView([faceByName(name)], proj, [cx, cy], true));
+      parts.push(
+        drawView([faceByName(name)], proj, [cx, cy], true, SETTINGS.ORT),
+      );
     });
   });
   return svg(
@@ -357,7 +502,7 @@ const unit = (a: V3): V3 => {
 };
 
 const hexIzo = (): string => {
-  const PANEL = 760, SCALE = 205, TOP = 90;
+  const PANEL = SETTINGS.IZO.panel, SCALE = SETTINGS.IZO.scale, TOP = 90;
   const parts: string[] = [];
   IZO_ROWS.forEach(([minus, plus, upName, leftName], row) => {
     const d = pointByName(minus)[2];
@@ -375,7 +520,13 @@ const hexIzo = (): string => {
       ): V2 => [cx + dot3(p, r) * SCALE, cy - dot3(p, u) * SCALE];
       const c = pointByName(centre)[2];
       parts.push(
-        drawView(CUBE_FACES.filter((f) => onFace(f, c)), proj, [cx, cy], false),
+        drawView(
+          CUBE_FACES.filter((f) => onFace(f, c)),
+          proj,
+          [cx, cy],
+          false,
+          SETTINGS.IZO,
+        ),
       );
     });
   });
