@@ -1,7 +1,8 @@
 // ./out-gener.ts
 //
-// Generator widoków sześcianu i ośmiościanu z nazwanymi punktami z `playground.ts`.
-// Zadania: TASKS w `out-gener-tasks.ts` (obecnie "01 HEX ORT", "02 HEX IZO" i "03 OCT ORT");
+// Generator widoków sześcianu, ośmiościanu i faz z nazwanymi punktami z `playground.ts`.
+// Zadania: TASKS w `out-gener-tasks.ts` (obecnie "01 HEX ORT", "02 HEX IZO", "03 OCT ORT"
+// i "05 FAZ ORT");
 // wygląd: SETTINGS w `out-gener-confs.ts` (osobno dla rzutów ORT i IZO, z wariantami "__<liczba>").
 // Uruchomienie:
 //   deno run -A out-gener.ts                 → wszystkie zadania, tylko SVG
@@ -99,7 +100,7 @@ const NAMED_AXES: readonly NamedAxis[] = ALL_AXES.filter((a) =>
   AXIS_LETTERS.includes(a[0])
 );
 
-/** Ścianki sześcianu (fh1–fh6) i ośmiościanu (fo1–fo8). */
+/** Ścianki sześcianu (fh1–fh6), ośmiościanu (fo1–fo8) i faz (ffh1–ffh8). */
 const FACE_KEYS = [
   K.fh1_Z_c, //Symbol("🔵fh1 Z⁺ hex")
   K.fh2_Z_a, //Symbol("🔵fh2 Z⁻ hex")
@@ -115,6 +116,14 @@ const FACE_KEYS = [
   K.fo6_W_a, //Symbol("🟨fo6 W⁻ oct")
   K.fo7_U_c, //Symbol("⬜fo7 U⁺ oct")
   K.fo8_U_a, //Symbol("⬜fo8 U⁻ oct")
+  K.ffh1_T_1_c, //Symbol("🟪ffh1 T′⁺ faz")
+  K.ffh2_T_1_a, //Symbol("🟪ffh2 T′⁻ faz")
+  K.ffh3_V_1_c, //Symbol("🟫ffh3 V′⁺ faz")
+  K.ffh4_V_1_a, //Symbol("🟫ffh4 V′⁻ faz")
+  K.ffh5_W_1_c, //Symbol("🟨ffh5 W′⁺ faz")
+  K.ffh6_W_1_a, //Symbol("🟨ffh6 W′⁻ faz")
+  K.ffh7_U_1_c, //Symbol("⬜ffh7 U′⁺ faz")
+  K.ffh8_U_1_a, //Symbol("⬜ffh8 U′⁻ faz")
 ] as const;
 
 const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -155,6 +164,25 @@ const pointByName = (name: string): NamedPoint => {
   if (p === undefined) throw new RangeError(`Nie ma punktu ${name}`);
   return p;
 };
+/** Punkt `p` leży na prostej przez `a` i `b`. */
+const onLine = (p: V3, a: V3, b: V3): boolean => {
+  const c = cross3(sub3(b, a), sub3(p, a));
+  return Math.hypot(c[0], c[1], c[2]) < EPS;
+};
+/**
+ * Siatka ścianki sześcianu: obrys i wszystkie odcinki z playground.ts leżące na niej
+ * (przekątne, linie środkowe…), bez tych, które leżą na obrysie.
+ */
+const gridOf = (f: Face): Seg[] => {
+  const c = f[2];
+  const outline = c.map((p, i): Seg => [p, c[(i + 1) % c.length]!]);
+  const inner = ALL_SEGS.filter((s) =>
+    onFace(f, s[0]) && onFace(f, s[1]) &&
+    !outline.some((e) => onLine(s[0], e[0], e[1]) && onLine(s[1], e[0], e[1]))
+  );
+  return [...outline, ...inner];
+};
+
 /** Punkt w płaszczyźnie ścianki i wewnątrz niej (także na krawędzi i w rogu). */
 const onFace = (f: Face, p: V3): boolean => {
   const c = f[2];
@@ -167,9 +195,9 @@ const onFace = (f: Face, p: V3): boolean => {
 };
 const sameV3 = (a: V3, b: V3): boolean =>
   a.every((x, i) => Math.abs(x - b[i]!) < EPS);
-/** Odcinek jest krawędzią którejś ścianki (rysowanej grubo, nie jako linia wewnątrz). */
-const isFaceEdge = (s: Seg): boolean =>
-  FACES.some((f) =>
+/** Odcinek jest krawędzią którejś z `faces` (rysowanej grubo, nie jako linia wewnątrz). */
+const isFaceEdge = (faces: readonly Face[], s: Seg): boolean =>
+  faces.some((f) =>
     f[2].some((c, i) =>
       sameV3(c, s[0]) && sameV3(f[2][(i + 1) % f[2].length]!, s[1]) ||
       sameV3(c, s[1]) && sameV3(f[2][(i + 1) % f[2].length]!, s[0])
@@ -329,6 +357,7 @@ const tagSvg = (b: Box, text: string, color: string, size: number): string =>
  */
 const drawView = (
   faces: readonly Face[],
+  extraPoints: readonly NamedPoint[],
   view: V3,
   proj: (p: V3) => V2,
   centre: V2,
@@ -354,16 +383,10 @@ const drawView = (
         }" fill-opacity="0.9"/>`,
       );
     }
-    // siatka: niepokazane ścianki sześcianu zwrócone do patrzącego — obrys i przekątne
+    // siatka: niepokazane ścianki sześcianu zwrócone do patrzącego (zob. gridOf)
     for (const f of CUBE_FACES) {
       if (faces.includes(f) || dot3(f[3], view) < EPS) continue;
-      const c = f[2];
-      const segs: Seg[] = [
-        ...c.map((p, i): Seg => [p, c[(i + 1) % c.length]!]),
-        [c[0]!, c[2]!],
-        [c[1]!, c[3]!],
-      ];
-      for (const s of segs) {
+      for (const s of gridOf(f)) {
         out.push(
           line(
             proj(s[0]),
@@ -375,7 +398,9 @@ const drawView = (
     }
     for (const f of faces) {
       for (const s of ALL_SEGS) {
-        if (!onFace(f, s[0]) || !onFace(f, s[1]) || isFaceEdge(s)) continue;
+        if (!onFace(f, s[0]) || !onFace(f, s[1]) || isFaceEdge(faces, s)) {
+          continue;
+        }
         out.push(
           line(
             proj(s[0]),
@@ -416,7 +441,9 @@ const drawView = (
     }
   }
   const R = set.pointRadius;
-  const shown = NAMED_POINTS.filter((p) => visible(p[2]));
+  const shown = NAMED_POINTS.filter((p) =>
+    visible(p[2]) || extraPoints.includes(p)
+  );
   // kropki — przeszkody dla wszystkich etykiet
   const taken: Box[] = set.showPoints
     ? shown.map((p) => {
@@ -514,6 +541,19 @@ const parseBrackets = (spec: string): Map<string, string[]> => {
     out.set(m[1]!, m[2]!.trim().split(/\s+/).filter((t) => t !== ""));
   }
   return out;
+};
+
+/**
+ * Nazwa z zapisu w zadaniu: liczba znaków na końcu = 1 + liczba primów,
+ * np. "V+" → "V⁺", "V++" → "V′⁺", "pT---" → "pT″⁻", "pZ-" → "pZ⁻".
+ */
+const nameOfToken = (token: string): string => {
+  const m = /^([^+-]+)(\++|-+)$/.exec(token);
+  if (m === null || m[2]!.length > 3) {
+    throw new RangeError(`Nieznany zapis "${token}"`);
+  }
+  const primes = ["", "′", "″"][m[2]!.length - 1]!;
+  return m[1]! + primes + (m[2]![0] === "+" ? "⁺" : "⁻");
 };
 
 /** Kierunek patrzenia: środek ścianki ("Z-" → 🔵pZ⁻) albo róg ("U-" → ⬜pU″⁻). */
@@ -631,7 +671,13 @@ const renderTask = (task: Task): string => {
       const up = comb(right0, sin, up0, cos);
       // `panel` = średnica okręgu o środku w ⚫p0, na którym leżą rogi sześcianu
       // (niezależnie od tego, które ścianki są pokazane)
-      const shownFaces = fs.map((t) => faceByName(supSign(t)));
+      // w `faces`: ścianki ("Z-", "V+", "V++") i dodatkowe punkty ("pZ-")
+      const shownFaces = fs.filter((t) => !t.startsWith("p")).map((t) =>
+        faceByName(nameOfToken(t))
+      );
+      const extraPoints = fs.filter((t) => t.startsWith("p")).map((t) =>
+        pointByName(nameOfToken(t))
+      );
       const corners = CUBE_FACES.flatMap((f) => f[2]);
       const reach = Math.max(
         ...corners.map((p) => Math.hypot(dot3(p, right), dot3(p, up))),
@@ -646,6 +692,7 @@ const renderTask = (task: Task): string => {
       parts.push(
         drawView(
           shownFaces,
+          extraPoints,
           d,
           proj,
           [cx, cy],

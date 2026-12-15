@@ -28,7 +28,9 @@ export type AxisScope = "wszystkie" | "na-ściankach";
  *              1 = pełny obrót (0.25 = ćwierć, 0.5 = pół); etykiety zostają poziome;
  *              panel pominięty = 0; `axes` opisują ekran przed obrotem,
  * - `faces`  — dla każdego panelu pokazywane ścianki: "X±", "Y±", "Z±" — sześcianu (fh1–fh6),
- *              "T±", "U±", "V±", "W±" — ośmiościanu (fo1–fo8).
+ *              "T±", "U±", "V±", "W±" — ośmiościanu (fo1–fo8), "T±±", "U±±", "V±±", "W±±"
+ *              — faz (ffh1–ffh8, np. "V++" = V′⁺); także dodatkowe punkty, np. "pZ-" = pZ⁻
+ *              (liczba znaków na końcu = 1 + liczba primów, np. "pT--" = pT′⁻).
  */
 type TaskOf<T extends ViewType> = {
   readonly name: string;
