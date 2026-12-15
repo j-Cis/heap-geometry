@@ -26,29 +26,37 @@ type ViewSettings = {
   readonly axisLabelFont: number;
   /** czcionka etykiet ścianek (np. "Z⁻"); przy punkcie środka ścianki, zachodzi na niego tylko częściowo */
   readonly faceLabelFont: number;
-  /** szerokość i wysokość jednego panelu */
+  /**
+   * rozmiar jednego panelu (ORT: 6 paneli, IZO: 8 paneli) — średnica okręgu
+   * o środku w ⚫p0; rogi sześcianu leżą na tym okręgu, czyli wpisany jest w niego
+   * kwadrat ścianki (ORT) albo sześciokąt (IZO)
+   */
   readonly panel: number;
-  /** połowa krawędzi sześcianu na rysunku (λ = 1 → tyle px) */
-  readonly scale: number;
+  /** odstęp między panelami w poziomie (także od lewego i prawego brzegu) */
+  readonly gap_hor: number;
+  /** odstęp między panelami w pionie (także od górnego i dolnego brzegu) */
+  readonly gap_ver: number;
 };
 
 /** ORT — "01 HEX ORT" (rzuty prostokątne), IZO — "02 HEX IZO" (rzuty izometryczne). */
 const SETTINGS: Readonly<Record<"ORT" | "IZO", ViewSettings>> = {
   ORT: {
-    pointRadius: 11,
-    pointLabelFont: 24,
-    axisLabelFont: 30,
+    pointRadius: 24,
+    pointLabelFont: 34,
+    axisLabelFont: 40,
     faceLabelFont: 24,
     panel: 900,
-    scale: 320,
+    gap_hor: 100,
+    gap_ver: 100,
   },
   IZO: {
-    pointRadius: 9,
-    pointLabelFont: 20,
-    axisLabelFont: 26,
+    pointRadius: 10,
+    pointLabelFont: 28,
+    axisLabelFont: 40,
     faceLabelFont: 20,
-    panel: 1100,
-    scale: 300,
+    panel: 900,
+    gap_hor: 250,
+    gap_ver: 400,
   },
 };
 
@@ -409,15 +417,22 @@ const drawView = (
     const prefer: V2 = len < 1 ? [-1, 1] : [dx / len, dy / len];
     const b = place(at, w, h, R + 3, prefer, taken, polys, true);
     taken.push(b);
-    const spans = letters.map((l) =>
-      `<tspan fill="${BASE[l[1]]}">${l[0]}</tspan>`
-    ).join(" ");
-    labels.push(
-      `<text x="${f1((b[0] + b[2]) / 2)}" y="${
-        f1((b[1] + b[3]) / 2 + s * 0.34)
-      }" font-size="${s}" ` +
-        `text-anchor="middle" stroke="${BG}" stroke-width="5" paint-order="stroke" ${FONT}>${spans}</text>`,
-    );
+    // każda litera osobnym napisem (bez `<tspan>` i `paint-order`: nie każdy
+    // program, np. ImageMagick, je obsługuje — wtedy zamalowuje litery tłem);
+    // obwódka w kolorze tła jako osobny napis pod spodem
+    const step = textWidth("x ", s);
+    const left = (b[0] + b[2]) / 2 -
+      (step * letters.length - textWidth(" ", s)) / 2;
+    const y = f1((b[1] + b[3]) / 2 + s * 0.34);
+    letters.forEach(([letter, hue], i) => {
+      const pos = `x="${
+        f1(left + i * step)
+      }" y="${y}" font-size="${s}" ${FONT}`;
+      labels.push(
+        `<text ${pos} fill="${BG}" stroke="${BG}" stroke-width="5" stroke-linejoin="round">${letter}</text>`,
+        `<text ${pos} fill="${BASE[hue]}">${letter}</text>`,
+      );
+    });
   }
   for (const p of shown) {
     const [x, y] = proj(p[2]);
@@ -450,11 +465,14 @@ const ORT_ROWS: readonly (readonly [
 ];
 
 const hexOrt = (): string => {
-  const PANEL = SETTINGS.ORT.panel, HALF = SETTINGS.ORT.scale, TOP = 90;
+  const { panel, gap_hor, gap_ver } = SETTINGS.ORT;
+  // róg ścianki (λ = 1) leży √2 od środka — przekątna kwadratu = panel
+  const TOP = 90, HALF = panel / (2 * Math.SQRT2);
   const parts: string[] = [];
   ORT_ROWS.forEach(([minus, plus, right, up], row) => {
     [minus, plus].forEach((name, col) => {
-      const cx = PANEL * col + PANEL / 2, cy = TOP + PANEL * row + PANEL / 2;
+      const cx = gap_hor + (panel + gap_hor) * col + panel / 2;
+      const cy = TOP + gap_ver + (panel + gap_ver) * row + panel / 2;
       const proj = (p: V3): V2 => [cx + p[right] * HALF, cy - p[up] * HALF];
       parts.push(
         drawView([faceByName(name)], proj, [cx, cy], true, SETTINGS.ORT),
@@ -462,8 +480,8 @@ const hexOrt = (): string => {
     });
   });
   return svg(
-    PANEL * 2,
-    TOP + PANEL * 3,
+    gap_hor + (panel + gap_hor) * 2,
+    TOP + gap_ver + (panel + gap_ver) * ORT_ROWS.length,
     `<text x="20" y="62" font-size="56" fill="#ffffff" ${FONT}>#01 HEX</text>\n` +
       parts.join("\n"),
   );
@@ -502,7 +520,9 @@ const unit = (a: V3): V3 => {
 };
 
 const hexIzo = (): string => {
-  const PANEL = SETTINGS.IZO.panel, SCALE = SETTINGS.IZO.scale, TOP = 90;
+  const { panel, gap_hor, gap_ver } = SETTINGS.IZO;
+  // róg sześcianu (λ = 1) leży √2 od środka — wysokość sześciokąta = panel
+  const TOP = 90, SCALE = panel / (2 * Math.SQRT2);
   const parts: string[] = [];
   IZO_ROWS.forEach(([minus, plus, upName, leftName], row) => {
     const d = pointByName(minus)[2];
@@ -514,7 +534,8 @@ const hexIzo = (): string => {
       ? r0
       : [-r0[0], -r0[1], -r0[2]];
     [minus, plus].forEach((centre, col) => {
-      const cx = PANEL * col + PANEL / 2, cy = TOP + PANEL * row + PANEL / 2;
+      const cx = gap_hor + (panel + gap_hor) * col + panel / 2;
+      const cy = TOP + gap_ver + (panel + gap_ver) * row + panel / 2;
       const proj = (
         p: V3,
       ): V2 => [cx + dot3(p, r) * SCALE, cy - dot3(p, u) * SCALE];
@@ -531,8 +552,8 @@ const hexIzo = (): string => {
     });
   });
   return svg(
-    PANEL * 2,
-    TOP + PANEL * 4,
+    gap_hor + (panel + gap_hor) * 2,
+    TOP + gap_ver + (panel + gap_ver) * IZO_ROWS.length,
     `<text x="20" y="62" font-size="56" fill="#ffffff" ${FONT}>#02 HEX</text>\n` +
       parts.join("\n"),
   );
