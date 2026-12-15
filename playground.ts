@@ -41,6 +41,31 @@ keys.add({
   ffh6_W_1_a: Symbol("🟨ffh6 W′⁻ faz"), // trójkąt-rogi: `🔴pF′⁺`,`🟢pL′⁻`,`🔵pR′⁺`; punkt-róg: `🟨pW″⁻`; krawędzie-fazy: `🟨🔵wz⁻⁻ ffh`,`🟨🔴wx⁻⁺ ffh`,`🟨🟢wy⁻⁺ ffh`;
   ffh7_U_1_c: Symbol("⬜ffh7 U′⁺ faz"), // trójkąt-rogi: `🔴pE′⁻`,`🟢pL′⁻`,`🔵pS′⁺`; punkt-róg: `⬜pU″⁺`; krawędzie-fazy: `⬜🔵uz⁺⁻ ffh`,`⬜🔴ux⁺⁺ ffh`,`⬜🟢uy⁺⁻ ffh`;
   ffh8_U_1_a: Symbol("⬜ffh8 U′⁻ faz"), // trójkąt-rogi: `🔴pE′⁺`,`🟢pL′⁺`,`🔵pS′⁻`; punkt-róg: `⬜pU″⁻`; krawędzie-fazy: `⬜🔵uz⁻⁺ ffh`,`⬜🔴ux⁻⁻ ffh`,`⬜🟢uy⁻⁺ ffh`;
+  // TRÓJKĄTY W ROGACH SZEŚCIANU: róg sześcianu i dwa środki krawędzi fazy tego rogu; kolor z rogu, litery ze środków krawędzi (zapis wspak po "=")
+  AG_a: Symbol("🟪AG⁻"), // = "🟪GA⁻"; trójkąt-rogi: `🟪pT″⁻`, `🔴pA′⁻`, `🟢pG′⁻`; punkt-środek: `🟪pAG⁻`;
+  GM_a: Symbol("🟪GM⁻"), // = "🟪MG⁻"; trójkąt-rogi: `🟪pT″⁻`, `🟢pG′⁻`, `🔵pM′⁻`; punkt-środek: `🟪pGM⁻`;
+  MA_a: Symbol("🟪MA⁻"), // = "🟪AM⁻"; trójkąt-rogi: `🟪pT″⁻`, `🔵pM′⁻`, `🔴pA′⁻`; punkt-środek: `🟪pMA⁻`;
+  BH_a: Symbol("⬜BH⁻"), // = "⬜HB⁻"; trójkąt-rogi: `⬜pU″⁻`, `🔴pB′⁻`, `🟢pH′⁻`; punkt-środek: `⬜pBH⁻`;
+  HN_a: Symbol("⬜HN⁻"), // = "⬜NH⁻"; trójkąt-rogi: `⬜pU″⁻`, `🟢pH′⁻`, `🔵pN′⁻`; punkt-środek: `⬜pHN⁻`;
+  NB_a: Symbol("⬜NB⁻"), // = "⬜BN⁻"; trójkąt-rogi: `⬜pU″⁻`, `🔵pN′⁻`, `🔴pB′⁻`; punkt-środek: `⬜pNB⁻`;
+  CI_a: Symbol("🟫CI⁻"), // = "🟫IC⁻"; trójkąt-rogi: `🟫pV″⁻`, `🔴pC′⁻`, `🟢pI′⁻`; punkt-środek: `🟫pCI⁻`;
+  IP_a: Symbol("🟫IP⁻"), // = "🟫PI⁻"; trójkąt-rogi: `🟫pV″⁻`, `🟢pI′⁻`, `🔵pP′⁻`; punkt-środek: `🟫pIP⁻`;
+  PC_a: Symbol("🟫PC⁻"), // = "🟫CP⁻"; trójkąt-rogi: `🟫pV″⁻`, `🔵pP′⁻`, `🔴pC′⁻`; punkt-środek: `🟫pPC⁻`;
+  DJ_a: Symbol("🟨DJ⁻"), // = "🟨JD⁻"; trójkąt-rogi: `🟨pW″⁻`, `🔴pD′⁻`, `🟢pJ′⁻`; punkt-środek: `🟨pDJ⁻`;
+  JQ_a: Symbol("🟨JQ⁻"), // = "🟨QJ⁻"; trójkąt-rogi: `🟨pW″⁻`, `🟢pJ′⁻`, `🔵pQ′⁻`; punkt-środek: `🟨pJQ⁻`;
+  QD_a: Symbol("🟨QD⁻"), // = "🟨DQ⁻"; trójkąt-rogi: `🟨pW″⁻`, `🔵pQ′⁻`, `🔴pD′⁻`; punkt-środek: `🟨pQD⁻`;
+  AG_c: Symbol("🟪AG⁺"), // = "🟪GA⁺"; trójkąt-rogi: `🟪pT″⁺`, `🔴pA′⁺`, `🟢pG′⁺`; punkt-środek: `🟪pAG⁺`;
+  GM_c: Symbol("🟪GM⁺"), // = "🟪MG⁺"; trójkąt-rogi: `🟪pT″⁺`, `🟢pG′⁺`, `🔵pM′⁺`; punkt-środek: `🟪pGM⁺`;
+  MA_c: Symbol("🟪MA⁺"), // = "🟪AM⁺"; trójkąt-rogi: `🟪pT″⁺`, `🔵pM′⁺`, `🔴pA′⁺`; punkt-środek: `🟪pMA⁺`;
+  BH_c: Symbol("⬜BH⁺"), // = "⬜HB⁺"; trójkąt-rogi: `⬜pU″⁺`, `🔴pB′⁺`, `🟢pH′⁺`; punkt-środek: `⬜pBH⁺`;
+  HN_c: Symbol("⬜HN⁺"), // = "⬜NH⁺"; trójkąt-rogi: `⬜pU″⁺`, `🟢pH′⁺`, `🔵pN′⁺`; punkt-środek: `⬜pHN⁺`;
+  NB_c: Symbol("⬜NB⁺"), // = "⬜BN⁺"; trójkąt-rogi: `⬜pU″⁺`, `🔵pN′⁺`, `🔴pB′⁺`; punkt-środek: `⬜pNB⁺`;
+  CI_c: Symbol("🟫CI⁺"), // = "🟫IC⁺"; trójkąt-rogi: `🟫pV″⁺`, `🔴pC′⁺`, `🟢pI′⁺`; punkt-środek: `🟫pCI⁺`;
+  IP_c: Symbol("🟫IP⁺"), // = "🟫PI⁺"; trójkąt-rogi: `🟫pV″⁺`, `🟢pI′⁺`, `🔵pP′⁺`; punkt-środek: `🟫pIP⁺`;
+  PC_c: Symbol("🟫PC⁺"), // = "🟫CP⁺"; trójkąt-rogi: `🟫pV″⁺`, `🔵pP′⁺`, `🔴pC′⁺`; punkt-środek: `🟫pPC⁺`;
+  DJ_c: Symbol("🟨DJ⁺"), // = "🟨JD⁺"; trójkąt-rogi: `🟨pW″⁺`, `🔴pD′⁺`, `🟢pJ′⁺`; punkt-środek: `🟨pDJ⁺`;
+  JQ_c: Symbol("🟨JQ⁺"), // = "🟨QJ⁺"; trójkąt-rogi: `🟨pW″⁺`, `🟢pJ′⁺`, `🔵pQ′⁺`; punkt-środek: `🟨pJQ⁺`;
+  QD_c: Symbol("🟨QD⁺"), // = "🟨DQ⁺"; trójkąt-rogi: `🟨pW″⁺`, `🔵pQ′⁺`, `🔴pD′⁺`; punkt-środek: `🟨pQD⁺`;
   // SYMETRALNE POWIERZCHNIE OGRANICZONE SZEŚCIANEM: fhZ, fhY, fhX (sześcian), foT, foU, foV, foW (ośmiościan i rogi z fazami)
   fhZ_Z_b: Symbol("🔵fhZ Z⁰ hex"), // symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR′⁻`, `🔵pS′⁻`, `🔵pR′⁺`, `🔵pS′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`;
   fhY_Y_b: Symbol("🟢fhY Y⁰ hex"), // symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK′⁻`, `🟢pL′⁻`, `🟢pK′⁺`, `🟢pL′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`;
@@ -161,6 +186,31 @@ keys.add({
   pG_1_a: Symbol("🟢pG′⁻"), // środek "🟪🟢ty⁻⁻ ffh" (między "🔴pE′⁻" a "🔵pR′⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🟢pY⁻";
   pA_1_a: Symbol("🔴pA′⁻"), // środek "🟪🔴tx⁻⁻ ffh" (między "🟢pK′⁻" a "🔵pR′⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔴pX⁻";
 
+  // środki trójkątów w rogach sześcianu: kolor i litery jak trójkąt; leżą na osiach przez ⚫p0 (zapis wspak po "=")
+  pAG_a: Symbol("🟪pAG⁻"), // = "🟪pGA⁻"; środek "🟪AG⁻" na "🟪ag";
+  pGM_a: Symbol("🟪pGM⁻"), // = "🟪pMG⁻"; środek "🟪GM⁻" na "🟪gm";
+  pMA_a: Symbol("🟪pMA⁻"), // = "🟪pAM⁻"; środek "🟪MA⁻" na "🟪ma";
+  pBH_a: Symbol("⬜pBH⁻"), // = "⬜pHB⁻"; środek "⬜BH⁻" na "⬜bh";
+  pHN_a: Symbol("⬜pHN⁻"), // = "⬜pNH⁻"; środek "⬜HN⁻" na "⬜hn";
+  pNB_a: Symbol("⬜pNB⁻"), // = "⬜pBN⁻"; środek "⬜NB⁻" na "⬜nb";
+  pCI_a: Symbol("🟫pCI⁻"), // = "🟫pIC⁻"; środek "🟫CI⁻" na "🟫ci";
+  pIP_a: Symbol("🟫pIP⁻"), // = "🟫pPI⁻"; środek "🟫IP⁻" na "🟫ip";
+  pPC_a: Symbol("🟫pPC⁻"), // = "🟫pCP⁻"; środek "🟫PC⁻" na "🟫pc";
+  pDJ_a: Symbol("🟨pDJ⁻"), // = "🟨pJD⁻"; środek "🟨DJ⁻" na "🟨dj";
+  pJQ_a: Symbol("🟨pJQ⁻"), // = "🟨pQJ⁻"; środek "🟨JQ⁻" na "🟨jq";
+  pQD_a: Symbol("🟨pQD⁻"), // = "🟨pDQ⁻"; środek "🟨QD⁻" na "🟨qd";
+  pAG_c: Symbol("🟪pAG⁺"), // = "🟪pGA⁺"; środek "🟪AG⁺" na "🟪ag";
+  pGM_c: Symbol("🟪pGM⁺"), // = "🟪pMG⁺"; środek "🟪GM⁺" na "🟪gm";
+  pMA_c: Symbol("🟪pMA⁺"), // = "🟪pAM⁺"; środek "🟪MA⁺" na "🟪ma";
+  pBH_c: Symbol("⬜pBH⁺"), // = "⬜pHB⁺"; środek "⬜BH⁺" na "⬜bh";
+  pHN_c: Symbol("⬜pHN⁺"), // = "⬜pNH⁺"; środek "⬜HN⁺" na "⬜hn";
+  pNB_c: Symbol("⬜pNB⁺"), // = "⬜pBN⁺"; środek "⬜NB⁺" na "⬜nb";
+  pCI_c: Symbol("🟫pCI⁺"), // = "🟫pIC⁺"; środek "🟫CI⁺" na "🟫ci";
+  pIP_c: Symbol("🟫pIP⁺"), // = "🟫pPI⁺"; środek "🟫IP⁺" na "🟫ip";
+  pPC_c: Symbol("🟫pPC⁺"), // = "🟫pCP⁺"; środek "🟫PC⁺" na "🟫pc";
+  pDJ_c: Symbol("🟨pDJ⁺"), // = "🟨pJD⁺"; środek "🟨DJ⁺" na "🟨dj";
+  pJQ_c: Symbol("🟨pJQ⁺"), // = "🟨pQJ⁺"; środek "🟨JQ⁺" na "🟨jq";
+  pQD_c: Symbol("🟨pQD⁺"), // = "🟨pDQ⁺"; środek "🟨QD⁺" na "🟨qd";
   // odcinki
   z: Symbol("🔵z"),
   y: Symbol("🟢y"),
@@ -188,6 +238,19 @@ keys.add({
   q: Symbol("🔵q"), // oś przez "🔵pQ′⁻", "🔵pQ⁻", "⚫p0", "🔵pQ⁺", "🔵pQ′⁺";
   r: Symbol("🔵r"), // oś przez "🔵pR′⁻", "🔵pR⁻", "⚫p0", "🔵pR⁺", "🔵pR′⁺";
   s: Symbol("🔵s"), // oś przez "🔵pS′⁻", "🔵pS⁻", "⚫p0", "🔵pS⁺", "🔵pS′⁺";
+  // osie przez ⚫p0 i środki trójkątów w rogach sześcianu: kolor rogu, litery trójkąta (zapis wspak po "=")
+  ag: Symbol("🟪ag"), // = "🟪ga"; oś przez "🟪pAG⁻", "⚫p0", "🟪pAG⁺";
+  gm: Symbol("🟪gm"), // = "🟪mg"; oś przez "🟪pGM⁻", "⚫p0", "🟪pGM⁺";
+  ma: Symbol("🟪ma"), // = "🟪am"; oś przez "🟪pMA⁻", "⚫p0", "🟪pMA⁺";
+  bh: Symbol("⬜bh"), // = "⬜hb"; oś przez "⬜pBH⁻", "⚫p0", "⬜pBH⁺";
+  hn: Symbol("⬜hn"), // = "⬜nh"; oś przez "⬜pHN⁻", "⚫p0", "⬜pHN⁺";
+  nb: Symbol("⬜nb"), // = "⬜bn"; oś przez "⬜pNB⁻", "⚫p0", "⬜pNB⁺";
+  ci: Symbol("🟫ci"), // = "🟫ic"; oś przez "🟫pCI⁻", "⚫p0", "🟫pCI⁺";
+  ip: Symbol("🟫ip"), // = "🟫pi"; oś przez "🟫pIP⁻", "⚫p0", "🟫pIP⁺";
+  pc: Symbol("🟫pc"), // = "🟫cp"; oś przez "🟫pPC⁻", "⚫p0", "🟫pPC⁺";
+  dj: Symbol("🟨dj"), // = "🟨jd"; oś przez "🟨pDJ⁻", "⚫p0", "🟨pDJ⁺";
+  jq: Symbol("🟨jq"), // = "🟨qj"; oś przez "🟨pJQ⁻", "⚫p0", "🟨pJQ⁺";
+  qd: Symbol("🟨qd"), // = "🟨dq"; oś przez "🟨pQD⁻", "⚫p0", "🟨pQD⁺";
   zu_hex: Symbol("🔵⬜zu hex"),
   zw_hex: Symbol("🔵🟨zw hex"),
   zv_hex: Symbol("🔵🟫zv hex"),
@@ -428,6 +491,30 @@ points.add((λ: number) => [
   [[`-${λ}/2` , `-${λ}/2` , -λ        ], K.pM_1_a], //Symbol("🔵pM′⁻"),
   [[`-${λ}/2` , -λ        , `-${λ}/2` ], K.pG_1_a], //Symbol("🟢pG′⁻"),
   [[-λ        , `-${λ}/2` , `-${λ}/2` ], K.pA_1_a], //Symbol("🔴pA′⁻"),
+  [[`-${5*λ}/6` , `-${5*λ}/6` , `-${2*λ}/3` ], K.pAG_a], //Symbol("🟪pAG⁻"),
+  [[`-${2*λ}/3` , `-${5*λ}/6` , `-${5*λ}/6` ], K.pGM_a], //Symbol("🟪pGM⁻"),
+  [[`-${5*λ}/6` , `-${2*λ}/3` , `-${5*λ}/6` ], K.pMA_a], //Symbol("🟪pMA⁻"),
+  [[`-${5*λ}/6` , `${5*λ}/6`  , `${2*λ}/3`  ], K.pBH_a], //Symbol("⬜pBH⁻"),
+  [[`-${2*λ}/3` , `${5*λ}/6`  , `${5*λ}/6`  ], K.pHN_a], //Symbol("⬜pHN⁻"),
+  [[`-${5*λ}/6` , `${2*λ}/3`  , `${5*λ}/6`  ], K.pNB_a], //Symbol("⬜pNB⁻"),
+  [[`${5*λ}/6`  , `-${5*λ}/6` , `${2*λ}/3`  ], K.pCI_a], //Symbol("🟫pCI⁻"),
+  [[`${2*λ}/3`  , `-${5*λ}/6` , `${5*λ}/6`  ], K.pIP_a], //Symbol("🟫pIP⁻"),
+  [[`${5*λ}/6`  , `-${2*λ}/3` , `${5*λ}/6`  ], K.pPC_a], //Symbol("🟫pPC⁻"),
+  [[`${5*λ}/6`  , `${5*λ}/6`  , `-${2*λ}/3` ], K.pDJ_a], //Symbol("🟨pDJ⁻"),
+  [[`${2*λ}/3`  , `${5*λ}/6`  , `-${5*λ}/6` ], K.pJQ_a], //Symbol("🟨pJQ⁻"),
+  [[`${5*λ}/6`  , `${2*λ}/3`  , `-${5*λ}/6` ], K.pQD_a], //Symbol("🟨pQD⁻"),
+  [[`${5*λ}/6`  , `${5*λ}/6`  , `${2*λ}/3`  ], K.pAG_c], //Symbol("🟪pAG⁺"),
+  [[`${2*λ}/3`  , `${5*λ}/6`  , `${5*λ}/6`  ], K.pGM_c], //Symbol("🟪pGM⁺"),
+  [[`${5*λ}/6`  , `${2*λ}/3`  , `${5*λ}/6`  ], K.pMA_c], //Symbol("🟪pMA⁺"),
+  [[`${5*λ}/6`  , `-${5*λ}/6` , `-${2*λ}/3` ], K.pBH_c], //Symbol("⬜pBH⁺"),
+  [[`${2*λ}/3`  , `-${5*λ}/6` , `-${5*λ}/6` ], K.pHN_c], //Symbol("⬜pHN⁺"),
+  [[`${5*λ}/6`  , `-${2*λ}/3` , `-${5*λ}/6` ], K.pNB_c], //Symbol("⬜pNB⁺"),
+  [[`-${5*λ}/6` , `${5*λ}/6`  , `-${2*λ}/3` ], K.pCI_c], //Symbol("🟫pCI⁺"),
+  [[`-${2*λ}/3` , `${5*λ}/6`  , `-${5*λ}/6` ], K.pIP_c], //Symbol("🟫pIP⁺"),
+  [[`-${5*λ}/6` , `${2*λ}/3`  , `-${5*λ}/6` ], K.pPC_c], //Symbol("🟫pPC⁺"),
+  [[`-${5*λ}/6` , `-${5*λ}/6` , `${2*λ}/3`  ], K.pDJ_c], //Symbol("🟨pDJ⁺"),
+  [[`-${2*λ}/3` , `-${5*λ}/6` , `${5*λ}/6`  ], K.pJQ_c], //Symbol("🟨pJQ⁺"),
+  [[`-${5*λ}/6` , `-${2*λ}/3` , `${5*λ}/6`  ], K.pQD_c], //Symbol("🟨pQD⁺"),
 ], SKALA);
 points.addKeys(() => [[0, K.p0]]); // ⚫p0 (to samo: [[0, 0, 0], K.p0])
 // [początek, koniec, dzielniki?, klucz?]; więcej zmiennych — więcej parametrów:
@@ -460,6 +547,18 @@ segments.add((λ: number) => [
   [[`${λ}/2` , `${λ}/2` , -λ       ], [`-${λ}/2`, `-${λ}/2`, λ        ], [4, 6], K.q], //Symbol("🔵q"),
   [[-λ       , -λ       , 0        ], [λ        , λ        , 0        ], [4, 6], K.r], //Symbol("🔵r"),
   [[-λ       , λ        , 0        ], [λ        , -λ       , 0        ], [4, 6], K.s], //Symbol("🔵s"),
+  [[`-${5*λ}/6` , `-${5*λ}/6` , `-${2*λ}/3` ], [`${5*λ}/6`  , `${5*λ}/6`  , `${2*λ}/3`  ], [4, 6], K.ag], //Symbol("🟪ag"),
+  [[`-${2*λ}/3` , `-${5*λ}/6` , `-${5*λ}/6` ], [`${2*λ}/3`  , `${5*λ}/6`  , `${5*λ}/6`  ], [4, 6], K.gm], //Symbol("🟪gm"),
+  [[`-${5*λ}/6` , `-${2*λ}/3` , `-${5*λ}/6` ], [`${5*λ}/6`  , `${2*λ}/3`  , `${5*λ}/6`  ], [4, 6], K.ma], //Symbol("🟪ma"),
+  [[`-${5*λ}/6` , `${5*λ}/6`  , `${2*λ}/3`  ], [`${5*λ}/6`  , `-${5*λ}/6` , `-${2*λ}/3` ], [4, 6], K.bh], //Symbol("⬜bh"),
+  [[`-${2*λ}/3` , `${5*λ}/6`  , `${5*λ}/6`  ], [`${2*λ}/3`  , `-${5*λ}/6` , `-${5*λ}/6` ], [4, 6], K.hn], //Symbol("⬜hn"),
+  [[`-${5*λ}/6` , `${2*λ}/3`  , `${5*λ}/6`  ], [`${5*λ}/6`  , `-${2*λ}/3` , `-${5*λ}/6` ], [4, 6], K.nb], //Symbol("⬜nb"),
+  [[`${5*λ}/6`  , `-${5*λ}/6` , `${2*λ}/3`  ], [`-${5*λ}/6` , `${5*λ}/6`  , `-${2*λ}/3` ], [4, 6], K.ci], //Symbol("🟫ci"),
+  [[`${2*λ}/3`  , `-${5*λ}/6` , `${5*λ}/6`  ], [`-${2*λ}/3` , `${5*λ}/6`  , `-${5*λ}/6` ], [4, 6], K.ip], //Symbol("🟫ip"),
+  [[`${5*λ}/6`  , `-${2*λ}/3` , `${5*λ}/6`  ], [`-${5*λ}/6` , `${2*λ}/3`  , `-${5*λ}/6` ], [4, 6], K.pc], //Symbol("🟫pc"),
+  [[`${5*λ}/6`  , `${5*λ}/6`  , `-${2*λ}/3` ], [`-${5*λ}/6` , `-${5*λ}/6` , `${2*λ}/3`  ], [4, 6], K.dj], //Symbol("🟨dj"),
+  [[`${2*λ}/3`  , `${5*λ}/6`  , `-${5*λ}/6` ], [`-${2*λ}/3` , `-${5*λ}/6` , `${5*λ}/6`  ], [4, 6], K.jq], //Symbol("🟨jq"),
+  [[`${5*λ}/6`  , `${2*λ}/3`  , `-${5*λ}/6` ], [`-${5*λ}/6` , `-${2*λ}/3` , `${5*λ}/6`  ], [4, 6], K.qd], //Symbol("🟨qd"),
 
   [[ λ, -λ, -λ], [ λ, -λ, λ], [4, 6], K.zu_hex], //Symbol("🔵⬜zu hex"),
   [[-λ, -λ, -λ], [-λ, -λ, λ], [4, 6], K.zw_hex], //Symbol("🔵🟨zw hex"),
@@ -589,6 +688,31 @@ polygons.add((λ: number) => [
   [[[ 0,  λ, -λ], [ λ,  0, -λ], [ λ,  λ,  0]], K.ffh6_W_1_a], //Symbol("🟨ffh6 W′⁻ faz"),
   [[[ 0, -λ, -λ], [ λ,  0, -λ], [ λ, -λ,  0]], K.ffh7_U_1_c], //Symbol("⬜ffh7 U′⁺ faz"),
   [[[ 0,  λ,  λ], [-λ,  0,  λ], [-λ,  λ,  0]], K.ffh8_U_1_a], //Symbol("⬜ffh8 U′⁻ faz"),
+
+  [[[-λ       , -λ       , -λ       ], [-λ       , `-${λ}/2`, `-${λ}/2`], [`-${λ}/2`, -λ       , `-${λ}/2`]], K.AG_a], //Symbol("🟪AG⁻"),
+  [[[-λ       , -λ       , -λ       ], [`-${λ}/2`, -λ       , `-${λ}/2`], [`-${λ}/2`, `-${λ}/2`, -λ       ]], K.GM_a], //Symbol("🟪GM⁻"),
+  [[[-λ       , -λ       , -λ       ], [`-${λ}/2`, `-${λ}/2`, -λ       ], [-λ       , `-${λ}/2`, `-${λ}/2`]], K.MA_a], //Symbol("🟪MA⁻"),
+  [[[-λ       , λ        , λ        ], [-λ       , `${λ}/2` , `${λ}/2` ], [`-${λ}/2`, λ        , `${λ}/2` ]], K.BH_a], //Symbol("⬜BH⁻"),
+  [[[-λ       , λ        , λ        ], [`-${λ}/2`, λ        , `${λ}/2` ], [`-${λ}/2`, `${λ}/2` , λ        ]], K.HN_a], //Symbol("⬜HN⁻"),
+  [[[-λ       , λ        , λ        ], [`-${λ}/2`, `${λ}/2` , λ        ], [-λ       , `${λ}/2` , `${λ}/2` ]], K.NB_a], //Symbol("⬜NB⁻"),
+  [[[λ        , -λ       , λ        ], [λ        , `-${λ}/2`, `${λ}/2` ], [`${λ}/2` , -λ       , `${λ}/2` ]], K.CI_a], //Symbol("🟫CI⁻"),
+  [[[λ        , -λ       , λ        ], [`${λ}/2` , -λ       , `${λ}/2` ], [`${λ}/2` , `-${λ}/2`, λ        ]], K.IP_a], //Symbol("🟫IP⁻"),
+  [[[λ        , -λ       , λ        ], [`${λ}/2` , `-${λ}/2`, λ        ], [λ        , `-${λ}/2`, `${λ}/2` ]], K.PC_a], //Symbol("🟫PC⁻"),
+  [[[λ        , λ        , -λ       ], [λ        , `${λ}/2` , `-${λ}/2`], [`${λ}/2` , λ        , `-${λ}/2`]], K.DJ_a], //Symbol("🟨DJ⁻"),
+  [[[λ        , λ        , -λ       ], [`${λ}/2` , λ        , `-${λ}/2`], [`${λ}/2` , `${λ}/2` , -λ       ]], K.JQ_a], //Symbol("🟨JQ⁻"),
+  [[[λ        , λ        , -λ       ], [`${λ}/2` , `${λ}/2` , -λ       ], [λ        , `${λ}/2` , `-${λ}/2`]], K.QD_a], //Symbol("🟨QD⁻"),
+  [[[λ        , λ        , λ        ], [λ        , `${λ}/2` , `${λ}/2` ], [`${λ}/2` , λ        , `${λ}/2` ]], K.AG_c], //Symbol("🟪AG⁺"),
+  [[[λ        , λ        , λ        ], [`${λ}/2` , λ        , `${λ}/2` ], [`${λ}/2` , `${λ}/2` , λ        ]], K.GM_c], //Symbol("🟪GM⁺"),
+  [[[λ        , λ        , λ        ], [`${λ}/2` , `${λ}/2` , λ        ], [λ        , `${λ}/2` , `${λ}/2` ]], K.MA_c], //Symbol("🟪MA⁺"),
+  [[[λ        , -λ       , -λ       ], [λ        , `-${λ}/2`, `-${λ}/2`], [`${λ}/2` , -λ       , `-${λ}/2`]], K.BH_c], //Symbol("⬜BH⁺"),
+  [[[λ        , -λ       , -λ       ], [`${λ}/2` , -λ       , `-${λ}/2`], [`${λ}/2` , `-${λ}/2`, -λ       ]], K.HN_c], //Symbol("⬜HN⁺"),
+  [[[λ        , -λ       , -λ       ], [`${λ}/2` , `-${λ}/2`, -λ       ], [λ        , `-${λ}/2`, `-${λ}/2`]], K.NB_c], //Symbol("⬜NB⁺"),
+  [[[-λ       , λ        , -λ       ], [-λ       , `${λ}/2` , `-${λ}/2`], [`-${λ}/2`, λ        , `-${λ}/2`]], K.CI_c], //Symbol("🟫CI⁺"),
+  [[[-λ       , λ        , -λ       ], [`-${λ}/2`, λ        , `-${λ}/2`], [`-${λ}/2`, `${λ}/2` , -λ       ]], K.IP_c], //Symbol("🟫IP⁺"),
+  [[[-λ       , λ        , -λ       ], [`-${λ}/2`, `${λ}/2` , -λ       ], [-λ       , `${λ}/2` , `-${λ}/2`]], K.PC_c], //Symbol("🟫PC⁺"),
+  [[[-λ       , -λ       , λ        ], [-λ       , `-${λ}/2`, `${λ}/2` ], [`-${λ}/2`, -λ       , `${λ}/2` ]], K.DJ_c], //Symbol("🟨DJ⁺"),
+  [[[-λ       , -λ       , λ        ], [`-${λ}/2`, -λ       , `${λ}/2` ], [`-${λ}/2`, `-${λ}/2`, λ        ]], K.JQ_c], //Symbol("🟨JQ⁺"),
+  [[[-λ       , -λ       , λ        ], [`-${λ}/2`, `-${λ}/2`, λ        ], [-λ       , `-${λ}/2`, `${λ}/2` ]], K.QD_c], //Symbol("🟨QD⁺"),
 
   [[[-λ, -λ,  0], [-λ,  λ,  0], [ λ,  λ,  0], [ λ, -λ,  0]], K.fhZ_Z_b], //Symbol("🔵fhZ Z⁰ hex"),
   [[[-λ,  0, -λ], [ λ,  0, -λ], [ λ,  0,  λ], [-λ,  0,  λ]], K.fhY_Y_b], //Symbol("🟢fhY Y⁰ hex"),

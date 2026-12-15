@@ -1,16 +1,21 @@
 {
-  "deno.enable": true,
-  "deno.lint": true,
-  "deno.config": "./deno.json",
-  "js/ts.experimental.useTsgo": true,
-  "files.associations": {
-    "deno.json": "jsonc"
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "denoland.vscode-deno"
-  },
-  "[typescript]": {
-    "editor.defaultFormatter": "denoland.vscode-deno"
-  },
-  "diffEditor.renderSideBySide": false
+	"deno.enable": true,
+	"deno.lint": true,
+	"deno.config": "./deno.json",
+	"js/ts.experimental.useTsgo": true,
+	"files.associations": {
+		"deno.json": "jsonc"
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "denoland.vscode-deno"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "denoland.vscode-deno"
+	},
+	"diffEditor.renderSideBySide": false,
+	"[html]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"html.format.wrapLineLength": 500,
+	"html.format.wrapAttributes": "preserve-aligned"
 }

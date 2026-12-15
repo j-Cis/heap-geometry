@@ -104,6 +104,30 @@
   <point hue="⬜" let="pU′⁺" x="⅔λ" y="-⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
   <point hue="🟫" let="pV′⁺" x="-⅔λ" y="⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
   <point hue="🟨" let="pW′⁺" x="-⅔λ" y="-⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
+  <point hue="🟪" let="pAG⁻" x="-5λ/6" y="-5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pGA⁻" />
+  <point hue="🟪" let="pGM⁻" x="-2λ/3" y="-5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pMG⁻" />
+  <point hue="🟪" let="pMA⁻" x="-5λ/6" y="-2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pAM⁻" />
+  <point hue="⬜" let="pBH⁻" x="-5λ/6" y="5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pHB⁻" />
+  <point hue="⬜" let="pHN⁻" x="-2λ/3" y="5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pNH⁻" />
+  <point hue="⬜" let="pNB⁻" x="-5λ/6" y="2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pBN⁻" />
+  <point hue="🟫" let="pCI⁻" x="5λ/6" y="-5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pIC⁻" />
+  <point hue="🟫" let="pIP⁻" x="2λ/3" y="-5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pPI⁻" />
+  <point hue="🟫" let="pPC⁻" x="5λ/6" y="-2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pCP⁻" />
+  <point hue="🟨" let="pDJ⁻" x="5λ/6" y="5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pJD⁻" />
+  <point hue="🟨" let="pJQ⁻" x="2λ/3" y="5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pQJ⁻" />
+  <point hue="🟨" let="pQD⁻" x="5λ/6" y="2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pDQ⁻" />
+  <point hue="🟪" let="pAG⁺" x="5λ/6" y="5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pGA⁺" />
+  <point hue="🟪" let="pGM⁺" x="2λ/3" y="5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pMG⁺" />
+  <point hue="🟪" let="pMA⁺" x="5λ/6" y="2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pAM⁺" />
+  <point hue="⬜" let="pBH⁺" x="5λ/6" y="-5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pHB⁺" />
+  <point hue="⬜" let="pHN⁺" x="2λ/3" y="-5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pNH⁺" />
+  <point hue="⬜" let="pNB⁺" x="5λ/6" y="-2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pBN⁺" />
+  <point hue="🟫" let="pCI⁺" x="-5λ/6" y="5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pIC⁺" />
+  <point hue="🟫" let="pIP⁺" x="-2λ/3" y="5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pPI⁺" />
+  <point hue="🟫" let="pPC⁺" x="-5λ/6" y="2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pCP⁺" />
+  <point hue="🟨" let="pDJ⁺" x="-5λ/6" y="-5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pJD⁺" />
+  <point hue="🟨" let="pJQ⁺" x="-2λ/3" y="-5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pQJ⁺" />
+  <point hue="🟨" let="pQD⁺" x="-5λ/6" y="-2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pDQ⁺" />
  </geometry>
 
  <geometry dim="1">
@@ -132,6 +156,18 @@
   <axis hue="🔵" let="n" role="oś" belongs="faza" />
   <axis hue="🔵" let="p" role="oś" belongs="faza" />
   <axis hue="🔵" let="q" role="oś" belongs="faza" />
+  <axis hue="🟪" let="ag" role="oś" belongs="sześcian faza" alias="ga" />
+  <axis hue="🟪" let="gm" role="oś" belongs="sześcian faza" alias="mg" />
+  <axis hue="🟪" let="ma" role="oś" belongs="sześcian faza" alias="am" />
+  <axis hue="⬜" let="bh" role="oś" belongs="sześcian faza" alias="hb" />
+  <axis hue="⬜" let="hn" role="oś" belongs="sześcian faza" alias="nh" />
+  <axis hue="⬜" let="nb" role="oś" belongs="sześcian faza" alias="bn" />
+  <axis hue="🟫" let="ci" role="oś" belongs="sześcian faza" alias="ic" />
+  <axis hue="🟫" let="ip" role="oś" belongs="sześcian faza" alias="pi" />
+  <axis hue="🟫" let="pc" role="oś" belongs="sześcian faza" alias="cp" />
+  <axis hue="🟨" let="dj" role="oś" belongs="sześcian faza" alias="jd" />
+  <axis hue="🟨" let="jq" role="oś" belongs="sześcian faza" alias="qj" />
+  <axis hue="🟨" let="qd" role="oś" belongs="sześcian faza" alias="dq" />
   <line hue="🟪🔵🟢" let="tzy⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" />
   <line hue="⬜🔵🟢" let="uzy⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="tzy⁻⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" />
   <line hue="🟫🔵🟢" let="vzy⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" />
@@ -284,5 +320,29 @@
   <face hue="⬜" let="U′⁺" role="ściana" belongs="faza" />
   <face hue="🟫" let="V′⁺" role="ściana" belongs="faza" />
   <face hue="🟨" let="W′⁺" role="ściana" belongs="faza" />
+  <face hue="🟪" let="AG⁻" role="trójkąt" belongs="sześcian faza" alias="GA⁻" />
+  <face hue="🟪" let="GM⁻" role="trójkąt" belongs="sześcian faza" alias="MG⁻" />
+  <face hue="🟪" let="MA⁻" role="trójkąt" belongs="sześcian faza" alias="AM⁻" />
+  <face hue="⬜" let="BH⁻" role="trójkąt" belongs="sześcian faza" alias="HB⁻" />
+  <face hue="⬜" let="HN⁻" role="trójkąt" belongs="sześcian faza" alias="NH⁻" />
+  <face hue="⬜" let="NB⁻" role="trójkąt" belongs="sześcian faza" alias="BN⁻" />
+  <face hue="🟫" let="CI⁻" role="trójkąt" belongs="sześcian faza" alias="IC⁻" />
+  <face hue="🟫" let="IP⁻" role="trójkąt" belongs="sześcian faza" alias="PI⁻" />
+  <face hue="🟫" let="PC⁻" role="trójkąt" belongs="sześcian faza" alias="CP⁻" />
+  <face hue="🟨" let="DJ⁻" role="trójkąt" belongs="sześcian faza" alias="JD⁻" />
+  <face hue="🟨" let="JQ⁻" role="trójkąt" belongs="sześcian faza" alias="QJ⁻" />
+  <face hue="🟨" let="QD⁻" role="trójkąt" belongs="sześcian faza" alias="DQ⁻" />
+  <face hue="🟪" let="AG⁺" role="trójkąt" belongs="sześcian faza" alias="GA⁺" />
+  <face hue="🟪" let="GM⁺" role="trójkąt" belongs="sześcian faza" alias="MG⁺" />
+  <face hue="🟪" let="MA⁺" role="trójkąt" belongs="sześcian faza" alias="AM⁺" />
+  <face hue="⬜" let="BH⁺" role="trójkąt" belongs="sześcian faza" alias="HB⁺" />
+  <face hue="⬜" let="HN⁺" role="trójkąt" belongs="sześcian faza" alias="NH⁺" />
+  <face hue="⬜" let="NB⁺" role="trójkąt" belongs="sześcian faza" alias="BN⁺" />
+  <face hue="🟫" let="CI⁺" role="trójkąt" belongs="sześcian faza" alias="IC⁺" />
+  <face hue="🟫" let="IP⁺" role="trójkąt" belongs="sześcian faza" alias="PI⁺" />
+  <face hue="🟫" let="PC⁺" role="trójkąt" belongs="sześcian faza" alias="CP⁺" />
+  <face hue="🟨" let="DJ⁺" role="trójkąt" belongs="sześcian faza" alias="JD⁺" />
+  <face hue="🟨" let="JQ⁺" role="trójkąt" belongs="sześcian faza" alias="QJ⁺" />
+  <face hue="🟨" let="QD⁺" role="trójkąt" belongs="sześcian faza" alias="DQ⁺" />
  </geometry>
 </ŹRÓDŁO_NAZW>
