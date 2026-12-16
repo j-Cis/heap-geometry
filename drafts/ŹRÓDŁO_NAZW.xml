@@ -2,100 +2,100 @@
 <ŹRÓDŁO_NAZW>
 
  <geometry dim="3">
-  <platonic-solid-hexahedron id-key-0="sh1" symbol-0="sh1 hex" /><!-- sześcian foremny    środek w ⚫p0-->
-  <platonic-solid-octahedron id-key-0="so1" symbol-0="so1 oct" /><!-- ośmiościan foremny  środek w ⚫p0-->
-  <platonic-solid-tetrahedron id-key-0="st1" symbol-0="st1 tet" /><!-- czworościan foremny środek w ⚫🟪p0T″⁺ (3λ/4, 3λ/4, 3λ/4)    Półoś: 🟪t⁺-->
-  <platonic-solid-tetrahedron id-key-0="st2" symbol-0="st2 tet" /><!-- czworościan foremny środek w ⚫🟪p0T″⁻ (-3λ/4, -3λ/4, -3λ/4) Półoś: 🟪t⁻-->
-  <platonic-solid-tetrahedron id-key-0="st3" symbol-0="st3 tet" /><!-- czworościan foremny środek w ⚫🟫p0V″⁺ (-3λ/4, 3λ/4, -3λ/4)  Półoś: 🟫v⁺-->
-  <platonic-solid-tetrahedron id-key-0="st4" symbol-0="st4 tet" /><!-- czworościan foremny środek w ⚫🟫p0V″⁻ (3λ/4, -3λ/4, 3λ/4)   Półoś: 🟫v⁻-->
-  <platonic-solid-tetrahedron id-key-0="st5" symbol-0="st5 tet" /><!-- czworościan foremny środek w ⚫🟨p0W″⁺ (-3λ/4, -3λ/4, 3λ/4)  Półoś: 🟨w⁺-->
-  <platonic-solid-tetrahedron id-key-0="st6" symbol-0="st6 tet" /><!-- czworościan foremny środek w ⚫🟨p0W″⁻ (3λ/4, 3λ/4, -3λ/4)   Półoś: 🟨w⁻-->
-  <platonic-solid-tetrahedron id-key-0="st7" symbol-0="st7 tet" /><!-- czworościan foremny środek w ⚫⬜p0U″⁺ (3λ/4, -3λ/4, -3λ/4)  Półoś: ⬜u⁺-->
-  <platonic-solid-tetrahedron id-key-0="st8" symbol-0="st8 tet" /><!-- czworościan foremny środek w ⚫⬜p0U″⁻ (-3λ/4, 3λ/4, 3λ/4)   Półoś: ⬜u⁻-->
+  <platonic-solid-hexahedron id-key-0="sh1" symbol-0="sh1 hex" formula="|x| ≤ λ, |y| ≤ λ, |z| ≤ λ" /><!-- sześcian foremny    środek w ⚫p0-->
+  <platonic-solid-octahedron id-key-0="so1" symbol-0="so1 oct" formula="|x| + |y| + |z| ≤ λ" /><!-- ośmiościan foremny  środek w ⚫p0-->
+  <platonic-solid-tetrahedron id-key-0="st1" symbol-0="st1 tet" formula="x + y + z ≥ 2λ, x + y - z ≤ λ, -x + y + z ≤ λ, x - y + z ≤ λ" /><!-- czworościan foremny środek w ⚫🟪p0T″⁺ (3λ/4, 3λ/4, 3λ/4)    Półoś: 🟪t⁺-->
+  <platonic-solid-tetrahedron id-key-0="st2" symbol-0="st2 tet" formula="-x - y - z ≥ 2λ, -x - y + z ≤ λ, x - y - z ≤ λ, -x + y - z ≤ λ" /><!-- czworościan foremny środek w ⚫🟪p0T″⁻ (-3λ/4, -3λ/4, -3λ/4) Półoś: 🟪t⁻-->
+  <platonic-solid-tetrahedron id-key-0="st3" symbol-0="st3 tet" formula="-x + y - z ≥ 2λ, -x + y + z ≤ λ, x + y - z ≤ λ, -x - y - z ≤ λ" /><!-- czworościan foremny środek w ⚫🟫p0V″⁺ (-3λ/4, 3λ/4, -3λ/4)  Półoś: 🟫v⁺-->
+  <platonic-solid-tetrahedron id-key-0="st4" symbol-0="st4 tet" formula="x - y + z ≥ 2λ, x - y - z ≤ λ, -x - y + z ≤ λ, x + y + z ≤ λ" /><!-- czworościan foremny środek w ⚫🟫p0V″⁻ (3λ/4, -3λ/4, 3λ/4)   Półoś: 🟫v⁻-->
+  <platonic-solid-tetrahedron id-key-0="st5" symbol-0="st5 tet" formula="-x - y + z ≥ 2λ, -x - y - z ≤ λ, x - y + z ≤ λ, -x + y + z ≤ λ" /><!-- czworościan foremny środek w ⚫🟨p0W″⁺ (-3λ/4, -3λ/4, 3λ/4)  Półoś: 🟨w⁺-->
+  <platonic-solid-tetrahedron id-key-0="st6" symbol-0="st6 tet" formula="x + y - z ≥ 2λ, x + y + z ≤ λ, -x + y - z ≤ λ, x - y - z ≤ λ" /><!-- czworościan foremny środek w ⚫🟨p0W″⁻ (3λ/4, 3λ/4, -3λ/4)   Półoś: 🟨w⁻-->
+  <platonic-solid-tetrahedron id-key-0="st7" symbol-0="st7 tet" formula="x - y - z ≥ 2λ, x - y + z ≤ λ, -x - y - z ≤ λ, x + y - z ≤ λ" /><!-- czworościan foremny środek w ⚫⬜p0U″⁺ (3λ/4, -3λ/4, -3λ/4)  Półoś: ⬜u⁺-->
+  <platonic-solid-tetrahedron id-key-0="st8" symbol-0="st8 tet" formula="-x + y + z ≥ 2λ, -x + y - z ≤ λ, x + y + z ≤ λ, -x - y + z ≤ λ" /><!-- czworościan foremny środek w ⚫⬜p0U″⁻ (-3λ/4, 3λ/4, 3λ/4)   Półoś: ⬜u⁻-->
 </geometry>
 
  <geometry dim="2" role="ściana" belongs="sześcian-foremny">
-  <face id-key-0="fh1_Z_c" hue="🔵" let="Z⁺" symbol-0="🔵fh1 Z⁺ hex"/><!-- kwadrat-rogi: `⬜pU‴⁻`, `🟨pW‴⁺`, `🟫pV‴⁻`, `🟪pT‴⁺`; punkt-środek: `🔵pZ⁺`; krawędzie: `🟢🟨yw hex`,`🟢🟪yt hex`,`🔴🟨xw hex`,`🔴🟪xt hex`; -->
-  <face id-key-0="fh2_Z_a" hue="🔵" let="Z⁻" symbol-0="🔵fh2 Z⁻ hex"/><!-- kwadrat-rogi: `⬜pU‴⁺`, `🟨pW‴⁻`, `🟫pV‴⁺`, `🟪pT‴⁻`; punkt-środek: `🔵pZ⁻`; krawędzie: `🟢⬜yu hex`,`🟢🟫yv hex`,`🔴⬜xu hex`,`🔴🟫xv hex`; -->
-  <face id-key-0="fh3_Y_c" hue="🟢" let="Y⁺" symbol-0="🟢fh3 Y⁺ hex"/><!-- kwadrat-rogi: `⬜pU‴⁻`, `🟫pV‴⁺`, `🟨pW‴⁻`, `🟪pT‴⁺`; punkt-środek: `🟢pY⁺`; krawędzie: `🔵🟫zv hex`,`🔵🟪zt hex`,`🔴🟫xv hex`,`🔴🟪xt hex`; -->
-  <face id-key-0="fh4_Y_a" hue="🟢" let="Y⁻" symbol-0="🟢fh4 Y⁻ hex"/><!-- kwadrat-rogi: `⬜pU‴⁺`, `🟫pV‴⁻`, `🟨pW‴⁺`, `🟪pT‴⁻`; punkt-środek: `🟢pY⁻`; krawędzie: `🔵⬜zu hex`,`🔵🟨zw hex`,`🔴⬜xu hex`,`🔴🟨xw hex`; -->
-  <face id-key-0="fh5_X_c" hue="🔴" let="X⁺" symbol-0="🔴fh5 X⁺ hex"/><!-- kwadrat-rogi: `⬜pU‴⁺`, `🟨pW‴⁻`, `🟪pT‴⁺`, `🟫pV‴⁻`; punkt-środek: `🔴pX⁺`; krawędzie: `🔵⬜zu hex`,`🔵🟪zt hex`,`🟢⬜yu hex`,`🟢🟪yt hex`; -->
-  <face id-key-0="fh6_X_a" hue="🔴" let="X⁻" symbol-0="🔴fh6 X⁻ hex"/><!-- kwadrat-rogi: `⬜pU‴⁻`, `🟨pW‴⁺`, `🟪pT‴⁻`, `🟫pV‴⁺`; punkt-środek: `🔴pX⁻`; krawędzie: `🔵🟨zw hex`,`🔵🟫zv hex`,`🟢🟨yw hex`,`🟢🟫yv hex`; -->
+  <face id-key-0="fh1_Z_c" hue="🔵" let="Z⁺" symbol-0="🔵fh1 Z⁺ hex" formula="z - λ = 0" /><!-- kwadrat-rogi: `⬜pU‴⁻`, `🟨pW‴⁺`, `🟫pV‴⁻`, `🟪pT‴⁺`; punkt-środek: `🔵pZ⁺`; krawędzie: `🟢🟨yw hex`,`🟢🟪yt hex`,`🔴🟨xw hex`,`🔴🟪xt hex`; -->
+  <face id-key-0="fh2_Z_a" hue="🔵" let="Z⁻" symbol-0="🔵fh2 Z⁻ hex" formula="-z - λ = 0" /><!-- kwadrat-rogi: `⬜pU‴⁺`, `🟨pW‴⁻`, `🟫pV‴⁺`, `🟪pT‴⁻`; punkt-środek: `🔵pZ⁻`; krawędzie: `🟢⬜yu hex`,`🟢🟫yv hex`,`🔴⬜xu hex`,`🔴🟫xv hex`; -->
+  <face id-key-0="fh3_Y_c" hue="🟢" let="Y⁺" symbol-0="🟢fh3 Y⁺ hex" formula="y - λ = 0" /><!-- kwadrat-rogi: `⬜pU‴⁻`, `🟫pV‴⁺`, `🟨pW‴⁻`, `🟪pT‴⁺`; punkt-środek: `🟢pY⁺`; krawędzie: `🔵🟫zv hex`,`🔵🟪zt hex`,`🔴🟫xv hex`,`🔴🟪xt hex`; -->
+  <face id-key-0="fh4_Y_a" hue="🟢" let="Y⁻" symbol-0="🟢fh4 Y⁻ hex" formula="-y - λ = 0" /><!-- kwadrat-rogi: `⬜pU‴⁺`, `🟫pV‴⁻`, `🟨pW‴⁺`, `🟪pT‴⁻`; punkt-środek: `🟢pY⁻`; krawędzie: `🔵⬜zu hex`,`🔵🟨zw hex`,`🔴⬜xu hex`,`🔴🟨xw hex`; -->
+  <face id-key-0="fh5_X_c" hue="🔴" let="X⁺" symbol-0="🔴fh5 X⁺ hex" formula="x - λ = 0" /><!-- kwadrat-rogi: `⬜pU‴⁺`, `🟨pW‴⁻`, `🟪pT‴⁺`, `🟫pV‴⁻`; punkt-środek: `🔴pX⁺`; krawędzie: `🔵⬜zu hex`,`🔵🟪zt hex`,`🟢⬜yu hex`,`🟢🟪yt hex`; -->
+  <face id-key-0="fh6_X_a" hue="🔴" let="X⁻" symbol-0="🔴fh6 X⁻ hex" formula="-x - λ = 0" /><!-- kwadrat-rogi: `⬜pU‴⁻`, `🟨pW‴⁺`, `🟪pT‴⁻`, `🟫pV‴⁺`; punkt-środek: `🔴pX⁻`; krawędzie: `🔵🟨zw hex`,`🔵🟫zv hex`,`🟢🟨yw hex`,`🟢🟫yv hex`; -->
  </geometry>
 
  <geometry dim="2" role="symetralna" belongs="sześcian-foremny">
-  <plane id-key-0="fhZ_Z_b" hue="💙" let="Z⁰" symbol-0="💙fhZ Z⁰ hex"/><!-- symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR′⁻`, `🔵pS′⁻`, `🔵pR′⁺`, `🔵pS′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`; -->
-  <plane id-key-0="fhY_Y_b" hue="💚" let="Y⁰" symbol-0="💚fhY Y⁰ hex"/><!-- symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK′⁻`, `🟢pL′⁻`, `🟢pK′⁺`, `🟢pL′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`; -->
-  <plane id-key-0="fhX_X_b" hue="❤️" let="X⁰" symbol-0="❤️fhX X⁰ hex"/><!-- symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pF′⁺`, `🔴pE′⁻`, `🔴pF′⁻`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`; -->
+  <plane id-key-0="fhZ_Z_b" hue="💙" let="Z⁰" symbol-0="💙fhZ Z⁰ hex" formula="z = 0" /><!-- symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR′⁻`, `🔵pS′⁻`, `🔵pR′⁺`, `🔵pS′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`; -->
+  <plane id-key-0="fhY_Y_b" hue="💚" let="Y⁰" symbol-0="💚fhY Y⁰ hex" formula="y = 0" /><!-- symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK′⁻`, `🟢pL′⁻`, `🟢pK′⁺`, `🟢pL′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`; -->
+  <plane id-key-0="fhX_X_b" hue="❤️" let="X⁰" symbol-0="❤️fhX X⁰ hex" formula="x = 0" /><!-- symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pF′⁺`, `🔴pE′⁻`, `🔴pF′⁻`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`; -->
  </geometry>
 
  <geometry dim="2" role="ściana" belongs="ośmiościan-foremny">
-  <face id-key-0="fo1_T_c" hue="🟪" let="T⁺" symbol-0="🟪fo1 T⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟪pT‴⁺`; krawędzie: `🟪🔵🟢tzy⁺⁺⁺ oct`=`🟪🟢🔵tyz⁺⁺⁺ oct`, `🟪🟢🔴tyx⁺⁺⁺ oct`=`🟪🔴🟢txy⁺⁺⁺ oct`, `🟪🔴🔵txz⁺⁺⁺ oct`=`🟪🔵🔴tzx⁺⁺⁺ oct`; -->
-  <face id-key-0="fo2_T_a" hue="🟪" let="T⁻" symbol-0="🟪fo2 T⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟪pT‴⁻`; krawędzie: `🟪🔵🟢tzy⁻⁻⁻ oct`=`🟪🟢🔵tyz⁻⁻⁻ oct`, `🟪🟢🔴tyx⁻⁻⁻ oct`=`🟪🔴🟢txy⁻⁻⁻ oct`, `🟪🔴🔵txz⁻⁻⁻ oct`=`🟪🔵🔴tzx⁻⁻⁻ oct`; -->
-  <face id-key-0="fo3_V_c" hue="🟫" let="V⁺" symbol-0="🟫fo3 V⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `🟫pV‴⁺`; krawędzie: `🟫🔵🟢vzy⁺⁻⁺ oct`=`🟫🟢🔵vyz⁺⁺⁻ oct`, `🟫🟢🔴vyx⁺⁺⁻ oct`=`🟫🔴🟢vxy⁺⁻⁺ oct`, `🟫🔴🔵vxz⁺⁻⁻ oct`=`🟫🔵🔴vzx⁺⁻⁻ oct`; -->
-  <face id-key-0="fo4_V_a" hue="🟫" let="V⁻" symbol-0="🟫fo4 V⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `🟫pV‴⁻`; krawędzie: `🟫🔵🟢vzy⁻⁺⁻ oct`=`🟫🟢🔵vyz⁻⁻⁺ oct`, `🟫🟢🔴vyx⁻⁻⁺ oct`=`🟫🔴🟢vxy⁻⁺⁻ oct`, `🟫🔴🔵vxz⁻⁺⁺ oct`=`🟫🔵🔴vzx⁻⁺⁺ oct`; -->
-  <face id-key-0="fo5_W_c" hue="🟨" let="W⁺" symbol-0="🟨fo5 W⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟨pW‴⁺`; krawędzie: `🟨🔵🟢wzy⁺⁺⁻ oct`=`🟨🟢🔵wyz⁺⁻⁺ oct`, `🟨🟢🔴wyx⁺⁻⁻ oct`=`🟨🔴🟢wxy⁺⁻⁻ oct`, `🟨🔴🔵wxz⁺⁻⁺ oct`=`🟨🔵🔴wzx⁺⁺⁻ oct`; -->
-  <face id-key-0="fo6_W_a" hue="🟨" let="W⁻" symbol-0="🟨fo6 W⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟨pW‴⁻`; krawędzie: `🟨🔵🟢wzy⁻⁻⁺ oct`=`🟨🟢🔵wyz⁻⁺⁻ oct`, `🟨🟢🔴wyx⁻⁺⁺ oct`=`🟨🔴🟢wxy⁻⁺⁺ oct`, `🟨🔴🔵wxz⁻⁺⁻ oct`=`🟨🔵🔴wzx⁻⁻⁺ oct`; -->
-  <face id-key-0="fo7_U_c" hue="⬜" let="U⁺" symbol-0="⬜fo7 U⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `⬜pU‴⁺`; krawędzie: `⬜🔵🟢uzy⁺⁻⁻ oct`=`⬜🟢🔵uyz⁺⁻⁻ oct`, `⬜🟢🔴uyx⁺⁻⁺ oct`=`⬜🔴🟢uxy⁺⁺⁻ oct`, `⬜🔴🔵uxz⁺⁺⁻ oct`=`⬜🔵🔴uzx⁺⁻⁺ oct`; -->
-  <face id-key-0="fo8_U_a" hue="⬜" let="U⁻" symbol-0="⬜fo8 U⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `⬜pU‴⁻`; krawędzie: `⬜🔵🟢uzy⁻⁺⁺ oct`=`⬜🟢🔵uyz⁻⁺⁺ oct`, `⬜🟢🔴uyx⁻⁺⁻ oct`=`⬜🔴🟢uxy⁻⁻⁺ oct`, `⬜🔴🔵uxz⁻⁻⁺ oct`=`⬜🔵🔴uzx⁻⁺⁻ oct`; -->
+  <face id-key-0="fo1_T_c" hue="🟪" let="T⁺" symbol-0="🟪fo1 T⁺ oct" formula="x + y + z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟪pT‴⁺`; krawędzie: `🟪🔵🟢tzy⁺⁺⁺ oct`=`🟪🟢🔵tyz⁺⁺⁺ oct`, `🟪🟢🔴tyx⁺⁺⁺ oct`=`🟪🔴🟢txy⁺⁺⁺ oct`, `🟪🔴🔵txz⁺⁺⁺ oct`=`🟪🔵🔴tzx⁺⁺⁺ oct`; -->
+  <face id-key-0="fo2_T_a" hue="🟪" let="T⁻" symbol-0="🟪fo2 T⁻ oct" formula="-x - y - z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟪pT‴⁻`; krawędzie: `🟪🔵🟢tzy⁻⁻⁻ oct`=`🟪🟢🔵tyz⁻⁻⁻ oct`, `🟪🟢🔴tyx⁻⁻⁻ oct`=`🟪🔴🟢txy⁻⁻⁻ oct`, `🟪🔴🔵txz⁻⁻⁻ oct`=`🟪🔵🔴tzx⁻⁻⁻ oct`; -->
+  <face id-key-0="fo3_V_c" hue="🟫" let="V⁺" symbol-0="🟫fo3 V⁺ oct" formula="-x + y - z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `🟫pV‴⁺`; krawędzie: `🟫🔵🟢vzy⁺⁻⁺ oct`=`🟫🟢🔵vyz⁺⁺⁻ oct`, `🟫🟢🔴vyx⁺⁺⁻ oct`=`🟫🔴🟢vxy⁺⁻⁺ oct`, `🟫🔴🔵vxz⁺⁻⁻ oct`=`🟫🔵🔴vzx⁺⁻⁻ oct`; -->
+  <face id-key-0="fo4_V_a" hue="🟫" let="V⁻" symbol-0="🟫fo4 V⁻ oct" formula="x - y + z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `🟫pV‴⁻`; krawędzie: `🟫🔵🟢vzy⁻⁺⁻ oct`=`🟫🟢🔵vyz⁻⁻⁺ oct`, `🟫🟢🔴vyx⁻⁻⁺ oct`=`🟫🔴🟢vxy⁻⁺⁻ oct`, `🟫🔴🔵vxz⁻⁺⁺ oct`=`🟫🔵🔴vzx⁻⁺⁺ oct`; -->
+  <face id-key-0="fo5_W_c" hue="🟨" let="W⁺" symbol-0="🟨fo5 W⁺ oct" formula="-x - y + z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟨pW‴⁺`; krawędzie: `🟨🔵🟢wzy⁺⁺⁻ oct`=`🟨🟢🔵wyz⁺⁻⁺ oct`, `🟨🟢🔴wyx⁺⁻⁻ oct`=`🟨🔴🟢wxy⁺⁻⁻ oct`, `🟨🔴🔵wxz⁺⁻⁺ oct`=`🟨🔵🔴wzx⁺⁺⁻ oct`; -->
+  <face id-key-0="fo6_W_a" hue="🟨" let="W⁻" symbol-0="🟨fo6 W⁻ oct" formula="x + y - z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟨pW‴⁻`; krawędzie: `🟨🔵🟢wzy⁻⁻⁺ oct`=`🟨🟢🔵wyz⁻⁺⁻ oct`, `🟨🟢🔴wyx⁻⁺⁺ oct`=`🟨🔴🟢wxy⁻⁺⁺ oct`, `🟨🔴🔵wxz⁻⁺⁻ oct`=`🟨🔵🔴wzx⁻⁻⁺ oct`; -->
+  <face id-key-0="fo7_U_c" hue="⬜" let="U⁺" symbol-0="⬜fo7 U⁺ oct" formula="x - y - z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `⬜pU‴⁺`; krawędzie: `⬜🔵🟢uzy⁺⁻⁻ oct`=`⬜🟢🔵uyz⁺⁻⁻ oct`, `⬜🟢🔴uyx⁺⁻⁺ oct`=`⬜🔴🟢uxy⁺⁺⁻ oct`, `⬜🔴🔵uxz⁺⁺⁻ oct`=`⬜🔵🔴uzx⁺⁻⁺ oct`; -->
+  <face id-key-0="fo8_U_a" hue="⬜" let="U⁻" symbol-0="⬜fo8 U⁻ oct" formula="-x + y + z - λ = 0" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `⬜pU‴⁻`; krawędzie: `⬜🔵🟢uzy⁻⁺⁺ oct`=`⬜🟢🔵uyz⁻⁺⁺ oct`, `⬜🟢🔴uyx⁻⁺⁻ oct`=`⬜🔴🟢uxy⁻⁻⁺ oct`, `⬜🔴🔵uxz⁻⁻⁺ oct`=`⬜🔵🔴uzx⁻⁺⁻ oct`; -->
  </geometry>
 
  <geometry dim="2" role="symetralna" belongs="ośmiościan-foremny">
-  <plane id-key-0="foT_T_b" hue="💜" let="T⁰" symbol-0="💜foT T⁰ oct" /><!-- symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ft1.1 T′⁺ tet` i `🟪ft2.1 T′⁻ tet`; sześciokąt-rogi: `🔵pS′⁺`, `🟢pL′⁻`, `🔴pF′⁺`, `🔵pS′⁻`, `🟢pL′⁺`, `🔴pF′⁻`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁺ oct`,`🟨🔵wz⁻⁻ oct`,`🟫🟢vy⁺⁺ oct`,`⬜🔴ux⁻⁻ oct`,`🟨🔵wz⁺⁺ oct`,`🟫🟢vy⁻⁻ oct`; -->
-  <plane id-key-0="foV_V_b" hue="🤎" let="V⁰" symbol-0="🤎foV V⁰ oct" /><!-- symetralna `🟫fo3 V⁺ oct` i `🟫fo4 V⁻ oct` oraz `🟫ft3.1 V′⁺ tet` i `🟫ft4.1 V′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🔴pE′⁺`, `🟢pL′⁺`, `🔵pR′⁻`, `🔴pE′⁻`, `🟢pL′⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ oct`,`⬜🔵uz⁻⁺ oct`,`🟨🔴wx⁺⁻ oct`,`🟪🟢ty⁻⁻ oct`,`⬜🔵uz⁺⁻ oct`,`🟨🔴wx⁻⁺ oct`; -->
-  <plane id-key-0="foW_W_b" hue="💛" let="W⁰" symbol-0="💛foW W⁰ oct" /><!-- symetralna `🟨fo5 W⁺ oct` i `🟨fo6 W⁻ oct` oraz `🟨ft5.1 W′⁺ tet` i `🟨ft6.1 W′⁻ tet`; sześciokąt-rogi: `🔵pS′⁻`, `🟢pK′⁻`, `🔴pE′⁻`, `🔵pS′⁺`, `🟢pK′⁺`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟫🔴vx⁺⁻ oct`,`🟪🔵tz⁻⁻ oct`,`⬜🟢uy⁺⁻ oct`,`🟫🔴vx⁻⁺ oct`,`🟪🔵tz⁺⁺ oct`,`⬜🟢uy⁻⁺ oct`; -->
-  <plane id-key-0="foU_U_b" hue="🤍" let="U⁰" symbol-0="🤍foU U⁰ oct" /><!-- symetralna `⬜fo7 U⁺ oct` i `⬜fo8 U⁻ oct` oraz `⬜ft7.1 U′⁺ tet` i `⬜ft8.1 U′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🟢pK′⁺`, `🔴pF′⁻`, `🔵pR′⁻`, `🟢pK′⁻`, `🔴pF′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ oct`,`🟫🔵vz⁻⁺ oct`,`🟨🟢wy⁺⁻ oct`,`🟪🔴tx⁻⁻ oct`,`🟫🔵vz⁺⁻ oct`,`🟨🟢wy⁻⁺ oct`; -->
+  <plane id-key-0="foT_T_b" hue="💜" let="T⁰" symbol-0="💜foT T⁰ oct" formula="x + y + z = 0" /><!-- symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ft1.1 T′⁺ tet` i `🟪ft2.1 T′⁻ tet`; sześciokąt-rogi: `🔵pS′⁺`, `🟢pL′⁻`, `🔴pF′⁺`, `🔵pS′⁻`, `🟢pL′⁺`, `🔴pF′⁻`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁺ oct`,`🟨🔵wz⁻⁻ oct`,`🟫🟢vy⁺⁺ oct`,`⬜🔴ux⁻⁻ oct`,`🟨🔵wz⁺⁺ oct`,`🟫🟢vy⁻⁻ oct`; -->
+  <plane id-key-0="foV_V_b" hue="🤎" let="V⁰" symbol-0="🤎foV V⁰ oct" formula="-x + y - z = 0" /><!-- symetralna `🟫fo3 V⁺ oct` i `🟫fo4 V⁻ oct` oraz `🟫ft3.1 V′⁺ tet` i `🟫ft4.1 V′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🔴pE′⁺`, `🟢pL′⁺`, `🔵pR′⁻`, `🔴pE′⁻`, `🟢pL′⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ oct`,`⬜🔵uz⁻⁺ oct`,`🟨🔴wx⁺⁻ oct`,`🟪🟢ty⁻⁻ oct`,`⬜🔵uz⁺⁻ oct`,`🟨🔴wx⁻⁺ oct`; -->
+  <plane id-key-0="foW_W_b" hue="💛" let="W⁰" symbol-0="💛foW W⁰ oct" formula="-x - y + z = 0" /><!-- symetralna `🟨fo5 W⁺ oct` i `🟨fo6 W⁻ oct` oraz `🟨ft5.1 W′⁺ tet` i `🟨ft6.1 W′⁻ tet`; sześciokąt-rogi: `🔵pS′⁻`, `🟢pK′⁻`, `🔴pE′⁻`, `🔵pS′⁺`, `🟢pK′⁺`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟫🔴vx⁺⁻ oct`,`🟪🔵tz⁻⁻ oct`,`⬜🟢uy⁺⁻ oct`,`🟫🔴vx⁻⁺ oct`,`🟪🔵tz⁺⁺ oct`,`⬜🟢uy⁻⁺ oct`; -->
+  <plane id-key-0="foU_U_b" hue="🤍" let="U⁰" symbol-0="🤍foU U⁰ oct" formula="x - y - z = 0" /><!-- symetralna `⬜fo7 U⁺ oct` i `⬜fo8 U⁻ oct` oraz `⬜ft7.1 U′⁺ tet` i `⬜ft8.1 U′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🟢pK′⁺`, `🔴pF′⁻`, `🔵pR′⁻`, `🟢pK′⁻`, `🔴pF′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ oct`,`🟫🔵vz⁻⁺ oct`,`🟨🟢wy⁺⁻ oct`,`🟪🔴tx⁻⁻ oct`,`🟫🔵vz⁺⁻ oct`,`🟨🟢wy⁻⁺ oct`; -->
  </geometry>
 
  <geometry dim="2" role="ściana"  belongs="czworościany-foremne">
-  <face id-key-0="ft1i1_T_1_c" hue="🟪" let="T′⁺" symbol-0="🟪ft1.1 T′⁺ tet" /><!-- trójkąt-rogi: `🔴pA′⁺`, `🟢pG′⁺`, `🔵pM′⁺`; punkt-naprzeciw: `🟪pT‴⁺`; punkt-środek: `🟪pT′⁺`; -->
-    <face id-key-0="ft2i1_T_1_a" hue="🟪" let="T′⁻" symbol-0="🟪ft2.1 T′⁻ tet" /><!-- trójkąt-rogi: `🔴pA′⁻`, `🟢pG′⁻`, `🔵pM′⁻`; punkt-naprzeciw: `🟪pT‴⁻`; punkt-środek: `🟪pT′⁻`; -->
-    <face id-key-0="ft3i1_V_1_c" hue="🟫" let="V′⁺" symbol-0="🟫ft3.1 V′⁺ tet" /><!-- trójkąt-rogi: `🔴pC′⁺`, `🟢pI′⁺`, `🔵pP′⁺`; punkt-naprzeciw: `🟫pV‴⁺`; punkt-środek: `🟫pV′⁺`; -->
-    <face id-key-0="ft4i1_V_1_a" hue="🟫" let="V′⁻" symbol-0="🟫ft4.1 V′⁻ tet" /><!-- trójkąt-rogi: `🔴pC′⁻`, `🟢pI′⁻`, `🔵pP′⁻`; punkt-naprzeciw: `🟫pV‴⁻`; punkt-środek: `🟫pV′⁻`; -->
-    <face id-key-0="ft5i1_W_1_c" hue="🟨" let="W′⁺" symbol-0="🟨ft5.1 W′⁺ tet" /><!-- trójkąt-rogi: `🔴pD′⁺`, `🟢pJ′⁺`, `🔵pQ′⁺`; punkt-naprzeciw: `🟨pW‴⁺`; punkt-środek: `🟨pW′⁺`; -->
-    <face id-key-0="ft6i1_W_1_a" hue="🟨" let="W′⁻" symbol-0="🟨ft6.1 W′⁻ tet" /><!-- trójkąt-rogi: `🔴pD′⁻`, `🟢pJ′⁻`, `🔵pQ′⁻`; punkt-naprzeciw: `🟨pW‴⁻`; punkt-środek: `🟨pW′⁻`; -->
-    <face id-key-0="ft7i1_U_1_c" hue="⬜" let="U′⁺" symbol-0="⬜ft7.1 U′⁺ tet" /><!-- trójkąt-rogi: `🔴pB′⁺`, `🟢pH′⁺`, `🔵pN′⁺`; punkt-naprzeciw: `⬜pU‴⁺`; punkt-środek: `⬜pU′⁺`; -->
-    <face id-key-0="ft8i1_U_1_a" hue="⬜" let="U′⁻" symbol-0="⬜ft8.1 U′⁻ tet" /><!-- trójkąt-rogi: `🔴pB′⁻`, `🟢pH′⁻`, `🔵pN′⁻`; punkt-naprzeciw: `⬜pU‴⁻`; punkt-środek: `⬜pU′⁻`; -->
+  <face id-key-0="ft1i1_T_1_c" hue="🟪" let="T′⁺" symbol-0="🟪ft1.1 T′⁺ tet" formula="x + y + z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pA′⁺`, `🟢pG′⁺`, `🔵pM′⁺`; punkt-naprzeciw: `🟪pT‴⁺`; punkt-środek: `🟪pT′⁺`; -->
+    <face id-key-0="ft2i1_T_1_a" hue="🟪" let="T′⁻" symbol-0="🟪ft2.1 T′⁻ tet" formula="-x - y - z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pA′⁻`, `🟢pG′⁻`, `🔵pM′⁻`; punkt-naprzeciw: `🟪pT‴⁻`; punkt-środek: `🟪pT′⁻`; -->
+    <face id-key-0="ft3i1_V_1_c" hue="🟫" let="V′⁺" symbol-0="🟫ft3.1 V′⁺ tet" formula="-x + y - z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pC′⁺`, `🟢pI′⁺`, `🔵pP′⁺`; punkt-naprzeciw: `🟫pV‴⁺`; punkt-środek: `🟫pV′⁺`; -->
+    <face id-key-0="ft4i1_V_1_a" hue="🟫" let="V′⁻" symbol-0="🟫ft4.1 V′⁻ tet" formula="x - y + z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pC′⁻`, `🟢pI′⁻`, `🔵pP′⁻`; punkt-naprzeciw: `🟫pV‴⁻`; punkt-środek: `🟫pV′⁻`; -->
+    <face id-key-0="ft5i1_W_1_c" hue="🟨" let="W′⁺" symbol-0="🟨ft5.1 W′⁺ tet" formula="-x - y + z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pD′⁺`, `🟢pJ′⁺`, `🔵pQ′⁺`; punkt-naprzeciw: `🟨pW‴⁺`; punkt-środek: `🟨pW′⁺`; -->
+    <face id-key-0="ft6i1_W_1_a" hue="🟨" let="W′⁻" symbol-0="🟨ft6.1 W′⁻ tet" formula="x + y - z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pD′⁻`, `🟢pJ′⁻`, `🔵pQ′⁻`; punkt-naprzeciw: `🟨pW‴⁻`; punkt-środek: `🟨pW′⁻`; -->
+    <face id-key-0="ft7i1_U_1_c" hue="⬜" let="U′⁺" symbol-0="⬜ft7.1 U′⁺ tet" formula="x - y - z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pB′⁺`, `🟢pH′⁺`, `🔵pN′⁺`; punkt-naprzeciw: `⬜pU‴⁺`; punkt-środek: `⬜pU′⁺`; -->
+    <face id-key-0="ft8i1_U_1_a" hue="⬜" let="U′⁻" symbol-0="⬜ft8.1 U′⁻ tet" formula="-x + y + z - 2λ = 0" /><!-- trójkąt-rogi: `🔴pB′⁻`, `🟢pH′⁻`, `🔵pN′⁻`; punkt-naprzeciw: `⬜pU‴⁻`; punkt-środek: `⬜pU′⁻`; -->
  
-  <face id-key-0="ft1i2_AG_c" id-key-1="ft1i2_GA_c" hue="🟪" let="AG⁺ GA⁺" symbol-0="🟪ft1.2 AG⁺ tet" symbol-1="🟪ft1.2 GA⁺ tet" /><!-- trójkąt-rogi: `🟪pT‴⁺`, `🔴pA′⁺`, `🟢pG′⁺`; punkt-środek: `🟪pAG⁺`; -->
-  <face id-key-0="ft1i3_GM_c" id-key-1="ft1i3_MG_c" hue="🟪" let="GM⁺ MG⁺" symbol-0="🟪ft1.3 GM⁺ tet" symbol-1="🟪ft1.3 MG⁺ tet" /><!-- trójkąt-rogi: `🟪pT‴⁺`, `🟢pG′⁺`, `🔵pM′⁺`; punkt-środek: `🟪pGM⁺`; -->
-  <face id-key-0="ft1i4_MA_c" id-key-1="ft1i4_AM_c" hue="🟪" let="MA⁺ AM⁺" symbol-0="🟪ft1.4 MA⁺ tet" symbol-1="🟪ft1.4 AM⁺ tet" /><!-- trójkąt-rogi: `🟪pT‴⁺`, `🔵pM′⁺`, `🔴pA′⁺`; punkt-środek: `🟪pMA⁺`; -->
-  <face id-key-0="ft2i2_AG_a" id-key-1="ft2i2_GA_a" hue="🟪" let="AG⁻ GA⁻" symbol-0="🟪ft2.2 AG⁻ tet" symbol-1="🟪ft2.2 GA⁻ tet" /><!-- trójkąt-rogi: `🟪pT‴⁻`, `🔴pA′⁻`, `🟢pG′⁻`; punkt-środek: `🟪pAG⁻`; -->
-  <face id-key-0="ft2i3_GM_a" id-key-1="ft2i3_MG_a" hue="🟪" let="GM⁻ MG⁻" symbol-0="🟪ft2.3 GM⁻ tet" symbol-1="🟪ft2.3 MG⁻ tet" /><!-- trójkąt-rogi: `🟪pT‴⁻`, `🟢pG′⁻`, `🔵pM′⁻`; punkt-środek: `🟪pGM⁻`; -->
-  <face id-key-0="ft2i4_MA_a" id-key-1="ft2i4_AM_a" hue="🟪" let="MA⁻ AM⁻" symbol-0="🟪ft2.4 MA⁻ tet" symbol-1="🟪ft2.4 AM⁻ tet" /><!-- trójkąt-rogi: `🟪pT‴⁻`, `🔵pM′⁻`, `🔴pA′⁻`; punkt-środek: `🟪pMA⁻`; -->
-  <face id-key-0="ft3i2_CI_c" id-key-1="ft3i2_IC_c" hue="🟫" let="CI⁺ IC⁺" symbol-0="🟫ft3.2 CI⁺ tet" symbol-1="🟫ft3.2 IC⁺ tet" /><!-- trójkąt-rogi: `🟫pV‴⁺`, `🔴pC′⁺`, `🟢pI′⁺`; punkt-środek: `🟫pCI⁺`; -->
-  <face id-key-0="ft3i3_IP_c" id-key-1="ft3i3_PI_c" hue="🟫" let="IP⁺ PI⁺" symbol-0="🟫ft3.3 IP⁺ tet" symbol-1="🟫ft3.3 PI⁺ tet" /><!-- trójkąt-rogi: `🟫pV‴⁺`, `🟢pI′⁺`, `🔵pP′⁺`; punkt-środek: `🟫pIP⁺`; -->
-  <face id-key-0="ft3i4_PC_c" id-key-1="ft3i4_CP_c" hue="🟫" let="PC⁺ CP⁺" symbol-0="🟫ft3.4 PC⁺ tet" symbol-1="🟫ft3.4 CP⁺ tet" /><!-- trójkąt-rogi: `🟫pV‴⁺`, `🔵pP′⁺`, `🔴pC′⁺`; punkt-środek: `🟫pPC⁺`; -->
-  <face id-key-0="ft4i2_CI_a" id-key-1="ft4i2_IC_a" hue="🟫" let="CI⁻ IC⁻" symbol-0="🟫ft4.2 CI⁻ tet" symbol-1="🟫ft4.2 IC⁻ tet" /><!-- trójkąt-rogi: `🟫pV‴⁻`, `🔴pC′⁻`, `🟢pI′⁻`; punkt-środek: `🟫pCI⁻`; -->
-  <face id-key-0="ft4i3_IP_a" id-key-1="ft4i3_PI_a" hue="🟫" let="IP⁻ PI⁻" symbol-0="🟫ft4.3 IP⁻ tet" symbol-1="🟫ft4.3 PI⁻ tet" /><!-- trójkąt-rogi: `🟫pV‴⁻`, `🟢pI′⁻`, `🔵pP′⁻`; punkt-środek: `🟫pIP⁻`; -->
-  <face id-key-0="ft4i4_PC_a" id-key-1="ft4i4_CP_a" hue="🟫" let="PC⁻ CP⁻" symbol-0="🟫ft4.4 PC⁻ tet" symbol-1="🟫ft4.4 CP⁻ tet" /><!-- trójkąt-rogi: `🟫pV‴⁻`, `🔵pP′⁻`, `🔴pC′⁻`; punkt-środek: `🟫pPC⁻`; -->
-  <face id-key-0="ft5i2_DJ_c" id-key-1="ft5i2_JD_c" hue="🟨" let="DJ⁺ JD⁺" symbol-0="🟨ft5.2 DJ⁺ tet" symbol-1="🟨ft5.2 JD⁺ tet" /><!-- trójkąt-rogi: `🟨pW‴⁺`, `🔴pD′⁺`, `🟢pJ′⁺`; punkt-środek: `🟨pDJ⁺`; -->
-  <face id-key-0="ft5i3_JQ_c" id-key-1="ft5i3_QJ_c" hue="🟨" let="JQ⁺ QJ⁺" symbol-0="🟨ft5.3 JQ⁺ tet" symbol-1="🟨ft5.3 QJ⁺ tet" /><!-- trójkąt-rogi: `🟨pW‴⁺`, `🟢pJ′⁺`, `🔵pQ′⁺`; punkt-środek: `🟨pJQ⁺`; -->
-  <face id-key-0="ft5i4_QD_c" id-key-1="ft5i4_DQ_c" hue="🟨" let="QD⁺ DQ⁺" symbol-0="🟨ft5.4 QD⁺ tet" symbol-1="🟨ft5.4 DQ⁺ tet" /><!-- trójkąt-rogi: `🟨pW‴⁺`, `🔵pQ′⁺`, `🔴pD′⁺`; punkt-środek: `🟨pQD⁺`; -->
-  <face id-key-0="ft6i2_DJ_a" id-key-1="ft6i2_JD_a" hue="🟨" let="DJ⁻ JD⁻" symbol-0="🟨ft6.2 DJ⁻ tet" symbol-1="🟨ft6.2 JD⁻ tet" /><!-- trójkąt-rogi: `🟨pW‴⁻`, `🔴pD′⁻`, `🟢pJ′⁻`; punkt-środek: `🟨pDJ⁻`; -->
-  <face id-key-0="ft6i3_JQ_a" id-key-1="ft6i3_QJ_a" hue="🟨" let="JQ⁻ QJ⁻" symbol-0="🟨ft6.3 JQ⁻ tet" symbol-1="🟨ft6.3 QJ⁻ tet" /><!-- trójkąt-rogi: `🟨pW‴⁻`, `🟢pJ′⁻`, `🔵pQ′⁻`; punkt-środek: `🟨pJQ⁻`; -->
-  <face id-key-0="ft6i4_QD_a" id-key-1="ft6i4_DQ_a" hue="🟨" let="QD⁻ DQ⁻" symbol-0="🟨ft6.4 QD⁻ tet" symbol-1="🟨ft6.4 DQ⁻ tet" /><!-- trójkąt-rogi: `🟨pW‴⁻`, `🔵pQ′⁻`, `🔴pD′⁻`; punkt-środek: `🟨pQD⁻`; -->
-  <face id-key-0="ft7i2_BH_c" id-key-1="ft7i2_HB_c" hue="⬜" let="BH⁺ HB⁺" symbol-0="⬜ft7.2 BH⁺ tet" symbol-1="⬜ft7.2 HB⁺ tet" /><!-- trójkąt-rogi: `⬜pU‴⁺`, `🔴pB′⁺`, `🟢pH′⁺`; punkt-środek: `⬜pBH⁺`; -->
-  <face id-key-0="ft7i3_HN_c" id-key-1="ft7i3_NH_c" hue="⬜" let="HN⁺ NH⁺" symbol-0="⬜ft7.3 HN⁺ tet" symbol-1="⬜ft7.3 NH⁺ tet" /><!-- trójkąt-rogi: `⬜pU‴⁺`, `🟢pH′⁺`, `🔵pN′⁺`; punkt-środek: `⬜pHN⁺`; -->
-  <face id-key-0="ft7i4_NB_c" id-key-1="ft7i4_BN_c" hue="⬜" let="NB⁺ BN⁺" symbol-0="⬜ft7.4 NB⁺ tet" symbol-1="⬜ft7.4 BN⁺ tet" /><!-- trójkąt-rogi: `⬜pU‴⁺`, `🔵pN′⁺`, `🔴pB′⁺`; punkt-środek: `⬜pNB⁺`; -->
-  <face id-key-0="ft8i2_BH_a" id-key-1="ft8i2_HB_a" hue="⬜" let="BH⁻ HB⁻" symbol-0="⬜ft8.2 BH⁻ tet" symbol-1="⬜ft8.2 HB⁻ tet" /><!-- trójkąt-rogi: `⬜pU‴⁻`, `🔴pB′⁻`, `🟢pH′⁻`; punkt-środek: `⬜pBH⁻`; -->
-  <face id-key-0="ft8i3_HN_a" id-key-1="ft8i3_NH_a" hue="⬜" let="HN⁻ NH⁻" symbol-0="⬜ft8.3 HN⁻ tet" symbol-1="⬜ft8.3 NH⁻ tet" /><!-- trójkąt-rogi: `⬜pU‴⁻`, `🟢pH′⁻`, `🔵pN′⁻`; punkt-środek: `⬜pHN⁻`; -->
-  <face id-key-0="ft8i4_NB_a" id-key-1="ft8i4_BN_a" hue="⬜" let="NB⁻ BN⁻" symbol-0="⬜ft8.4 NB⁻ tet" symbol-1="⬜ft8.4 BN⁻ tet" /><!-- trójkąt-rogi: `⬜pU‴⁻`, `🔵pN′⁻`, `🔴pB′⁻`; punkt-środek: `⬜pNB⁻`; -->
+  <face id-key-0="ft1i2_AG_c" id-key-1="ft1i2_GA_c" hue="🟪" let="AG⁺ GA⁺" symbol-0="🟪ft1.2 AG⁺ tet" symbol-1="🟪ft1.2 GA⁺ tet" formula="x + y - z - λ = 0" /><!-- trójkąt-rogi: `🟪pT‴⁺`, `🔴pA′⁺`, `🟢pG′⁺`; punkt-środek: `🟪pAG⁺`; -->
+  <face id-key-0="ft1i3_GM_c" id-key-1="ft1i3_MG_c" hue="🟪" let="GM⁺ MG⁺" symbol-0="🟪ft1.3 GM⁺ tet" symbol-1="🟪ft1.3 MG⁺ tet" formula="-x + y + z - λ = 0" /><!-- trójkąt-rogi: `🟪pT‴⁺`, `🟢pG′⁺`, `🔵pM′⁺`; punkt-środek: `🟪pGM⁺`; -->
+  <face id-key-0="ft1i4_MA_c" id-key-1="ft1i4_AM_c" hue="🟪" let="MA⁺ AM⁺" symbol-0="🟪ft1.4 MA⁺ tet" symbol-1="🟪ft1.4 AM⁺ tet" formula="x - y + z - λ = 0" /><!-- trójkąt-rogi: `🟪pT‴⁺`, `🔵pM′⁺`, `🔴pA′⁺`; punkt-środek: `🟪pMA⁺`; -->
+  <face id-key-0="ft2i2_AG_a" id-key-1="ft2i2_GA_a" hue="🟪" let="AG⁻ GA⁻" symbol-0="🟪ft2.2 AG⁻ tet" symbol-1="🟪ft2.2 GA⁻ tet" formula="-x - y + z - λ = 0" /><!-- trójkąt-rogi: `🟪pT‴⁻`, `🔴pA′⁻`, `🟢pG′⁻`; punkt-środek: `🟪pAG⁻`; -->
+  <face id-key-0="ft2i3_GM_a" id-key-1="ft2i3_MG_a" hue="🟪" let="GM⁻ MG⁻" symbol-0="🟪ft2.3 GM⁻ tet" symbol-1="🟪ft2.3 MG⁻ tet" formula="x - y - z - λ = 0" /><!-- trójkąt-rogi: `🟪pT‴⁻`, `🟢pG′⁻`, `🔵pM′⁻`; punkt-środek: `🟪pGM⁻`; -->
+  <face id-key-0="ft2i4_MA_a" id-key-1="ft2i4_AM_a" hue="🟪" let="MA⁻ AM⁻" symbol-0="🟪ft2.4 MA⁻ tet" symbol-1="🟪ft2.4 AM⁻ tet" formula="-x + y - z - λ = 0" /><!-- trójkąt-rogi: `🟪pT‴⁻`, `🔵pM′⁻`, `🔴pA′⁻`; punkt-środek: `🟪pMA⁻`; -->
+  <face id-key-0="ft3i2_CI_c" id-key-1="ft3i2_IC_c" hue="🟫" let="CI⁺ IC⁺" symbol-0="🟫ft3.2 CI⁺ tet" symbol-1="🟫ft3.2 IC⁺ tet" formula="-x + y + z - λ = 0" /><!-- trójkąt-rogi: `🟫pV‴⁺`, `🔴pC′⁺`, `🟢pI′⁺`; punkt-środek: `🟫pCI⁺`; -->
+  <face id-key-0="ft3i3_IP_c" id-key-1="ft3i3_PI_c" hue="🟫" let="IP⁺ PI⁺" symbol-0="🟫ft3.3 IP⁺ tet" symbol-1="🟫ft3.3 PI⁺ tet" formula="x + y - z - λ = 0" /><!-- trójkąt-rogi: `🟫pV‴⁺`, `🟢pI′⁺`, `🔵pP′⁺`; punkt-środek: `🟫pIP⁺`; -->
+  <face id-key-0="ft3i4_PC_c" id-key-1="ft3i4_CP_c" hue="🟫" let="PC⁺ CP⁺" symbol-0="🟫ft3.4 PC⁺ tet" symbol-1="🟫ft3.4 CP⁺ tet" formula="-x - y - z - λ = 0" /><!-- trójkąt-rogi: `🟫pV‴⁺`, `🔵pP′⁺`, `🔴pC′⁺`; punkt-środek: `🟫pPC⁺`; -->
+  <face id-key-0="ft4i2_CI_a" id-key-1="ft4i2_IC_a" hue="🟫" let="CI⁻ IC⁻" symbol-0="🟫ft4.2 CI⁻ tet" symbol-1="🟫ft4.2 IC⁻ tet" formula="x - y - z - λ = 0" /><!-- trójkąt-rogi: `🟫pV‴⁻`, `🔴pC′⁻`, `🟢pI′⁻`; punkt-środek: `🟫pCI⁻`; -->
+  <face id-key-0="ft4i3_IP_a" id-key-1="ft4i3_PI_a" hue="🟫" let="IP⁻ PI⁻" symbol-0="🟫ft4.3 IP⁻ tet" symbol-1="🟫ft4.3 PI⁻ tet" formula="-x - y + z - λ = 0" /><!-- trójkąt-rogi: `🟫pV‴⁻`, `🟢pI′⁻`, `🔵pP′⁻`; punkt-środek: `🟫pIP⁻`; -->
+  <face id-key-0="ft4i4_PC_a" id-key-1="ft4i4_CP_a" hue="🟫" let="PC⁻ CP⁻" symbol-0="🟫ft4.4 PC⁻ tet" symbol-1="🟫ft4.4 CP⁻ tet" formula="x + y + z - λ = 0" /><!-- trójkąt-rogi: `🟫pV‴⁻`, `🔵pP′⁻`, `🔴pC′⁻`; punkt-środek: `🟫pPC⁻`; -->
+  <face id-key-0="ft5i2_DJ_c" id-key-1="ft5i2_JD_c" hue="🟨" let="DJ⁺ JD⁺" symbol-0="🟨ft5.2 DJ⁺ tet" symbol-1="🟨ft5.2 JD⁺ tet" formula="-x - y - z - λ = 0" /><!-- trójkąt-rogi: `🟨pW‴⁺`, `🔴pD′⁺`, `🟢pJ′⁺`; punkt-środek: `🟨pDJ⁺`; -->
+  <face id-key-0="ft5i3_JQ_c" id-key-1="ft5i3_QJ_c" hue="🟨" let="JQ⁺ QJ⁺" symbol-0="🟨ft5.3 JQ⁺ tet" symbol-1="🟨ft5.3 QJ⁺ tet" formula="x - y + z - λ = 0" /><!-- trójkąt-rogi: `🟨pW‴⁺`, `🟢pJ′⁺`, `🔵pQ′⁺`; punkt-środek: `🟨pJQ⁺`; -->
+  <face id-key-0="ft5i4_QD_c" id-key-1="ft5i4_DQ_c" hue="🟨" let="QD⁺ DQ⁺" symbol-0="🟨ft5.4 QD⁺ tet" symbol-1="🟨ft5.4 DQ⁺ tet" formula="-x + y + z - λ = 0" /><!-- trójkąt-rogi: `🟨pW‴⁺`, `🔵pQ′⁺`, `🔴pD′⁺`; punkt-środek: `🟨pQD⁺`; -->
+  <face id-key-0="ft6i2_DJ_a" id-key-1="ft6i2_JD_a" hue="🟨" let="DJ⁻ JD⁻" symbol-0="🟨ft6.2 DJ⁻ tet" symbol-1="🟨ft6.2 JD⁻ tet" formula="x + y + z - λ = 0" /><!-- trójkąt-rogi: `🟨pW‴⁻`, `🔴pD′⁻`, `🟢pJ′⁻`; punkt-środek: `🟨pDJ⁻`; -->
+  <face id-key-0="ft6i3_JQ_a" id-key-1="ft6i3_QJ_a" hue="🟨" let="JQ⁻ QJ⁻" symbol-0="🟨ft6.3 JQ⁻ tet" symbol-1="🟨ft6.3 QJ⁻ tet" formula="-x + y - z - λ = 0" /><!-- trójkąt-rogi: `🟨pW‴⁻`, `🟢pJ′⁻`, `🔵pQ′⁻`; punkt-środek: `🟨pJQ⁻`; -->
+  <face id-key-0="ft6i4_QD_a" id-key-1="ft6i4_DQ_a" hue="🟨" let="QD⁻ DQ⁻" symbol-0="🟨ft6.4 QD⁻ tet" symbol-1="🟨ft6.4 DQ⁻ tet" formula="x - y - z - λ = 0" /><!-- trójkąt-rogi: `🟨pW‴⁻`, `🔵pQ′⁻`, `🔴pD′⁻`; punkt-środek: `🟨pQD⁻`; -->
+  <face id-key-0="ft7i2_BH_c" id-key-1="ft7i2_HB_c" hue="⬜" let="BH⁺ HB⁺" symbol-0="⬜ft7.2 BH⁺ tet" symbol-1="⬜ft7.2 HB⁺ tet" formula="x - y + z - λ = 0" /><!-- trójkąt-rogi: `⬜pU‴⁺`, `🔴pB′⁺`, `🟢pH′⁺`; punkt-środek: `⬜pBH⁺`; -->
+  <face id-key-0="ft7i3_HN_c" id-key-1="ft7i3_NH_c" hue="⬜" let="HN⁺ NH⁺" symbol-0="⬜ft7.3 HN⁺ tet" symbol-1="⬜ft7.3 NH⁺ tet" formula="-x - y - z - λ = 0" /><!-- trójkąt-rogi: `⬜pU‴⁺`, `🟢pH′⁺`, `🔵pN′⁺`; punkt-środek: `⬜pHN⁺`; -->
+  <face id-key-0="ft7i4_NB_c" id-key-1="ft7i4_BN_c" hue="⬜" let="NB⁺ BN⁺" symbol-0="⬜ft7.4 NB⁺ tet" symbol-1="⬜ft7.4 BN⁺ tet" formula="x + y - z - λ = 0" /><!-- trójkąt-rogi: `⬜pU‴⁺`, `🔵pN′⁺`, `🔴pB′⁺`; punkt-środek: `⬜pNB⁺`; -->
+  <face id-key-0="ft8i2_BH_a" id-key-1="ft8i2_HB_a" hue="⬜" let="BH⁻ HB⁻" symbol-0="⬜ft8.2 BH⁻ tet" symbol-1="⬜ft8.2 HB⁻ tet" formula="-x + y - z - λ = 0" /><!-- trójkąt-rogi: `⬜pU‴⁻`, `🔴pB′⁻`, `🟢pH′⁻`; punkt-środek: `⬜pBH⁻`; -->
+  <face id-key-0="ft8i3_HN_a" id-key-1="ft8i3_NH_a" hue="⬜" let="HN⁻ NH⁻" symbol-0="⬜ft8.3 HN⁻ tet" symbol-1="⬜ft8.3 NH⁻ tet" formula="x + y + z - λ = 0" /><!-- trójkąt-rogi: `⬜pU‴⁻`, `🟢pH′⁻`, `🔵pN′⁻`; punkt-środek: `⬜pHN⁻`; -->
+  <face id-key-0="ft8i4_NB_a" id-key-1="ft8i4_BN_a" hue="⬜" let="NB⁻ BN⁻" symbol-0="⬜ft8.4 NB⁻ tet" symbol-1="⬜ft8.4 BN⁻ tet" formula="-x - y + z - λ = 0" /><!-- trójkąt-rogi: `⬜pU‴⁻`, `🔵pN′⁻`, `🔴pB′⁻`; punkt-środek: `⬜pNB⁻`; -->
  </geometry>
 
  <geometry dim="2" role="symetralna" belongs="czworościany-foremne">
-  <plane id-key-0="ftAG_AG_b" id-key-1="ftGA_GA_b" hue="💜" let="AG⁰ GA⁰" symbol-0="💜ftAG AG⁰ tet" symbol-1="💜ftGA GA⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ag"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftBH_BH_b" id-key-1="ftHB_HB_b" hue="🤍" let="BH⁰ HB⁰" symbol-0="🤍ftBH BH⁰ tet" symbol-1="🤍ftHB HB⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜bh"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftCI_CI_b" id-key-1="ftIC_IC_b" hue="🤎" let="CI⁰ IC⁰" symbol-0="🤎ftCI CI⁰ tet" symbol-1="🤎ftIC IC⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ci"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftDJ_DJ_b" id-key-1="ftJD_JD_b" hue="💛" let="DJ⁰ JD⁰" symbol-0="💛ftDJ DJ⁰ tet" symbol-1="💛ftJD JD⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨dj"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftGM_GM_b" id-key-1="ftMG_MG_b" hue="💜" let="GM⁰ MG⁰" symbol-0="💜ftGM GM⁰ tet" symbol-1="💜ftMG MG⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪gm"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftHN_HN_b" id-key-1="ftNH_NH_b" hue="🤍" let="HN⁰ NH⁰" symbol-0="🤍ftHN HN⁰ tet" symbol-1="🤍ftNH NH⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜hn"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftIP_IP_b" id-key-1="ftPI_PI_b" hue="🤎" let="IP⁰ PI⁰" symbol-0="🤎ftIP IP⁰ tet" symbol-1="🤎ftPI PI⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ip"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftJQ_JQ_b" id-key-1="ftQJ_QJ_b" hue="💛" let="JQ⁰ QJ⁰" symbol-0="💛ftJQ JQ⁰ tet" symbol-1="💛ftQJ QJ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨jq"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftMA_MA_b" id-key-1="ftAM_AM_b" hue="💜" let="MA⁰ AM⁰" symbol-0="💜ftMA MA⁰ tet" symbol-1="💜ftAM AM⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ma"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftNB_NB_b" id-key-1="ftBN_BN_b" hue="🤍" let="NB⁰ BN⁰" symbol-0="🤍ftNB NB⁰ tet" symbol-1="🤍ftBN BN⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜nb"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftPC_PC_b" id-key-1="ftCP_CP_b" hue="🤎" let="PC⁰ CP⁰" symbol-0="🤎ftPC PC⁰ tet" symbol-1="🤎ftCP CP⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫pc"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
-  <plane id-key-0="ftQD_QD_b" id-key-1="ftDQ_DQ_b" hue="💛" let="QD⁰ DQ⁰" symbol-0="💛ftQD QD⁰ tet" symbol-1="💛ftDQ DQ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨qd"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftAG_AG_b" id-key-1="ftGA_GA_b" hue="💜" let="AG⁰ GA⁰" symbol-0="💜ftAG AG⁰ tet" symbol-1="💜ftGA GA⁰ tet" formula="5x + 5y + 4z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ag"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftBH_BH_b" id-key-1="ftHB_HB_b" hue="🤍" let="BH⁰ HB⁰" symbol-0="🤍ftBH BH⁰ tet" symbol-1="🤍ftHB HB⁰ tet" formula="5x - 5y - 4z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜bh"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftCI_CI_b" id-key-1="ftIC_IC_b" hue="🤎" let="CI⁰ IC⁰" symbol-0="🤎ftCI CI⁰ tet" symbol-1="🤎ftIC IC⁰ tet" formula="-5x + 5y - 4z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ci"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftDJ_DJ_b" id-key-1="ftJD_JD_b" hue="💛" let="DJ⁰ JD⁰" symbol-0="💛ftDJ DJ⁰ tet" symbol-1="💛ftJD JD⁰ tet" formula="-5x - 5y + 4z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨dj"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftGM_GM_b" id-key-1="ftMG_MG_b" hue="💜" let="GM⁰ MG⁰" symbol-0="💜ftGM GM⁰ tet" symbol-1="💜ftMG MG⁰ tet" formula="4x + 5y + 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪gm"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftHN_HN_b" id-key-1="ftNH_NH_b" hue="🤍" let="HN⁰ NH⁰" symbol-0="🤍ftHN HN⁰ tet" symbol-1="🤍ftNH NH⁰ tet" formula="4x - 5y - 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜hn"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftIP_IP_b" id-key-1="ftPI_PI_b" hue="🤎" let="IP⁰ PI⁰" symbol-0="🤎ftIP IP⁰ tet" symbol-1="🤎ftPI PI⁰ tet" formula="-4x + 5y - 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ip"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftJQ_JQ_b" id-key-1="ftQJ_QJ_b" hue="💛" let="JQ⁰ QJ⁰" symbol-0="💛ftJQ JQ⁰ tet" symbol-1="💛ftQJ QJ⁰ tet" formula="-4x - 5y + 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨jq"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftMA_MA_b" id-key-1="ftAM_AM_b" hue="💜" let="MA⁰ AM⁰" symbol-0="💜ftMA MA⁰ tet" symbol-1="💜ftAM AM⁰ tet" formula="5x + 4y + 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ma"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftNB_NB_b" id-key-1="ftBN_BN_b" hue="🤍" let="NB⁰ BN⁰" symbol-0="🤍ftNB NB⁰ tet" symbol-1="🤍ftBN BN⁰ tet" formula="5x - 4y - 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜nb"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftPC_PC_b" id-key-1="ftCP_CP_b" hue="🤎" let="PC⁰ CP⁰" symbol-0="🤎ftPC PC⁰ tet" symbol-1="🤎ftCP CP⁰ tet" formula="-5x + 4y - 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫pc"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftQD_QD_b" id-key-1="ftDQ_DQ_b" hue="💛" let="QD⁰ DQ⁰" symbol-0="💛ftQD QD⁰ tet" symbol-1="💛ftDQ DQ⁰ tet" formula="-5x - 4y + 5z = 0" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨qd"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
  </geometry>
  
  <geometry dim="0"  role="środek" belongs="ośmiościan-foremny sześcian-foremny czworościany-foremne">
