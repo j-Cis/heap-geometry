@@ -4,14 +4,14 @@
  <geometry dim="3">
   <platonic-solid-hexahedron id-key-0="sh1" symbol-0="sh1 hex" /><!-- sześcian foremny    środek w ⚫p0-->
   <platonic-solid-octahedron id-key-0="so1" symbol-0="so1 oct" /><!-- ośmiościan foremny  środek w ⚫p0-->
-  <platonic-solid-tetrahedron id-key-0="st1" symbol-0="st1 tet" /><!-- czworościan foremny środek w 🟪pT″⁺ (3λ/4, 3λ/4, 3λ/4)    Półoś: 🟪t⁺-->
-  <platonic-solid-tetrahedron id-key-0="st2" symbol-0="st2 tet" /><!-- czworościan foremny środek w 🟪pT″⁻ (-3λ/4, -3λ/4, -3λ/4) Półoś: 🟪t⁻-->
-  <platonic-solid-tetrahedron id-key-0="st3" symbol-0="st3 tet" /><!-- czworościan foremny środek w 🟫pV″⁺ (-3λ/4, 3λ/4, -3λ/4)  Półoś: 🟫v⁺-->
-  <platonic-solid-tetrahedron id-key-0="st4" symbol-0="st4 tet" /><!-- czworościan foremny środek w 🟫pV″⁻ (3λ/4, -3λ/4, 3λ/4)   Półoś: 🟫v⁻-->
-  <platonic-solid-tetrahedron id-key-0="st5" symbol-0="st5 tet" /><!-- czworościan foremny środek w 🟨pW″⁺ (-3λ/4, -3λ/4, 3λ/4)  Półoś: 🟨w⁺-->
-  <platonic-solid-tetrahedron id-key-0="st6" symbol-0="st6 tet" /><!-- czworościan foremny środek w 🟨pW″⁻ (3λ/4, 3λ/4, -3λ/4)   Półoś: 🟨w⁻-->
-  <platonic-solid-tetrahedron id-key-0="st7" symbol-0="st7 tet" /><!-- czworościan foremny środek w ⬜pU″⁺ (3λ/4, -3λ/4, -3λ/4)  Półoś: ⬜u⁺-->
-  <platonic-solid-tetrahedron id-key-0="st8" symbol-0="st8 tet" /><!-- czworościan foremny środek w ⬜pU″⁻ (-3λ/4, 3λ/4, 3λ/4)   Półoś: ⬜u⁻-->
+  <platonic-solid-tetrahedron id-key-0="st1" symbol-0="st1 tet" /><!-- czworościan foremny środek w ⚫🟪p0T″⁺ (3λ/4, 3λ/4, 3λ/4)    Półoś: 🟪t⁺-->
+  <platonic-solid-tetrahedron id-key-0="st2" symbol-0="st2 tet" /><!-- czworościan foremny środek w ⚫🟪p0T″⁻ (-3λ/4, -3λ/4, -3λ/4) Półoś: 🟪t⁻-->
+  <platonic-solid-tetrahedron id-key-0="st3" symbol-0="st3 tet" /><!-- czworościan foremny środek w ⚫🟫p0V″⁺ (-3λ/4, 3λ/4, -3λ/4)  Półoś: 🟫v⁺-->
+  <platonic-solid-tetrahedron id-key-0="st4" symbol-0="st4 tet" /><!-- czworościan foremny środek w ⚫🟫p0V″⁻ (3λ/4, -3λ/4, 3λ/4)   Półoś: 🟫v⁻-->
+  <platonic-solid-tetrahedron id-key-0="st5" symbol-0="st5 tet" /><!-- czworościan foremny środek w ⚫🟨p0W″⁺ (-3λ/4, -3λ/4, 3λ/4)  Półoś: 🟨w⁺-->
+  <platonic-solid-tetrahedron id-key-0="st6" symbol-0="st6 tet" /><!-- czworościan foremny środek w ⚫🟨p0W″⁻ (3λ/4, 3λ/4, -3λ/4)   Półoś: 🟨w⁻-->
+  <platonic-solid-tetrahedron id-key-0="st7" symbol-0="st7 tet" /><!-- czworościan foremny środek w ⚫⬜p0U″⁺ (3λ/4, -3λ/4, -3λ/4)  Półoś: ⬜u⁺-->
+  <platonic-solid-tetrahedron id-key-0="st8" symbol-0="st8 tet" /><!-- czworościan foremny środek w ⚫⬜p0U″⁻ (-3λ/4, 3λ/4, 3λ/4)   Półoś: ⬜u⁻-->
 </geometry>
 
  <geometry dim="2" role="ściana" belongs="sześcian-foremny">
