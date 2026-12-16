@@ -17,5 +17,10 @@
 		"editor.defaultFormatter": "vscode.html-language-features"
 	},
 	"html.format.wrapLineLength": 500,
-	"html.format.wrapAttributes": "preserve-aligned"
+	"html.format.wrapAttributes": "preserve-aligned",
+	"[xml]": {
+		"editor.defaultFormatter": "vscode.html-language-features"
+	},
+	"xml.format.wrapLineLength": 500,
+	"xml.format.wrapAttributes": "preserve-aligned"
 }
