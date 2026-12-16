@@ -1,348 +1,448 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ŹRÓDŁO_NAZW>
- <geometry dim="0">
-  <point hue="🟪" let="pT″⁻" x="-λ" y="-λ" z="-λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="⬜" let="pU″⁻" x="-λ" y="λ" z="λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="🟫" let="pV″⁻" x="λ" y="-λ" z="λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="🟨" let="pW″⁻" x="λ" y="λ" z="-λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="🔴" let="pX⁻" x="-λ" y="0" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
-  <point hue="🟢" let="pY⁻" x="0" y="-λ" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
-  <point hue="🔵" let="pZ⁻" x="0" y="0" z="-λ" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
-  <point hue="🟪" let="pT″⁺" x="λ" y="λ" z="λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="⬜" let="pU″⁺" x="λ" y="-λ" z="-λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="🟫" let="pV″⁺" x="-λ" y="λ" z="-λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="🟨" let="pW″⁺" x="-λ" y="-λ" z="λ" role="wierzchołek" belongs="sześcian" />
-  <point hue="🔴" let="pX⁺" x="λ" y="0" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
-  <point hue="🟢" let="pY⁺" x="0" y="λ" z="0" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
-  <point hue="🔵" let="pZ⁺" x="0" y="0" z="λ" role="wierzchołek środek-ściany" belongs="ośmiościan sześcian" />
-  <point hue="🟪" let="pT⁻" x="-λ/3" y="-λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="⬜" let="pU⁻" x="-λ/3" y="λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="🟫" let="pV⁻" x="λ/3" y="-λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="🟨" let="pW⁻" x="λ/3" y="λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="🟪" let="pT⁺" x="λ/3" y="λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="⬜" let="pU⁺" x="λ/3" y="-λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="🟫" let="pV⁺" x="-λ/3" y="λ/3" z="-λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="🟨" let="pW⁺" x="-λ/3" y="-λ/3" z="λ/3" role="środek-ściany" belongs="ośmiościan" />
-  <point hue="⚫" let="p0" x="0" y="0" z="0" role="środek" belongs="sześcian ośmiościan" />
-  <point hue="🔴" let="pE⁺" x="0" y="λ/2" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pE⁻" x="0" y="-λ/2" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pF⁺" x="0" y="λ/2" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pF⁻" x="0" y="-λ/2" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pE′⁻" x="0" y="-λ" z="-λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🟢" let="pK′⁻" x="-λ" y="0" z="-λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔵" let="pR′⁻" x="-λ" y="-λ" z="0" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔴" let="pE′⁺" x="0" y="λ" z="λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🟢" let="pK′⁺" x="λ" y="0" z="λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔵" let="pR′⁺" x="λ" y="λ" z="0" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🟢" let="pK⁺" x="λ/2" y="0" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pK⁻" x="-λ/2" y="0" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pL⁺" x="-λ/2" y="0" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pL⁻" x="λ/2" y="0" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pF′⁻" x="0" y="-λ" z="λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🟢" let="pL′⁻" x="λ" y="0" z="-λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔵" let="pS′⁻" x="-λ" y="λ" z="0" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔵" let="pR⁺" x="λ/2" y="λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pR⁻" x="-λ/2" y="-λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pS⁺" x="λ/2" y="-λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pS⁻" x="-λ/2" y="λ/2" z="0" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pF′⁺" x="0" y="λ" z="-λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🟢" let="pL′⁺" x="-λ" y="0" z="λ" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔵" let="pS′⁺" x="λ" y="-λ" z="0" role="środek-krawędzi" belongs="sześcian" />
-  <point hue="🔴" let="pA′⁻" x="-λ" y="-λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pB′⁻" x="-λ" y="λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pC′⁻" x="λ" y="-λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pD′⁻" x="λ" y="λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pG′⁻" x="-λ/2" y="-λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pH′⁻" x="-λ/2" y="λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pI′⁻" x="λ/2" y="-λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pJ′⁻" x="λ/2" y="λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pM′⁻" x="-λ/2" y="-λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pN′⁻" x="-λ/2" y="λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pP′⁻" x="λ/2" y="-λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pQ′⁻" x="λ/2" y="λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pA⁻" x="-λ/2" y="-λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pB⁻" x="-λ/2" y="λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pC⁻" x="λ/2" y="-λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pD⁻" x="λ/2" y="λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pG⁻" x="-λ/4" y="-λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pH⁻" x="-λ/4" y="λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pI⁻" x="λ/4" y="-λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pJ⁻" x="λ/4" y="λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pM⁻" x="-λ/4" y="-λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pN⁻" x="-λ/4" y="λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pP⁻" x="λ/4" y="-λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pQ⁻" x="λ/4" y="λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pA⁺" x="λ/2" y="λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pB⁺" x="λ/2" y="-λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pC⁺" x="-λ/2" y="λ/4" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pD⁺" x="-λ/2" y="-λ/4" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pG⁺" x="λ/4" y="λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pH⁺" x="λ/4" y="-λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pI⁺" x="-λ/4" y="λ/2" z="-λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🟢" let="pJ⁺" x="-λ/4" y="-λ/2" z="λ/4" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pM⁺" x="λ/4" y="λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pN⁺" x="λ/4" y="-λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pP⁺" x="-λ/4" y="λ/4" z="-λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔵" let="pQ⁺" x="-λ/4" y="-λ/4" z="λ/2" role="środek-krawędzi" belongs="ośmiościan" />
-  <point hue="🔴" let="pA′⁺" x="λ" y="λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pB′⁺" x="λ" y="-λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pC′⁺" x="-λ" y="λ/2" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔴" let="pD′⁺" x="-λ" y="-λ/2" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pG′⁺" x="λ/2" y="λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pH′⁺" x="λ/2" y="-λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pI′⁺" x="-λ/2" y="λ" z="-λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟢" let="pJ′⁺" x="-λ/2" y="-λ" z="λ/2" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pM′⁺" x="λ/2" y="λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pN′⁺" x="λ/2" y="-λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pP′⁺" x="-λ/2" y="λ/2" z="-λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🔵" let="pQ′⁺" x="-λ/2" y="-λ/2" z="λ" role="środek-krawędzi" belongs="faza" />
-  <point hue="🟪" let="pT′⁻" x="-⅔λ" y="-⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="⬜" let="pU′⁻" x="-⅔λ" y="⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="🟫" let="pV′⁻" x="⅔λ" y="-⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="🟨" let="pW′⁻" x="⅔λ" y="⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="🟪" let="pT′⁺" x="⅔λ" y="⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="⬜" let="pU′⁺" x="⅔λ" y="-⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="🟫" let="pV′⁺" x="-⅔λ" y="⅔λ" z="-⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="🟨" let="pW′⁺" x="-⅔λ" y="-⅔λ" z="⅔λ" role="środek-ściany" belongs="faza" />
-  <point hue="🟪" let="pAG⁻" x="-5λ/6" y="-5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pGA⁻" />
-  <point hue="🟪" let="pGM⁻" x="-2λ/3" y="-5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pMG⁻" />
-  <point hue="🟪" let="pMA⁻" x="-5λ/6" y="-2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pAM⁻" />
-  <point hue="⬜" let="pBH⁻" x="-5λ/6" y="5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pHB⁻" />
-  <point hue="⬜" let="pHN⁻" x="-2λ/3" y="5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pNH⁻" />
-  <point hue="⬜" let="pNB⁻" x="-5λ/6" y="2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pBN⁻" />
-  <point hue="🟫" let="pCI⁻" x="5λ/6" y="-5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pIC⁻" />
-  <point hue="🟫" let="pIP⁻" x="2λ/3" y="-5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pPI⁻" />
-  <point hue="🟫" let="pPC⁻" x="5λ/6" y="-2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pCP⁻" />
-  <point hue="🟨" let="pDJ⁻" x="5λ/6" y="5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pJD⁻" />
-  <point hue="🟨" let="pJQ⁻" x="2λ/3" y="5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pQJ⁻" />
-  <point hue="🟨" let="pQD⁻" x="5λ/6" y="2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pDQ⁻" />
-  <point hue="🟪" let="pAG⁺" x="5λ/6" y="5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pGA⁺" />
-  <point hue="🟪" let="pGM⁺" x="2λ/3" y="5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pMG⁺" />
-  <point hue="🟪" let="pMA⁺" x="5λ/6" y="2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pAM⁺" />
-  <point hue="⬜" let="pBH⁺" x="5λ/6" y="-5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pHB⁺" />
-  <point hue="⬜" let="pHN⁺" x="2λ/3" y="-5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pNH⁺" />
-  <point hue="⬜" let="pNB⁺" x="5λ/6" y="-2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pBN⁺" />
-  <point hue="🟫" let="pCI⁺" x="-5λ/6" y="5λ/6" z="-2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pIC⁺" />
-  <point hue="🟫" let="pIP⁺" x="-2λ/3" y="5λ/6" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pPI⁺" />
-  <point hue="🟫" let="pPC⁺" x="-5λ/6" y="2λ/3" z="-5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pCP⁺" />
-  <point hue="🟨" let="pDJ⁺" x="-5λ/6" y="-5λ/6" z="2λ/3" role="środek-ściany" belongs="sześcian faza" alias="pJD⁺" />
-  <point hue="🟨" let="pJQ⁺" x="-2λ/3" y="-5λ/6" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pQJ⁺" />
-  <point hue="🟨" let="pQD⁺" x="-5λ/6" y="-2λ/3" z="5λ/6" role="środek-ściany" belongs="sześcian faza" alias="pDQ⁺" />
+
+ <geometry dim="3">
+  <platonic-solid id-key-0="sh1" symbol-0="sh1 hex" /><!-- sześcian foremny    środek w ⚫p0-->
+  <platonic-solid id-key-0="so1" symbol-0="so1 oct" /><!-- ośmiościan foremny  środek w ⚫p0-->
+  <platonic-solid id-key-0="st1" symbol-0="st1 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st2" symbol-0="st2 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st3" symbol-0="st3 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st4" symbol-0="st4 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st5" symbol-0="st5 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st6" symbol-0="st6 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st7" symbol-0="st7 tet" /><!-- czworościan foremny środek w ..-->
+  <platonic-solid id-key-0="st8" symbol-0="st8 tet" /><!-- czworościan foremny środek w ..-->
+</geometry>
+
+ <geometry dim="2" role="ściana" belongs="sześcian-foremny">
+  <face id-key-0="fh1_Z_c" hue="🔵" let="Z⁺" symbol-0="🔵fh1 Z⁺ hex"/><!-- kwadrat-rogi: `⬜pU″⁻`, `🟨pW″⁺`, `🟫pV″⁻`, `🟪pT″⁺`; punkt-środek: `🔵pZ⁺`; krawędzie: `🟢🟨yw hex`,`🟢🟪yt hex`,`🔴🟨xw hex`,`🔴🟪xt hex`; -->
+  <face id-key-0="fh2_Z_a" hue="🔵" let="Z⁻" symbol-0="🔵fh2 Z⁻ hex"/><!-- kwadrat-rogi: `⬜pU″⁺`, `🟨pW″⁻`, `🟫pV″⁺`, `🟪pT″⁻`; punkt-środek: `🔵pZ⁻`; krawędzie: `🟢⬜yu hex`,`🟢🟫yv hex`,`🔴⬜xu hex`,`🔴🟫xv hex`; -->
+  <face id-key-0="fh3_Y_c" hue="🟢" let="Y⁺" symbol-0="🟢fh3 Y⁺ hex"/><!-- kwadrat-rogi: `⬜pU″⁻`, `🟫pV″⁺`, `🟨pW″⁻`, `🟪pT″⁺`; punkt-środek: `🟢pY⁺`; krawędzie: `🔵🟫zv hex`,`🔵🟪zt hex`,`🔴🟫xv hex`,`🔴🟪xt hex`; -->
+  <face id-key-0="fh4_Y_a" hue="🟢" let="Y⁻" symbol-0="🟢fh4 Y⁻ hex"/><!-- kwadrat-rogi: `⬜pU″⁺`, `🟫pV″⁻`, `🟨pW″⁺`, `🟪pT″⁻`; punkt-środek: `🟢pY⁻`; krawędzie: `🔵⬜zu hex`,`🔵🟨zw hex`,`🔴⬜xu hex`,`🔴🟨xw hex`; -->
+  <face id-key-0="fh5_X_c" hue="🔴" let="X⁺" symbol-0="🔴fh5 X⁺ hex"/><!-- kwadrat-rogi: `⬜pU″⁺`, `🟨pW″⁻`, `🟪pT″⁺`, `🟫pV″⁻`; punkt-środek: `🔴pX⁺`; krawędzie: `🔵⬜zu hex`,`🔵🟪zt hex`,`🟢⬜yu hex`,`🟢🟪yt hex`; -->
+  <face id-key-0="fh6_X_a" hue="🔴" let="X⁻" symbol-0="🔴fh6 X⁻ hex"/><!-- kwadrat-rogi: `⬜pU″⁻`, `🟨pW″⁺`, `🟪pT″⁻`, `🟫pV″⁺`; punkt-środek: `🔴pX⁻`; krawędzie: `🔵🟨zw hex`,`🔵🟫zv hex`,`🟢🟨yw hex`,`🟢🟫yv hex`; -->
  </geometry>
 
- <geometry dim="1">
-  <axis hue="🟪" let="t" role="oś" belongs="ośmiościan" />
-  <axis hue="⬜" let="u" role="oś" belongs="ośmiościan" />
-  <axis hue="🟫" let="v" role="oś" belongs="ośmiościan" />
-  <axis hue="🟨" let="w" role="oś" belongs="ośmiościan" />
-  <axis hue="🔴" let="x" role="oś" belongs="sześcian" />
-  <axis hue="🟢" let="y" role="oś" belongs="sześcian" />
-  <axis hue="🔵" let="z" role="oś" belongs="sześcian" />
-  <axis hue="🔴" let="e" role="oś" belongs="sześcian ośmiościan" />
-  <axis hue="🔴" let="f" role="oś" belongs="sześcian ośmiościan" />
-  <axis hue="🟢" let="k" role="oś" belongs="sześcian ośmiościan" />
-  <axis hue="🔵" let="r" role="oś" belongs="sześcian ośmiościan" />
-  <axis hue="🟢" let="l" role="oś" belongs="sześcian ośmiościan" />
-  <axis hue="🔵" let="s" role="oś" belongs="sześcian ośmiościan" />
-  <axis hue="🔴" let="a" role="oś" belongs="faza" />
-  <axis hue="🔴" let="b" role="oś" belongs="faza" />
-  <axis hue="🔴" let="c" role="oś" belongs="faza" />
-  <axis hue="🔴" let="d" role="oś" belongs="faza" />
-  <axis hue="🟢" let="g" role="oś" belongs="faza" />
-  <axis hue="🟢" let="h" role="oś" belongs="faza" />
-  <axis hue="🟢" let="i" role="oś" belongs="faza" />
-  <axis hue="🟢" let="j" role="oś" belongs="faza" />
-  <axis hue="🔵" let="m" role="oś" belongs="faza" />
-  <axis hue="🔵" let="n" role="oś" belongs="faza" />
-  <axis hue="🔵" let="p" role="oś" belongs="faza" />
-  <axis hue="🔵" let="q" role="oś" belongs="faza" />
-  <axis hue="🟪" let="ag" role="oś" belongs="sześcian faza" alias="ga" />
-  <axis hue="🟪" let="gm" role="oś" belongs="sześcian faza" alias="mg" />
-  <axis hue="🟪" let="ma" role="oś" belongs="sześcian faza" alias="am" />
-  <axis hue="⬜" let="bh" role="oś" belongs="sześcian faza" alias="hb" />
-  <axis hue="⬜" let="hn" role="oś" belongs="sześcian faza" alias="nh" />
-  <axis hue="⬜" let="nb" role="oś" belongs="sześcian faza" alias="bn" />
-  <axis hue="🟫" let="ci" role="oś" belongs="sześcian faza" alias="ic" />
-  <axis hue="🟫" let="ip" role="oś" belongs="sześcian faza" alias="pi" />
-  <axis hue="🟫" let="pc" role="oś" belongs="sześcian faza" alias="cp" />
-  <axis hue="🟨" let="dj" role="oś" belongs="sześcian faza" alias="jd" />
-  <axis hue="🟨" let="jq" role="oś" belongs="sześcian faza" alias="qj" />
-  <axis hue="🟨" let="qd" role="oś" belongs="sześcian faza" alias="dq" />
-  <line hue="🟪🔵🟢" let="tzy⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" />
-  <line hue="⬜🔵🟢" let="uzy⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="tzy⁻⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" />
-  <line hue="🟫🔵🟢" let="vzy⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" />
-  <line hue="🟨🔵🟢" let="wzy⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="vzy⁻⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" />
-  <line hue="🔴🟪" let="xt" role="krawędź" belongs="sześcian" />
-  <line hue="🟢🟪" let="yt" role="krawędź" belongs="sześcian" />
-  <line hue="🔵🟪" let="zt" role="krawędź" belongs="sześcian" />
-  <line hue="🟪🟢🔵" let="tyz⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺" />
-  <line hue="⬜🟢🔵" let="uyz⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="uzy⁺⁻⁻ tzy⁻⁻⁻ tyz⁻⁻⁻" />
-  <line hue="🟫🟢🔵" let="vyz⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻" />
-  <line hue="🟨🟢🔵" let="wyz⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁺⁺⁻ vzy⁻⁺⁻ vyz⁻⁻⁺" />
-  <line hue="⬜🔵🟢" let="uzy⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="tzy⁺⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" />
-  <line hue="🟪🔵🟢" let="tzy⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="uzy⁺⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" />
-  <line hue="🟨🔵🟢" let="wzy⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="vzy⁺⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" />
-  <line hue="🟫🔵🟢" let="vzy⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="wzy⁺⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" />
-  <line hue="⬜🟢🔵" let="uyz⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="uzy⁻⁺⁺ tzy⁺⁺⁺ tyz⁺⁺⁺" />
-  <line hue="🟪🟢🔵" let="tyz⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻" />
-  <line hue="🟨🟢🔵" let="wyz⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="wzy⁻⁻⁺ vzy⁺⁻⁺ vyz⁺⁺⁻" />
-  <line hue="🟫🟢🔵" let="vyz⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺" />
-  <line hue="🔴⬜" let="xu" role="krawędź" belongs="sześcian" />
-  <line hue="🟢⬜" let="yu" role="krawędź" belongs="sześcian" />
-  <line hue="🔵⬜" let="zu" role="krawędź" belongs="sześcian" />
-  <line hue="🟪🔴🔵" let="txz⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="vxz⁻⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" />
-  <line hue="⬜🔴🔵" let="uxz⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="wxz⁻⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" />
-  <line hue="🟫🔴🔵" let="vxz⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="txz⁻⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" />
-  <line hue="🟨🔴🔵" let="wxz⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="uxz⁻⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" />
-  <line hue="🟪🔵🔴" let="tzx⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺" />
-  <line hue="⬜🔵🔴" let="uzx⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="uxz⁺⁺⁻ wxz⁻⁺⁻ wzx⁻⁻⁺" />
-  <line hue="🟫🔵🔴" let="vzx⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="vxz⁺⁻⁻ txz⁻⁻⁻ tzx⁻⁻⁻" />
-  <line hue="🟨🔵🔴" let="wzx⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻" />
-  <line hue="🟫🔴🔵" let="vxz⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="txz⁺⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" />
-  <line hue="🟨🔴🔵" let="wxz⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="uxz⁺⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" />
-  <line hue="🟪🔴🔵" let="txz⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="vxz⁺⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" />
-  <line hue="⬜🔴🔵" let="uxz⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="wxz⁺⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" />
-  <line hue="🔴🟫" let="xv" role="krawędź" belongs="sześcian" />
-  <line hue="🟢🟫" let="yv" role="krawędź" belongs="sześcian" />
-  <line hue="🔵🟫" let="zv" role="krawędź" belongs="sześcian" />
-  <line hue="🟫🔵🔴" let="vzx⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="vxz⁻⁺⁺ txz⁺⁺⁺ tzx⁺⁺⁺" />
-  <line hue="🟨🔵🔴" let="wzx⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺" />
-  <line hue="🟪🔵🔴" let="tzx⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻" />
-  <line hue="⬜🔵🔴" let="uzx⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="uxz⁻⁻⁺ wxz⁺⁻⁺ wzx⁺⁺⁻" />
-  <line hue="🟪🟢🔴" let="tyx⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="wyx⁻⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" />
-  <line hue="⬜🟢🔴" let="uyx⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="vyx⁻⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" />
-  <line hue="🟫🟢🔴" let="vyx⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="uyx⁻⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" />
-  <line hue="🟨🟢🔴" let="wyx⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="tyx⁻⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" />
-  <line hue="🟪🔴🟢" let="txy⁺⁺⁺" role="krawędź" belongs="ośmiościan" alias="tyx⁺⁺⁺ wyx⁻⁺⁺ wxy⁻⁺⁺" />
-  <line hue="⬜🔴🟢" let="uxy⁺⁺⁻" role="krawędź" belongs="ośmiościan" alias="vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻" />
-  <line hue="🟫🔴🟢" let="vxy⁺⁻⁺" role="krawędź" belongs="ośmiościan" alias="uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺" />
-  <line hue="🟨🔴🟢" let="wxy⁺⁻⁻" role="krawędź" belongs="ośmiościan" alias="wyx⁺⁻⁻ tyx⁻⁻⁻ txy⁻⁻⁻" />
-  <line hue="🔴🟨" let="xw" role="krawędź" belongs="sześcian" />
-  <line hue="🟢🟨" let="yw" role="krawędź" belongs="sześcian" />
-  <line hue="🔵🟨" let="zw" role="krawędź" belongs="sześcian" />
-  <line hue="🟨🟢🔴" let="wyx⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="tyx⁺⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" />
-  <line hue="🟫🟢🔴" let="vyx⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="uyx⁺⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" />
-  <line hue="⬜🟢🔴" let="uyx⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="vyx⁺⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" />
-  <line hue="🟪🟢🔴" let="tyx⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="wyx⁺⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" />
-  <line hue="🟨🔴🟢" let="wxy⁻⁺⁺" role="krawędź" belongs="ośmiościan" alias="tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺" />
-  <line hue="🟫🔴🟢" let="vxy⁻⁺⁻" role="krawędź" belongs="ośmiościan" alias="vyx⁻⁻⁺ uyx⁺⁻⁺ uxy⁺⁺⁻" />
-  <line hue="⬜🔴🟢" let="uxy⁻⁻⁺" role="krawędź" belongs="ośmiościan" alias="uyx⁻⁺⁻ vyx⁺⁺⁻ vxy⁺⁻⁺" />
-  <line hue="🟪🔴🟢" let="txy⁻⁻⁻" role="krawędź" belongs="ośmiościan" alias="wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻" />
-  <line hue="🟪🔴" let="tx⁺" role="przekątna" belongs="sześcian" alias="ux⁺" />
-  <line hue="⬜🔴" let="ux⁺" role="przekątna" belongs="sześcian" alias="tx⁺" />
-  <line hue="🟫🔴" let="vx⁺" role="przekątna" belongs="sześcian" alias="wx⁺" />
-  <line hue="🟨🔴" let="wx⁺" role="przekątna" belongs="sześcian" alias="vx⁺" />
-  <line hue="🟪🟢" let="ty⁺" role="przekątna" belongs="sześcian" alias="vy⁺" />
-  <line hue="🟫🟢" let="vy⁺" role="przekątna" belongs="sześcian" alias="ty⁺" />
-  <line hue="🟪🔵" let="tz⁺" role="przekątna" belongs="sześcian" alias="wz⁺" />
-  <line hue="🟨🔵" let="wz⁺" role="przekątna" belongs="sześcian" alias="tz⁺" />
-  <line hue="🟪🔴" let="tx⁻" role="przekątna" belongs="sześcian" alias="ux⁻" />
-  <line hue="⬜🔴" let="ux⁻" role="przekątna" belongs="sześcian" alias="tx⁻" />
-  <line hue="🟫🔴" let="vx⁻" role="przekątna" belongs="sześcian" alias="wx⁻" />
-  <line hue="🟨🔴" let="wx⁻" role="przekątna" belongs="sześcian" alias="vx⁻" />
-  <line hue="🟨🟢" let="wy⁺" role="przekątna" belongs="sześcian" alias="uy⁺" />
-  <line hue="⬜🟢" let="uy⁺" role="przekątna" belongs="sześcian" alias="wy⁺" />
-  <line hue="🟫🔵" let="vz⁺" role="przekątna" belongs="sześcian" alias="uz⁺" />
-  <line hue="⬜🔵" let="uz⁺" role="przekątna" belongs="sześcian" alias="vz⁺" />
-  <line hue="🟪🟢" let="ty⁻" role="przekątna" belongs="sześcian" alias="vy⁻" />
-  <line hue="⬜🟢" let="uy⁻" role="przekątna" belongs="sześcian" alias="wy⁻" />
-  <line hue="🟫🟢" let="vy⁻" role="przekątna" belongs="sześcian" alias="ty⁻" />
-  <line hue="🟨🟢" let="wy⁻" role="przekątna" belongs="sześcian" alias="uy⁻" />
-  <line hue="⬜🔵" let="uz⁻" role="przekątna" belongs="sześcian" alias="vz⁻" />
-  <line hue="🟫🔵" let="vz⁻" role="przekątna" belongs="sześcian" alias="uz⁻" />
-  <line hue="🟨🔵" let="wz⁻" role="przekątna" belongs="sześcian" alias="tz⁻" />
-  <line hue="🟪🔵" let="tz⁻" role="przekątna" belongs="sześcian" alias="wz⁻" />
-  <line hue="⬜🔴" let="ux⁺⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟪🔴" let="tx⁺⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟪🟢" let="ty⁺⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟫🔴" let="vx⁺⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🔵🟢" let="zy⁺" role="krawędź" belongs="symetralna" />
-  <line hue="🔵🔴" let="zx⁺" role="krawędź" belongs="symetralna" />
-  <line hue="🟢🔴" let="yx⁺" role="krawędź" belongs="symetralna" />
-  <line hue="🟨🔵" let="wz⁻⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟫🔵" let="vz⁻⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="⬜🔵" let="uz⁻⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟪🔵" let="tz⁻⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🔵🟢" let="zy⁻" role="krawędź" belongs="symetralna" />
-  <line hue="🔵🔴" let="zx⁻" role="krawędź" belongs="symetralna" />
-  <line hue="🟢🔴" let="yx⁻" role="krawędź" belongs="symetralna" />
-  <line hue="🟫🟢" let="vy⁺⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟨🟢" let="wy⁺⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟨🔴" let="wx⁺⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="⬜🟢" let="uy⁺⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="⬜🔴" let="ux⁻⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟪🔴" let="tx⁻⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟪🟢" let="ty⁻⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟫🔴" let="vx⁻⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟢🔵" let="yz⁺" role="krawędź" belongs="symetralna" />
-  <line hue="🔴🔵" let="xz⁺" role="krawędź" belongs="symetralna" />
-  <line hue="🔴🟢" let="xy⁺" role="krawędź" belongs="symetralna" />
-  <line hue="🟨🔵" let="wz⁺⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟫🔵" let="vz⁺⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="⬜🔵" let="uz⁺⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟪🔵" let="tz⁺⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟢🔵" let="yz⁻" role="krawędź" belongs="symetralna" />
-  <line hue="🔴🔵" let="xz⁻" role="krawędź" belongs="symetralna" />
-  <line hue="🔴🟢" let="xy⁻" role="krawędź" belongs="symetralna" />
-  <line hue="🟫🟢" let="vy⁻⁻" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟨🟢" let="wy⁻⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="🟨🔴" let="wx⁻⁺" role="krawędź" belongs="faza symetralna" />
-  <line hue="⬜🟢" let="uy⁻⁺" role="krawędź" belongs="faza symetralna" />
+ <geometry dim="2" role="symetralna" belongs="sześcian-foremny">
+  <symmetry id-key-0="fhZ_Z_b" hue="💙" let="Z⁰" symbol-0="🔵fhZ Z⁰ hex"/><!-- symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR′⁻`, `🔵pS′⁻`, `🔵pR′⁺`, `🔵pS′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`; -->
+  <symmetry id-key-0="fhY_Y_b" hue="💚" let="Y⁰" symbol-0="🟢fhY Y⁰ hex"/><!-- symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK′⁻`, `🟢pL′⁻`, `🟢pK′⁺`, `🟢pL′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`; -->
+  <symmetry id-key-0="fhX_X_b" hue="❤️" let="X⁰" symbol-0="🔴fhX X⁰ hex"/><!-- symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pF′⁺`, `🔴pE′⁻`, `🔴pF′⁻`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`; -->
  </geometry>
 
- <geometry dim="2">
-  <symmetry hue="💜" let="T⁰" role="symetralna" belongs="ośmiościan" />
-  <symmetry hue="🤍" let="U⁰" role="symetralna" belongs="ośmiościan" />
-  <symmetry hue="🤎" let="V⁰" role="symetralna" belongs="ośmiościan" />
-  <symmetry hue="💛" let="W⁰" role="symetralna" belongs="ośmiościan" />
-  <symmetry hue="❤️" let="X⁰" role="symetralna" belongs="sześcian" />
-  <symmetry hue="💚" let="Y⁰" role="symetralna" belongs="sześcian" />
-  <symmetry hue="💙" let="Z⁰" role="symetralna" belongs="sześcian" />
-  <face hue="🟪" let="T⁻" role="ściana" belongs="ośmiościan" />
-  <face hue="⬜" let="U⁻" role="ściana" belongs="ośmiościan" />
-  <face hue="🟫" let="V⁻" role="ściana" belongs="ośmiościan" />
-  <face hue="🟨" let="W⁻" role="ściana" belongs="ośmiościan" />
-  <face hue="🔴" let="X⁻" role="ściana" belongs="sześcian" />
-  <face hue="🟢" let="Y⁻" role="ściana" belongs="sześcian" />
-  <face hue="🔵" let="Z⁻" role="ściana" belongs="sześcian" />
-  <face hue="🟪" let="T⁺" role="ściana" belongs="ośmiościan" />
-  <face hue="⬜" let="U⁺" role="ściana" belongs="ośmiościan" />
-  <face hue="🟫" let="V⁺" role="ściana" belongs="ośmiościan" />
-  <face hue="🟨" let="W⁺" role="ściana" belongs="ośmiościan" />
-  <face hue="🔴" let="X⁺" role="ściana" belongs="sześcian" />
-  <face hue="🟢" let="Y⁺" role="ściana" belongs="sześcian" />
-  <face hue="🔵" let="Z⁺" role="ściana" belongs="sześcian" />
-  <face hue="🟪" let="T′⁻" role="ściana" belongs="faza" />
-  <face hue="⬜" let="U′⁻" role="ściana" belongs="faza" />
-  <face hue="🟫" let="V′⁻" role="ściana" belongs="faza" />
-  <face hue="🟨" let="W′⁻" role="ściana" belongs="faza" />
-  <face hue="🟪" let="T′⁺" role="ściana" belongs="faza" />
-  <face hue="⬜" let="U′⁺" role="ściana" belongs="faza" />
-  <face hue="🟫" let="V′⁺" role="ściana" belongs="faza" />
-  <face hue="🟨" let="W′⁺" role="ściana" belongs="faza" />
-  <face hue="🟪" let="AG⁻" role="trójkąt" belongs="sześcian faza" alias="GA⁻" />
-  <face hue="🟪" let="GM⁻" role="trójkąt" belongs="sześcian faza" alias="MG⁻" />
-  <face hue="🟪" let="MA⁻" role="trójkąt" belongs="sześcian faza" alias="AM⁻" />
-  <face hue="⬜" let="BH⁻" role="trójkąt" belongs="sześcian faza" alias="HB⁻" />
-  <face hue="⬜" let="HN⁻" role="trójkąt" belongs="sześcian faza" alias="NH⁻" />
-  <face hue="⬜" let="NB⁻" role="trójkąt" belongs="sześcian faza" alias="BN⁻" />
-  <face hue="🟫" let="CI⁻" role="trójkąt" belongs="sześcian faza" alias="IC⁻" />
-  <face hue="🟫" let="IP⁻" role="trójkąt" belongs="sześcian faza" alias="PI⁻" />
-  <face hue="🟫" let="PC⁻" role="trójkąt" belongs="sześcian faza" alias="CP⁻" />
-  <face hue="🟨" let="DJ⁻" role="trójkąt" belongs="sześcian faza" alias="JD⁻" />
-  <face hue="🟨" let="JQ⁻" role="trójkąt" belongs="sześcian faza" alias="QJ⁻" />
-  <face hue="🟨" let="QD⁻" role="trójkąt" belongs="sześcian faza" alias="DQ⁻" />
-  <face hue="🟪" let="AG⁺" role="trójkąt" belongs="sześcian faza" alias="GA⁺" />
-  <face hue="🟪" let="GM⁺" role="trójkąt" belongs="sześcian faza" alias="MG⁺" />
-  <face hue="🟪" let="MA⁺" role="trójkąt" belongs="sześcian faza" alias="AM⁺" />
-  <face hue="⬜" let="BH⁺" role="trójkąt" belongs="sześcian faza" alias="HB⁺" />
-  <face hue="⬜" let="HN⁺" role="trójkąt" belongs="sześcian faza" alias="NH⁺" />
-  <face hue="⬜" let="NB⁺" role="trójkąt" belongs="sześcian faza" alias="BN⁺" />
-  <face hue="🟫" let="CI⁺" role="trójkąt" belongs="sześcian faza" alias="IC⁺" />
-  <face hue="🟫" let="IP⁺" role="trójkąt" belongs="sześcian faza" alias="PI⁺" />
-  <face hue="🟫" let="PC⁺" role="trójkąt" belongs="sześcian faza" alias="CP⁺" />
-  <face hue="🟨" let="DJ⁺" role="trójkąt" belongs="sześcian faza" alias="JD⁺" />
-  <face hue="🟨" let="JQ⁺" role="trójkąt" belongs="sześcian faza" alias="QJ⁺" />
-  <face hue="🟨" let="QD⁺" role="trójkąt" belongs="sześcian faza" alias="DQ⁺" />
+ <geometry dim="2" role="ściana" belongs="ośmiościan-foremny">
+  <face id-key-0="fo1_T_c" hue="🟪" let="T⁺" symbol-0="🟪fo1 T⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟪pT″⁺`; krawędzie: `🟪🔵🟢tzy⁺⁺⁺ oct`=`🟪🟢🔵tyz⁺⁺⁺ oct`, `🟪🟢🔴tyx⁺⁺⁺ oct`=`🟪🔴🟢txy⁺⁺⁺ oct`, `🟪🔴🔵txz⁺⁺⁺ oct`=`🟪🔵🔴tzx⁺⁺⁺ oct`; -->
+  <face id-key-0="fo2_T_a" hue="🟪" let="T⁻" symbol-0="🟪fo2 T⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟪pT″⁻`; krawędzie: `🟪🔵🟢tzy⁻⁻⁻ oct`=`🟪🟢🔵tyz⁻⁻⁻ oct`, `🟪🟢🔴tyx⁻⁻⁻ oct`=`🟪🔴🟢txy⁻⁻⁻ oct`, `🟪🔴🔵txz⁻⁻⁻ oct`=`🟪🔵🔴tzx⁻⁻⁻ oct`; -->
+  <face id-key-0="fo3_V_c" hue="🟫" let="V⁺" symbol-0="🟫fo3 V⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `🟫pV″⁺`; krawędzie: `🟫🔵🟢vzy⁺⁻⁺ oct`=`🟫🟢🔵vyz⁺⁺⁻ oct`, `🟫🟢🔴vyx⁺⁺⁻ oct`=`🟫🔴🟢vxy⁺⁻⁺ oct`, `🟫🔴🔵vxz⁺⁻⁻ oct`=`🟫🔵🔴vzx⁺⁻⁻ oct`; -->
+  <face id-key-0="fo4_V_a" hue="🟫" let="V⁻" symbol-0="🟫fo4 V⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `🟫pV″⁻`; krawędzie: `🟫🔵🟢vzy⁻⁺⁻ oct`=`🟫🟢🔵vyz⁻⁻⁺ oct`, `🟫🟢🔴vyx⁻⁻⁺ oct`=`🟫🔴🟢vxy⁻⁺⁻ oct`, `🟫🔴🔵vxz⁻⁺⁺ oct`=`🟫🔵🔴vzx⁻⁺⁺ oct`; -->
+  <face id-key-0="fo5_W_c" hue="🟨" let="W⁺" symbol-0="🟨fo5 W⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁻`, `🔴pX⁻`; punkt-naprzeciw: `🟨pW″⁺`; krawędzie: `🟨🔵🟢wzy⁺⁺⁻ oct`=`🟨🟢🔵wyz⁺⁻⁺ oct`, `🟨🟢🔴wyx⁺⁻⁻ oct`=`🟨🔴🟢wxy⁺⁻⁻ oct`, `🟨🔴🔵wxz⁺⁻⁺ oct`=`🟨🔵🔴wzx⁺⁺⁻ oct`; -->
+  <face id-key-0="fo6_W_a" hue="🟨" let="W⁻" symbol-0="🟨fo6 W⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁺`, `🔴pX⁺`; punkt-naprzeciw: `🟨pW″⁻`; krawędzie: `🟨🔵🟢wzy⁻⁻⁺ oct`=`🟨🟢🔵wyz⁻⁺⁻ oct`, `🟨🟢🔴wyx⁻⁺⁺ oct`=`🟨🔴🟢wxy⁻⁺⁺ oct`, `🟨🔴🔵wxz⁻⁺⁻ oct`=`🟨🔵🔴wzx⁻⁻⁺ oct`; -->
+  <face id-key-0="fo7_U_c" hue="⬜" let="U⁺" symbol-0="⬜fo7 U⁺ oct" /><!-- trójkąt-rogi: `🔵pZ⁻`, `🟢pY⁻`, `🔴pX⁺`; punkt-naprzeciw: `⬜pU″⁺`; krawędzie: `⬜🔵🟢uzy⁺⁻⁻ oct`=`⬜🟢🔵uyz⁺⁻⁻ oct`, `⬜🟢🔴uyx⁺⁻⁺ oct`=`⬜🔴🟢uxy⁺⁺⁻ oct`, `⬜🔴🔵uxz⁺⁺⁻ oct`=`⬜🔵🔴uzx⁺⁻⁺ oct`; -->
+  <face id-key-0="fo8_U_a" hue="⬜" let="U⁻" symbol-0="⬜fo8 U⁻ oct" /><!-- trójkąt-rogi: `🔵pZ⁺`, `🟢pY⁺`, `🔴pX⁻`; punkt-naprzeciw: `⬜pU″⁻`; krawędzie: `⬜🔵🟢uzy⁻⁺⁺ oct`=`⬜🟢🔵uyz⁻⁺⁺ oct`, `⬜🟢🔴uyx⁻⁺⁻ oct`=`⬜🔴🟢uxy⁻⁻⁺ oct`, `⬜🔴🔵uxz⁻⁻⁺ oct`=`⬜🔵🔴uzx⁻⁺⁻ oct`; -->
  </geometry>
+
+ <geometry dim="2" role="symetralna" belongs="ośmiościan-foremny">
+  <symmetry id-key-0="foT_T_b" hue="💜" let="T⁰" symbol-0="🟪foT T⁰ oct" /><!-- symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ffh1 T′⁺ faz` i `🟪ffh2 T′⁻ faz`; sześciokąt-rogi: `🔵pS′⁺`, `🟢pL′⁻`, `🔴pF′⁺`, `🔵pS′⁻`, `🟢pL′⁺`, `🔴pF′⁻`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁺ ffh`,`🟨🔵wz⁻⁻ ffh`,`🟫🟢vy⁺⁺ ffh`,`⬜🔴ux⁻⁻ ffh`,`🟨🔵wz⁺⁺ ffh`,`🟫🟢vy⁻⁻ ffh`; -->
+  <symmetry id-key-0="foV_V_b" hue="🤎" let="V⁰" symbol-0="🟫foV V⁰ oct" /><!-- symetralna `🟫fo3 V⁺ oct` i `🟫fo4 V⁻ oct` oraz `🟫ffh3 V′⁺ faz` i `🟫ffh4 V′⁻ faz`; sześciokąt-rogi: `🔵pR′⁺`, `🔴pE′⁺`, `🟢pL′⁺`, `🔵pR′⁻`, `🔴pE′⁻`, `🟢pL′⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ ffh`,`⬜🔵uz⁻⁺ ffh`,`🟨🔴wx⁺⁻ ffh`,`🟪🟢ty⁻⁻ ffh`,`⬜🔵uz⁺⁻ ffh`,`🟨🔴wx⁻⁺ ffh`; -->
+  <symmetry id-key-0="foW_W_b" hue="💛" let="W⁰" symbol-0="🟨foW W⁰ oct" /><!-- symetralna `🟨fo5 W⁺ oct` i `🟨fo6 W⁻ oct` oraz `🟨ffh5 W′⁺ faz` i `🟨ffh6 W′⁻ faz`; sześciokąt-rogi: `🔵pS′⁻`, `🟢pK′⁻`, `🔴pE′⁻`, `🔵pS′⁺`, `🟢pK′⁺`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟫🔴vx⁺⁻ ffh`,`🟪🔵tz⁻⁻ ffh`,`⬜🟢uy⁺⁻ ffh`,`🟫🔴vx⁻⁺ ffh`,`🟪🔵tz⁺⁺ ffh`,`⬜🟢uy⁻⁺ ffh`; -->
+  <symmetry id-key-0="foU_U_b" hue="🤍" let="U⁰" symbol-0="⬜foU U⁰ oct" /><!-- symetralna `⬜fo7 U⁺ oct` i `⬜fo8 U⁻ oct` oraz `⬜ffh7 U′⁺ faz` i `⬜ffh8 U′⁻ faz`; sześciokąt-rogi: `🔵pR′⁺`, `🟢pK′⁺`, `🔴pF′⁻`, `🔵pR′⁻`, `🟢pK′⁻`, `🔴pF′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ ffh`,`🟫🔵vz⁻⁺ ffh`,`🟨🟢wy⁺⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`🟫🔵vz⁺⁻ ffh`,`🟨🟢wy⁻⁺ ffh`; -->
+ </geometry>
+
+ <geometry dim="2" role="ściana"  belongs="czworościany-foremne">
+  <face id-key-0="ft1i1_T_1_c" hue="🟪" let="T′⁺" symbol-0="🟪ft1.1 T′⁺ tet" /><!--OLD-ID: "ffh1_T_1_c" OLD-SYMBOL: "🟪ffh1 T′⁺ faz"; trójkąt-rogi: `🔴pE′⁺`,`🟢pK′⁺`,`🔵pR′⁺`; punkt-róg: `🟪pT″⁺`; krawędzie-fazy: `🟪🔵tz⁺⁺ ffh`,`🟪🔴tx⁺⁺ ffh`,`🟪🟢ty⁺⁺ ffh`; -->
+  <face id-key-0="ft2i1_T_1_a" hue="🟪" let="T′⁻" symbol-0="🟪ft2.1 T′⁻ tet" /><!--OLD-ID: "ffh2_T_1_a" OLD-SYMBOL: "🟪ffh2 T′⁻ faz"; trójkąt-rogi: `🔴pE′⁻`,`🟢pK′⁻`,`🔵pR′⁻`; punkt-róg: `🟪pT″⁻`; krawędzie-fazy: `🟪🔵tz⁻⁻ ffh`,`🟪🔴tx⁻⁻ ffh`,`🟪🟢ty⁻⁻ ffh`; -->
+  <face id-key-0="ft3i1_V_1_c" hue="🟫" let="V′⁺" symbol-0="🟫ft3.1 V′⁺ tet" /><!--OLD-ID: "ffh3_V_1_c" OLD-SYMBOL: "🟫ffh3 V′⁺ faz"; trójkąt-rogi: `🔴pF′⁺`,`🟢pK′⁻`,`🔵pS′⁻`; punkt-róg: `🟫pV″⁺`; krawędzie-fazy: `🟫🔵vz⁺⁻ ffh`,`🟫🔴vx⁺⁻ ffh`,`🟫🟢vy⁺⁺ ffh`; -->
+  <face id-key-0="ft4i1_V_1_a" hue="🟫" let="V′⁻" symbol-0="🟫ft4.1 V′⁻ tet" /><!--OLD-ID: "ffh4_V_1_a" OLD-SYMBOL: "🟫ffh4 V′⁻ faz"; trójkąt-rogi: `🔴pF′⁻`,`🟢pK′⁺`,`🔵pS′⁺`; punkt-róg: `🟫pV″⁻`; krawędzie-fazy: `🟫🔵vz⁻⁺ ffh`,`🟫🔴vx⁻⁺ ffh`,`🟫🟢vy⁻⁻ ffh`; -->
+  <face id-key-0="ft5i1_W_1_c" hue="🟨" let="W′⁺" symbol-0="🟨ft5.1 W′⁺ tet" /><!--OLD-ID: "ffh5_W_1_c" OLD-SYMBOL: "🟨ffh5 W′⁺ faz"; trójkąt-rogi: `🔴pF′⁻`,`🟢pL′⁺`,`🔵pR′⁻`; punkt-róg: `🟨pW″⁺`; krawędzie-fazy: `🟨🔵wz⁺⁺ ffh`,`🟨🔴wx⁺⁻ ffh`,`🟨🟢wy⁺⁻ ffh`; -->
+  <face id-key-0="ft6i1_W_1_a" hue="🟨" let="W′⁻" symbol-0="🟨ft6.1 W′⁻ tet" /><!--OLD-ID: "ffh6_W_1_a" OLD-SYMBOL: "🟨ffh6 W′⁻ faz"; trójkąt-rogi: `🔴pF′⁺`,`🟢pL′⁻`,`🔵pR′⁺`; punkt-róg: `🟨pW″⁻`; krawędzie-fazy: `🟨🔵wz⁻⁻ ffh`,`🟨🔴wx⁻⁺ ffh`,`🟨🟢wy⁻⁺ ffh`; -->
+  <face id-key-0="ft7i1_U_1_c" hue="⬜" let="U′⁺" symbol-0="⬜ft7.1 U′⁺ tet" /><!--OLD-ID: "ffh7_U_1_c" OLD-SYMBOL: "⬜ffh7 U′⁺ faz"; trójkąt-rogi: `🔴pE′⁻`,`🟢pL′⁻`,`🔵pS′⁺`; punkt-róg: `⬜pU″⁺`; krawędzie-fazy: `⬜🔵uz⁺⁻ ffh`,`⬜🔴ux⁺⁺ ffh`,`⬜🟢uy⁺⁻ ffh`; -->
+  <face id-key-0="ft8i1_U_1_a" hue="⬜" let="U′⁻" symbol-0="⬜ft8.1 U′⁻ tet" /><!--OLD-ID: "ffh8_U_1_a" OLD-SYMBOL: "⬜ffh8 U′⁻ faz"; trójkąt-rogi: `🔴pE′⁺`,`🟢pL′⁺`,`🔵pS′⁻`; punkt-róg: `⬜pU″⁻`; krawędzie-fazy: `⬜🔵uz⁻⁺ ffh`,`⬜🔴ux⁻⁻ ffh`,`⬜🟢uy⁻⁺ ffh`; -->
+ 
+  <face id-key-0="ft1i2_AG_c" id-key-1="ft1i2_GA_c" hue="🟪" let="AG⁺ GA⁺" symbol-0="ft1.2 AG⁺ tet" symbol-1="ft1.2 GA⁺ tet" /><!-- trójkąt-rogi: `🟪pT″⁺`, `🔴pA′⁺`, `🟢pG′⁺`; punkt-środek: `🟪pAG⁺`; -->
+  <face id-key-0="ft1i3_GM_c" id-key-1="ft1i3_MG_c" hue="🟪" let="GM⁺ MG⁺" symbol-0="ft1.3 GM⁺ tet" symbol-1="ft1.3 MG⁺ tet" /><!-- trójkąt-rogi: `🟪pT″⁺`, `🟢pG′⁺`, `🔵pM′⁺`; punkt-środek: `🟪pGM⁺`; -->
+  <face id-key-0="ft1i4_MA_c" id-key-1="ft1i4_AM_c" hue="🟪" let="MA⁺ AM⁺" symbol-0="ft1.4 MA⁺ tet" symbol-1="ft1.4 AM⁺ tet" /><!-- trójkąt-rogi: `🟪pT″⁺`, `🔵pM′⁺`, `🔴pA′⁺`; punkt-środek: `🟪pMA⁺`; -->
+  <face id-key-0="ft2i2_AG_a" id-key-1="ft2i2_GA_a" hue="🟪" let="AG⁻ GA⁻" symbol-0="ft2.2 AG⁻ tet" symbol-1="ft2.2 GA⁻ tet" /><!-- trójkąt-rogi: `🟪pT″⁻`, `🔴pA′⁻`, `🟢pG′⁻`; punkt-środek: `🟪pAG⁻`; -->
+  <face id-key-0="ft2i3_GM_a" id-key-1="ft2i3_MG_a" hue="🟪" let="GM⁻ MG⁻" symbol-0="ft2.3 GM⁻ tet" symbol-1="ft2.3 MG⁻ tet" /><!-- trójkąt-rogi: `🟪pT″⁻`, `🟢pG′⁻`, `🔵pM′⁻`; punkt-środek: `🟪pGM⁻`; -->
+  <face id-key-0="ft2i4_MA_a" id-key-1="ft2i4_AM_a" hue="🟪" let="MA⁻ AM⁻" symbol-0="ft2.4 MA⁻ tet" symbol-1="ft2.4 AM⁻ tet" /><!-- trójkąt-rogi: `🟪pT″⁻`, `🔵pM′⁻`, `🔴pA′⁻`; punkt-środek: `🟪pMA⁻`; -->
+  <face id-key-0="ft3i2_CI_c" id-key-1="ft3i2_IC_c" hue="🟫" let="CI⁺ IC⁺" symbol-0="ft3.2 CI⁺ tet" symbol-1="ft3.2 IC⁺ tet" /><!-- trójkąt-rogi: `🟫pV″⁺`, `🔴pC′⁺`, `🟢pI′⁺`; punkt-środek: `🟫pCI⁺`; -->
+  <face id-key-0="ft3i3_IP_c" id-key-1="ft3i3_PI_c" hue="🟫" let="IP⁺ PI⁺" symbol-0="ft3.3 IP⁺ tet" symbol-1="ft3.3 PI⁺ tet" /><!-- trójkąt-rogi: `🟫pV″⁺`, `🟢pI′⁺`, `🔵pP′⁺`; punkt-środek: `🟫pIP⁺`; -->
+  <face id-key-0="ft3i4_PC_c" id-key-1="ft3i4_CP_c" hue="🟫" let="PC⁺ CP⁺" symbol-0="ft3.4 PC⁺ tet" symbol-1="ft3.4 CP⁺ tet" /><!-- trójkąt-rogi: `🟫pV″⁺`, `🔵pP′⁺`, `🔴pC′⁺`; punkt-środek: `🟫pPC⁺`; -->
+  <face id-key-0="ft4i2_CI_a" id-key-1="ft4i2_IC_a" hue="🟫" let="CI⁻ IC⁻" symbol-0="ft4.2 CI⁻ tet" symbol-1="ft4.2 IC⁻ tet" /><!-- trójkąt-rogi: `🟫pV″⁻`, `🔴pC′⁻`, `🟢pI′⁻`; punkt-środek: `🟫pCI⁻`; -->
+  <face id-key-0="ft4i3_IP_a" id-key-1="ft4i3_PI_a" hue="🟫" let="IP⁻ PI⁻" symbol-0="ft4.3 IP⁻ tet" symbol-1="ft4.3 PI⁻ tet" /><!-- trójkąt-rogi: `🟫pV″⁻`, `🟢pI′⁻`, `🔵pP′⁻`; punkt-środek: `🟫pIP⁻`; -->
+  <face id-key-0="ft4i4_PC_a" id-key-1="ft4i4_CP_a" hue="🟫" let="PC⁻ CP⁻" symbol-0="ft4.4 PC⁻ tet" symbol-1="ft4.4 CP⁻ tet" /><!-- trójkąt-rogi: `🟫pV″⁻`, `🔵pP′⁻`, `🔴pC′⁻`; punkt-środek: `🟫pPC⁻`; -->
+  <face id-key-0="ft5i2_DJ_c" id-key-1="ft5i2_JD_c" hue="🟨" let="DJ⁺ JD⁺" symbol-0="ft5.2 DJ⁺ tet" symbol-1="ft5.2 JD⁺ tet" /><!-- trójkąt-rogi: `🟨pW″⁺`, `🔴pD′⁺`, `🟢pJ′⁺`; punkt-środek: `🟨pDJ⁺`; -->
+  <face id-key-0="ft5i3_JQ_c" id-key-1="ft5i3_QJ_c" hue="🟨" let="JQ⁺ QJ⁺" symbol-0="ft5.3 JQ⁺ tet" symbol-1="ft5.3 QJ⁺ tet" /><!-- trójkąt-rogi: `🟨pW″⁺`, `🟢pJ′⁺`, `🔵pQ′⁺`; punkt-środek: `🟨pJQ⁺`; -->
+  <face id-key-0="ft5i4_QD_c" id-key-1="ft5i4_DQ_c" hue="🟨" let="QD⁺ DQ⁺" symbol-0="ft5.4 QD⁺ tet" symbol-1="ft5.4 DQ⁺ tet" /><!-- trójkąt-rogi: `🟨pW″⁺`, `🔵pQ′⁺`, `🔴pD′⁺`; punkt-środek: `🟨pQD⁺`; -->
+  <face id-key-0="ft6i2_DJ_a" id-key-1="ft6i2_JD_a" hue="🟨" let="DJ⁻ JD⁻" symbol-0="ft6.2 DJ⁻ tet" symbol-1="ft6.2 JD⁻ tet" /><!-- trójkąt-rogi: `🟨pW″⁻`, `🔴pD′⁻`, `🟢pJ′⁻`; punkt-środek: `🟨pDJ⁻`; -->
+  <face id-key-0="ft6i3_JQ_a" id-key-1="ft6i3_QJ_a" hue="🟨" let="JQ⁻ QJ⁻" symbol-0="ft6.3 JQ⁻ tet" symbol-1="ft6.3 QJ⁻ tet" /><!-- trójkąt-rogi: `🟨pW″⁻`, `🟢pJ′⁻`, `🔵pQ′⁻`; punkt-środek: `🟨pJQ⁻`; -->
+  <face id-key-0="ft6i4_QD_a" id-key-1="ft6i4_DQ_a" hue="🟨" let="QD⁻ DQ⁻" symbol-0="ft6.4 QD⁻ tet" symbol-1="ft6.4 DQ⁻ tet" /><!-- trójkąt-rogi: `🟨pW″⁻`, `🔵pQ′⁻`, `🔴pD′⁻`; punkt-środek: `🟨pQD⁻`; -->
+  <face id-key-0="ft7i2_BH_c" id-key-1="ft7i2_HB_c" hue="⬜" let="BH⁺ HB⁺" symbol-0="ft7.2 BH⁺ tet" symbol-1="ft7.2 HB⁺ tet" /><!-- trójkąt-rogi: `⬜pU″⁺`, `🔴pB′⁺`, `🟢pH′⁺`; punkt-środek: `⬜pBH⁺`; -->
+  <face id-key-0="ft7i3_HN_c" id-key-1="ft7i3_NH_c" hue="⬜" let="HN⁺ NH⁺" symbol-0="ft7.3 HN⁺ tet" symbol-1="ft7.3 NH⁺ tet" /><!-- trójkąt-rogi: `⬜pU″⁺`, `🟢pH′⁺`, `🔵pN′⁺`; punkt-środek: `⬜pHN⁺`; -->
+  <face id-key-0="ft7i4_NB_c" id-key-1="ft7i4_BN_c" hue="⬜" let="NB⁺ BN⁺" symbol-0="ft7.4 NB⁺ tet" symbol-1="ft7.4 BN⁺ tet" /><!-- trójkąt-rogi: `⬜pU″⁺`, `🔵pN′⁺`, `🔴pB′⁺`; punkt-środek: `⬜pNB⁺`; -->
+  <face id-key-0="ft8i2_BH_a" id-key-1="ft8i2_HB_a" hue="⬜" let="BH⁻ HB⁻" symbol-0="ft8.2 BH⁻ tet" symbol-1="ft8.2 HB⁻ tet" /><!-- trójkąt-rogi: `⬜pU″⁻`, `🔴pB′⁻`, `🟢pH′⁻`; punkt-środek: `⬜pBH⁻`; -->
+  <face id-key-0="ft8i3_HN_a" id-key-1="ft8i3_NH_a" hue="⬜" let="HN⁻ NH⁻" symbol-0="ft8.3 HN⁻ tet" symbol-1="ft8.3 NH⁻ tet" /><!-- trójkąt-rogi: `⬜pU″⁻`, `🟢pH′⁻`, `🔵pN′⁻`; punkt-środek: `⬜pHN⁻`; -->
+  <face id-key-0="ft8i4_NB_a" id-key-1="ft8i4_BN_a" hue="⬜" let="NB⁻ BN⁻" symbol-0="ft8.4 NB⁻ tet" symbol-1="ft8.4 BN⁻ tet" /><!-- trójkąt-rogi: `⬜pU″⁻`, `🔵pN′⁻`, `🔴pB′⁻`; punkt-środek: `⬜pNB⁻`; -->
+ </geometry>
+
+ <geometry dim="2" role="symetralna" belongs="czworościany-foremne">
+  <symmetry id-key-0="ftAG_AG_b" id-key-1="ftAG_GA_b" hue="💜" let="AG⁰ GA⁰" symbol-0="💜ftAG AG⁰ tet" symbol-1="💜ftGA GA⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ag"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftBH_BH_b" id-key-1="ftBH_HB_b" hue="🤍" let="BH⁰ HB⁰" symbol-0="🤍ftBH BH⁰ tet" symbol-1="🤍ftHB HB⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜bh"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftCI_CI_b" id-key-1="ftCI_IC_b" hue="🤎" let="CI⁰ IC⁰" symbol-0="🤎ftCI CI⁰ tet" symbol-1="🤎ftIC IC⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ci"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftDJ_DJ_b" id-key-1="ftDJ_JD_b" hue="💛" let="DJ⁰ JD⁰" symbol-0="💛ftDJ DJ⁰ tet" symbol-1="💛ftJD JD⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨dj"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftGM_GM_b" id-key-1="ftGM_MG_b" hue="💜" let="GM⁰ MG⁰" symbol-0="💜ftGM GM⁰ tet" symbol-1="💜ftMG MG⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪gm"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftHN_HN_b" id-key-1="ftHN_NH_b" hue="🤍" let="HN⁰ NH⁰" symbol-0="🤍ftHN HN⁰ tet" symbol-1="🤍ftNH NH⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜hn"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftIP_IP_b" id-key-1="ftIP_PI_b" hue="🤎" let="IP⁰ PI⁰" symbol-0="🤎ftIP IP⁰ tet" symbol-1="🤎ftPI PI⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ip"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftJQ_JQ_b" id-key-1="ftJQ_QJ_b" hue="💛" let="JQ⁰ QJ⁰" symbol-0="💛ftJQ JQ⁰ tet" symbol-1="💛ftQJ QJ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨jq"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftMA_MA_b" id-key-1="ftMA_AM_b" hue="💜" let="MA⁰ AM⁰" symbol-0="💜ftMA MA⁰ tet" symbol-1="💜ftAM AM⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ma"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftNB_NB_b" id-key-1="ftNB_BN_b" hue="🤍" let="NB⁰ BN⁰" symbol-0="🤍ftNB NB⁰ tet" symbol-1="🤍ftBN BN⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜nb"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftPC_PC_b" id-key-1="ftPC_CP_b" hue="🤎" let="PC⁰ CP⁰" symbol-0="🤎ftPC PC⁰ tet" symbol-1="🤎ftCP CP⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫pc"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
+  <symmetry id-key-0="ftQD_QD_b" id-key-1="ftQD_DQ_b" hue="💛" let="QD⁰ DQ⁰" symbol-0="💛ftQD QD⁰ tet" symbol-1="💛ftDQ DQ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨qd"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
+ </geometry>
+ 
+ <geometry dim="0"  role="środek" belongs="ośmiościan-foremny sześcian-foremny">
+  <point id-key-0="p0" hue="⚫" let="p0" x="0" y="0" z="0" symbol-0="⚫p0"/>
+ </geometry>
+
+ <geometry dim="0"  role="wierzchołek" belongs="sześcian-foremny">
+  <point id-key-0="pT_2_c" hue="🟪" let="pT″⁺" x="λ"  y="λ"  z="λ"  symbol-0="🟪pT″⁺"/>
+  <point id-key-0="pT_2_a" hue="🟪" let="pT″⁻" x="-λ" y="-λ" z="-λ" symbol-0="🟪pT″⁻" />
+  <point id-key-0="pV_2_c" hue="🟫" let="pV″⁺" x="-λ" y="λ"  z="-λ" symbol-0="🟫pV″⁺" />
+  <point id-key-0="pV_2_a" hue="🟫" let="pV″⁻" x="λ"  y="-λ" z="λ"  symbol-0="🟫pV″⁻"/>
+  <point id-key-0="pW_2_c" hue="🟨" let="pW″⁺" x="-λ" y="-λ" z="λ"  symbol-0="🟨pW″⁺"/>
+  <point id-key-0="pW_2_a" hue="🟨" let="pW″⁻" x="λ"  y="λ"  z="-λ" symbol-0="🟨pW″⁻" />
+  <point id-key-0="pU_2_c" hue="⬜" let="pU″⁺" x="λ"  y="-λ" z="-λ" symbol-0="⬜pU″⁺" />
+  <point id-key-0="pU_2_a" hue="⬜" let="pU″⁻" x="-λ" y="λ"  z="λ"  symbol-0="⬜pU″⁻"/>
+ </geometry>
+
+ <geometry dim="0" role="wierzchołek środek-ściany" belongs="ośmiościan-foremny sześcian-foremny">
+  <point id-key-0="pZ_c" hue="🔵" let="pZ⁺" x="0"  y="0"  z="λ"  symbol-0="🔵pZ⁺"/>
+  <point id-key-0="pZ_a" hue="🔵" let="pZ⁻" x="0"  y="0"  z="-λ" symbol-0="🔵pZ⁻"/>
+  <point id-key-0="pY_c" hue="🟢" let="pY⁺" x="0"  y="λ"  z="0"  symbol-0="🟢pY⁺"/>
+  <point id-key-0="pY_a" hue="🟢" let="pY⁻" x="0"  y="-λ" z="0"  symbol-0="🟢pY⁻"/>
+  <point id-key-0="pX_c" hue="🔴" let="pX⁺" x="λ"  y="0"  z="0"  symbol-0="🔴pX⁺"/>
+  <point id-key-0="pX_a" hue="🔴" let="pX⁻" x="-λ" y="0"  z="0"  symbol-0="🔴pX⁻"/>
+ </geometry>
+ 
+ <geometry dim="0" role="wierzchołek środek-krawędzi" belongs="czworościany-foremne sześcian-foremny">
+  <point id-key-0="pE_1_c" hue="🔴" let="pE′⁺" x="0"  y="λ"  z="λ"  symbol-0="🔴pE′⁺" /><!-- między "🟪pT″⁺" a "⬜pU″⁻"; obok "🔵pZ⁺" i "🟢pY⁺"; -->
+  <point id-key-0="pK_1_c" hue="🟢" let="pK′⁺" x="λ"  y="0"  z="λ"  symbol-0="🟢pK′⁺" /><!-- między "🟪pT″⁺" a "🟫pV″⁻"; obok "🔵pZ⁺" i "🔴pX⁺"; -->
+  <point id-key-0="pR_1_c" hue="🔵" let="pR′⁺" x="λ"  y="λ"  z="0"  symbol-0="🔵pR′⁺" /><!-- między "🟨pW″⁻" a "🟪pT″⁺"; obok "🟢pY⁺" i "🔴pX⁺"; -->
+  <point id-key-0="pE_1_a" hue="🔴" let="pE′⁻" x="0"  y="-λ" z="-λ" symbol-0="🔴pE′⁻" /><!-- między "🟪pT″⁻" a "⬜pU″⁺"; obok "🔵pZ⁻" i "🟢pY⁻"; -->
+  <point id-key-0="pK_1_a" hue="🟢" let="pK′⁻" x="-λ" y="0"  z="-λ" symbol-0="🟢pK′⁻" /><!-- między "🟪pT″⁻" a "🟫pV″⁺"; obok "🔵pZ⁻" i "🔴pX⁻"; -->
+  <point id-key-0="pR_1_a" hue="🔵" let="pR′⁻" x="-λ" y="-λ" z="0"  symbol-0="🔵pR′⁻" /><!-- między "🟨pW″⁺" a "🟪pT″⁻"; obok "🟢pY⁻" i "🔴pX⁻"; -->  
+  <point id-key-0="pF_1_c" hue="🔴" let="pF′⁺" x="0"  y="λ"  z="-λ" symbol-0="🔴pF′⁺" /><!-- między "🟨pW″⁻" a "🟫pV″⁺"; obok "🔵pZ⁻" i "🟢pY⁺"; -->
+  <point id-key-0="pL_1_c" hue="🟢" let="pL′⁺" x="-λ" y="0"  z="λ"  symbol-0="🟢pL′⁺" /><!-- między "🟨pW″⁺" a "⬜pU″⁻"; obok "🔵pZ⁺" i "🔴pX⁻"; -->
+  <point id-key-0="pS_1_c" hue="🔵" let="pS′⁺" x="λ"  y="-λ" z="0"  symbol-0="🔵pS′⁺" /><!-- między "🟫pV″⁻" a "⬜pU″⁺"; obok "🟢pY⁻" i "🔴pX⁺"; -->
+  <point id-key-0="pF_1_a" hue="🔴" let="pF′⁻" x="0"  y="-λ" z="λ"  symbol-0="🔴pF′⁻" /><!-- między "🟨pW″⁺" a "🟫pV″⁻"; obok "🔵pZ⁺" i "🟢pY⁻"; -->
+  <point id-key-0="pL_1_a" hue="🟢" let="pL′⁻" x="λ"  y="0"  z="-λ" symbol-0="🟢pL′⁻" /><!-- między "🟨pW″⁻" a "⬜pU″⁺"; obok "🔵pZ⁻" i "🔴pX⁺"; -->
+  <point id-key-0="pS_1_a" hue="🔵" let="pS′⁻" x="-λ" y="λ"  z="0"  symbol-0="🔵pS′⁻" /><!-- między "🟫pV″⁺" a "⬜pU″⁻"; obok "🟢pY⁺" i "🔴pX⁻"; -->
+ </geometry>
+ 
+ <geometry dim="0" role="środek-ściany" belongs="ośmiościan-foremny">
+  <point id-key-0="pT_c" hue="🟪" let="pT⁺" x="λ/3"  y="λ/3"  z="λ/3"  symbol-0="🟪pT⁺" /><!-- środek "🟪fo1 T⁺ oct"; na "🟪t" między "⚫p0" a "🟪pT″⁺" (1/3 drogi); -->
+  <point id-key-0="pT_a" hue="🟪" let="pT⁻" x="-λ/3" y="-λ/3" z="-λ/3" symbol-0="🟪pT⁻" /><!-- środek "🟪fo2 T⁻ oct"; na "🟪t" między "⚫p0" a "🟪pT″⁻" (1/3 drogi); -->
+  <point id-key-0="pV_c" hue="🟫" let="pV⁺" x="-λ/3" y="λ/3"  z="-λ/3" symbol-0="🟫pV⁺" /><!-- środek "🟫fo3 V⁺ oct"; na "🟫v" między "⚫p0" a "🟫pV″⁺" (1/3 drogi); -->
+  <point id-key-0="pV_a" hue="🟫" let="pV⁻" x="λ/3"  y="-λ/3" z="λ/3"  symbol-0="🟫pV⁻" /><!-- środek "🟫fo4 V⁻ oct"; na "🟫v" między "⚫p0" a "🟫pV″⁻" (1/3 drogi); -->
+  <point id-key-0="pW_c" hue="🟨" let="pW⁺" x="-λ/3" y="-λ/3" z="λ/3"  symbol-0="🟨pW⁺" /><!-- środek "🟨fo5 W⁺ oct"; na "🟨w" między "⚫p0" a "🟨pW″⁺" (1/3 drogi); -->
+  <point id-key-0="pW_a" hue="🟨" let="pW⁻" x="λ/3"  y="λ/3"  z="-λ/3" symbol-0="🟨pW⁻" /><!-- środek "🟨fo6 W⁻ oct"; na "🟨w" między "⚫p0" a "🟨pW″⁻" (1/3 drogi); -->
+  <point id-key-0="pU_c" hue="⬜" let="pU⁻" x="-λ/3" y="λ/3"  z="λ/3"  symbol-0="⬜pU⁺" /><!-- środek "⬜fo7 U⁺ oct"; na "⬜u" między "⚫p0" a "⬜pU″⁺" (1/3 drogi); -->
+  <point id-key-0="pU_a" hue="⬜" let="pU⁺" x="λ/3"  y="-λ/3" z="-λ/3" symbol-0="⬜pU⁻" /><!-- środek "⬜fo8 U⁻ oct"; na "⬜u" między "⚫p0" a "⬜pU″⁻" (1/3 drogi); -->
+ </geometry> 
+
+ <geometry dim="0" role="środek-ściany" belongs="czworościany-foremne">
+  <point id-key-0="pT_1_c" hue="🟪" let="pT′⁺" x="⅔λ"  y="⅔λ"  z="⅔λ"  symbol-0="🟪pT′⁺" /><!-- środek "🟪ffh1 T′⁺ faz"; na "🟪t" między "🟪pT⁺" a "🟪pT″⁺" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pT_1_a" hue="🟪" let="pT′⁻" x="-⅔λ" y="-⅔λ" z="-⅔λ" symbol-0="🟪pT′⁻" /><!-- środek "🟪ffh2 T′⁻ faz"; na "🟪t" między "🟪pT⁻" a "🟪pT″⁻" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pV_1_c" hue="🟫" let="pV′⁺" x="-⅔λ" y="⅔λ"  z="-⅔λ" symbol-0="🟫pV′⁺" /><!-- środek "🟫ffh3 V′⁺ faz"; na "🟫v" między "🟫pV⁺" a "🟫pV″⁺" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pV_1_a" hue="🟫" let="pV′⁻" x="⅔λ"  y="-⅔λ" z="⅔λ"  symbol-0="🟫pV′⁻" /><!-- środek "🟫ffh4 V′⁻ faz"; na "🟫v" między "🟫pV⁻" a "🟫pV″⁻" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pW_1_c" hue="🟨" let="pW′⁺" x="-⅔λ" y="-⅔λ" z="⅔λ"  symbol-0="🟨pW′⁺" /><!-- środek "🟨ffh5 W′⁺ faz"; na "🟨w" między "🟨pW⁺" a "🟨pW″⁺" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pW_1_a" hue="🟨" let="pW′⁻" x="⅔λ"  y="⅔λ"  z="-⅔λ" symbol-0="🟨pW′⁻" /><!-- środek "🟨ffh6 W′⁻ faz"; na "🟨w" między "🟨pW⁻" a "🟨pW″⁻" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pU_1_c" hue="⬜" let="pU′⁻" x="-⅔λ" y="⅔λ"  z="⅔λ"  symbol-0="⬜pU′⁺" /><!-- środek "⬜ffh7 U′⁺ faz"; na "⬜u" między "⬜pU⁺" a "⬜pU″⁺" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pU_1_a" hue="⬜" let="pU′⁺" x="⅔λ"  y="-⅔λ" z="-⅔λ" symbol-0="⬜pU′⁻" /><!-- środek "⬜ffh8 U′⁻ faz"; na "⬜u" między "⬜pU⁻" a "⬜pU″⁻" (2/3 drogi od "⚫p0"); -->
+  <point id-key-0="pAG_a" id-key-1="pGA_a"  hue="🟪" let="pAG⁻ pGA⁻" x="-5λ/6" y="-5λ/6" z="-2λ/3" symbol-0="🟪pAG⁻" symbol-1="🟪pGA⁻" /><!-- środek "🟪AG⁻" na "🟪ag"; -->
+  <point id-key-0="pGM_a" id-key-1="pMG_a"  hue="🟪" let="pGM⁻ pMG⁻" x="-2λ/3" y="-5λ/6" z="-5λ/6" symbol-0="🟪pGM⁻" symbol-1="🟪pMG⁻" /><!-- środek "🟪GM⁻" na "🟪gm"; -->
+  <point id-key-0="pMA_a" id-key-1="pAM_a"  hue="🟪" let="pMA⁻ pAM⁻" x="-5λ/6" y="-2λ/3" z="-5λ/6" symbol-0="🟪pMA⁻" symbol-1="🟪pAM⁻" /><!-- środek "🟪MA⁻" na "🟪ma"; -->
+  <point id-key-0="pBH_a" id-key-1="pHB_a"  hue="⬜" let="pBH⁻ pHB⁻" x="-5λ/6" y="5λ/6"  z="2λ/3"  symbol-0="⬜pBH⁻" symbol-1="⬜pHB⁻" /><!-- środek "⬜BH⁻" na "⬜bh"; -->
+  <point id-key-0="pHN_a" id-key-1="pNH_a"  hue="⬜" let="pHN⁻ pNH⁻" x="-2λ/3" y="5λ/6"  z="5λ/6"  symbol-0="⬜pHN⁻" symbol-1="⬜pNH⁻" /><!-- środek "⬜HN⁻" na "⬜hn"; -->
+  <point id-key-0="pNB_a" id-key-1="pBN_a"  hue="⬜" let="pNB⁻ pBN⁻" x="-5λ/6" y="2λ/3"  z="5λ/6"  symbol-0="⬜pNB⁻" symbol-1="⬜pBN⁻" /><!-- środek "⬜NB⁻" na "⬜nb"; -->
+  <point id-key-0="pCI_a" id-key-1="pIC_a"  hue="🟫" let="pCI⁻ pIC⁻" x="5λ/6"  y="-5λ/6" z="2λ/3"  symbol-0="🟫pCI⁻" symbol-1="🟫pIC⁻" /><!-- środek "🟫CI⁻" na "🟫ci"; -->
+  <point id-key-0="pIP_a" id-key-1="pPI_a"  hue="🟫" let="pIP⁻ pPI⁻" x="2λ/3"  y="-5λ/6" z="5λ/6"  symbol-0="🟫pIP⁻" symbol-1="🟫pPI⁻" /><!-- środek "🟫IP⁻" na "🟫ip"; -->
+  <point id-key-0="pPC_a" id-key-1="pCP_a"  hue="🟫" let="pPC⁻ pCP⁻" x="5λ/6"  y="-2λ/3" z="5λ/6"  symbol-0="🟫pPC⁻" symbol-1="🟫pCP⁻" /><!-- środek "🟫PC⁻" na "🟫pc"; -->
+  <point id-key-0="pDJ_a" id-key-1="pJD_a"  hue="🟨" let="pDJ⁻ pJD⁻" x="5λ/6"  y="5λ/6"  z="-2λ/3" symbol-0="🟨pDJ⁻" symbol-1="🟨pJD⁻" /><!-- środek "🟨DJ⁻" na "🟨dj"; -->
+  <point id-key-0="pJQ_a" id-key-1="pQJ_a"  hue="🟨" let="pJQ⁻ pQJ⁻" x="2λ/3"  y="5λ/6"  z="-5λ/6" symbol-0="🟨pJQ⁻" symbol-1="🟨pQJ⁻" /><!-- środek "🟨JQ⁻" na "🟨jq"; -->
+  <point id-key-0="pQD_a" id-key-1="pDQ_a"  hue="🟨" let="pQD⁻ pDQ⁻" x="5λ/6"  y="2λ/3"  z="-5λ/6" symbol-0="🟨pQD⁻" symbol-1="🟨pDQ⁻" /><!-- środek "🟨QD⁻" na "🟨qd"; -->
+  <point id-key-0="pAG_c" id-key-1="pGA_c"  hue="🟪" let="pAG⁺ pGA⁺" x="5λ/6"  y="5λ/6"  z="2λ/3"  symbol-0="🟪pAG⁺" symbol-1="🟪pGA⁺" /><!-- środek "🟪AG⁺" na "🟪ag"; -->
+  <point id-key-0="pGM_c" id-key-1="pMG_c"  hue="🟪" let="pGM⁺ pMG⁺" x="2λ/3"  y="5λ/6"  z="5λ/6"  symbol-0="🟪pGM⁺" symbol-1="🟪pMG⁺" /><!-- środek "🟪GM⁺" na "🟪gm"; -->
+  <point id-key-0="pMA_c" id-key-1="pAM_c"  hue="🟪" let="pMA⁺ pAM⁺" x="5λ/6"  y="2λ/3"  z="5λ/6"  symbol-0="🟪pMA⁺" symbol-1="🟪pAM⁺" /><!-- środek "🟪MA⁺" na "🟪ma"; -->
+  <point id-key-0="pBH_c" id-key-1="pHB_c"  hue="⬜" let="pBH⁺ pHB⁺" x="5λ/6"  y="-5λ/6" z="-2λ/3" symbol-0="⬜pBH⁺" symbol-1="⬜pHB⁺" /><!-- środek "⬜BH⁺" na "⬜bh"; -->
+  <point id-key-0="pHN_c" id-key-1="pNH_c"  hue="⬜" let="pHN⁺ pNH⁺" x="2λ/3"  y="-5λ/6" z="-5λ/6" symbol-0="⬜pHN⁺" symbol-1="⬜pNH⁺" /><!-- środek "⬜HN⁺" na "⬜hn"; -->
+  <point id-key-0="pNB_c" id-key-1="pBN_c"  hue="⬜" let="pNB⁺ pBN⁺" x="5λ/6"  y="-2λ/3" z="-5λ/6" symbol-0="⬜pNB⁺" symbol-1="⬜pBN⁺" /><!-- środek "⬜NB⁺" na "⬜nb"; -->
+  <point id-key-0="pCI_c" id-key-1="pIC_c"  hue="🟫" let="pCI⁺ pIC⁺" x="-5λ/6" y="5λ/6"  z="-2λ/3" symbol-0="🟫pCI⁺" symbol-1="🟫pIC⁺" /><!-- środek "🟫CI⁺" na "🟫ci"; -->
+  <point id-key-0="pIP_c" id-key-1="pPI_c"  hue="🟫" let="pIP⁺ pPI⁺" x="-2λ/3" y="5λ/6"  z="-5λ/6" symbol-0="🟫pIP⁺" symbol-1="🟫pPI⁺" /><!-- środek "🟫IP⁺" na "🟫ip"; -->
+  <point id-key-0="pPC_c" id-key-1="pCP_c"  hue="🟫" let="pPC⁺ pCP⁺" x="-5λ/6" y="2λ/3"  z="-5λ/6" symbol-0="🟫pPC⁺" symbol-1="🟫pCP⁺" /><!-- środek "🟫PC⁺" na "🟫pc"; -->
+  <point id-key-0="pDJ_c" id-key-1="pJD_c"  hue="🟨" let="pDJ⁺ pJD⁺" x="-5λ/6" y="-5λ/6" z="2λ/3"  symbol-0="🟨pDJ⁺" symbol-1="🟨pJD⁺" /><!-- środek "🟨DJ⁺" na "🟨dj"; -->
+  <point id-key-0="pJQ_c" id-key-1="pQJ_c"  hue="🟨" let="pJQ⁺ pQJ⁺" x="-2λ/3" y="-5λ/6" z="5λ/6"  symbol-0="🟨pJQ⁺" symbol-1="🟨pQJ⁺" /><!-- środek "🟨JQ⁺" na "🟨jq"; -->
+  <point id-key-0="pQD_c" id-key-1="pDQ_c"  hue="🟨" let="pQD⁺ pDQ⁺" x="-5λ/6" y="-2λ/3" z="5λ/6"  symbol-0="🟨pQD⁺" symbol-1="🟨pDQ⁺" /><!-- środek "🟨QD⁺" na "🟨qd"; -->
+ </geometry>
+
+ <geometry dim="0" role="środek-krawędzi" belongs="ośmiościan-foremny">
+  <point id-key-0="pE_c" hue="🔴" let="pE⁺" x="0"    y="λ/2"  z="λ/2"  symbol="🔴pE⁺" /><!-- środek krawędzi "🔵pZ⁺"–"🟢pY⁺" ścian "🟪fo1 T⁺ oct" i "⬜fo8 U⁻ oct"; w połowie drogi od "⚫p0" do "🔴pE′⁺"; -->
+  <point id-key-0="pE_a" hue="🔴" let="pE⁻" x="0"    y="-λ/2" z="-λ/2" symbol="🔴pE⁻" /><!-- środek krawędzi "🔵pZ⁻"–"🟢pY⁻" ścian "🟪fo2 T⁻ oct" i "⬜fo7 U⁺ oct"; w połowie drogi od "⚫p0" do "🔴pE′⁻"; -->
+  <point id-key-0="pF_c" hue="🔴" let="pF⁺" x="0"    y="λ/2"  z="-λ/2" symbol="🔴pF⁺" /><!-- środek krawędzi "🔵pZ⁻"–"🟢pY⁺" ścian "🟫fo3 V⁺ oct" i "🟨fo6 W⁻ oct"; w połowie drogi od "⚫p0" do "🔴pF′⁺"; -->
+  <point id-key-0="pF_a" hue="🔴" let="pF⁻" x="0"    y="-λ/2" z="λ/2"  symbol="🔴pF⁻" /><!-- środek krawędzi "🔵pZ⁺"–"🟢pY⁻" ścian "🟫fo4 V⁻ oct" i "🟨fo5 W⁺ oct"; w połowie drogi od "⚫p0" do "🔴pF′⁻"; -->
+  <point id-key-0="pK_c" hue="🟢" let="pK⁺" x="λ/2"  y="0"    z="λ/2"  symbol="🟢pK⁺" /><!-- środek krawędzi "🔵pZ⁺"–"🔴pX⁺" ścian "🟪fo1 T⁺ oct" i "🟫fo4 V⁻ oct"; w połowie drogi od "⚫p0" do "🟢pK′⁺"; -->
+  <point id-key-0="pK_a" hue="🟢" let="pK⁻" x="-λ/2" y="0"    z="-λ/2" symbol="🟢pK⁻" /><!-- środek krawędzi "🔵pZ⁻"–"🔴pX⁻" ścian "🟪fo2 T⁻ oct" i "🟫fo3 V⁺ oct"; w połowie drogi od "⚫p0" do "🟢pK′⁻"; -->
+  <point id-key-0="pL_c" hue="🟢" let="pL⁺" x="-λ/2" y="0"    z="λ/2"  symbol="🟢pL⁺" /><!-- środek krawędzi "🔵pZ⁺"–"🔴pX⁻" ścian "🟨fo5 W⁺ oct" i "⬜fo8 U⁻ oct"; w połowie drogi od "⚫p0" do "🟢pL′⁺"; -->
+  <point id-key-0="pL_a" hue="🟢" let="pL⁻" x="λ/2"  y="0"    z="-λ/2" symbol="🟢pL⁻" /><!-- środek krawędzi "🔵pZ⁻"–"🔴pX⁺" ścian "🟨fo6 W⁻ oct" i "⬜fo7 U⁺ oct"; w połowie drogi od "⚫p0" do "🟢pL′⁻"; -->
+  <point id-key-0="pR_c" hue="🔵" let="pR⁺" x="λ/2"  y="λ/2"  z="0"    symbol="🔵pR⁺" /><!-- środek krawędzi "🟢pY⁺"–"🔴pX⁺" ścian "🟪fo1 T⁺ oct" i "🟨fo6 W⁻ oct"; w połowie drogi od "⚫p0" do "🔵pR′⁺"; -->
+  <point id-key-0="pR_a" hue="🔵" let="pR⁻" x="-λ/2" y="-λ/2" z="0"    symbol="🔵pR⁻" /><!-- środek krawędzi "🟢pY⁻"–"🔴pX⁻" ścian "🟪fo2 T⁻ oct" i "🟨fo5 W⁺ oct"; w połowie drogi od "⚫p0" do "🔵pR′⁻"; -->
+  <point id-key-0="pS_c" hue="🔵" let="pS⁺" x="λ/2"  y="-λ/2" z="0"    symbol="🔵pS⁺" /><!-- środek krawędzi "🟢pY⁻"–"🔴pX⁺" ścian "🟫fo4 V⁻ oct" i "⬜fo7 U⁺ oct"; w połowie drogi od "⚫p0" do "🔵pS′⁺"; -->
+  <point id-key-0="pS_a" hue="🔵" let="pS⁻" x="-λ/2" y="λ/2"  z="0"    symbol="🔵pS⁻" /><!-- środek krawędzi "🟢pY⁺"–"🔴pX⁻" ścian "🟫fo3 V⁺ oct" i "⬜fo8 U⁻ oct"; w połowie drogi od "⚫p0" do "🔵pS′⁻"; -->  
+
+  <point id-key-0="pA_c" hue="🔴" let="pA⁺"  x="λ/2"  y="λ/4"  z="λ/4"  symbol-0="🔴pA⁺" /><!-- między "🟢pK⁺" a "🔵pR⁺"; na ścianie "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🔴pA′⁺"; -->
+  <point id-key-0="pA_a" hue="🔴" let="pA⁻"  x="-λ/2" y="-λ/4" z="-λ/4" symbol-0="🔴pA⁻" /><!-- między "🟢pK⁻" a "🔵pR⁻"; na ścianie "🟪fo2 T⁻ oct"; w połowie drogi od "⚫p0" do "🔴pA′⁻"; -->
+  <point id-key-0="pB_c" hue="🔴" let="pB⁺"  x="λ/2"  y="-λ/4" z="-λ/4" symbol-0="🔴pB⁺" /><!-- między "🟢pL⁻" a "🔵pS⁺"; na ścianie "⬜fo7 U⁺ oct"; w połowie drogi od "⚫p0" do "🔴pB′⁺"; -->
+  <point id-key-0="pB_a" hue="🔴" let="pB⁻"  x="-λ/2" y="λ/4"  z="λ/4"  symbol-0="🔴pB⁻" /><!-- między "🟢pL⁺" a "🔵pS⁻"; na ścianie "⬜fo8 U⁻ oct"; w połowie drogi od "⚫p0" do "🔴pB′⁻"; -->
+  <point id-key-0="pC_c" hue="🔴" let="pC⁺"  x="-λ/2" y="λ/4"  z="-λ/4" symbol-0="🔴pC⁺" /><!-- między "🟢pK⁻" a "🔵pS⁻"; na ścianie "🟫fo3 V⁺ oct"; w połowie drogi od "⚫p0" do "🔴pC′⁺"; -->
+  <point id-key-0="pC_a" hue="🔴" let="pC⁻"  x="λ/2"  y="-λ/4" z="λ/4"  symbol-0="🔴pC⁻" /><!-- między "🟢pK⁺" a "🔵pS⁺"; na ścianie "🟫fo4 V⁻ oct"; w połowie drogi od "⚫p0" do "🔴pC′⁻"; -->
+  <point id-key-0="pD_c" hue="🔴" let="pD⁺"  x="-λ/2" y="-λ/4" z="λ/4"  symbol-0="🔴pD⁺" /><!-- między "🟢pL⁺" a "🔵pR⁻"; na ścianie "🟨fo5 W⁺ oct"; w połowie drogi od "⚫p0" do "🔴pD′⁺"; -->
+  <point id-key-0="pD_a" hue="🔴" let="pD⁻"  x="λ/2"  y="λ/4"  z="-λ/4" symbol-0="🔴pD⁻" /><!-- między "🟢pL⁻" a "🔵pR⁺"; na ścianie "🟨fo6 W⁻ oct"; w połowie drogi od "⚫p0" do "🔴pD′⁻"; -->
+  <point id-key-0="pG_c" hue="🟢" let="pG⁺"  x="λ/4"  y="λ/2"  z="λ/4"  symbol-0="🟢pG⁺" /><!-- między "🔴pE⁺" a "🔵pR⁺"; na ścianie "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🟢pG′⁺"; -->
+  <point id-key-0="pG_a" hue="🟢" let="pG⁻"  x="-λ/4" y="-λ/2" z="-λ/4" symbol-0="🟢pG⁻" /><!-- między "🔴pE⁻" a "🔵pR⁻"; na ścianie "🟪fo2 T⁻ oct"; w połowie drogi od "⚫p0" do "🟢pG′⁻"; -->
+  <point id-key-0="pH_c" hue="🟢" let="pH⁺"  x="λ/4"  y="-λ/2" z="-λ/4" symbol-0="🟢pH⁺" /><!-- między "🔴pE⁻" a "🔵pS⁺"; na ścianie "⬜fo7 U⁺ oct"; w połowie drogi od "⚫p0" do "🟢pH′⁺"; -->
+  <point id-key-0="pH_a" hue="🟢" let="pH⁻"  x="-λ/4" y="λ/2"  z="λ/4"  symbol-0="🟢pH⁻" /><!-- między "🔴pE⁺" a "🔵pS⁻"; na ścianie "⬜fo8 U⁻ oct"; w połowie drogi od "⚫p0" do "🟢pH′⁻"; -->
+  <point id-key-0="pI_c" hue="🟢" let="pI⁺"  x="-λ/4" y="λ/2"  z="-λ/4" symbol-0="🟢pI⁺" /><!-- między "🔴pF⁺" a "🔵pS⁻"; na ścianie "🟫fo3 V⁺ oct"; w połowie drogi od "⚫p0" do "🟢pI′⁺"; -->
+  <point id-key-0="pI_a" hue="🟢" let="pI⁻"  x="λ/4"  y="-λ/2" z="λ/4"  symbol-0="🟢pI⁻" /><!-- między "🔴pF⁻" a "🔵pS⁺"; na ścianie "🟫fo4 V⁻ oct"; w połowie drogi od "⚫p0" do "🟢pI′⁻"; -->
+  <point id-key-0="pJ_c" hue="🟢" let="pJ⁺"  x="-λ/4" y="-λ/2" z="λ/4"  symbol-0="🟢pJ⁺" /><!-- między "🔴pF⁻" a "🔵pR⁻"; na ścianie "🟨fo5 W⁺ oct"; w połowie drogi od "⚫p0" do "🟢pJ′⁺"; -->
+  <point id-key-0="pJ_a" hue="🟢" let="pJ⁻"  x="λ/4"  y="λ/2"  z="-λ/4" symbol-0="🟢pJ⁻" /><!-- między "🔴pF⁺" a "🔵pR⁺"; na ścianie "🟨fo6 W⁻ oct"; w połowie drogi od "⚫p0" do "🟢pJ′⁻"; -->
+  <point id-key-0="pM_c" hue="🔵" let="pM⁺"  x="λ/4"  y="λ/4"  z="λ/2"  symbol-0="🔵pM⁺" /><!-- między "🔴pE⁺" a "🟢pK⁺"; na ścianie "🟪fo1 T⁺ oct"; w połowie drogi od "⚫p0" do "🔵pM′⁺"; -->
+  <point id-key-0="pM_a" hue="🔵" let="pM⁻"  x="-λ/4" y="-λ/4" z="-λ/2" symbol-0="🔵pM⁻" /><!-- między "🔴pE⁻" a "🟢pK⁻"; na ścianie "🟪fo2 T⁻ oct"; w połowie drogi od "⚫p0" do "🔵pM′⁻"; -->
+  <point id-key-0="pN_c" hue="🔵" let="pN⁺"  x="λ/4"  y="-λ/4" z="-λ/2" symbol-0="🔵pN⁺" /><!-- między "🔴pE⁻" a "🟢pL⁻"; na ścianie "⬜fo7 U⁺ oct"; w połowie drogi od "⚫p0" do "🔵pN′⁺"; -->
+  <point id-key-0="pN_a" hue="🔵" let="pN⁻"  x="-λ/4" y="λ/4"  z="λ/2"  symbol-0="🔵pN⁻" /><!-- między "🔴pE⁺" a "🟢pL⁺"; na ścianie "⬜fo8 U⁻ oct"; w połowie drogi od "⚫p0" do "🔵pN′⁻"; -->
+  <point id-key-0="pP_c" hue="🔵" let="pP⁺"  x="-λ/4" y="λ/4"  z="-λ/2" symbol-0="🔵pP⁺" /><!-- między "🔴pF⁺" a "🟢pK⁻"; na ścianie "🟫fo3 V⁺ oct"; w połowie drogi od "⚫p0" do "🔵pP′⁺"; -->
+  <point id-key-0="pP_a" hue="🔵" let="pP⁻"  x="λ/4"  y="-λ/4" z="λ/2"  symbol-0="🔵pP⁻" /><!-- między "🔴pF⁻" a "🟢pK⁺"; na ścianie "🟫fo4 V⁻ oct"; w połowie drogi od "⚫p0" do "🔵pP′⁻"; -->
+  <point id-key-0="pQ_c" hue="🔵" let="pQ⁺"  x="-λ/4" y="-λ/4" z="λ/2"  symbol-0="🔵pQ⁺" /><!-- między "🔴pF⁻" a "🟢pL⁺"; na ścianie "🟨fo5 W⁺ oct"; w połowie drogi od "⚫p0" do "🔵pQ′⁺"; -->
+  <point id-key-0="pQ_a" hue="🔵" let="pQ⁻"  x="λ/4"  y="λ/4"  z="-λ/2" symbol-0="🔵pQ⁻" /><!-- między "🔴pF⁺" a "🟢pL⁻"; na ścianie "🟨fo6 W⁻ oct"; w połowie drogi od "⚫p0" do "🔵pQ′⁻"; -->
+ </geometry>
+
+ <geometry dim="0" role="środek-krawędzi" belongs="czworościany-foremne">
+  <point id-key-0="pA_1_c" hue="🔴" let="pA′⁻" x="-λ"   y="-λ/2" z="-λ/2" symbol-0="🔴pA′⁺" /><!-- środek "🟪🔴tx⁺⁺ ffh" (między "🟢pK′⁺" a "🔵pR′⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🔴pX⁺"; -->
+  <point id-key-0="pA_1_a" hue="🔴" let="pA′⁺" x="λ"    y="λ/2"  z="λ/2"  symbol-0="🔴pA′⁻" /><!-- środek "🟪🔴tx⁻⁻ ffh" (między "🟢pK′⁻" a "🔵pR′⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔴pX⁻"; -->
+  <point id-key-0="pB_1_c" hue="🔴" let="pB′⁻" x="-λ"   y="λ/2"  z="λ/2"  symbol-0="🔴pB′⁺" /><!-- środek "⬜🔴ux⁺⁺ ffh" (między "🟢pL′⁻" a "🔵pS′⁺"); faza "⬜ffh7 U′⁺ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "⬜pU″⁺" a "🔴pX⁺"; -->
+  <point id-key-0="pB_1_a" hue="🔴" let="pB′⁺" x="λ"    y="-λ/2" z="-λ/2" symbol-0="🔴pB′⁻" /><!-- środek "⬜🔴ux⁻⁻ ffh" (między "🟢pL′⁺" a "🔵pS′⁻"); faza "⬜ffh8 U′⁻ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "⬜pU″⁻" a "🔴pX⁻"; -->
+  <point id-key-0="pC_1_c" hue="🔴" let="pC′⁻" x="λ"    y="-λ/2" z="λ/2"  symbol-0="🔴pC′⁺" /><!-- środek "🟫🔴vx⁺⁻ ffh" (między "🟢pK′⁻" a "🔵pS′⁻"); faza "🟫ffh3 V′⁺ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟫pV″⁺" a "🔴pX⁻"; -->
+  <point id-key-0="pC_1_a" hue="🔴" let="pC′⁺" x="-λ"   y="λ/2"  z="-λ/2" symbol-0="🔴pC′⁻" /><!-- środek "🟫🔴vx⁻⁺ ffh" (między "🟢pK′⁺" a "🔵pS′⁺"); faza "🟫ffh4 V′⁻ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟫pV″⁻" a "🔴pX⁺"; -->
+  <point id-key-0="pD_1_c" hue="🔴" let="pD′⁻" x="λ"    y="λ/2"  z="-λ/2" symbol-0="🔴pD′⁺" /><!-- środek "🟨🔴wx⁺⁻ ffh" (między "🟢pL′⁺" a "🔵pR′⁻"); faza "🟨ffh5 W′⁺ faz"; ścianka "🔴fh6 X⁻ hex"; w połowie drogi między "🟨pW″⁺" a "🔴pX⁻"; -->
+  <point id-key-0="pD_1_a" hue="🔴" let="pD′⁺" x="-λ"   y="-λ/2" z="λ/2"  symbol-0="🔴pD′⁻" /><!-- środek "🟨🔴wx⁻⁺ ffh" (między "🟢pL′⁻" a "🔵pR′⁺"); faza "🟨ffh6 W′⁻ faz"; ścianka "🔴fh5 X⁺ hex"; w połowie drogi między "🟨pW″⁻" a "🔴pX⁺"; -->
+  <point id-key-0="pG_1_c" hue="🟢" let="pG′⁻" x="-λ/2" y="-λ"   z="-λ/2" symbol-0="🟢pG′⁺" /><!-- środek "🟪🟢ty⁺⁺ ffh" (między "🔴pE′⁺" a "🔵pR′⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🟢pY⁺"; -->
+  <point id-key-0="pG_1_a" hue="🟢" let="pG′⁺" x="λ/2"  y="λ"    z="λ/2"  symbol-0="🟢pG′⁻" /><!-- środek "🟪🟢ty⁻⁻ ffh" (między "🔴pE′⁻" a "🔵pR′⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🟢pY⁻"; -->
+  <point id-key-0="pH_1_c" hue="🟢" let="pH′⁻" x="-λ/2" y="λ"    z="λ/2"  symbol-0="🟢pH′⁺" /><!-- środek "⬜🟢uy⁺⁻ ffh" (między "🔴pE′⁻" a "🔵pS′⁺"); faza "⬜ffh7 U′⁺ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "⬜pU″⁺" a "🟢pY⁻"; -->
+  <point id-key-0="pH_1_a" hue="🟢" let="pH′⁺" x="λ/2"  y="-λ"   z="-λ/2" symbol-0="🟢pH′⁻" /><!-- środek "⬜🟢uy⁻⁺ ffh" (między "🔴pE′⁺" a "🔵pS′⁻"); faza "⬜ffh8 U′⁻ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "⬜pU″⁻" a "🟢pY⁺"; -->
+  <point id-key-0="pI_1_c" hue="🟢" let="pI′⁻" x="λ/2"  y="-λ"   z="λ/2"  symbol-0="🟢pI′⁺" /><!-- środek "🟫🟢vy⁺⁺ ffh" (między "🔴pF′⁺" a "🔵pS′⁻"); faza "🟫ffh3 V′⁺ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "🟫pV″⁺" a "🟢pY⁺"; -->
+  <point id-key-0="pI_1_a" hue="🟢" let="pI′⁺" x="-λ/2" y="λ"    z="-λ/2" symbol-0="🟢pI′⁻" /><!-- środek "🟫🟢vy⁻⁻ ffh" (między "🔴pF′⁻" a "🔵pS′⁺"); faza "🟫ffh4 V′⁻ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟫pV″⁻" a "🟢pY⁻"; -->
+  <point id-key-0="pJ_1_c" hue="🟢" let="pJ′⁻" x="λ/2"  y="λ"    z="-λ/2" symbol-0="🟢pJ′⁺" /><!-- środek "🟨🟢wy⁺⁻ ffh" (między "🔴pF′⁻" a "🔵pR′⁻"); faza "🟨ffh5 W′⁺ faz"; ścianka "🟢fh4 Y⁻ hex"; w połowie drogi między "🟨pW″⁺" a "🟢pY⁻"; -->
+  <point id-key-0="pJ_1_a" hue="🟢" let="pJ′⁺" x="-λ/2" y="-λ"   z="λ/2"  symbol-0="🟢pJ′⁻" /><!-- środek "🟨🟢wy⁻⁺ ffh" (między "🔴pF′⁺" a "🔵pR′⁺"); faza "🟨ffh6 W′⁻ faz"; ścianka "🟢fh3 Y⁺ hex"; w połowie drogi między "🟨pW″⁻" a "🟢pY⁺"; -->
+  <point id-key-0="pM_1_c" hue="🔵" let="pM′⁻" x="-λ/2" y="-λ/2" z="-λ"   symbol-0="🔵pM′⁺" /><!-- środek "🟪🔵tz⁺⁺ ffh" (między "🔴pE′⁺" a "🟢pK′⁺"); faza "🟪ffh1 T′⁺ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟪pT″⁺" a "🔵pZ⁺"; -->
+  <point id-key-0="pM_1_a" hue="🔵" let="pM′⁺" x="λ/2"  y="λ/2"  z="λ"    symbol-0="🔵pM′⁻" /><!-- środek "🟪🔵tz⁻⁻ ffh" (między "🔴pE′⁻" a "🟢pK′⁻"); faza "🟪ffh2 T′⁻ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟪pT″⁻" a "🔵pZ⁻"; -->
+  <point id-key-0="pN_1_c" hue="🔵" let="pN′⁻" x="-λ/2" y="λ/2"  z="λ"    symbol-0="🔵pN′⁺" /><!-- środek "⬜🔵uz⁺⁻ ffh" (między "🔴pE′⁻" a "🟢pL′⁻"); faza "⬜ffh7 U′⁺ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "⬜pU″⁺" a "🔵pZ⁻"; -->
+  <point id-key-0="pN_1_a" hue="🔵" let="pN′⁺" x="λ/2"  y="-λ/2" z="-λ"   symbol-0="🔵pN′⁻" /><!-- środek "⬜🔵uz⁻⁺ ffh" (między "🔴pE′⁺" a "🟢pL′⁺"); faza "⬜ffh8 U′⁻ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "⬜pU″⁻" a "🔵pZ⁺"; -->
+  <point id-key-0="pP_1_c" hue="🔵" let="pP′⁻" x="λ/2"  y="-λ/2" z="λ"    symbol-0="🔵pP′⁺" /><!-- środek "🟫🔵vz⁺⁻ ffh" (między "🔴pF′⁺" a "🟢pK′⁻"); faza "🟫ffh3 V′⁺ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟫pV″⁺" a "🔵pZ⁻"; -->
+  <point id-key-0="pP_1_a" hue="🔵" let="pP′⁺" x="-λ/2" y="λ/2"  z="-λ"   symbol-0="🔵pP′⁻" /><!-- środek "🟫🔵vz⁻⁺ ffh" (między "🔴pF′⁻" a "🟢pK′⁺"); faza "🟫ffh4 V′⁻ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟫pV″⁻" a "🔵pZ⁺"; -->
+  <point id-key-0="pQ_1_c" hue="🔵" let="pQ′⁻" x="λ/2"  y="λ/2"  z="-λ"   symbol-0="🔵pQ′⁺" /><!-- środek "🟨🔵wz⁺⁺ ffh" (między "🔴pF′⁻" a "🟢pL′⁺"); faza "🟨ffh5 W′⁺ faz"; ścianka "🔵fh1 Z⁺ hex"; w połowie drogi między "🟨pW″⁺" a "🔵pZ⁺"; -->
+  <point id-key-0="pQ_1_a" hue="🔵" let="pQ′⁺" x="-λ/2" y="-λ/2" z="λ"    symbol-0="🔵pQ′⁻" /><!-- środek "🟨🔵wz⁻⁻ ffh" (między "🔴pF′⁺" a "🟢pL′⁻"); faza "🟨ffh6 W′⁻ faz"; ścianka "🔵fh2 Z⁻ hex"; w połowie drogi między "🟨pW″⁻" a "🔵pZ⁻"; -->
+ </geometry>
+
+ <geometry dim="1" role="oś" belongs="sześcian-foremny">
+  <axis id-key-0="x" hue="🔴" let="x" symbol-0="🔴x" />
+  <axis id-key-0="y" hue="🟢" let="y" symbol-0="🟢y" />
+  <axis id-key-0="z" hue="🔵" let="z" symbol-0="🔵z" />
+</geometry>
+
+ <geometry dim="1" role="oś" belongs="ośmiościan-foremny">
+  <axis id-key-0="t" hue="🟪" let="t" symbol-0="🟪t" />
+  <axis id-key-0="u" hue="⬜" let="u" symbol-0="⬜u" />
+  <axis id-key-0="v" hue="🟫" let="v" symbol-0="🟫v" />
+  <axis id-key-0="w" hue="🟨" let="w" symbol-0="🟨w" />
+</geometry>
+
+ <geometry dim="1" role="oś" belongs="czworościany-foremne">
+  <axis id-key-0="ag" id-key-1="ga" hue="🟪" let="ag ga" symbol-0="🟪ag" symbol-1="🟪ga" /><!-- oś przez "🟪pAG⁻", "⚫p0", "🟪pAG⁺"; -->
+  <axis id-key-0="gm" id-key-1="mg" hue="🟪" let="gm mg" symbol-0="🟪gm" symbol-1="🟪mg" /><!-- oś przez "🟪pGM⁻", "⚫p0", "🟪pGM⁺"; -->
+  <axis id-key-0="ma" id-key-1="am" hue="🟪" let="ma am" symbol-0="🟪ma" symbol-1="🟪am" /><!-- oś przez "🟪pMA⁻", "⚫p0", "🟪pMA⁺"; -->
+  <axis id-key-0="bh" id-key-1="hb" hue="⬜" let="bh hb" symbol-0="⬜bh" symbol-1="⬜hb" /><!-- oś przez "⬜pBH⁻", "⚫p0", "⬜pBH⁺"; -->
+  <axis id-key-0="hn" id-key-1="nh" hue="⬜" let="hn nh" symbol-0="⬜hn" symbol-1="⬜nh" /><!-- oś przez "⬜pHN⁻", "⚫p0", "⬜pHN⁺"; -->
+  <axis id-key-0="nb" id-key-1="bn" hue="⬜" let="nb bn" symbol-0="⬜nb" symbol-1="⬜bn" /><!-- oś przez "⬜pNB⁻", "⚫p0", "⬜pNB⁺"; -->
+  <axis id-key-0="ci" id-key-1="ic" hue="🟫" let="ci ic" symbol-0="🟫ci" symbol-1="🟫ic" /><!-- oś przez "🟫pCI⁻", "⚫p0", "🟫pCI⁺"; -->
+  <axis id-key-0="ip" id-key-1="pi" hue="🟫" let="ip pi" symbol-0="🟫ip" symbol-1="🟫pi" /><!-- oś przez "🟫pIP⁻", "⚫p0", "🟫pIP⁺"; -->
+  <axis id-key-0="pc" id-key-1="cp" hue="🟫" let="pc cp" symbol-0="🟫pc" symbol-1="🟫cp" /><!-- oś przez "🟫pPC⁻", "⚫p0", "🟫pPC⁺"; -->
+  <axis id-key-0="dj" id-key-1="jd" hue="🟨" let="dj jd" symbol-0="🟨dj" symbol-1="🟨jd" /><!-- oś przez "🟨pDJ⁻", "⚫p0", "🟨pDJ⁺"; -->
+  <axis id-key-0="jq" id-key-1="qj" hue="🟨" let="jq qj" symbol-0="🟨jq" symbol-1="🟨qj" /><!-- oś przez "🟨pJQ⁻", "⚫p0", "🟨pJQ⁺"; -->
+  <axis id-key-0="qd" id-key-1="dq" hue="🟨" let="qd dq" symbol-0="🟨qd" symbol-1="🟨dq" /><!-- oś przez "🟨pQD⁻", "⚫p0", "🟨pQD⁺"; -->
+</geometry>
+
+ <geometry dim="1" role="oś">
+  <axis id-key-0="a" hue="🔴" let="a" belongs="czworościany"        symbol-0="🔴a" /><!-- oś przez "🔴pA′⁻", "🔴pA⁻", "⚫p0", "🔴pA⁺", "🔴pA′⁺"; -->
+  <axis id-key-0="b" hue="🔴" let="b" belongs="czworościany"        symbol-0="🔴b" /><!-- oś przez "🔴pB′⁻", "🔴pB⁻", "⚫p0", "🔴pB⁺", "🔴pB′⁺"; -->
+  <axis id-key-0="c" hue="🔴" let="c" belongs="czworościany"        symbol-0="🔴c" /><!-- oś przez "🔴pC′⁻", "🔴pC⁻", "⚫p0", "🔴pC⁺", "🔴pC′⁺"; -->
+  <axis id-key-0="d" hue="🔴" let="d" belongs="czworościany"        symbol-0="🔴d" /><!-- oś przez "🔴pD′⁻", "🔴pD⁻", "⚫p0", "🔴pD⁺", "🔴pD′⁺"; -->
+  <axis id-key-0="e" hue="🔴" let="e" belongs="sześcian ośmiościan" symbol-0="🔴e" /><!-- oś przez "🔴pE′⁻", "🔴pE⁻", "⚫p0", "🔴pE⁺", "🔴pE′⁺"; -->
+  <axis id-key-0="f" hue="🔴" let="f" belongs="sześcian ośmiościan" symbol-0="🔴f" /><!-- oś przez "🔴pF′⁻", "🔴pF⁻", "⚫p0", "🔴pF⁺", "🔴pF′⁺"; -->
+  <axis id-key-0="g" hue="🟢" let="g" belongs="czworościany"        symbol-0="🟢g" /><!-- oś przez "🟢pG′⁻", "🟢pG⁻", "⚫p0", "🟢pG⁺", "🟢pG′⁺"; -->
+  <axis id-key-0="h" hue="🟢" let="h" belongs="czworościany"        symbol-0="🟢h" /><!-- oś przez "🟢pH′⁻", "🟢pH⁻", "⚫p0", "🟢pH⁺", "🟢pH′⁺"; -->
+  <axis id-key-0="i" hue="🟢" let="i" belongs="czworościany"        symbol-0="🟢i" /><!-- oś przez "🟢pI′⁻", "🟢pI⁻", "⚫p0", "🟢pI⁺", "🟢pI′⁺"; -->
+  <axis id-key-0="j" hue="🟢" let="j" belongs="czworościany"        symbol-0="🟢j" /><!-- oś przez "🟢pJ′⁻", "🟢pJ⁻", "⚫p0", "🟢pJ⁺", "🟢pJ′⁺"; -->
+  <axis id-key-0="k" hue="🟢" let="k" belongs="sześcian ośmiościan" symbol-0="🟢k" /><!-- oś przez "🟢pK′⁻", "🟢pK⁻", "⚫p0", "🟢pK⁺", "🟢pK′⁺"; -->
+  <axis id-key-0="l" hue="🟢" let="l" belongs="sześcian ośmiościan" symbol-0="🟢l" /><!-- oś przez "🟢pL′⁻", "🟢pL⁻", "⚫p0", "🟢pL⁺", "🟢pL′⁺"; -->
+  <axis id-key-0="m" hue="🔵" let="m" belongs="czworościany"        symbol-0="🔵m" /><!-- oś przez "🔵pM′⁻", "🔵pM⁻", "⚫p0", "🔵pM⁺", "🔵pM′⁺"; -->
+  <axis id-key-0="n" hue="🔵" let="n" belongs="czworościany"        symbol-0="🔵n" /><!-- oś przez "🔵pN′⁻", "🔵pN⁻", "⚫p0", "🔵pN⁺", "🔵pN′⁺"; -->
+  <axis id-key-0="p" hue="🔵" let="p" belongs="czworościany"        symbol-0="🔵p" /><!-- oś przez "🔵pP′⁻", "🔵pP⁻", "⚫p0", "🔵pP⁺", "🔵pP′⁺"; -->
+  <axis id-key-0="q" hue="🔵" let="q" belongs="czworościany"        symbol-0="🔵q" /><!-- oś przez "🔵pQ′⁻", "🔵pQ⁻", "⚫p0", "🔵pQ⁺", "🔵pQ′⁺"; -->
+  <axis id-key-0="r" hue="🔵" let="r" belongs="sześcian ośmiościan" symbol-0="🔵r" /><!-- oś przez "🔵pR′⁻", "🔵pR⁻", "⚫p0", "🔵pR⁺", "🔵pR′⁺"; -->
+  <axis id-key-0="s" hue="🔵" let="s" belongs="sześcian ośmiościan" symbol-0="🔵s" /><!-- oś przez "🔵pS′⁻", "🔵pS⁻", "⚫p0", "🔵pS⁺", "🔵pS′⁺"; -->
+ </geometry>
+
+ <geometry dim="1" role="krawędź" belongs="sześcian-foremny">
+  <line id-key-0="xt_hex" hue="🔴🟪" let="xt" symbol="🔴🟪xt hex" />
+  <line id-key-0="yt_hex" hue="🟢🟪" let="yt" symbol="🟢🟪yt hex" />
+  <line id-key-0="zt_hex" hue="🔵🟪" let="zt" symbol="🔵🟪zt hex" />
+  <line id-key-0="xv_hex" hue="🔴🟫" let="xv" symbol="🔴🟫xv hex" />
+  <line id-key-0="yv_hex" hue="🟢🟫" let="yv" symbol="🟢🟫yv hex" />
+  <line id-key-0="zv_hex" hue="🔵🟫" let="zv" symbol="🔵🟫zv hex" />
+  <line id-key-0="xw_hex" hue="🔴🟨" let="xw" symbol="🔴🟨xw hex" />
+  <line id-key-0="yw_hex" hue="🟢🟨" let="yw" symbol="🟢🟨yw hex" />
+  <line id-key-0="zw_hex" hue="🔵🟨" let="zw" symbol="🔵🟨zw hex" />
+  <line id-key-0="xu_hex" hue="🔴⬜" let="xu" symbol="🔴⬜xu hex" />
+  <line id-key-0="yu_hex" hue="🟢⬜" let="yu" symbol="🟢⬜yu hex" />
+  <line id-key-0="zu_hex" hue="🔵⬜" let="zu" symbol="🔵⬜zu hex" />
+  </geometry>
+
+
+ <geometry dim="1" role="krawędź" belongs="ośmiościan-foremny"> 
+  <!--  ⚠️⚠️ należy dopisać w id sufix "_rev tam gdzie trzeba"-->
+  <line id-key-0="tzy_ccc_oct" id-key-1="uzy_acc_oct" id-key-2="uyz_acc_oct" id-key-3="tyz_ccc_oct" hue="🟪🔵🟢" let="tzy⁺⁺⁺ uzy⁻⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" symbol-0="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" />
+  <line id-key-0="uzy_caa_oct" id-key-1="tzy_aaa_oct" id-key-2="uyz_caa_oct" id-key-3="tyz_aaa_oct" hue="⬜🔵🟢" let="uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" symbol-0="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-1="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-2="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" />
+  <line id-key-0="vzy_cac_oct" id-key-1="wzy_aac_oct" id-key-2="wyz_aca_oct" id-key-3="vyz_cca_oct" hue="🟫🔵🟢" let="vzy⁺⁻⁺ wzy⁻⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" symbol-0="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" />
+  <line id-key-0="wzy_cca_oct" id-key-1="vzy_aca_oct" id-key-2="wyz_cac_oct" id-key-3="vyz_aac_oct" hue="🟨🔵🟢" let="wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" symbol-0="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-1="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-2="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" />
+  <line id-key-0="tyz_ccc_oct" id-key-1="uzy_acc_oct" id-key-2="tzy_ccc_oct" id-key-3="uyz_acc_oct" hue="🟪🟢🔵" let="tyz⁺⁺⁺ uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺" symbol-0="🟪🟢🔵tyz⁺⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-3="⬜🟢🔵uyz⁻⁺⁺ oct" />
+  <line id-key-0="uyz_caa_oct" id-key-1="uzy_caa_oct" id-key-2="tzy_aaa_oct" id-key-3="tyz_aaa_oct" hue="⬜🟢🔵" let="uyz⁺⁻⁻ uzy⁺⁻⁻ tzy⁻⁻⁻ tyz⁻⁻⁻" symbol-0="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" />
+  <line id-key-0="vyz_cca_oct" id-key-1="wzy_aac_oct" id-key-2="vzy_cac_oct" id-key-3="wyz_aca_oct" hue="🟫🟢🔵" let="vyz⁺⁺⁻ wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻" symbol-0="🟫🟢🔵vyz⁺⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-3="🟨🟢🔵wyz⁻⁺⁻ oct" />
+  <line id-key-0="wyz_cac_oct" id-key-1="wzy_cca_oct" id-key-2="vzy_aca_oct" id-key-3="vyz_aac_oct" hue="🟨🟢🔵" let="wyz⁺⁻⁺ wzy⁺⁺⁻ vzy⁻⁺⁻ vyz⁻⁻⁺" symbol-0="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" />
+  <line id-key-0="uzy_acc_oct" id-key-1="tzy_ccc_oct" id-key-2="uyz_acc_oct" id-key-3="tyz_ccc_oct" hue="⬜🔵🟢" let="uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" symbol-0="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-1="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-2="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" />
+  <line id-key-0="tzy_aaa_oct" id-key-1="uzy_caa_oct" id-key-2="uyz_caa_oct" id-key-3="tyz_aaa_oct" hue="🟪🔵🟢" let="tzy⁻⁻⁻ uzy⁺⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" symbol-0="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" />
+  <line id-key-0="wzy_aac_oct" id-key-1="vzy_cac_oct" id-key-2="wyz_aca_oct" id-key-3="vyz_cca_oct" hue="🟨🔵🟢" let="wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" symbol-0="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-1="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-2="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" />
+  <line id-key-0="vzy_aca_oct" id-key-1="wzy_cca_oct" id-key-2="wyz_cac_oct" id-key-3="vyz_aac_oct" hue="🟫🔵🟢" let="vzy⁻⁺⁻ wzy⁺⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" symbol-0="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" />
+  <line id-key-0="uyz_acc_oct" id-key-1="uzy_acc_oct" id-key-2="tzy_ccc_oct" id-key-3="tyz_ccc_oct" hue="⬜🟢🔵" let="uyz⁻⁺⁺ uzy⁻⁺⁺ tzy⁺⁺⁺ tyz⁺⁺⁺" symbol-0="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" />
+  <line id-key-0="tyz_aaa_oct" id-key-1="uzy_caa_oct" id-key-2="tzy_aaa_oct" id-key-3="uyz_caa_oct" hue="🟪🟢🔵" let="tyz⁻⁻⁻ uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻" symbol-0="🟪🟢🔵tyz⁻⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-3="⬜🟢🔵uyz⁺⁻⁻ oct" />
+  <line id-key-0="wyz_aca_oct" id-key-1="wzy_aac_oct" id-key-2="vzy_cac_oct" id-key-3="vyz_cca_oct" hue="🟨🟢🔵" let="wyz⁻⁺⁻ wzy⁻⁻⁺ vzy⁺⁻⁺ vyz⁺⁺⁻" symbol-0="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" />
+  <line id-key-0="vyz_aac_oct" id-key-1="wzy_cca_oct" id-key-2="vzy_aca_oct" id-key-3="wyz_cac_oct" hue="🟫🟢🔵" let="vyz⁻⁻⁺ wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺" symbol-0="🟫🟢🔵vyz⁻⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-3="🟨🟢🔵wyz⁺⁻⁺ oct" />
+  <line id-key-0="txz_ccc_oct" id-key-1="vxz_acc_oct" id-key-2="vzx_acc_oct" id-key-3="tzx_ccc_oct" hue="🟪🔴🔵" let="txz⁺⁺⁺ vxz⁻⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" symbol-0="🟪🔴🔵txz⁺⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" />
+  <line id-key-0="uxz_cca_oct" id-key-1="wxz_aca_oct" id-key-2="uzx_cac_oct" id-key-3="wzx_aac_oct" hue="⬜🔴🔵" let="uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" symbol-0="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-1="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-2="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" />
+  <line id-key-0="vxz_caa_oct" id-key-1="txz_aaa_oct" id-key-2="vzx_caa_oct" id-key-3="tzx_aaa_oct" hue="🟫🔴🔵" let="vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" symbol-0="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-1="🟪🔴🔵txz⁻⁻⁻ oct" symbol-2="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" />
+  <line id-key-0="wxz_cac_oct" id-key-1="uxz_aac_oct" id-key-2="uzx_aca_oct" id-key-3="wzx_cca_oct" hue="🟨🔴🔵" let="wxz⁺⁻⁺ uxz⁻⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" symbol-0="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" />
+  <line id-key-0="tzx_ccc_oct" id-key-1="vxz_acc_oct" id-key-2="txz_ccc_oct" id-key-3="vzx_acc_oct" hue="🟪🔵🔴" let="tzx⁺⁺⁺ vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺" symbol-0="🟪🔵🔴tzx⁺⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟪🔴🔵txz⁺⁺⁺ oct" symbol-3="🟫🔵🔴vzx⁻⁺⁺ oct" />
+  <line id-key-0="uzx_cac_oct" id-key-1="uxz_cca_oct" id-key-2="wxz_aca_oct" id-key-3="wzx_aac_oct" hue="⬜🔵🔴" let="uzx⁺⁻⁺ uxz⁺⁺⁻ wxz⁻⁺⁻ wzx⁻⁻⁺" symbol-0="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" />
+  <line id-key-0="vzx_caa_oct" id-key-1="vxz_caa_oct" id-key-2="txz_aaa_oct" id-key-3="tzx_aaa_oct" hue="🟫🔵🔴" let="vzx⁺⁻⁻ vxz⁺⁻⁻ txz⁻⁻⁻ tzx⁻⁻⁻" symbol-0="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟪🔴🔵txz⁻⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" />
+  <line id-key-0="wzx_cca_oct" id-key-1="uxz_aac_oct" id-key-2="wxz_cac_oct" id-key-3="uzx_aca_oct" hue="🟨🔵🔴" let="wzx⁺⁺⁻ uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻" symbol-0="🟨🔵🔴wzx⁺⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-3="⬜🔵🔴uzx⁻⁺⁻ oct" />
+  <line id-key-0="vxz_acc_oct" id-key-1="txz_ccc_oct" id-key-2="vzx_acc_oct" id-key-3="tzx_ccc_oct" hue="🟫🔴🔵" let="vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" symbol-0="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-1="🟪🔴🔵txz⁺⁺⁺ oct" symbol-2="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" />
+  <line id-key-0="wxz_aca_oct" id-key-1="uxz_cca_oct" id-key-2="uzx_cac_oct" id-key-3="wzx_aac_oct" hue="🟨🔴🔵" let="wxz⁻⁺⁻ uxz⁺⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" symbol-0="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" />
+  <line id-key-0="txz_aaa_oct" id-key-1="vxz_caa_oct" id-key-2="vzx_caa_oct" id-key-3="tzx_aaa_oct" hue="🟪🔴🔵" let="txz⁻⁻⁻ vxz⁺⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" symbol-0="🟪🔴🔵txz⁻⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" />
+  <line id-key-0="uxz_aac_oct" id-key-1="wxz_cac_oct" id-key-2="uzx_aca_oct" id-key-3="wzx_cca_oct" hue="⬜🔴🔵" let="uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" symbol-0="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-1="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-2="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" />
+  <line id-key-0="vzx_acc_oct" id-key-1="vxz_acc_oct" id-key-2="txz_ccc_oct" id-key-3="tzx_ccc_oct" hue="🟫🔵🔴" let="vzx⁻⁺⁺ vxz⁻⁺⁺ txz⁺⁺⁺ tzx⁺⁺⁺" symbol-0="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟪🔴🔵txz⁺⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" />
+  <line id-key-0="wzx_aac_oct" id-key-1="uxz_cca_oct" id-key-2="wxz_aca_oct" id-key-3="uzx_cac_oct" hue="🟨🔵🔴" let="wzx⁻⁻⁺ uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺" symbol-0="🟨🔵🔴wzx⁻⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-3="⬜🔵🔴uzx⁺⁻⁺ oct" />
+  <line id-key-0="tzx_aaa_oct" id-key-1="vxz_caa_oct" id-key-2="txz_aaa_oct" id-key-3="vzx_caa_oct" hue="🟪🔵🔴" let="tzx⁻⁻⁻ vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻" symbol-0="🟪🔵🔴tzx⁻⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟪🔴🔵txz⁻⁻⁻ oct" symbol-3="🟫🔵🔴vzx⁺⁻⁻ oct" />
+  <line id-key-0="uzx_aca_oct" id-key-1="uxz_aac_oct" id-key-2="wxz_cac_oct" id-key-3="wzx_cca_oct" hue="⬜🔵🔴" let="uzx⁻⁺⁻ uxz⁻⁻⁺ wxz⁺⁻⁺ wzx⁺⁺⁻" symbol-0="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" />
+  <line id-key-0="tyx_ccc_oct" id-key-1="wyx_acc_oct" id-key-2="txy_ccc_oct" id-key-3="wxy_acc_oct" hue="🟪🟢🔴" let="tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" symbol-0="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-1="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-2="🟪🔴🟢txy⁺⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" />
+  <line id-key-0="uyx_cac_oct" id-key-1="vyx_aac_oct" id-key-2="vxy_aca_oct" id-key-3="uxy_cca_oct" hue="⬜🟢🔴" let="uyx⁺⁻⁺ vyx⁻⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" symbol-0="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" />
+  <line id-key-0="vyx_cca_oct" id-key-1="uyx_aca_oct" id-key-2="uxy_aac_oct" id-key-3="vxy_cac_oct" hue="🟫🟢🔴" let="vyx⁺⁺⁻ uyx⁻⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" symbol-0="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" />
+  <line id-key-0="wyx_caa_oct" id-key-1="tyx_aaa_oct" id-key-2="wxy_caa_oct" id-key-3="txy_aaa_oct" hue="🟨🟢🔴" let="wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" symbol-0="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-1="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-2="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" />
+  <line id-key-0="txy_ccc_oct" id-key-1="tyx_ccc_oct" id-key-2="wyx_acc_oct" id-key-3="wxy_acc_oct" hue="🟪🔴🟢" let="txy⁺⁺⁺ tyx⁺⁺⁺ wyx⁻⁺⁺ wxy⁻⁺⁺" symbol-0="🟪🔴🟢txy⁺⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" />
+  <line id-key-0="uxy_cca_oct" id-key-1="vyx_aac_oct" id-key-2="uyx_cac_oct" id-key-3="vxy_aca_oct" hue="⬜🔴🟢" let="uxy⁺⁺⁻ vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻" symbol-0="⬜🔴🟢uxy⁺⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁻⁺⁻ oct" />
+  <line id-key-0="vxy_cac_oct" id-key-1="uyx_aca_oct" id-key-2="vyx_cca_oct" id-key-3="uxy_aac_oct" hue="🟫🔴🟢" let="vxy⁺⁻⁺ uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺" symbol-0="🟫🔴🟢vxy⁺⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁻⁻⁺ oct" />
+  <line id-key-0="wxy_caa_oct" id-key-1="wyx_caa_oct" id-key-2="tyx_aaa_oct" id-key-3="txy_aaa_oct" hue="🟨🔴🟢" let="wxy⁺⁻⁻ wyx⁺⁻⁻ tyx⁻⁻⁻ txy⁻⁻⁻" symbol-0="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" />
+  <line id-key-0="wyx_acc_oct" id-key-1="tyx_ccc_oct" id-key-2="txy_ccc_oct" id-key-3="wxy_acc_oct" hue="🟨🟢🔴" let="wyx⁻⁺⁺ tyx⁺⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" symbol-0="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟪🔴🟢txy⁺⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" />
+  <line id-key-0="vyx_aac_oct" id-key-1="uyx_cac_oct" id-key-2="vxy_aca_oct" id-key-3="uxy_cca_oct" hue="🟫🟢🔴" let="vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" symbol-0="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-2="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" />
+  <line id-key-0="uyx_aca_oct" id-key-1="vyx_cca_oct" id-key-2="uxy_aac_oct" id-key-3="vxy_cac_oct" hue="⬜🟢🔴" let="uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" symbol-0="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-2="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" />
+  <line id-key-0="tyx_aaa_oct" id-key-1="wyx_caa_oct" id-key-2="wxy_caa_oct" id-key-3="txy_aaa_oct" hue="🟪🟢🔴" let="tyx⁻⁻⁻ wyx⁺⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" symbol-0="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" />
+  <line id-key-0="wxy_acc_oct" id-key-1="tyx_ccc_oct" id-key-2="wyx_acc_oct" id-key-3="txy_ccc_oct" hue="🟨🔴🟢" let="wxy⁻⁺⁺ tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺" symbol-0="🟨🔴🟢wxy⁻⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-3="🟪🔴🟢txy⁺⁺⁺ oct" />
+  <line id-key-0="vxy_aca_oct" id-key-1="vyx_aac_oct" id-key-2="uyx_cac_oct" id-key-3="uxy_cca_oct" hue="🟫🔴🟢" let="vxy⁻⁺⁻ vyx⁻⁻⁺ uyx⁺⁻⁺ uxy⁺⁺⁻" symbol-0="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" />
+  <line id-key-0="uxy_aac_oct" id-key-1="uyx_aca_oct" id-key-2="vyx_cca_oct" id-key-3="vxy_cac_oct" hue="⬜🔴🟢" let="uxy⁻⁻⁺ uyx⁻⁺⁻ vyx⁺⁺⁻ vxy⁺⁻⁺" symbol-0="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" />
+  <line id-key-0="txy_aaa_oct" id-key-1="wyx_caa_oct" id-key-2="tyx_aaa_oct" id-key-3="wxy_caa_oct" hue="🟪🔴🟢" let="txy⁻⁻⁻ wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻" symbol-0="🟪🔴🟢txy⁻⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-3="🟨🔴🟢wxy⁺⁻⁻ oct" />
+  </geometry>
+
+ <geometry dim="1" role="krawędź" belongs="czworościany-foremne">
+  <!--  ⚠️⚠️ należy dopisać jeśli brakuje-->
+  </geometry>
+
+ <geometry dim="1" role="krawędź-symetralnej" belongs="sześcian-foremny">
+  <line id-key-0="zy_c" hue="🔵🟢" let="zy⁺" />
+  <line id-key-0="zx_c" hue="🔵🔴" let="zx⁺" symbol-0="🔵🔴zx⁺"/>
+  <line id-key-0="yx_c" hue="🟢🔴" let="yx⁺" symbol-0="🟢🔴yx⁺"/>
+  <line id-key-0="zy_a" hue="🔵🟢" let="zy⁻" symbol-0="🔵🟢zy⁻"/>
+  <line id-key-0="zx_a" hue="🔵🔴" let="zx⁻" symbol-0="🔵🔴zx⁻"/>
+  <line id-key-0="yx_a" hue="🟢🔴" let="yx⁻" symbol-0="🟢🔴yx⁻"/>
+  <line id-key-0="yz_c" hue="🟢🔵" let="yz⁺" symbol-0="🟢🔵yz⁺"/>
+  <line id-key-0="xz_c" hue="🔴🔵" let="xz⁺" symbol-0="🔴🔵xz⁺"/>
+  <line id-key-0="xy_c" hue="🔴🟢" let="xy⁺" symbol-0="🔴🟢xy⁺"/>
+  <line id-key-0="yz_a" hue="🟢🔵" let="yz⁻" symbol-0="🟢🔵yz⁻"/>
+  <line id-key-0="xz_a" hue="🔴🔵" let="xz⁻" symbol-0="🔴🔵xz⁻"/>
+  <line id-key-0="xy_a" hue="🔴🟢" let="xy⁻" symbol-0="🔴🟢xy⁻"/>
+  </geometry>
+
+ <geometry dim="1" role="krawędź-symetralnej" belongs="ośmiościan-foremny">
+  <!--  ⚠️⚠️ chyba należy zastąpić ffh przez tet-->
+  <line id-key-0="ux_cc_ffh" hue="⬜🔴" let="ux⁺⁺" symbol-0="⬜🔴ux⁺⁺ ffh" />
+  <line id-key-0="tx_cc_ffh" hue="🟪🔴" let="tx⁺⁺" symbol-0="🟪🔴tx⁺⁺ ffh" />
+  <line id-key-0="ty_cc_ffh" hue="🟪🟢" let="ty⁺⁺" symbol-0="🟪🟢ty⁺⁺ ffh" />
+  <line id-key-0="vx_ca_ffh" hue="🟫🔴" let="vx⁺⁻" symbol-0="🟫🔴vx⁺⁻ ffh" />
+  <line id-key-0="wz_aa_ffh" hue="🟨🔵" let="wz⁻⁻" symbol-0="🟨🔵wz⁻⁻ ffh" />
+  <line id-key-0="vz_ac_ffh" hue="🟫🔵" let="vz⁻⁺" symbol-0="🟫🔵vz⁻⁺ ffh" />
+  <line id-key-0="uz_ac_ffh" hue="⬜🔵" let="uz⁻⁺" symbol-0="⬜🔵uz⁻⁺ ffh" />
+  <line id-key-0="tz_aa_ffh" hue="🟪🔵" let="tz⁻⁻" symbol-0="🟪🔵tz⁻⁻ ffh" />
+  <line id-key-0="vy_cc_ffh" hue="🟫🟢" let="vy⁺⁺" symbol-0="🟫🟢vy⁺⁺ ffh" />
+  <line id-key-0="wy_ca_ffh" hue="🟨🟢" let="wy⁺⁻" symbol-0="🟨🟢wy⁺⁻ ffh"  />
+  <line id-key-0="wx_ca_ffh" hue="🟨🔴" let="wx⁺⁻" symbol-0="🟨🔴wx⁺⁻ ffh"  />
+  <line id-key-0="uy_ca_ffh" hue="⬜🟢" let="uy⁺⁻" symbol-0="⬜🟢uy⁺⁻ ffh"  />
+  <line id-key-0="ux_aa_ffh" hue="⬜🔴" let="ux⁻⁻" symbol-0="⬜🔴ux⁻⁻ ffh"  />
+  <line id-key-0="tx_aa_ffh" hue="🟪🔴" let="tx⁻⁻" symbol-0="🟪🔴tx⁻⁻ ffh"  />
+  <line id-key-0="ty_aa_ffh" hue="🟪🟢" let="ty⁻⁻" symbol-0="🟪🟢ty⁻⁻ ffh"  />
+  <line id-key-0="vx_ac_ffh" hue="🟫🔴" let="vx⁻⁺" symbol-0="🟫🔴vx⁻⁺ ffh"  />
+  <line id-key-0="wz_cc_ffh" hue="🟨🔵" let="wz⁺⁺" symbol-0="🟨🔵wz⁺⁺ ffh"  />
+  <line id-key-0="vz_ca_ffh" hue="🟫🔵" let="vz⁺⁻" symbol-0="🟫🔵vz⁺⁻ ffh"  />
+  <line id-key-0="uz_ca_ffh" hue="⬜🔵" let="uz⁺⁻" symbol-0="⬜🔵uz⁺⁻ ffh"  />
+  <line id-key-0="tz_cc_ffh" hue="🟪🔵" let="tz⁺⁺" symbol-0="🟪🔵tz⁺⁺ ffh"  />
+  <line id-key-0="vy_aa_ffh" hue="🟫🟢" let="vy⁻⁻" symbol-0="🟫🟢vy⁻⁻ ffh"  />
+  <line id-key-0="wy_ac_ffh" hue="🟨🟢" let="wy⁻⁺" symbol-0="🟨🟢wy⁻⁺ ffh"  />
+  <line id-key-0="wx_ac_ffh" hue="🟨🔴" let="wx⁻⁺" symbol-0="🟨🔴wx⁻⁺ ffh"  />
+  <line id-key-0="uy_ac_ffh" hue="⬜🟢" let="uy⁻⁺" symbol-0="⬜🟢uy⁻⁺ ffh"  />  
+  </geometry>
+
+ <geometry dim="1" role="krawędź-symetralnej" belongs="czworościany-foremne">
+  <!--  ⚠️⚠️ należy dopisać jeśli brakuje-->
+ </geometry>
+
+ <geometry dim="1" role="przekątna" belongs="sześcian-foremny">
+  <line id-key-0="tx_c" id-key-1="ux_c" hue="🟪🔴" let="tx⁺ ux⁺" symbol-0="🟪🔴tx⁺" symbol-1="⬜🔴ux⁺" />
+  <line id-key-0="ty_c" id-key-1="vy_c" hue="🟪🟢" let="ty⁺ vy⁺" symbol-0="🟪🟢ty⁺" symbol-1="🟫🟢vy⁺" />
+  <line id-key-0="tz_c" id-key-1="wz_c" hue="🟪🔵" let="tz⁺ wz⁺" symbol-0="🟪🔵tz⁺" symbol-1="🟨🔵wz⁺" />
+  <line id-key-0="tx_a" id-key-1="ux_a" hue="🟪🔴" let="tx⁻ ux⁻" symbol-0="🟪🔴tx⁻" symbol-1="⬜🔴ux⁻" />
+  <line id-key-0="ty_a" id-key-1="vy_a" hue="🟪🟢" let="ty⁻ vy⁻" symbol-0="🟪🟢ty⁻" symbol-1="🟫🟢vy⁻" />
+  <line id-key-0="tz_a" id-key-1="wz_a" hue="🟪🔵" let="tz⁻ wz⁻" symbol-0="🟪🔵tz⁻" symbol-1="🟨🔵wz⁻" />
+  <line id-key-0="vx_c" id-key-1="wx_c" hue="🟫🔴" let="vx⁺ wx⁺" symbol-0="🟫🔴vx⁺" symbol-1="🟨🔴wx⁺" />
+  <line id-key-0="vy_c" id-key-1="ty_c" hue="🟫🟢" let="vy⁺ ty⁺" symbol-0="🟫🟢vy⁺" symbol-1="🟪🟢ty⁺" />
+  <line id-key-0="vz_c" id-key-1="uz_c" hue="🟫🔵" let="vz⁺ uz⁺" symbol-0="🟫🔵vz⁺" symbol-1="⬜🔵uz⁺" />
+  <line id-key-0="vx_a" id-key-1="wx_a" hue="🟫🔴" let="vx⁻ wx⁻" symbol-0="🟫🔴vx⁻" symbol-1="🟨🔴wx⁻" />
+  <line id-key-0="vy_a" id-key-1="ty_a" hue="🟫🟢" let="vy⁻ ty⁻" symbol-0="🟫🟢vy⁻" symbol-1="🟪🟢ty⁻" />
+  <line id-key-0="vz_a" id-key-1="uz_a" hue="🟫🔵" let="vz⁻ uz⁻" symbol-0="🟫🔵vz⁻" symbol-1="⬜🔵uz⁻" />
+  <line id-key-0="wx_c" id-key-1="vx_c" hue="🟨🔴" let="wx⁺ vx⁺" symbol-0="🟨🔴wx⁺" symbol-1="🟫🔴vx⁺" />
+  <line id-key-0="wy_c" id-key-1="uy_c" hue="🟨🟢" let="wy⁺ uy⁺" symbol-0="🟨🟢wy⁺" symbol-1="⬜🟢uy⁺" />
+  <line id-key-0="wz_c" id-key-1="tz_c" hue="🟨🔵" let="wz⁺ tz⁺" symbol-0="🟨🔵wz⁺" symbol-1="🟪🔵tz⁺" />
+  <line id-key-0="wx_a" id-key-1="vx_a" hue="🟨🔴" let="wx⁻ vx⁻" symbol-0="🟨🔴wx⁻" symbol-1="🟫🔴vx⁻" />
+  <line id-key-0="wy_a" id-key-1="uy_a" hue="🟨🟢" let="wy⁻ uy⁻" symbol-0="🟨🟢wy⁻" symbol-1="⬜🟢uy⁻" />
+  <line id-key-0="wz_a" id-key-1="tz_a" hue="🟨🔵" let="wz⁻ tz⁻" symbol-0="🟨🔵wz⁻" symbol-1="🟪🔵tz⁻" />
+  <line id-key-0="ux_c" id-key-1="tx_c" hue="⬜🔴" let="ux⁺ tx⁺" symbol-0="⬜🔴ux⁺" symbol-1="🟪🔴tx⁺" />
+  <line id-key-0="uy_c" id-key-1="wy_c" hue="⬜🟢" let="uy⁺ wy⁺" symbol-0="⬜🟢uy⁺" symbol-1="🟨🟢wy⁺" />
+  <line id-key-0="uz_c" id-key-1="vz_c" hue="⬜🔵" let="uz⁺ vz⁺" symbol-0="⬜🔵uz⁺" symbol-1="🟫🔵vz⁺" />
+  <line id-key-0="ux_a" id-key-1="tx_a" hue="⬜🔴" let="ux⁻ tx⁻" symbol-0="⬜🔴ux⁻" symbol-1="🟪🔴tx⁻" />
+  <line id-key-0="uy_a" id-key-1="wy_a" hue="⬜🟢" let="uy⁻ wy⁻" symbol-0="⬜🟢uy⁻" symbol-1="🟨🟢wy⁻" />
+  <line id-key-0="uz_a" id-key-1="vz_a" hue="⬜🔵" let="uz⁻ vz⁻" symbol-0="⬜🔵uz⁻" symbol-1="🟫🔵vz⁻" />
+ </geometry>
+
 </ŹRÓDŁO_NAZW>
