@@ -24,9 +24,9 @@
  </geometry>
 
  <geometry dim="2" role="symetralna" belongs="sześcian-foremny">
-  <symmetry id-key-0="fhZ_Z_b" hue="💙" let="Z⁰" symbol-0="💙fhZ Z⁰ hex"/><!-- symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR′⁻`, `🔵pS′⁻`, `🔵pR′⁺`, `🔵pS′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`; -->
-  <symmetry id-key-0="fhY_Y_b" hue="💚" let="Y⁰" symbol-0="💚fhY Y⁰ hex"/><!-- symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK′⁻`, `🟢pL′⁻`, `🟢pK′⁺`, `🟢pL′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`; -->
-  <symmetry id-key-0="fhX_X_b" hue="❤️" let="X⁰" symbol-0="❤️fhX X⁰ hex"/><!-- symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pF′⁺`, `🔴pE′⁻`, `🔴pF′⁻`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`; -->
+  <plane id-key-0="fhZ_Z_b" hue="💙" let="Z⁰" symbol-0="💙fhZ Z⁰ hex"/><!-- symetralna `🔵fh1 Z⁺ hex` i `🔵fh2 Z⁻ hex`; kwadrat-rogi: `🔵pR′⁻`, `🔵pS′⁻`, `🔵pR′⁺`, `🔵pS′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟢🔴yx⁺`,`🟢🔴yx⁻`,`🔴🟢xy⁺`,`🔴🟢xy⁻`; -->
+  <plane id-key-0="fhY_Y_b" hue="💚" let="Y⁰" symbol-0="💚fhY Y⁰ hex"/><!-- symetralna `🟢fh3 Y⁺ hex` i `🟢fh4 Y⁻ hex`; kwadrat-rogi: `🟢pK′⁻`, `🟢pL′⁻`, `🟢pK′⁺`, `🟢pL′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🔴zx⁺`,`🔵🔴zx⁻`,`🔴🔵xz⁺`,`🔴🔵xz⁻`; -->
+  <plane id-key-0="fhX_X_b" hue="❤️" let="X⁰" symbol-0="❤️fhX X⁰ hex"/><!-- symetralna `🔴fh5 X⁺ hex` i `🔴fh6 X⁻ hex`; kwadrat-rogi: `🔴pF′⁺`, `🔴pE′⁻`, `🔴pF′⁻`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🔵🟢zy⁺`,`🔵🟢zy⁻`,`🟢🔵yz⁺`,`🟢🔵yz⁻`; -->
  </geometry>
 
  <geometry dim="2" role="ściana" belongs="ośmiościan-foremny">
@@ -41,10 +41,10 @@
  </geometry>
 
  <geometry dim="2" role="symetralna" belongs="ośmiościan-foremny">
-  <symmetry id-key-0="foT_T_b" hue="💜" let="T⁰" symbol-0="💜foT T⁰ oct" /><!-- symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ft1.1 T′⁺ tet` i `🟪ft2.1 T′⁻ tet`; sześciokąt-rogi: `🔵pS′⁺`, `🟢pL′⁻`, `🔴pF′⁺`, `🔵pS′⁻`, `🟢pL′⁺`, `🔴pF′⁻`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁺ oct`,`🟨🔵wz⁻⁻ oct`,`🟫🟢vy⁺⁺ oct`,`⬜🔴ux⁻⁻ oct`,`🟨🔵wz⁺⁺ oct`,`🟫🟢vy⁻⁻ oct`; -->
-  <symmetry id-key-0="foV_V_b" hue="🤎" let="V⁰" symbol-0="🤎foV V⁰ oct" /><!-- symetralna `🟫fo3 V⁺ oct` i `🟫fo4 V⁻ oct` oraz `🟫ft3.1 V′⁺ tet` i `🟫ft4.1 V′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🔴pE′⁺`, `🟢pL′⁺`, `🔵pR′⁻`, `🔴pE′⁻`, `🟢pL′⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ oct`,`⬜🔵uz⁻⁺ oct`,`🟨🔴wx⁺⁻ oct`,`🟪🟢ty⁻⁻ oct`,`⬜🔵uz⁺⁻ oct`,`🟨🔴wx⁻⁺ oct`; -->
-  <symmetry id-key-0="foW_W_b" hue="💛" let="W⁰" symbol-0="💛foW W⁰ oct" /><!-- symetralna `🟨fo5 W⁺ oct` i `🟨fo6 W⁻ oct` oraz `🟨ft5.1 W′⁺ tet` i `🟨ft6.1 W′⁻ tet`; sześciokąt-rogi: `🔵pS′⁻`, `🟢pK′⁻`, `🔴pE′⁻`, `🔵pS′⁺`, `🟢pK′⁺`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟫🔴vx⁺⁻ oct`,`🟪🔵tz⁻⁻ oct`,`⬜🟢uy⁺⁻ oct`,`🟫🔴vx⁻⁺ oct`,`🟪🔵tz⁺⁺ oct`,`⬜🟢uy⁻⁺ oct`; -->
-  <symmetry id-key-0="foU_U_b" hue="🤍" let="U⁰" symbol-0="🤍foU U⁰ oct" /><!-- symetralna `⬜fo7 U⁺ oct` i `⬜fo8 U⁻ oct` oraz `⬜ft7.1 U′⁺ tet` i `⬜ft8.1 U′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🟢pK′⁺`, `🔴pF′⁻`, `🔵pR′⁻`, `🟢pK′⁻`, `🔴pF′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ oct`,`🟫🔵vz⁻⁺ oct`,`🟨🟢wy⁺⁻ oct`,`🟪🔴tx⁻⁻ oct`,`🟫🔵vz⁺⁻ oct`,`🟨🟢wy⁻⁺ oct`; -->
+  <plane id-key-0="foT_T_b" hue="💜" let="T⁰" symbol-0="💜foT T⁰ oct" /><!-- symetralna `🟪fo1 T⁺ oct` i `🟪fo2 T⁻ oct` oraz `🟪ft1.1 T′⁺ tet` i `🟪ft2.1 T′⁻ tet`; sześciokąt-rogi: `🔵pS′⁺`, `🟢pL′⁻`, `🔴pF′⁺`, `🔵pS′⁻`, `🟢pL′⁺`, `🔴pF′⁻`; punkt-środek: `⚫p0`; krawędzie: `⬜🔴ux⁺⁺ oct`,`🟨🔵wz⁻⁻ oct`,`🟫🟢vy⁺⁺ oct`,`⬜🔴ux⁻⁻ oct`,`🟨🔵wz⁺⁺ oct`,`🟫🟢vy⁻⁻ oct`; -->
+  <plane id-key-0="foV_V_b" hue="🤎" let="V⁰" symbol-0="🤎foV V⁰ oct" /><!-- symetralna `🟫fo3 V⁺ oct` i `🟫fo4 V⁻ oct` oraz `🟫ft3.1 V′⁺ tet` i `🟫ft4.1 V′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🔴pE′⁺`, `🟢pL′⁺`, `🔵pR′⁻`, `🔴pE′⁻`, `🟢pL′⁻`; punkt-środek: `⚫p0`; krawędzie: `🟪🟢ty⁺⁺ oct`,`⬜🔵uz⁻⁺ oct`,`🟨🔴wx⁺⁻ oct`,`🟪🟢ty⁻⁻ oct`,`⬜🔵uz⁺⁻ oct`,`🟨🔴wx⁻⁺ oct`; -->
+  <plane id-key-0="foW_W_b" hue="💛" let="W⁰" symbol-0="💛foW W⁰ oct" /><!-- symetralna `🟨fo5 W⁺ oct` i `🟨fo6 W⁻ oct` oraz `🟨ft5.1 W′⁺ tet` i `🟨ft6.1 W′⁻ tet`; sześciokąt-rogi: `🔵pS′⁻`, `🟢pK′⁻`, `🔴pE′⁻`, `🔵pS′⁺`, `🟢pK′⁺`, `🔴pE′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟫🔴vx⁺⁻ oct`,`🟪🔵tz⁻⁻ oct`,`⬜🟢uy⁺⁻ oct`,`🟫🔴vx⁻⁺ oct`,`🟪🔵tz⁺⁺ oct`,`⬜🟢uy⁻⁺ oct`; -->
+  <plane id-key-0="foU_U_b" hue="🤍" let="U⁰" symbol-0="🤍foU U⁰ oct" /><!-- symetralna `⬜fo7 U⁺ oct` i `⬜fo8 U⁻ oct` oraz `⬜ft7.1 U′⁺ tet` i `⬜ft8.1 U′⁻ tet`; sześciokąt-rogi: `🔵pR′⁺`, `🟢pK′⁺`, `🔴pF′⁻`, `🔵pR′⁻`, `🟢pK′⁻`, `🔴pF′⁺`; punkt-środek: `⚫p0`; krawędzie: `🟪🔴tx⁺⁺ oct`,`🟫🔵vz⁻⁺ oct`,`🟨🟢wy⁺⁻ oct`,`🟪🔴tx⁻⁻ oct`,`🟫🔵vz⁺⁻ oct`,`🟨🟢wy⁻⁺ oct`; -->
  </geometry>
 
  <geometry dim="2" role="ściana"  belongs="czworościany-foremne">
@@ -84,18 +84,18 @@
  </geometry>
 
  <geometry dim="2" role="symetralna" belongs="czworościany-foremne">
-  <symmetry id-key-0="ftAG_AG_b" id-key-1="ftGA_GA_b" hue="💜" let="AG⁰ GA⁰" symbol-0="💜ftAG AG⁰ tet" symbol-1="💜ftGA GA⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ag"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftBH_BH_b" id-key-1="ftHB_HB_b" hue="🤍" let="BH⁰ HB⁰" symbol-0="🤍ftBH BH⁰ tet" symbol-1="🤍ftHB HB⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜bh"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftCI_CI_b" id-key-1="ftIC_IC_b" hue="🤎" let="CI⁰ IC⁰" symbol-0="🤎ftCI CI⁰ tet" symbol-1="🤎ftIC IC⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ci"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftDJ_DJ_b" id-key-1="ftJD_JD_b" hue="💛" let="DJ⁰ JD⁰" symbol-0="💛ftDJ DJ⁰ tet" symbol-1="💛ftJD JD⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨dj"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftGM_GM_b" id-key-1="ftMG_MG_b" hue="💜" let="GM⁰ MG⁰" symbol-0="💜ftGM GM⁰ tet" symbol-1="💜ftMG MG⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪gm"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftHN_HN_b" id-key-1="ftNH_NH_b" hue="🤍" let="HN⁰ NH⁰" symbol-0="🤍ftHN HN⁰ tet" symbol-1="🤍ftNH NH⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜hn"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftIP_IP_b" id-key-1="ftPI_PI_b" hue="🤎" let="IP⁰ PI⁰" symbol-0="🤎ftIP IP⁰ tet" symbol-1="🤎ftPI PI⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ip"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftJQ_JQ_b" id-key-1="ftQJ_QJ_b" hue="💛" let="JQ⁰ QJ⁰" symbol-0="💛ftJQ JQ⁰ tet" symbol-1="💛ftQJ QJ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨jq"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftMA_MA_b" id-key-1="ftAM_AM_b" hue="💜" let="MA⁰ AM⁰" symbol-0="💜ftMA MA⁰ tet" symbol-1="💜ftAM AM⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ma"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftNB_NB_b" id-key-1="ftBN_BN_b" hue="🤍" let="NB⁰ BN⁰" symbol-0="🤍ftNB NB⁰ tet" symbol-1="🤍ftBN BN⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜nb"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftPC_PC_b" id-key-1="ftCP_CP_b" hue="🤎" let="PC⁰ CP⁰" symbol-0="🤎ftPC PC⁰ tet" symbol-1="🤎ftCP CP⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫pc"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
-  <symmetry id-key-0="ftQD_QD_b" id-key-1="ftDQ_DQ_b" hue="💛" let="QD⁰ DQ⁰" symbol-0="💛ftQD QD⁰ tet" symbol-1="💛ftDQ DQ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨qd"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftAG_AG_b" id-key-1="ftGA_GA_b" hue="💜" let="AG⁰ GA⁰" symbol-0="💜ftAG AG⁰ tet" symbol-1="💜ftGA GA⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ag"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftBH_BH_b" id-key-1="ftHB_HB_b" hue="🤍" let="BH⁰ HB⁰" symbol-0="🤍ftBH BH⁰ tet" symbol-1="🤍ftHB HB⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜bh"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftCI_CI_b" id-key-1="ftIC_IC_b" hue="🤎" let="CI⁰ IC⁰" symbol-0="🤎ftCI CI⁰ tet" symbol-1="🤎ftIC IC⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ci"; zawiera oś "🔵r" ("🔵pR′⁻", "🔵pR′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftDJ_DJ_b" id-key-1="ftJD_JD_b" hue="💛" let="DJ⁰ JD⁰" symbol-0="💛ftDJ DJ⁰ tet" symbol-1="💛ftJD JD⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨dj"; zawiera oś "🔵s" ("🔵pS′⁻", "🔵pS′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftGM_GM_b" id-key-1="ftMG_MG_b" hue="💜" let="GM⁰ MG⁰" symbol-0="💜ftGM GM⁰ tet" symbol-1="💜ftMG MG⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪gm"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftHN_HN_b" id-key-1="ftNH_NH_b" hue="🤍" let="HN⁰ NH⁰" symbol-0="🤍ftHN HN⁰ tet" symbol-1="🤍ftNH NH⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜hn"; zawiera oś "🔴f" ("🔴pF′⁻", "🔴pF′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftIP_IP_b" id-key-1="ftPI_PI_b" hue="🤎" let="IP⁰ PI⁰" symbol-0="🤎ftIP IP⁰ tet" symbol-1="🤎ftPI PI⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫ip"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftJQ_JQ_b" id-key-1="ftQJ_QJ_b" hue="💛" let="JQ⁰ QJ⁰" symbol-0="💛ftJQ JQ⁰ tet" symbol-1="💛ftQJ QJ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨jq"; zawiera oś "🔴e" ("🔴pE′⁻", "🔴pE′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftMA_MA_b" id-key-1="ftAM_AM_b" hue="💜" let="MA⁰ AM⁰" symbol-0="💜ftMA MA⁰ tet" symbol-1="💜ftAM AM⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟪ma"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftNB_NB_b" id-key-1="ftBN_BN_b" hue="🤍" let="NB⁰ BN⁰" symbol-0="🤍ftNB NB⁰ tet" symbol-1="🤍ftBN BN⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "⬜nb"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftPC_PC_b" id-key-1="ftCP_CP_b" hue="🤎" let="PC⁰ CP⁰" symbol-0="🤎ftPC PC⁰ tet" symbol-1="🤎ftCP CP⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟫pc"; zawiera oś "🟢l" ("🟢pL′⁻", "🟢pL′⁺"); sześciokąt ograniczony sześcianem; -->
+  <plane id-key-0="ftQD_QD_b" id-key-1="ftDQ_DQ_b" hue="💛" let="QD⁰ DQ⁰" symbol-0="💛ftQD QD⁰ tet" symbol-1="💛ftDQ DQ⁰ tet" /><!-- płaszczyzna przez "⚫p0" normalna do osi "🟨qd"; zawiera oś "🟢k" ("🟢pK′⁻", "🟢pK′⁺"); sześciokąt ograniczony sześcianem; -->
  </geometry>
  
  <geometry dim="0"  role="środek" belongs="ośmiościan-foremny sześcian-foremny czworościany-foremne">
@@ -335,265 +335,265 @@
  </geometry>
 
  <geometry dim="1" role="krawędź" belongs="sześcian-foremny">
-  <line id-key-0="xt_hex" hue="🔴🟪" let="xt" symbol-0="🔴🟪xt hex" />
-  <line id-key-0="yt_hex" hue="🟢🟪" let="yt" symbol-0="🟢🟪yt hex" />
-  <line id-key-0="zt_hex" hue="🔵🟪" let="zt" symbol-0="🔵🟪zt hex" />
-  <line id-key-0="xv_hex" hue="🔴🟫" let="xv" symbol-0="🔴🟫xv hex" />
-  <line id-key-0="yv_hex" hue="🟢🟫" let="yv" symbol-0="🟢🟫yv hex" />
-  <line id-key-0="zv_hex" hue="🔵🟫" let="zv" symbol-0="🔵🟫zv hex" />
-  <line id-key-0="xw_hex" hue="🔴🟨" let="xw" symbol-0="🔴🟨xw hex" />
-  <line id-key-0="yw_hex" hue="🟢🟨" let="yw" symbol-0="🟢🟨yw hex" />
-  <line id-key-0="zw_hex" hue="🔵🟨" let="zw" symbol-0="🔵🟨zw hex" />
-  <line id-key-0="xu_hex" hue="🔴⬜" let="xu" symbol-0="🔴⬜xu hex" />
-  <line id-key-0="yu_hex" hue="🟢⬜" let="yu" symbol-0="🟢⬜yu hex" />
-  <line id-key-0="zu_hex" hue="🔵⬜" let="zu" symbol-0="🔵⬜zu hex" />
+  <line id-key-0="xt_hex" hue="🔴🟪" let="xt" symbol-0="🔴🟪xt hex" formula="(x + λ)/1 = (y - λ)/0 = (z - λ)/0" />
+  <line id-key-0="yt_hex" hue="🟢🟪" let="yt" symbol-0="🟢🟪yt hex" formula="(x - λ)/0 = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="zt_hex" hue="🔵🟪" let="zt" symbol-0="🔵🟪zt hex" formula="(x - λ)/0 = (y - λ)/0 = (z + λ)/1" />
+  <line id-key-0="xv_hex" hue="🔴🟫" let="xv" symbol-0="🔴🟫xv hex" formula="(x + λ)/1 = (y - λ)/0 = (z + λ)/0" />
+  <line id-key-0="yv_hex" hue="🟢🟫" let="yv" symbol-0="🟢🟫yv hex" formula="(x + λ)/0 = (y + λ)/1 = (z + λ)/0" />
+  <line id-key-0="zv_hex" hue="🔵🟫" let="zv" symbol-0="🔵🟫zv hex" formula="(x + λ)/0 = (y - λ)/0 = (z + λ)/1" />
+  <line id-key-0="xw_hex" hue="🔴🟨" let="xw" symbol-0="🔴🟨xw hex" formula="(x + λ)/1 = (y + λ)/0 = (z - λ)/0" />
+  <line id-key-0="yw_hex" hue="🟢🟨" let="yw" symbol-0="🟢🟨yw hex" formula="(x + λ)/0 = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="zw_hex" hue="🔵🟨" let="zw" symbol-0="🔵🟨zw hex" formula="(x + λ)/0 = (y + λ)/0 = (z + λ)/1" />
+  <line id-key-0="xu_hex" hue="🔴⬜" let="xu" symbol-0="🔴⬜xu hex" formula="(x + λ)/1 = (y + λ)/0 = (z + λ)/0" />
+  <line id-key-0="yu_hex" hue="🟢⬜" let="yu" symbol-0="🟢⬜yu hex" formula="(x - λ)/0 = (y + λ)/1 = (z + λ)/0" />
+  <line id-key-0="zu_hex" hue="🔵⬜" let="zu" symbol-0="🔵⬜zu hex" formula="(x - λ)/0 = (y + λ)/0 = (z + λ)/1" />
   </geometry>
 
 
  <geometry dim="1" role="krawędź" belongs="ośmiościan-foremny"> 
-  <line id-key-0="tzy_ccc_oct" id-key-1="uzy_acc_oct" id-key-2="uyz_acc_oct_rev" id-key-3="tyz_ccc_oct_rev" hue="🟪🔵🟢" let="tzy⁺⁺⁺ uzy⁻⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" symbol-0="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" />
-  <line id-key-0="uzy_caa_oct" id-key-1="tzy_aaa_oct" id-key-2="uyz_caa_oct_rev" id-key-3="tyz_aaa_oct_rev" hue="⬜🔵🟢" let="uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" symbol-0="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-1="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-2="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" />
-  <line id-key-0="vzy_cac_oct" id-key-1="wzy_aac_oct" id-key-2="wyz_aca_oct_rev" id-key-3="vyz_cca_oct_rev" hue="🟫🔵🟢" let="vzy⁺⁻⁺ wzy⁻⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" symbol-0="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" />
-  <line id-key-0="wzy_cca_oct" id-key-1="vzy_aca_oct" id-key-2="wyz_cac_oct_rev" id-key-3="vyz_aac_oct_rev" hue="🟨🔵🟢" let="wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" symbol-0="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-1="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-2="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" />
-  <line id-key-0="tyz_ccc_oct_rev" id-key-1="uzy_acc_oct" id-key-2="tzy_ccc_oct" id-key-3="uyz_acc_oct_rev" hue="🟪🟢🔵" let="tyz⁺⁺⁺ uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺" symbol-0="🟪🟢🔵tyz⁺⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-3="⬜🟢🔵uyz⁻⁺⁺ oct" />
-  <line id-key-0="uyz_caa_oct_rev" id-key-1="uzy_caa_oct" id-key-2="tzy_aaa_oct" id-key-3="tyz_aaa_oct_rev" hue="⬜🟢🔵" let="uyz⁺⁻⁻ uzy⁺⁻⁻ tzy⁻⁻⁻ tyz⁻⁻⁻" symbol-0="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" />
-  <line id-key-0="vyz_cca_oct_rev" id-key-1="wzy_aac_oct" id-key-2="vzy_cac_oct" id-key-3="wyz_aca_oct_rev" hue="🟫🟢🔵" let="vyz⁺⁺⁻ wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻" symbol-0="🟫🟢🔵vyz⁺⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-3="🟨🟢🔵wyz⁻⁺⁻ oct" />
-  <line id-key-0="wyz_cac_oct_rev" id-key-1="wzy_cca_oct" id-key-2="vzy_aca_oct" id-key-3="vyz_aac_oct_rev" hue="🟨🟢🔵" let="wyz⁺⁻⁺ wzy⁺⁺⁻ vzy⁻⁺⁻ vyz⁻⁻⁺" symbol-0="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" />
-  <line id-key-0="uzy_acc_oct" id-key-1="tzy_ccc_oct" id-key-2="uyz_acc_oct_rev" id-key-3="tyz_ccc_oct_rev" hue="⬜🔵🟢" let="uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" symbol-0="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-1="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-2="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" />
-  <line id-key-0="tzy_aaa_oct" id-key-1="uzy_caa_oct" id-key-2="uyz_caa_oct_rev" id-key-3="tyz_aaa_oct_rev" hue="🟪🔵🟢" let="tzy⁻⁻⁻ uzy⁺⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" symbol-0="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" />
-  <line id-key-0="wzy_aac_oct" id-key-1="vzy_cac_oct" id-key-2="wyz_aca_oct_rev" id-key-3="vyz_cca_oct_rev" hue="🟨🔵🟢" let="wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" symbol-0="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-1="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-2="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" />
-  <line id-key-0="vzy_aca_oct" id-key-1="wzy_cca_oct" id-key-2="wyz_cac_oct_rev" id-key-3="vyz_aac_oct_rev" hue="🟫🔵🟢" let="vzy⁻⁺⁻ wzy⁺⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" symbol-0="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" />
-  <line id-key-0="uyz_acc_oct_rev" id-key-1="uzy_acc_oct" id-key-2="tzy_ccc_oct" id-key-3="tyz_ccc_oct_rev" hue="⬜🟢🔵" let="uyz⁻⁺⁺ uzy⁻⁺⁺ tzy⁺⁺⁺ tyz⁺⁺⁺" symbol-0="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" />
-  <line id-key-0="tyz_aaa_oct_rev" id-key-1="uzy_caa_oct" id-key-2="tzy_aaa_oct" id-key-3="uyz_caa_oct_rev" hue="🟪🟢🔵" let="tyz⁻⁻⁻ uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻" symbol-0="🟪🟢🔵tyz⁻⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-3="⬜🟢🔵uyz⁺⁻⁻ oct" />
-  <line id-key-0="wyz_aca_oct_rev" id-key-1="wzy_aac_oct" id-key-2="vzy_cac_oct" id-key-3="vyz_cca_oct_rev" hue="🟨🟢🔵" let="wyz⁻⁺⁻ wzy⁻⁻⁺ vzy⁺⁻⁺ vyz⁺⁺⁻" symbol-0="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" />
-  <line id-key-0="vyz_aac_oct_rev" id-key-1="wzy_cca_oct" id-key-2="vzy_aca_oct" id-key-3="wyz_cac_oct_rev" hue="🟫🟢🔵" let="vyz⁻⁻⁺ wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺" symbol-0="🟫🟢🔵vyz⁻⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-3="🟨🟢🔵wyz⁺⁻⁺ oct" />
-  <line id-key-0="txz_ccc_oct" id-key-1="vxz_acc_oct" id-key-2="vzx_acc_oct_rev" id-key-3="tzx_ccc_oct_rev" hue="🟪🔴🔵" let="txz⁺⁺⁺ vxz⁻⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" symbol-0="🟪🔴🔵txz⁺⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" />
-  <line id-key-0="uxz_cca_oct" id-key-1="wxz_aca_oct" id-key-2="uzx_cac_oct_rev" id-key-3="wzx_aac_oct_rev" hue="⬜🔴🔵" let="uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" symbol-0="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-1="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-2="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" />
-  <line id-key-0="vxz_caa_oct" id-key-1="txz_aaa_oct" id-key-2="vzx_caa_oct_rev" id-key-3="tzx_aaa_oct_rev" hue="🟫🔴🔵" let="vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" symbol-0="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-1="🟪🔴🔵txz⁻⁻⁻ oct" symbol-2="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" />
-  <line id-key-0="wxz_cac_oct" id-key-1="uxz_aac_oct" id-key-2="uzx_aca_oct_rev" id-key-3="wzx_cca_oct_rev" hue="🟨🔴🔵" let="wxz⁺⁻⁺ uxz⁻⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" symbol-0="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" />
-  <line id-key-0="tzx_ccc_oct_rev" id-key-1="vxz_acc_oct" id-key-2="txz_ccc_oct" id-key-3="vzx_acc_oct_rev" hue="🟪🔵🔴" let="tzx⁺⁺⁺ vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺" symbol-0="🟪🔵🔴tzx⁺⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟪🔴🔵txz⁺⁺⁺ oct" symbol-3="🟫🔵🔴vzx⁻⁺⁺ oct" />
-  <line id-key-0="uzx_cac_oct_rev" id-key-1="uxz_cca_oct" id-key-2="wxz_aca_oct" id-key-3="wzx_aac_oct_rev" hue="⬜🔵🔴" let="uzx⁺⁻⁺ uxz⁺⁺⁻ wxz⁻⁺⁻ wzx⁻⁻⁺" symbol-0="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" />
-  <line id-key-0="vzx_caa_oct_rev" id-key-1="vxz_caa_oct" id-key-2="txz_aaa_oct" id-key-3="tzx_aaa_oct_rev" hue="🟫🔵🔴" let="vzx⁺⁻⁻ vxz⁺⁻⁻ txz⁻⁻⁻ tzx⁻⁻⁻" symbol-0="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟪🔴🔵txz⁻⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" />
-  <line id-key-0="wzx_cca_oct_rev" id-key-1="uxz_aac_oct" id-key-2="wxz_cac_oct" id-key-3="uzx_aca_oct_rev" hue="🟨🔵🔴" let="wzx⁺⁺⁻ uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻" symbol-0="🟨🔵🔴wzx⁺⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-3="⬜🔵🔴uzx⁻⁺⁻ oct" />
-  <line id-key-0="vxz_acc_oct" id-key-1="txz_ccc_oct" id-key-2="vzx_acc_oct_rev" id-key-3="tzx_ccc_oct_rev" hue="🟫🔴🔵" let="vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" symbol-0="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-1="🟪🔴🔵txz⁺⁺⁺ oct" symbol-2="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" />
-  <line id-key-0="wxz_aca_oct" id-key-1="uxz_cca_oct" id-key-2="uzx_cac_oct_rev" id-key-3="wzx_aac_oct_rev" hue="🟨🔴🔵" let="wxz⁻⁺⁻ uxz⁺⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" symbol-0="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" />
-  <line id-key-0="txz_aaa_oct" id-key-1="vxz_caa_oct" id-key-2="vzx_caa_oct_rev" id-key-3="tzx_aaa_oct_rev" hue="🟪🔴🔵" let="txz⁻⁻⁻ vxz⁺⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" symbol-0="🟪🔴🔵txz⁻⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" />
-  <line id-key-0="uxz_aac_oct" id-key-1="wxz_cac_oct" id-key-2="uzx_aca_oct_rev" id-key-3="wzx_cca_oct_rev" hue="⬜🔴🔵" let="uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" symbol-0="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-1="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-2="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" />
-  <line id-key-0="vzx_acc_oct_rev" id-key-1="vxz_acc_oct" id-key-2="txz_ccc_oct" id-key-3="tzx_ccc_oct_rev" hue="🟫🔵🔴" let="vzx⁻⁺⁺ vxz⁻⁺⁺ txz⁺⁺⁺ tzx⁺⁺⁺" symbol-0="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟪🔴🔵txz⁺⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" />
-  <line id-key-0="wzx_aac_oct_rev" id-key-1="uxz_cca_oct" id-key-2="wxz_aca_oct" id-key-3="uzx_cac_oct_rev" hue="🟨🔵🔴" let="wzx⁻⁻⁺ uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺" symbol-0="🟨🔵🔴wzx⁻⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-3="⬜🔵🔴uzx⁺⁻⁺ oct" />
-  <line id-key-0="tzx_aaa_oct_rev" id-key-1="vxz_caa_oct" id-key-2="txz_aaa_oct" id-key-3="vzx_caa_oct_rev" hue="🟪🔵🔴" let="tzx⁻⁻⁻ vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻" symbol-0="🟪🔵🔴tzx⁻⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟪🔴🔵txz⁻⁻⁻ oct" symbol-3="🟫🔵🔴vzx⁺⁻⁻ oct" />
-  <line id-key-0="uzx_aca_oct_rev" id-key-1="uxz_aac_oct" id-key-2="wxz_cac_oct" id-key-3="wzx_cca_oct_rev" hue="⬜🔵🔴" let="uzx⁻⁺⁻ uxz⁻⁻⁺ wxz⁺⁻⁺ wzx⁺⁺⁻" symbol-0="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" />
-  <line id-key-0="tyx_ccc_oct" id-key-1="wyx_acc_oct" id-key-2="txy_ccc_oct_rev" id-key-3="wxy_acc_oct_rev" hue="🟪🟢🔴" let="tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" symbol-0="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-1="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-2="🟪🔴🟢txy⁺⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" />
-  <line id-key-0="uyx_cac_oct" id-key-1="vyx_aac_oct" id-key-2="vxy_aca_oct_rev" id-key-3="uxy_cca_oct_rev" hue="⬜🟢🔴" let="uyx⁺⁻⁺ vyx⁻⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" symbol-0="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" />
-  <line id-key-0="vyx_cca_oct" id-key-1="uyx_aca_oct" id-key-2="uxy_aac_oct_rev" id-key-3="vxy_cac_oct_rev" hue="🟫🟢🔴" let="vyx⁺⁺⁻ uyx⁻⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" symbol-0="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" />
-  <line id-key-0="wyx_caa_oct" id-key-1="tyx_aaa_oct" id-key-2="wxy_caa_oct_rev" id-key-3="txy_aaa_oct_rev" hue="🟨🟢🔴" let="wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" symbol-0="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-1="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-2="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" />
-  <line id-key-0="txy_ccc_oct_rev" id-key-1="tyx_ccc_oct" id-key-2="wyx_acc_oct" id-key-3="wxy_acc_oct_rev" hue="🟪🔴🟢" let="txy⁺⁺⁺ tyx⁺⁺⁺ wyx⁻⁺⁺ wxy⁻⁺⁺" symbol-0="🟪🔴🟢txy⁺⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" />
-  <line id-key-0="uxy_cca_oct_rev" id-key-1="vyx_aac_oct" id-key-2="uyx_cac_oct" id-key-3="vxy_aca_oct_rev" hue="⬜🔴🟢" let="uxy⁺⁺⁻ vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻" symbol-0="⬜🔴🟢uxy⁺⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁻⁺⁻ oct" />
-  <line id-key-0="vxy_cac_oct_rev" id-key-1="uyx_aca_oct" id-key-2="vyx_cca_oct" id-key-3="uxy_aac_oct_rev" hue="🟫🔴🟢" let="vxy⁺⁻⁺ uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺" symbol-0="🟫🔴🟢vxy⁺⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁻⁻⁺ oct" />
-  <line id-key-0="wxy_caa_oct_rev" id-key-1="wyx_caa_oct" id-key-2="tyx_aaa_oct" id-key-3="txy_aaa_oct_rev" hue="🟨🔴🟢" let="wxy⁺⁻⁻ wyx⁺⁻⁻ tyx⁻⁻⁻ txy⁻⁻⁻" symbol-0="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" />
-  <line id-key-0="wyx_acc_oct" id-key-1="tyx_ccc_oct" id-key-2="txy_ccc_oct_rev" id-key-3="wxy_acc_oct_rev" hue="🟨🟢🔴" let="wyx⁻⁺⁺ tyx⁺⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" symbol-0="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟪🔴🟢txy⁺⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" />
-  <line id-key-0="vyx_aac_oct" id-key-1="uyx_cac_oct" id-key-2="vxy_aca_oct_rev" id-key-3="uxy_cca_oct_rev" hue="🟫🟢🔴" let="vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" symbol-0="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-2="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" />
-  <line id-key-0="uyx_aca_oct" id-key-1="vyx_cca_oct" id-key-2="uxy_aac_oct_rev" id-key-3="vxy_cac_oct_rev" hue="⬜🟢🔴" let="uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" symbol-0="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-2="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" />
-  <line id-key-0="tyx_aaa_oct" id-key-1="wyx_caa_oct" id-key-2="wxy_caa_oct_rev" id-key-3="txy_aaa_oct_rev" hue="🟪🟢🔴" let="tyx⁻⁻⁻ wyx⁺⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" symbol-0="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" />
-  <line id-key-0="wxy_acc_oct_rev" id-key-1="tyx_ccc_oct" id-key-2="wyx_acc_oct" id-key-3="txy_ccc_oct_rev" hue="🟨🔴🟢" let="wxy⁻⁺⁺ tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺" symbol-0="🟨🔴🟢wxy⁻⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-3="🟪🔴🟢txy⁺⁺⁺ oct" />
-  <line id-key-0="vxy_aca_oct_rev" id-key-1="vyx_aac_oct" id-key-2="uyx_cac_oct" id-key-3="uxy_cca_oct_rev" hue="🟫🔴🟢" let="vxy⁻⁺⁻ vyx⁻⁻⁺ uyx⁺⁻⁺ uxy⁺⁺⁻" symbol-0="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" />
-  <line id-key-0="uxy_aac_oct_rev" id-key-1="uyx_aca_oct" id-key-2="vyx_cca_oct" id-key-3="vxy_cac_oct_rev" hue="⬜🔴🟢" let="uxy⁻⁻⁺ uyx⁻⁺⁻ vyx⁺⁺⁻ vxy⁺⁻⁺" symbol-0="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" />
-  <line id-key-0="txy_aaa_oct_rev" id-key-1="wyx_caa_oct" id-key-2="tyx_aaa_oct" id-key-3="wxy_caa_oct_rev" hue="🟪🔴🟢" let="txy⁻⁻⁻ wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻" symbol-0="🟪🔴🟢txy⁻⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-3="🟨🔴🟢wxy⁺⁻⁻ oct" />
+  <line id-key-0="tzy_ccc_oct" id-key-1="uzy_acc_oct" id-key-2="uyz_acc_oct_rev" id-key-3="tyz_ccc_oct_rev" hue="🟪🔵🟢" let="tzy⁺⁺⁺ uzy⁻⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" symbol-0="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" formula="x/0 = y/1 = (z - λ)/(-1)" />
+  <line id-key-0="uzy_caa_oct" id-key-1="tzy_aaa_oct" id-key-2="uyz_caa_oct_rev" id-key-3="tyz_aaa_oct_rev" hue="⬜🔵🟢" let="uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" symbol-0="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-1="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-2="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" formula="x/0 = y/(-1) = (z + λ)/1" />
+  <line id-key-0="vzy_cac_oct" id-key-1="wzy_aac_oct" id-key-2="wyz_aca_oct_rev" id-key-3="vyz_cca_oct_rev" hue="🟫🔵🟢" let="vzy⁺⁻⁺ wzy⁻⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" symbol-0="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" formula="x/0 = y/1 = (z + λ)/1" />
+  <line id-key-0="wzy_cca_oct" id-key-1="vzy_aca_oct" id-key-2="wyz_cac_oct_rev" id-key-3="vyz_aac_oct_rev" hue="🟨🔵🟢" let="wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" symbol-0="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-1="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-2="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" formula="x/0 = y/(-1) = (z - λ)/(-1)" />
+  <line id-key-0="tyz_ccc_oct_rev" id-key-1="uzy_acc_oct" id-key-2="tzy_ccc_oct" id-key-3="uyz_acc_oct_rev" hue="🟪🟢🔵" let="tyz⁺⁺⁺ uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺" symbol-0="🟪🟢🔵tyz⁺⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-3="⬜🟢🔵uyz⁻⁺⁺ oct" formula="x/0 = (y - λ)/(-1) = z/1" />
+  <line id-key-0="uyz_caa_oct_rev" id-key-1="uzy_caa_oct" id-key-2="tzy_aaa_oct" id-key-3="tyz_aaa_oct_rev" hue="⬜🟢🔵" let="uyz⁺⁻⁻ uzy⁺⁻⁻ tzy⁻⁻⁻ tyz⁻⁻⁻" symbol-0="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" formula="x/0 = (y + λ)/1 = z/(-1)" />
+  <line id-key-0="vyz_cca_oct_rev" id-key-1="wzy_aac_oct" id-key-2="vzy_cac_oct" id-key-3="wyz_aca_oct_rev" hue="🟫🟢🔵" let="vyz⁺⁺⁻ wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻" symbol-0="🟫🟢🔵vyz⁺⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-3="🟨🟢🔵wyz⁻⁺⁻ oct" formula="x/0 = (y - λ)/(-1) = z/(-1)" />
+  <line id-key-0="wyz_cac_oct_rev" id-key-1="wzy_cca_oct" id-key-2="vzy_aca_oct" id-key-3="vyz_aac_oct_rev" hue="🟨🟢🔵" let="wyz⁺⁻⁺ wzy⁺⁺⁻ vzy⁻⁺⁻ vyz⁻⁻⁺" symbol-0="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" formula="x/0 = (y + λ)/1 = z/1" />
+  <line id-key-0="uzy_acc_oct" id-key-1="tzy_ccc_oct" id-key-2="uyz_acc_oct_rev" id-key-3="tyz_ccc_oct_rev" hue="⬜🔵🟢" let="uzy⁻⁺⁺ tzy⁺⁺⁺ uyz⁻⁺⁺ tyz⁺⁺⁺" symbol-0="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-1="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-2="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" formula="x/0 = y/1 = (z - λ)/(-1)" />
+  <line id-key-0="tzy_aaa_oct" id-key-1="uzy_caa_oct" id-key-2="uyz_caa_oct_rev" id-key-3="tyz_aaa_oct_rev" hue="🟪🔵🟢" let="tzy⁻⁻⁻ uzy⁺⁻⁻ uyz⁺⁻⁻ tyz⁻⁻⁻" symbol-0="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="⬜🟢🔵uyz⁺⁻⁻ oct" symbol-3="🟪🟢🔵tyz⁻⁻⁻ oct" formula="x/0 = y/(-1) = (z + λ)/1" />
+  <line id-key-0="wzy_aac_oct" id-key-1="vzy_cac_oct" id-key-2="wyz_aca_oct_rev" id-key-3="vyz_cca_oct_rev" hue="🟨🔵🟢" let="wzy⁻⁻⁺ vzy⁺⁻⁺ wyz⁻⁺⁻ vyz⁺⁺⁻" symbol-0="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-1="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-2="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" formula="x/0 = y/1 = (z + λ)/1" />
+  <line id-key-0="vzy_aca_oct" id-key-1="wzy_cca_oct" id-key-2="wyz_cac_oct_rev" id-key-3="vyz_aac_oct_rev" hue="🟫🔵🟢" let="vzy⁻⁺⁻ wzy⁺⁺⁻ wyz⁺⁻⁺ vyz⁻⁻⁺" symbol-0="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟨🟢🔵wyz⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁻⁻⁺ oct" formula="x/0 = y/(-1) = (z - λ)/(-1)" />
+  <line id-key-0="uyz_acc_oct_rev" id-key-1="uzy_acc_oct" id-key-2="tzy_ccc_oct" id-key-3="tyz_ccc_oct_rev" hue="⬜🟢🔵" let="uyz⁻⁺⁺ uzy⁻⁺⁺ tzy⁺⁺⁺ tyz⁺⁺⁺" symbol-0="⬜🟢🔵uyz⁻⁺⁺ oct" symbol-1="⬜🔵🟢uzy⁻⁺⁺ oct" symbol-2="🟪🔵🟢tzy⁺⁺⁺ oct" symbol-3="🟪🟢🔵tyz⁺⁺⁺ oct" formula="x/0 = (y - λ)/(-1) = z/1" />
+  <line id-key-0="tyz_aaa_oct_rev" id-key-1="uzy_caa_oct" id-key-2="tzy_aaa_oct" id-key-3="uyz_caa_oct_rev" hue="🟪🟢🔵" let="tyz⁻⁻⁻ uzy⁺⁻⁻ tzy⁻⁻⁻ uyz⁺⁻⁻" symbol-0="🟪🟢🔵tyz⁻⁻⁻ oct" symbol-1="⬜🔵🟢uzy⁺⁻⁻ oct" symbol-2="🟪🔵🟢tzy⁻⁻⁻ oct" symbol-3="⬜🟢🔵uyz⁺⁻⁻ oct" formula="x/0 = (y + λ)/1 = z/(-1)" />
+  <line id-key-0="wyz_aca_oct_rev" id-key-1="wzy_aac_oct" id-key-2="vzy_cac_oct" id-key-3="vyz_cca_oct_rev" hue="🟨🟢🔵" let="wyz⁻⁺⁻ wzy⁻⁻⁺ vzy⁺⁻⁺ vyz⁺⁺⁻" symbol-0="🟨🟢🔵wyz⁻⁺⁻ oct" symbol-1="🟨🔵🟢wzy⁻⁻⁺ oct" symbol-2="🟫🔵🟢vzy⁺⁻⁺ oct" symbol-3="🟫🟢🔵vyz⁺⁺⁻ oct" formula="x/0 = (y - λ)/(-1) = z/(-1)" />
+  <line id-key-0="vyz_aac_oct_rev" id-key-1="wzy_cca_oct" id-key-2="vzy_aca_oct" id-key-3="wyz_cac_oct_rev" hue="🟫🟢🔵" let="vyz⁻⁻⁺ wzy⁺⁺⁻ vzy⁻⁺⁻ wyz⁺⁻⁺" symbol-0="🟫🟢🔵vyz⁻⁻⁺ oct" symbol-1="🟨🔵🟢wzy⁺⁺⁻ oct" symbol-2="🟫🔵🟢vzy⁻⁺⁻ oct" symbol-3="🟨🟢🔵wyz⁺⁻⁺ oct" formula="x/0 = (y + λ)/1 = z/1" />
+  <line id-key-0="txz_ccc_oct" id-key-1="vxz_acc_oct" id-key-2="vzx_acc_oct_rev" id-key-3="tzx_ccc_oct_rev" hue="🟪🔴🔵" let="txz⁺⁺⁺ vxz⁻⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" symbol-0="🟪🔴🔵txz⁺⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" formula="(x - λ)/(-1) = y/0 = z/1" />
+  <line id-key-0="uxz_cca_oct" id-key-1="wxz_aca_oct" id-key-2="uzx_cac_oct_rev" id-key-3="wzx_aac_oct_rev" hue="⬜🔴🔵" let="uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" symbol-0="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-1="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-2="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" formula="(x - λ)/(-1) = y/0 = z/(-1)" />
+  <line id-key-0="vxz_caa_oct" id-key-1="txz_aaa_oct" id-key-2="vzx_caa_oct_rev" id-key-3="tzx_aaa_oct_rev" hue="🟫🔴🔵" let="vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" symbol-0="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-1="🟪🔴🔵txz⁻⁻⁻ oct" symbol-2="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" formula="(x + λ)/1 = y/0 = z/(-1)" />
+  <line id-key-0="wxz_cac_oct" id-key-1="uxz_aac_oct" id-key-2="uzx_aca_oct_rev" id-key-3="wzx_cca_oct_rev" hue="🟨🔴🔵" let="wxz⁺⁻⁺ uxz⁻⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" symbol-0="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" formula="(x + λ)/1 = y/0 = z/1" />
+  <line id-key-0="tzx_ccc_oct_rev" id-key-1="vxz_acc_oct" id-key-2="txz_ccc_oct" id-key-3="vzx_acc_oct_rev" hue="🟪🔵🔴" let="tzx⁺⁺⁺ vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺" symbol-0="🟪🔵🔴tzx⁺⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟪🔴🔵txz⁺⁺⁺ oct" symbol-3="🟫🔵🔴vzx⁻⁺⁺ oct" formula="x/1 = y/0 = (z - λ)/(-1)" />
+  <line id-key-0="uzx_cac_oct_rev" id-key-1="uxz_cca_oct" id-key-2="wxz_aca_oct" id-key-3="wzx_aac_oct_rev" hue="⬜🔵🔴" let="uzx⁺⁻⁺ uxz⁺⁺⁻ wxz⁻⁺⁻ wzx⁻⁻⁺" symbol-0="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" formula="x/1 = y/0 = (z + λ)/1" />
+  <line id-key-0="vzx_caa_oct_rev" id-key-1="vxz_caa_oct" id-key-2="txz_aaa_oct" id-key-3="tzx_aaa_oct_rev" hue="🟫🔵🔴" let="vzx⁺⁻⁻ vxz⁺⁻⁻ txz⁻⁻⁻ tzx⁻⁻⁻" symbol-0="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟪🔴🔵txz⁻⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" formula="x/(-1) = y/0 = (z + λ)/1" />
+  <line id-key-0="wzx_cca_oct_rev" id-key-1="uxz_aac_oct" id-key-2="wxz_cac_oct" id-key-3="uzx_aca_oct_rev" hue="🟨🔵🔴" let="wzx⁺⁺⁻ uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻" symbol-0="🟨🔵🔴wzx⁺⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-3="⬜🔵🔴uzx⁻⁺⁻ oct" formula="x/(-1) = y/0 = (z - λ)/(-1)" />
+  <line id-key-0="vxz_acc_oct" id-key-1="txz_ccc_oct" id-key-2="vzx_acc_oct_rev" id-key-3="tzx_ccc_oct_rev" hue="🟫🔴🔵" let="vxz⁻⁺⁺ txz⁺⁺⁺ vzx⁻⁺⁺ tzx⁺⁺⁺" symbol-0="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-1="🟪🔴🔵txz⁺⁺⁺ oct" symbol-2="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" formula="(x - λ)/(-1) = y/0 = z/1" />
+  <line id-key-0="wxz_aca_oct" id-key-1="uxz_cca_oct" id-key-2="uzx_cac_oct_rev" id-key-3="wzx_aac_oct_rev" hue="🟨🔴🔵" let="wxz⁻⁺⁻ uxz⁺⁺⁻ uzx⁺⁻⁺ wzx⁻⁻⁺" symbol-0="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="⬜🔵🔴uzx⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁻⁻⁺ oct" formula="(x - λ)/(-1) = y/0 = z/(-1)" />
+  <line id-key-0="txz_aaa_oct" id-key-1="vxz_caa_oct" id-key-2="vzx_caa_oct_rev" id-key-3="tzx_aaa_oct_rev" hue="🟪🔴🔵" let="txz⁻⁻⁻ vxz⁺⁻⁻ vzx⁺⁻⁻ tzx⁻⁻⁻" symbol-0="🟪🔴🔵txz⁻⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟫🔵🔴vzx⁺⁻⁻ oct" symbol-3="🟪🔵🔴tzx⁻⁻⁻ oct" formula="(x + λ)/1 = y/0 = z/(-1)" />
+  <line id-key-0="uxz_aac_oct" id-key-1="wxz_cac_oct" id-key-2="uzx_aca_oct_rev" id-key-3="wzx_cca_oct_rev" hue="⬜🔴🔵" let="uxz⁻⁻⁺ wxz⁺⁻⁺ uzx⁻⁺⁻ wzx⁺⁺⁻" symbol-0="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-1="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-2="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" formula="(x + λ)/1 = y/0 = z/1" />
+  <line id-key-0="vzx_acc_oct_rev" id-key-1="vxz_acc_oct" id-key-2="txz_ccc_oct" id-key-3="tzx_ccc_oct_rev" hue="🟫🔵🔴" let="vzx⁻⁺⁺ vxz⁻⁺⁺ txz⁺⁺⁺ tzx⁺⁺⁺" symbol-0="🟫🔵🔴vzx⁻⁺⁺ oct" symbol-1="🟫🔴🔵vxz⁻⁺⁺ oct" symbol-2="🟪🔴🔵txz⁺⁺⁺ oct" symbol-3="🟪🔵🔴tzx⁺⁺⁺ oct" formula="x/1 = y/0 = (z - λ)/(-1)" />
+  <line id-key-0="wzx_aac_oct_rev" id-key-1="uxz_cca_oct" id-key-2="wxz_aca_oct" id-key-3="uzx_cac_oct_rev" hue="🟨🔵🔴" let="wzx⁻⁻⁺ uxz⁺⁺⁻ wxz⁻⁺⁻ uzx⁺⁻⁺" symbol-0="🟨🔵🔴wzx⁻⁻⁺ oct" symbol-1="⬜🔴🔵uxz⁺⁺⁻ oct" symbol-2="🟨🔴🔵wxz⁻⁺⁻ oct" symbol-3="⬜🔵🔴uzx⁺⁻⁺ oct" formula="x/1 = y/0 = (z + λ)/1" />
+  <line id-key-0="tzx_aaa_oct_rev" id-key-1="vxz_caa_oct" id-key-2="txz_aaa_oct" id-key-3="vzx_caa_oct_rev" hue="🟪🔵🔴" let="tzx⁻⁻⁻ vxz⁺⁻⁻ txz⁻⁻⁻ vzx⁺⁻⁻" symbol-0="🟪🔵🔴tzx⁻⁻⁻ oct" symbol-1="🟫🔴🔵vxz⁺⁻⁻ oct" symbol-2="🟪🔴🔵txz⁻⁻⁻ oct" symbol-3="🟫🔵🔴vzx⁺⁻⁻ oct" formula="x/(-1) = y/0 = (z + λ)/1" />
+  <line id-key-0="uzx_aca_oct_rev" id-key-1="uxz_aac_oct" id-key-2="wxz_cac_oct" id-key-3="wzx_cca_oct_rev" hue="⬜🔵🔴" let="uzx⁻⁺⁻ uxz⁻⁻⁺ wxz⁺⁻⁺ wzx⁺⁺⁻" symbol-0="⬜🔵🔴uzx⁻⁺⁻ oct" symbol-1="⬜🔴🔵uxz⁻⁻⁺ oct" symbol-2="🟨🔴🔵wxz⁺⁻⁺ oct" symbol-3="🟨🔵🔴wzx⁺⁺⁻ oct" formula="x/(-1) = y/0 = (z - λ)/(-1)" />
+  <line id-key-0="tyx_ccc_oct" id-key-1="wyx_acc_oct" id-key-2="txy_ccc_oct_rev" id-key-3="wxy_acc_oct_rev" hue="🟪🟢🔴" let="tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" symbol-0="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-1="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-2="🟪🔴🟢txy⁺⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" formula="x/1 = (y - λ)/(-1) = z/0" />
+  <line id-key-0="uyx_cac_oct" id-key-1="vyx_aac_oct" id-key-2="vxy_aca_oct_rev" id-key-3="uxy_cca_oct_rev" hue="⬜🟢🔴" let="uyx⁺⁻⁺ vyx⁻⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" symbol-0="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" formula="x/1 = (y + λ)/1 = z/0" />
+  <line id-key-0="vyx_cca_oct" id-key-1="uyx_aca_oct" id-key-2="uxy_aac_oct_rev" id-key-3="vxy_cac_oct_rev" hue="🟫🟢🔴" let="vyx⁺⁺⁻ uyx⁻⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" symbol-0="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" formula="x/(-1) = (y - λ)/(-1) = z/0" />
+  <line id-key-0="wyx_caa_oct" id-key-1="tyx_aaa_oct" id-key-2="wxy_caa_oct_rev" id-key-3="txy_aaa_oct_rev" hue="🟨🟢🔴" let="wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" symbol-0="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-1="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-2="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" formula="x/(-1) = (y + λ)/1 = z/0" />
+  <line id-key-0="txy_ccc_oct_rev" id-key-1="tyx_ccc_oct" id-key-2="wyx_acc_oct" id-key-3="wxy_acc_oct_rev" hue="🟪🔴🟢" let="txy⁺⁺⁺ tyx⁺⁺⁺ wyx⁻⁺⁺ wxy⁻⁺⁺" symbol-0="🟪🔴🟢txy⁺⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" formula="(x - λ)/(-1) = y/1 = z/0" />
+  <line id-key-0="uxy_cca_oct_rev" id-key-1="vyx_aac_oct" id-key-2="uyx_cac_oct" id-key-3="vxy_aca_oct_rev" hue="⬜🔴🟢" let="uxy⁺⁺⁻ vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻" symbol-0="⬜🔴🟢uxy⁺⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁻⁺⁻ oct" formula="(x - λ)/(-1) = y/(-1) = z/0" />
+  <line id-key-0="vxy_cac_oct_rev" id-key-1="uyx_aca_oct" id-key-2="vyx_cca_oct" id-key-3="uxy_aac_oct_rev" hue="🟫🔴🟢" let="vxy⁺⁻⁺ uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺" symbol-0="🟫🔴🟢vxy⁺⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁻⁻⁺ oct" formula="(x + λ)/1 = y/1 = z/0" />
+  <line id-key-0="wxy_caa_oct_rev" id-key-1="wyx_caa_oct" id-key-2="tyx_aaa_oct" id-key-3="txy_aaa_oct_rev" hue="🟨🔴🟢" let="wxy⁺⁻⁻ wyx⁺⁻⁻ tyx⁻⁻⁻ txy⁻⁻⁻" symbol-0="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" formula="(x + λ)/1 = y/(-1) = z/0" />
+  <line id-key-0="wyx_acc_oct" id-key-1="tyx_ccc_oct" id-key-2="txy_ccc_oct_rev" id-key-3="wxy_acc_oct_rev" hue="🟨🟢🔴" let="wyx⁻⁺⁺ tyx⁺⁺⁺ txy⁺⁺⁺ wxy⁻⁺⁺" symbol-0="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟪🔴🟢txy⁺⁺⁺ oct" symbol-3="🟨🔴🟢wxy⁻⁺⁺ oct" formula="x/1 = (y - λ)/(-1) = z/0" />
+  <line id-key-0="vyx_aac_oct" id-key-1="uyx_cac_oct" id-key-2="vxy_aca_oct_rev" id-key-3="uxy_cca_oct_rev" hue="🟫🟢🔴" let="vyx⁻⁻⁺ uyx⁺⁻⁺ vxy⁻⁺⁻ uxy⁺⁺⁻" symbol-0="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-2="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" formula="x/1 = (y + λ)/1 = z/0" />
+  <line id-key-0="uyx_aca_oct" id-key-1="vyx_cca_oct" id-key-2="uxy_aac_oct_rev" id-key-3="vxy_cac_oct_rev" hue="⬜🟢🔴" let="uyx⁻⁺⁻ vyx⁺⁺⁻ uxy⁻⁻⁺ vxy⁺⁻⁺" symbol-0="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-2="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" formula="x/(-1) = (y - λ)/(-1) = z/0" />
+  <line id-key-0="tyx_aaa_oct" id-key-1="wyx_caa_oct" id-key-2="wxy_caa_oct_rev" id-key-3="txy_aaa_oct_rev" hue="🟪🟢🔴" let="tyx⁻⁻⁻ wyx⁺⁻⁻ wxy⁺⁻⁻ txy⁻⁻⁻" symbol-0="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟨🔴🟢wxy⁺⁻⁻ oct" symbol-3="🟪🔴🟢txy⁻⁻⁻ oct" formula="x/(-1) = (y + λ)/1 = z/0" />
+  <line id-key-0="wxy_acc_oct_rev" id-key-1="tyx_ccc_oct" id-key-2="wyx_acc_oct" id-key-3="txy_ccc_oct_rev" hue="🟨🔴🟢" let="wxy⁻⁺⁺ tyx⁺⁺⁺ wyx⁻⁺⁺ txy⁺⁺⁺" symbol-0="🟨🔴🟢wxy⁻⁺⁺ oct" symbol-1="🟪🟢🔴tyx⁺⁺⁺ oct" symbol-2="🟨🟢🔴wyx⁻⁺⁺ oct" symbol-3="🟪🔴🟢txy⁺⁺⁺ oct" formula="(x - λ)/(-1) = y/1 = z/0" />
+  <line id-key-0="vxy_aca_oct_rev" id-key-1="vyx_aac_oct" id-key-2="uyx_cac_oct" id-key-3="uxy_cca_oct_rev" hue="🟫🔴🟢" let="vxy⁻⁺⁻ vyx⁻⁻⁺ uyx⁺⁻⁺ uxy⁺⁺⁻" symbol-0="🟫🔴🟢vxy⁻⁺⁻ oct" symbol-1="🟫🟢🔴vyx⁻⁻⁺ oct" symbol-2="⬜🟢🔴uyx⁺⁻⁺ oct" symbol-3="⬜🔴🟢uxy⁺⁺⁻ oct" formula="(x - λ)/(-1) = y/(-1) = z/0" />
+  <line id-key-0="uxy_aac_oct_rev" id-key-1="uyx_aca_oct" id-key-2="vyx_cca_oct" id-key-3="vxy_cac_oct_rev" hue="⬜🔴🟢" let="uxy⁻⁻⁺ uyx⁻⁺⁻ vyx⁺⁺⁻ vxy⁺⁻⁺" symbol-0="⬜🔴🟢uxy⁻⁻⁺ oct" symbol-1="⬜🟢🔴uyx⁻⁺⁻ oct" symbol-2="🟫🟢🔴vyx⁺⁺⁻ oct" symbol-3="🟫🔴🟢vxy⁺⁻⁺ oct" formula="(x + λ)/1 = y/1 = z/0" />
+  <line id-key-0="txy_aaa_oct_rev" id-key-1="wyx_caa_oct" id-key-2="tyx_aaa_oct" id-key-3="wxy_caa_oct_rev" hue="🟪🔴🟢" let="txy⁻⁻⁻ wyx⁺⁻⁻ tyx⁻⁻⁻ wxy⁺⁻⁻" symbol-0="🟪🔴🟢txy⁻⁻⁻ oct" symbol-1="🟨🟢🔴wyx⁺⁻⁻ oct" symbol-2="🟪🟢🔴tyx⁻⁻⁻ oct" symbol-3="🟨🔴🟢wxy⁺⁻⁻ oct" formula="(x + λ)/1 = y/(-1) = z/0" />
   </geometry>
 
  <geometry dim="1" role="krawędź" belongs="czworościany-foremne">
-  <line id-key-0="tag_ccc_tet" hue="🟪🔴🟢" let="tag⁺⁺⁺" symbol-0="🟪🔴🟢tag⁺⁺⁺ tet" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.1 T′⁺ tet" i "🟪ft1.2 AG⁺ tet"; między "🔴pA′⁺" a "🟢pG′⁺"; -->
-  <line id-key-0="tgm_ccc_tet" hue="🟪🟢🔵" let="tgm⁺⁺⁺" symbol-0="🟪🟢🔵tgm⁺⁺⁺ tet" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.1 T′⁺ tet" i "🟪ft1.3 GM⁺ tet"; między "🟢pG′⁺" a "🔵pM′⁺"; -->
-  <line id-key-0="tma_ccc_tet" hue="🟪🔵🔴" let="tma⁺⁺⁺" symbol-0="🟪🔵🔴tma⁺⁺⁺ tet" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.1 T′⁺ tet" i "🟪ft1.4 MA⁺ tet"; między "🔵pM′⁺" a "🔴pA′⁺"; -->
-  <line id-key-0="ta_cc_tet" hue="🟪🔴" let="ta⁺⁺" symbol-0="🟪🔴ta⁺⁺ tet" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.2 AG⁺ tet" i "🟪ft1.4 MA⁺ tet"; między "🟪pT‴⁺" a "🔴pA′⁺"; -->
-  <line id-key-0="tg_cc_tet" hue="🟪🟢" let="tg⁺⁺" symbol-0="🟪🟢tg⁺⁺ tet" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.2 AG⁺ tet" i "🟪ft1.3 GM⁺ tet"; między "🟪pT‴⁺" a "🟢pG′⁺"; -->
-  <line id-key-0="tm_cc_tet" hue="🟪🔵" let="tm⁺⁺" symbol-0="🟪🔵tm⁺⁺ tet" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.3 GM⁺ tet" i "🟪ft1.4 MA⁺ tet"; między "🟪pT‴⁺" a "🔵pM′⁺"; -->
-  <line id-key-0="tag_aaa_tet" hue="🟪🔴🟢" let="tag⁻⁻⁻" symbol-0="🟪🔴🟢tag⁻⁻⁻ tet" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.1 T′⁻ tet" i "🟪ft2.2 AG⁻ tet"; między "🔴pA′⁻" a "🟢pG′⁻"; -->
-  <line id-key-0="tgm_aaa_tet" hue="🟪🟢🔵" let="tgm⁻⁻⁻" symbol-0="🟪🟢🔵tgm⁻⁻⁻ tet" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.1 T′⁻ tet" i "🟪ft2.3 GM⁻ tet"; między "🟢pG′⁻" a "🔵pM′⁻"; -->
-  <line id-key-0="tma_aaa_tet" hue="🟪🔵🔴" let="tma⁻⁻⁻" symbol-0="🟪🔵🔴tma⁻⁻⁻ tet" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.1 T′⁻ tet" i "🟪ft2.4 MA⁻ tet"; między "🔵pM′⁻" a "🔴pA′⁻"; -->
-  <line id-key-0="ta_aa_tet" hue="🟪🔴" let="ta⁻⁻" symbol-0="🟪🔴ta⁻⁻ tet" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.2 AG⁻ tet" i "🟪ft2.4 MA⁻ tet"; między "🟪pT‴⁻" a "🔴pA′⁻"; -->
-  <line id-key-0="tg_aa_tet" hue="🟪🟢" let="tg⁻⁻" symbol-0="🟪🟢tg⁻⁻ tet" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.2 AG⁻ tet" i "🟪ft2.3 GM⁻ tet"; między "🟪pT‴⁻" a "🟢pG′⁻"; -->
-  <line id-key-0="tm_aa_tet" hue="🟪🔵" let="tm⁻⁻" symbol-0="🟪🔵tm⁻⁻ tet" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.3 GM⁻ tet" i "🟪ft2.4 MA⁻ tet"; między "🟪pT‴⁻" a "🔵pM′⁻"; -->
-  <line id-key-0="vci_ccc_tet" hue="🟫🔴🟢" let="vci⁺⁺⁺" symbol-0="🟫🔴🟢vci⁺⁺⁺ tet" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.1 V′⁺ tet" i "🟫ft3.2 CI⁺ tet"; między "🔴pC′⁺" a "🟢pI′⁺"; -->
-  <line id-key-0="vip_ccc_tet" hue="🟫🟢🔵" let="vip⁺⁺⁺" symbol-0="🟫🟢🔵vip⁺⁺⁺ tet" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.1 V′⁺ tet" i "🟫ft3.3 IP⁺ tet"; między "🟢pI′⁺" a "🔵pP′⁺"; -->
-  <line id-key-0="vpc_ccc_tet" hue="🟫🔵🔴" let="vpc⁺⁺⁺" symbol-0="🟫🔵🔴vpc⁺⁺⁺ tet" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.1 V′⁺ tet" i "🟫ft3.4 PC⁺ tet"; między "🔵pP′⁺" a "🔴pC′⁺"; -->
-  <line id-key-0="vc_cc_tet" hue="🟫🔴" let="vc⁺⁺" symbol-0="🟫🔴vc⁺⁺ tet" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.2 CI⁺ tet" i "🟫ft3.4 PC⁺ tet"; między "🟫pV‴⁺" a "🔴pC′⁺"; -->
-  <line id-key-0="vi_cc_tet" hue="🟫🟢" let="vi⁺⁺" symbol-0="🟫🟢vi⁺⁺ tet" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.2 CI⁺ tet" i "🟫ft3.3 IP⁺ tet"; między "🟫pV‴⁺" a "🟢pI′⁺"; -->
-  <line id-key-0="vp_cc_tet" hue="🟫🔵" let="vp⁺⁺" symbol-0="🟫🔵vp⁺⁺ tet" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.3 IP⁺ tet" i "🟫ft3.4 PC⁺ tet"; między "🟫pV‴⁺" a "🔵pP′⁺"; -->
-  <line id-key-0="vci_aaa_tet" hue="🟫🔴🟢" let="vci⁻⁻⁻" symbol-0="🟫🔴🟢vci⁻⁻⁻ tet" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.1 V′⁻ tet" i "🟫ft4.2 CI⁻ tet"; między "🔴pC′⁻" a "🟢pI′⁻"; -->
-  <line id-key-0="vip_aaa_tet" hue="🟫🟢🔵" let="vip⁻⁻⁻" symbol-0="🟫🟢🔵vip⁻⁻⁻ tet" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.1 V′⁻ tet" i "🟫ft4.3 IP⁻ tet"; między "🟢pI′⁻" a "🔵pP′⁻"; -->
-  <line id-key-0="vpc_aaa_tet" hue="🟫🔵🔴" let="vpc⁻⁻⁻" symbol-0="🟫🔵🔴vpc⁻⁻⁻ tet" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.1 V′⁻ tet" i "🟫ft4.4 PC⁻ tet"; między "🔵pP′⁻" a "🔴pC′⁻"; -->
-  <line id-key-0="vc_aa_tet" hue="🟫🔴" let="vc⁻⁻" symbol-0="🟫🔴vc⁻⁻ tet" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.2 CI⁻ tet" i "🟫ft4.4 PC⁻ tet"; między "🟫pV‴⁻" a "🔴pC′⁻"; -->
-  <line id-key-0="vi_aa_tet" hue="🟫🟢" let="vi⁻⁻" symbol-0="🟫🟢vi⁻⁻ tet" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.2 CI⁻ tet" i "🟫ft4.3 IP⁻ tet"; między "🟫pV‴⁻" a "🟢pI′⁻"; -->
-  <line id-key-0="vp_aa_tet" hue="🟫🔵" let="vp⁻⁻" symbol-0="🟫🔵vp⁻⁻ tet" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.3 IP⁻ tet" i "🟫ft4.4 PC⁻ tet"; między "🟫pV‴⁻" a "🔵pP′⁻"; -->
-  <line id-key-0="wdj_ccc_tet" hue="🟨🔴🟢" let="wdj⁺⁺⁺" symbol-0="🟨🔴🟢wdj⁺⁺⁺ tet" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.1 W′⁺ tet" i "🟨ft5.2 DJ⁺ tet"; między "🔴pD′⁺" a "🟢pJ′⁺"; -->
-  <line id-key-0="wjq_ccc_tet" hue="🟨🟢🔵" let="wjq⁺⁺⁺" symbol-0="🟨🟢🔵wjq⁺⁺⁺ tet" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.1 W′⁺ tet" i "🟨ft5.3 JQ⁺ tet"; między "🟢pJ′⁺" a "🔵pQ′⁺"; -->
-  <line id-key-0="wqd_ccc_tet" hue="🟨🔵🔴" let="wqd⁺⁺⁺" symbol-0="🟨🔵🔴wqd⁺⁺⁺ tet" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.1 W′⁺ tet" i "🟨ft5.4 QD⁺ tet"; między "🔵pQ′⁺" a "🔴pD′⁺"; -->
-  <line id-key-0="wd_cc_tet" hue="🟨🔴" let="wd⁺⁺" symbol-0="🟨🔴wd⁺⁺ tet" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.2 DJ⁺ tet" i "🟨ft5.4 QD⁺ tet"; między "🟨pW‴⁺" a "🔴pD′⁺"; -->
-  <line id-key-0="wj_cc_tet" hue="🟨🟢" let="wj⁺⁺" symbol-0="🟨🟢wj⁺⁺ tet" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.2 DJ⁺ tet" i "🟨ft5.3 JQ⁺ tet"; między "🟨pW‴⁺" a "🟢pJ′⁺"; -->
-  <line id-key-0="wq_cc_tet" hue="🟨🔵" let="wq⁺⁺" symbol-0="🟨🔵wq⁺⁺ tet" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.3 JQ⁺ tet" i "🟨ft5.4 QD⁺ tet"; między "🟨pW‴⁺" a "🔵pQ′⁺"; -->
-  <line id-key-0="wdj_aaa_tet" hue="🟨🔴🟢" let="wdj⁻⁻⁻" symbol-0="🟨🔴🟢wdj⁻⁻⁻ tet" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.1 W′⁻ tet" i "🟨ft6.2 DJ⁻ tet"; między "🔴pD′⁻" a "🟢pJ′⁻"; -->
-  <line id-key-0="wjq_aaa_tet" hue="🟨🟢🔵" let="wjq⁻⁻⁻" symbol-0="🟨🟢🔵wjq⁻⁻⁻ tet" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.1 W′⁻ tet" i "🟨ft6.3 JQ⁻ tet"; między "🟢pJ′⁻" a "🔵pQ′⁻"; -->
-  <line id-key-0="wqd_aaa_tet" hue="🟨🔵🔴" let="wqd⁻⁻⁻" symbol-0="🟨🔵🔴wqd⁻⁻⁻ tet" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.1 W′⁻ tet" i "🟨ft6.4 QD⁻ tet"; między "🔵pQ′⁻" a "🔴pD′⁻"; -->
-  <line id-key-0="wd_aa_tet" hue="🟨🔴" let="wd⁻⁻" symbol-0="🟨🔴wd⁻⁻ tet" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.2 DJ⁻ tet" i "🟨ft6.4 QD⁻ tet"; między "🟨pW‴⁻" a "🔴pD′⁻"; -->
-  <line id-key-0="wj_aa_tet" hue="🟨🟢" let="wj⁻⁻" symbol-0="🟨🟢wj⁻⁻ tet" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.2 DJ⁻ tet" i "🟨ft6.3 JQ⁻ tet"; między "🟨pW‴⁻" a "🟢pJ′⁻"; -->
-  <line id-key-0="wq_aa_tet" hue="🟨🔵" let="wq⁻⁻" symbol-0="🟨🔵wq⁻⁻ tet" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.3 JQ⁻ tet" i "🟨ft6.4 QD⁻ tet"; między "🟨pW‴⁻" a "🔵pQ′⁻"; -->
-  <line id-key-0="ubh_ccc_tet" hue="⬜🔴🟢" let="ubh⁺⁺⁺" symbol-0="⬜🔴🟢ubh⁺⁺⁺ tet" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.1 U′⁺ tet" i "⬜ft7.2 BH⁺ tet"; między "🔴pB′⁺" a "🟢pH′⁺"; -->
-  <line id-key-0="uhn_ccc_tet" hue="⬜🟢🔵" let="uhn⁺⁺⁺" symbol-0="⬜🟢🔵uhn⁺⁺⁺ tet" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.1 U′⁺ tet" i "⬜ft7.3 HN⁺ tet"; między "🟢pH′⁺" a "🔵pN′⁺"; -->
-  <line id-key-0="unb_ccc_tet" hue="⬜🔵🔴" let="unb⁺⁺⁺" symbol-0="⬜🔵🔴unb⁺⁺⁺ tet" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.1 U′⁺ tet" i "⬜ft7.4 NB⁺ tet"; między "🔵pN′⁺" a "🔴pB′⁺"; -->
-  <line id-key-0="ub_cc_tet" hue="⬜🔴" let="ub⁺⁺" symbol-0="⬜🔴ub⁺⁺ tet" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.2 BH⁺ tet" i "⬜ft7.4 NB⁺ tet"; między "⬜pU‴⁺" a "🔴pB′⁺"; -->
-  <line id-key-0="uh_cc_tet" hue="⬜🟢" let="uh⁺⁺" symbol-0="⬜🟢uh⁺⁺ tet" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.2 BH⁺ tet" i "⬜ft7.3 HN⁺ tet"; między "⬜pU‴⁺" a "🟢pH′⁺"; -->
-  <line id-key-0="un_cc_tet" hue="⬜🔵" let="un⁺⁺" symbol-0="⬜🔵un⁺⁺ tet" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.3 HN⁺ tet" i "⬜ft7.4 NB⁺ tet"; między "⬜pU‴⁺" a "🔵pN′⁺"; -->
-  <line id-key-0="ubh_aaa_tet" hue="⬜🔴🟢" let="ubh⁻⁻⁻" symbol-0="⬜🔴🟢ubh⁻⁻⁻ tet" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.1 U′⁻ tet" i "⬜ft8.2 BH⁻ tet"; między "🔴pB′⁻" a "🟢pH′⁻"; -->
-  <line id-key-0="uhn_aaa_tet" hue="⬜🟢🔵" let="uhn⁻⁻⁻" symbol-0="⬜🟢🔵uhn⁻⁻⁻ tet" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.1 U′⁻ tet" i "⬜ft8.3 HN⁻ tet"; między "🟢pH′⁻" a "🔵pN′⁻"; -->
-  <line id-key-0="unb_aaa_tet" hue="⬜🔵🔴" let="unb⁻⁻⁻" symbol-0="⬜🔵🔴unb⁻⁻⁻ tet" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.1 U′⁻ tet" i "⬜ft8.4 NB⁻ tet"; między "🔵pN′⁻" a "🔴pB′⁻"; -->
-  <line id-key-0="ub_aa_tet" hue="⬜🔴" let="ub⁻⁻" symbol-0="⬜🔴ub⁻⁻ tet" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.2 BH⁻ tet" i "⬜ft8.4 NB⁻ tet"; między "⬜pU‴⁻" a "🔴pB′⁻"; -->
-  <line id-key-0="uh_aa_tet" hue="⬜🟢" let="uh⁻⁻" symbol-0="⬜🟢uh⁻⁻ tet" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.2 BH⁻ tet" i "⬜ft8.3 HN⁻ tet"; między "⬜pU‴⁻" a "🟢pH′⁻"; -->
-  <line id-key-0="un_aa_tet" hue="⬜🔵" let="un⁻⁻" symbol-0="⬜🔵un⁻⁻ tet" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.3 HN⁻ tet" i "⬜ft8.4 NB⁻ tet"; między "⬜pU‴⁻" a "🔵pN′⁻"; -->
+  <line id-key-0="tag_ccc_tet" hue="🟪🔴🟢" let="tag⁺⁺⁺" symbol-0="🟪🔴🟢tag⁺⁺⁺ tet" formula="(x - λ)/(-1) = (y - λ/2)/1 = (z - λ/2)/0" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.1 T′⁺ tet" i "🟪ft1.2 AG⁺ tet"; między "🔴pA′⁺" a "🟢pG′⁺"; -->
+  <line id-key-0="tgm_ccc_tet" hue="🟪🟢🔵" let="tgm⁺⁺⁺" symbol-0="🟪🟢🔵tgm⁺⁺⁺ tet" formula="(x - λ/2)/0 = (y - λ)/(-1) = (z - λ/2)/1" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.1 T′⁺ tet" i "🟪ft1.3 GM⁺ tet"; między "🟢pG′⁺" a "🔵pM′⁺"; -->
+  <line id-key-0="tma_ccc_tet" hue="🟪🔵🔴" let="tma⁺⁺⁺" symbol-0="🟪🔵🔴tma⁺⁺⁺ tet" formula="(x - λ/2)/1 = (y - λ/2)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.1 T′⁺ tet" i "🟪ft1.4 MA⁺ tet"; między "🔵pM′⁺" a "🔴pA′⁺"; -->
+  <line id-key-0="ta_cc_tet" hue="🟪🔴" let="ta⁺⁺" symbol-0="🟪🔴ta⁺⁺ tet" formula="(x - λ)/0 = (y - λ)/(-1) = (z - λ)/(-1)" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.2 AG⁺ tet" i "🟪ft1.4 MA⁺ tet"; między "🟪pT‴⁺" a "🔴pA′⁺"; -->
+  <line id-key-0="tg_cc_tet" hue="🟪🟢" let="tg⁺⁺" symbol-0="🟪🟢tg⁺⁺ tet" formula="(x - λ)/(-1) = (y - λ)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.2 AG⁺ tet" i "🟪ft1.3 GM⁺ tet"; między "🟪pT‴⁺" a "🟢pG′⁺"; -->
+  <line id-key-0="tm_cc_tet" hue="🟪🔵" let="tm⁺⁺" symbol-0="🟪🔵tm⁺⁺ tet" formula="(x - λ)/(-1) = (y - λ)/(-1) = (z - λ)/0" /><!-- 🆕 krawędź "st1 tet"; ścian "🟪ft1.3 GM⁺ tet" i "🟪ft1.4 MA⁺ tet"; między "🟪pT‴⁺" a "🔵pM′⁺"; -->
+  <line id-key-0="tag_aaa_tet" hue="🟪🔴🟢" let="tag⁻⁻⁻" symbol-0="🟪🔴🟢tag⁻⁻⁻ tet" formula="(x + λ)/1 = (y + λ/2)/(-1) = (z + λ/2)/0" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.1 T′⁻ tet" i "🟪ft2.2 AG⁻ tet"; między "🔴pA′⁻" a "🟢pG′⁻"; -->
+  <line id-key-0="tgm_aaa_tet" hue="🟪🟢🔵" let="tgm⁻⁻⁻" symbol-0="🟪🟢🔵tgm⁻⁻⁻ tet" formula="(x + λ/2)/0 = (y + λ)/1 = (z + λ/2)/(-1)" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.1 T′⁻ tet" i "🟪ft2.3 GM⁻ tet"; między "🟢pG′⁻" a "🔵pM′⁻"; -->
+  <line id-key-0="tma_aaa_tet" hue="🟪🔵🔴" let="tma⁻⁻⁻" symbol-0="🟪🔵🔴tma⁻⁻⁻ tet" formula="(x + λ/2)/(-1) = (y + λ/2)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.1 T′⁻ tet" i "🟪ft2.4 MA⁻ tet"; między "🔵pM′⁻" a "🔴pA′⁻"; -->
+  <line id-key-0="ta_aa_tet" hue="🟪🔴" let="ta⁻⁻" symbol-0="🟪🔴ta⁻⁻ tet" formula="(x + λ)/0 = (y + λ)/1 = (z + λ)/1" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.2 AG⁻ tet" i "🟪ft2.4 MA⁻ tet"; między "🟪pT‴⁻" a "🔴pA′⁻"; -->
+  <line id-key-0="tg_aa_tet" hue="🟪🟢" let="tg⁻⁻" symbol-0="🟪🟢tg⁻⁻ tet" formula="(x + λ)/1 = (y + λ)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.2 AG⁻ tet" i "🟪ft2.3 GM⁻ tet"; między "🟪pT‴⁻" a "🟢pG′⁻"; -->
+  <line id-key-0="tm_aa_tet" hue="🟪🔵" let="tm⁻⁻" symbol-0="🟪🔵tm⁻⁻ tet" formula="(x + λ)/1 = (y + λ)/1 = (z + λ)/0" /><!-- 🆕 krawędź "st2 tet"; ścian "🟪ft2.3 GM⁻ tet" i "🟪ft2.4 MA⁻ tet"; między "🟪pT‴⁻" a "🔵pM′⁻"; -->
+  <line id-key-0="vci_ccc_tet" hue="🟫🔴🟢" let="vci⁺⁺⁺" symbol-0="🟫🔴🟢vci⁺⁺⁺ tet" formula="(x + λ)/1 = (y - λ/2)/1 = (z + λ/2)/0" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.1 V′⁺ tet" i "🟫ft3.2 CI⁺ tet"; między "🔴pC′⁺" a "🟢pI′⁺"; -->
+  <line id-key-0="vip_ccc_tet" hue="🟫🟢🔵" let="vip⁺⁺⁺" symbol-0="🟫🟢🔵vip⁺⁺⁺ tet" formula="(x + λ/2)/0 = (y - λ)/(-1) = (z + λ/2)/(-1)" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.1 V′⁺ tet" i "🟫ft3.3 IP⁺ tet"; między "🟢pI′⁺" a "🔵pP′⁺"; -->
+  <line id-key-0="vpc_ccc_tet" hue="🟫🔵🔴" let="vpc⁺⁺⁺" symbol-0="🟫🔵🔴vpc⁺⁺⁺ tet" formula="(x + λ/2)/(-1) = (y - λ/2)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.1 V′⁺ tet" i "🟫ft3.4 PC⁺ tet"; między "🔵pP′⁺" a "🔴pC′⁺"; -->
+  <line id-key-0="vc_cc_tet" hue="🟫🔴" let="vc⁺⁺" symbol-0="🟫🔴vc⁺⁺ tet" formula="(x + λ)/0 = (y - λ)/(-1) = (z + λ)/1" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.2 CI⁺ tet" i "🟫ft3.4 PC⁺ tet"; między "🟫pV‴⁺" a "🔴pC′⁺"; -->
+  <line id-key-0="vi_cc_tet" hue="🟫🟢" let="vi⁺⁺" symbol-0="🟫🟢vi⁺⁺ tet" formula="(x + λ)/1 = (y - λ)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.2 CI⁺ tet" i "🟫ft3.3 IP⁺ tet"; między "🟫pV‴⁺" a "🟢pI′⁺"; -->
+  <line id-key-0="vp_cc_tet" hue="🟫🔵" let="vp⁺⁺" symbol-0="🟫🔵vp⁺⁺ tet" formula="(x + λ)/1 = (y - λ)/(-1) = (z + λ)/0" /><!-- 🆕 krawędź "st3 tet"; ścian "🟫ft3.3 IP⁺ tet" i "🟫ft3.4 PC⁺ tet"; między "🟫pV‴⁺" a "🔵pP′⁺"; -->
+  <line id-key-0="vci_aaa_tet" hue="🟫🔴🟢" let="vci⁻⁻⁻" symbol-0="🟫🔴🟢vci⁻⁻⁻ tet" formula="(x - λ)/(-1) = (y + λ/2)/(-1) = (z - λ/2)/0" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.1 V′⁻ tet" i "🟫ft4.2 CI⁻ tet"; między "🔴pC′⁻" a "🟢pI′⁻"; -->
+  <line id-key-0="vip_aaa_tet" hue="🟫🟢🔵" let="vip⁻⁻⁻" symbol-0="🟫🟢🔵vip⁻⁻⁻ tet" formula="(x - λ/2)/0 = (y + λ)/1 = (z - λ/2)/1" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.1 V′⁻ tet" i "🟫ft4.3 IP⁻ tet"; między "🟢pI′⁻" a "🔵pP′⁻"; -->
+  <line id-key-0="vpc_aaa_tet" hue="🟫🔵🔴" let="vpc⁻⁻⁻" symbol-0="🟫🔵🔴vpc⁻⁻⁻ tet" formula="(x - λ/2)/1 = (y + λ/2)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.1 V′⁻ tet" i "🟫ft4.4 PC⁻ tet"; między "🔵pP′⁻" a "🔴pC′⁻"; -->
+  <line id-key-0="vc_aa_tet" hue="🟫🔴" let="vc⁻⁻" symbol-0="🟫🔴vc⁻⁻ tet" formula="(x - λ)/0 = (y + λ)/1 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.2 CI⁻ tet" i "🟫ft4.4 PC⁻ tet"; między "🟫pV‴⁻" a "🔴pC′⁻"; -->
+  <line id-key-0="vi_aa_tet" hue="🟫🟢" let="vi⁻⁻" symbol-0="🟫🟢vi⁻⁻ tet" formula="(x - λ)/(-1) = (y + λ)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.2 CI⁻ tet" i "🟫ft4.3 IP⁻ tet"; między "🟫pV‴⁻" a "🟢pI′⁻"; -->
+  <line id-key-0="vp_aa_tet" hue="🟫🔵" let="vp⁻⁻" symbol-0="🟫🔵vp⁻⁻ tet" formula="(x - λ)/(-1) = (y + λ)/1 = (z - λ)/0" /><!-- 🆕 krawędź "st4 tet"; ścian "🟫ft4.3 IP⁻ tet" i "🟫ft4.4 PC⁻ tet"; między "🟫pV‴⁻" a "🔵pP′⁻"; -->
+  <line id-key-0="wdj_ccc_tet" hue="🟨🔴🟢" let="wdj⁺⁺⁺" symbol-0="🟨🔴🟢wdj⁺⁺⁺ tet" formula="(x + λ)/1 = (y + λ/2)/(-1) = (z - λ/2)/0" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.1 W′⁺ tet" i "🟨ft5.2 DJ⁺ tet"; między "🔴pD′⁺" a "🟢pJ′⁺"; -->
+  <line id-key-0="wjq_ccc_tet" hue="🟨🟢🔵" let="wjq⁺⁺⁺" symbol-0="🟨🟢🔵wjq⁺⁺⁺ tet" formula="(x + λ/2)/0 = (y + λ)/1 = (z - λ/2)/1" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.1 W′⁺ tet" i "🟨ft5.3 JQ⁺ tet"; między "🟢pJ′⁺" a "🔵pQ′⁺"; -->
+  <line id-key-0="wqd_ccc_tet" hue="🟨🔵🔴" let="wqd⁺⁺⁺" symbol-0="🟨🔵🔴wqd⁺⁺⁺ tet" formula="(x + λ/2)/(-1) = (y + λ/2)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.1 W′⁺ tet" i "🟨ft5.4 QD⁺ tet"; między "🔵pQ′⁺" a "🔴pD′⁺"; -->
+  <line id-key-0="wd_cc_tet" hue="🟨🔴" let="wd⁺⁺" symbol-0="🟨🔴wd⁺⁺ tet" formula="(x + λ)/0 = (y + λ)/1 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.2 DJ⁺ tet" i "🟨ft5.4 QD⁺ tet"; między "🟨pW‴⁺" a "🔴pD′⁺"; -->
+  <line id-key-0="wj_cc_tet" hue="🟨🟢" let="wj⁺⁺" symbol-0="🟨🟢wj⁺⁺ tet" formula="(x + λ)/1 = (y + λ)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.2 DJ⁺ tet" i "🟨ft5.3 JQ⁺ tet"; między "🟨pW‴⁺" a "🟢pJ′⁺"; -->
+  <line id-key-0="wq_cc_tet" hue="🟨🔵" let="wq⁺⁺" symbol-0="🟨🔵wq⁺⁺ tet" formula="(x + λ)/1 = (y + λ)/1 = (z - λ)/0" /><!-- 🆕 krawędź "st5 tet"; ścian "🟨ft5.3 JQ⁺ tet" i "🟨ft5.4 QD⁺ tet"; między "🟨pW‴⁺" a "🔵pQ′⁺"; -->
+  <line id-key-0="wdj_aaa_tet" hue="🟨🔴🟢" let="wdj⁻⁻⁻" symbol-0="🟨🔴🟢wdj⁻⁻⁻ tet" formula="(x - λ)/(-1) = (y - λ/2)/1 = (z + λ/2)/0" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.1 W′⁻ tet" i "🟨ft6.2 DJ⁻ tet"; między "🔴pD′⁻" a "🟢pJ′⁻"; -->
+  <line id-key-0="wjq_aaa_tet" hue="🟨🟢🔵" let="wjq⁻⁻⁻" symbol-0="🟨🟢🔵wjq⁻⁻⁻ tet" formula="(x - λ/2)/0 = (y - λ)/(-1) = (z + λ/2)/(-1)" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.1 W′⁻ tet" i "🟨ft6.3 JQ⁻ tet"; między "🟢pJ′⁻" a "🔵pQ′⁻"; -->
+  <line id-key-0="wqd_aaa_tet" hue="🟨🔵🔴" let="wqd⁻⁻⁻" symbol-0="🟨🔵🔴wqd⁻⁻⁻ tet" formula="(x - λ/2)/1 = (y - λ/2)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.1 W′⁻ tet" i "🟨ft6.4 QD⁻ tet"; między "🔵pQ′⁻" a "🔴pD′⁻"; -->
+  <line id-key-0="wd_aa_tet" hue="🟨🔴" let="wd⁻⁻" symbol-0="🟨🔴wd⁻⁻ tet" formula="(x - λ)/0 = (y - λ)/(-1) = (z + λ)/1" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.2 DJ⁻ tet" i "🟨ft6.4 QD⁻ tet"; między "🟨pW‴⁻" a "🔴pD′⁻"; -->
+  <line id-key-0="wj_aa_tet" hue="🟨🟢" let="wj⁻⁻" symbol-0="🟨🟢wj⁻⁻ tet" formula="(x - λ)/(-1) = (y - λ)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.2 DJ⁻ tet" i "🟨ft6.3 JQ⁻ tet"; między "🟨pW‴⁻" a "🟢pJ′⁻"; -->
+  <line id-key-0="wq_aa_tet" hue="🟨🔵" let="wq⁻⁻" symbol-0="🟨🔵wq⁻⁻ tet" formula="(x - λ)/(-1) = (y - λ)/(-1) = (z + λ)/0" /><!-- 🆕 krawędź "st6 tet"; ścian "🟨ft6.3 JQ⁻ tet" i "🟨ft6.4 QD⁻ tet"; między "🟨pW‴⁻" a "🔵pQ′⁻"; -->
+  <line id-key-0="ubh_ccc_tet" hue="⬜🔴🟢" let="ubh⁺⁺⁺" symbol-0="⬜🔴🟢ubh⁺⁺⁺ tet" formula="(x - λ)/(-1) = (y + λ/2)/(-1) = (z + λ/2)/0" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.1 U′⁺ tet" i "⬜ft7.2 BH⁺ tet"; między "🔴pB′⁺" a "🟢pH′⁺"; -->
+  <line id-key-0="uhn_ccc_tet" hue="⬜🟢🔵" let="uhn⁺⁺⁺" symbol-0="⬜🟢🔵uhn⁺⁺⁺ tet" formula="(x - λ/2)/0 = (y + λ)/1 = (z + λ/2)/(-1)" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.1 U′⁺ tet" i "⬜ft7.3 HN⁺ tet"; między "🟢pH′⁺" a "🔵pN′⁺"; -->
+  <line id-key-0="unb_ccc_tet" hue="⬜🔵🔴" let="unb⁺⁺⁺" symbol-0="⬜🔵🔴unb⁺⁺⁺ tet" formula="(x - λ/2)/1 = (y + λ/2)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.1 U′⁺ tet" i "⬜ft7.4 NB⁺ tet"; między "🔵pN′⁺" a "🔴pB′⁺"; -->
+  <line id-key-0="ub_cc_tet" hue="⬜🔴" let="ub⁺⁺" symbol-0="⬜🔴ub⁺⁺ tet" formula="(x - λ)/0 = (y + λ)/1 = (z + λ)/1" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.2 BH⁺ tet" i "⬜ft7.4 NB⁺ tet"; między "⬜pU‴⁺" a "🔴pB′⁺"; -->
+  <line id-key-0="uh_cc_tet" hue="⬜🟢" let="uh⁺⁺" symbol-0="⬜🟢uh⁺⁺ tet" formula="(x - λ)/(-1) = (y + λ)/0 = (z + λ)/1" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.2 BH⁺ tet" i "⬜ft7.3 HN⁺ tet"; między "⬜pU‴⁺" a "🟢pH′⁺"; -->
+  <line id-key-0="un_cc_tet" hue="⬜🔵" let="un⁺⁺" symbol-0="⬜🔵un⁺⁺ tet" formula="(x - λ)/(-1) = (y + λ)/1 = (z + λ)/0" /><!-- 🆕 krawędź "st7 tet"; ścian "⬜ft7.3 HN⁺ tet" i "⬜ft7.4 NB⁺ tet"; między "⬜pU‴⁺" a "🔵pN′⁺"; -->
+  <line id-key-0="ubh_aaa_tet" hue="⬜🔴🟢" let="ubh⁻⁻⁻" symbol-0="⬜🔴🟢ubh⁻⁻⁻ tet" formula="(x + λ)/1 = (y - λ/2)/1 = (z - λ/2)/0" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.1 U′⁻ tet" i "⬜ft8.2 BH⁻ tet"; między "🔴pB′⁻" a "🟢pH′⁻"; -->
+  <line id-key-0="uhn_aaa_tet" hue="⬜🟢🔵" let="uhn⁻⁻⁻" symbol-0="⬜🟢🔵uhn⁻⁻⁻ tet" formula="(x + λ/2)/0 = (y - λ)/(-1) = (z - λ/2)/1" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.1 U′⁻ tet" i "⬜ft8.3 HN⁻ tet"; między "🟢pH′⁻" a "🔵pN′⁻"; -->
+  <line id-key-0="unb_aaa_tet" hue="⬜🔵🔴" let="unb⁻⁻⁻" symbol-0="⬜🔵🔴unb⁻⁻⁻ tet" formula="(x + λ/2)/(-1) = (y - λ/2)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.1 U′⁻ tet" i "⬜ft8.4 NB⁻ tet"; między "🔵pN′⁻" a "🔴pB′⁻"; -->
+  <line id-key-0="ub_aa_tet" hue="⬜🔴" let="ub⁻⁻" symbol-0="⬜🔴ub⁻⁻ tet" formula="(x + λ)/0 = (y - λ)/(-1) = (z - λ)/(-1)" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.2 BH⁻ tet" i "⬜ft8.4 NB⁻ tet"; między "⬜pU‴⁻" a "🔴pB′⁻"; -->
+  <line id-key-0="uh_aa_tet" hue="⬜🟢" let="uh⁻⁻" symbol-0="⬜🟢uh⁻⁻ tet" formula="(x + λ)/1 = (y - λ)/0 = (z - λ)/(-1)" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.2 BH⁻ tet" i "⬜ft8.3 HN⁻ tet"; między "⬜pU‴⁻" a "🟢pH′⁻"; -->
+  <line id-key-0="un_aa_tet" hue="⬜🔵" let="un⁻⁻" symbol-0="⬜🔵un⁻⁻ tet" formula="(x + λ)/1 = (y - λ)/(-1) = (z - λ)/0" /><!-- 🆕 krawędź "st8 tet"; ścian "⬜ft8.3 HN⁻ tet" i "⬜ft8.4 NB⁻ tet"; między "⬜pU‴⁻" a "🔵pN′⁻"; -->
   </geometry>
 
  <geometry dim="1" role="krawędź-symetralnej" belongs="sześcian-foremny">
-  <line id-key-0="zy_c" hue="🔵🟢" let="zy⁺" symbol-0="🔵🟢zy⁺"/>
-  <line id-key-0="zx_c" hue="🔵🔴" let="zx⁺" symbol-0="🔵🔴zx⁺"/>
-  <line id-key-0="yx_c" hue="🟢🔴" let="yx⁺" symbol-0="🟢🔴yx⁺"/>
-  <line id-key-0="zy_a" hue="🔵🟢" let="zy⁻" symbol-0="🔵🟢zy⁻"/>
-  <line id-key-0="zx_a" hue="🔵🔴" let="zx⁻" symbol-0="🔵🔴zx⁻"/>
-  <line id-key-0="yx_a" hue="🟢🔴" let="yx⁻" symbol-0="🟢🔴yx⁻"/>
-  <line id-key-0="yz_c" hue="🟢🔵" let="yz⁺" symbol-0="🟢🔵yz⁺"/>
-  <line id-key-0="xz_c" hue="🔴🔵" let="xz⁺" symbol-0="🔴🔵xz⁺"/>
-  <line id-key-0="xy_c" hue="🔴🟢" let="xy⁺" symbol-0="🔴🟢xy⁺"/>
-  <line id-key-0="yz_a" hue="🟢🔵" let="yz⁻" symbol-0="🟢🔵yz⁻"/>
-  <line id-key-0="xz_a" hue="🔴🔵" let="xz⁻" symbol-0="🔴🔵xz⁻"/>
-  <line id-key-0="xy_a" hue="🔴🟢" let="xy⁻" symbol-0="🔴🟢xy⁻"/>
+  <line id-key-0="zy_c" hue="🔵🟢" let="zy⁺" symbol-0="🔵🟢zy⁺" formula="x/0 = (y - λ)/0 = (z + λ)/1" />
+  <line id-key-0="zx_c" hue="🔵🔴" let="zx⁺" symbol-0="🔵🔴zx⁺" formula="(x - λ)/0 = y/0 = (z + λ)/1" />
+  <line id-key-0="yx_c" hue="🟢🔴" let="yx⁺" symbol-0="🟢🔴yx⁺" formula="(x - λ)/0 = (y + λ)/1 = z/0" />
+  <line id-key-0="zy_a" hue="🔵🟢" let="zy⁻" symbol-0="🔵🟢zy⁻" formula="x/0 = (y + λ)/0 = (z + λ)/1" />
+  <line id-key-0="zx_a" hue="🔵🔴" let="zx⁻" symbol-0="🔵🔴zx⁻" formula="(x + λ)/0 = y/0 = (z + λ)/1" />
+  <line id-key-0="yx_a" hue="🟢🔴" let="yx⁻" symbol-0="🟢🔴yx⁻" formula="(x + λ)/0 = (y + λ)/1 = z/0" />
+  <line id-key-0="yz_c" hue="🟢🔵" let="yz⁺" symbol-0="🟢🔵yz⁺" formula="x/0 = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="xz_c" hue="🔴🔵" let="xz⁺" symbol-0="🔴🔵xz⁺" formula="(x + λ)/1 = y/0 = (z - λ)/0" />
+  <line id-key-0="xy_c" hue="🔴🟢" let="xy⁺" symbol-0="🔴🟢xy⁺" formula="(x + λ)/1 = (y - λ)/0 = z/0" />
+  <line id-key-0="yz_a" hue="🟢🔵" let="yz⁻" symbol-0="🟢🔵yz⁻" formula="x/0 = (y + λ)/1 = (z + λ)/0" />
+  <line id-key-0="xz_a" hue="🔴🔵" let="xz⁻" symbol-0="🔴🔵xz⁻" formula="(x + λ)/1 = y/0 = (z + λ)/0" />
+  <line id-key-0="xy_a" hue="🔴🟢" let="xy⁻" symbol-0="🔴🟢xy⁻" formula="(x + λ)/1 = (y + λ)/0 = z/0" />
   </geometry>
 
  <geometry dim="1" role="krawędź-symetralnej" belongs="ośmiościan-foremny">
-  <line id-key-0="ux_cc_oct" hue="⬜🔴" let="ux⁺⁺" symbol-0="⬜🔴ux⁺⁺ oct" />
-  <line id-key-0="tx_cc_oct" hue="🟪🔴" let="tx⁺⁺" symbol-0="🟪🔴tx⁺⁺ oct" />
-  <line id-key-0="ty_cc_oct" hue="🟪🟢" let="ty⁺⁺" symbol-0="🟪🟢ty⁺⁺ oct" />
-  <line id-key-0="vx_ca_oct" hue="🟫🔴" let="vx⁺⁻" symbol-0="🟫🔴vx⁺⁻ oct" />
-  <line id-key-0="wz_aa_oct" hue="🟨🔵" let="wz⁻⁻" symbol-0="🟨🔵wz⁻⁻ oct" />
-  <line id-key-0="vz_ac_oct" hue="🟫🔵" let="vz⁻⁺" symbol-0="🟫🔵vz⁻⁺ oct" />
-  <line id-key-0="uz_ac_oct" hue="⬜🔵" let="uz⁻⁺" symbol-0="⬜🔵uz⁻⁺ oct" />
-  <line id-key-0="tz_aa_oct" hue="🟪🔵" let="tz⁻⁻" symbol-0="🟪🔵tz⁻⁻ oct" />
-  <line id-key-0="vy_cc_oct" hue="🟫🟢" let="vy⁺⁺" symbol-0="🟫🟢vy⁺⁺ oct" />
-  <line id-key-0="wy_ca_oct" hue="🟨🟢" let="wy⁺⁻" symbol-0="🟨🟢wy⁺⁻ oct"  />
-  <line id-key-0="wx_ca_oct" hue="🟨🔴" let="wx⁺⁻" symbol-0="🟨🔴wx⁺⁻ oct"  />
-  <line id-key-0="uy_ca_oct" hue="⬜🟢" let="uy⁺⁻" symbol-0="⬜🟢uy⁺⁻ oct"  />
-  <line id-key-0="ux_aa_oct" hue="⬜🔴" let="ux⁻⁻" symbol-0="⬜🔴ux⁻⁻ oct"  />
-  <line id-key-0="tx_aa_oct" hue="🟪🔴" let="tx⁻⁻" symbol-0="🟪🔴tx⁻⁻ oct"  />
-  <line id-key-0="ty_aa_oct" hue="🟪🟢" let="ty⁻⁻" symbol-0="🟪🟢ty⁻⁻ oct"  />
-  <line id-key-0="vx_ac_oct" hue="🟫🔴" let="vx⁻⁺" symbol-0="🟫🔴vx⁻⁺ oct"  />
-  <line id-key-0="wz_cc_oct" hue="🟨🔵" let="wz⁺⁺" symbol-0="🟨🔵wz⁺⁺ oct"  />
-  <line id-key-0="vz_ca_oct" hue="🟫🔵" let="vz⁺⁻" symbol-0="🟫🔵vz⁺⁻ oct"  />
-  <line id-key-0="uz_ca_oct" hue="⬜🔵" let="uz⁺⁻" symbol-0="⬜🔵uz⁺⁻ oct"  />
-  <line id-key-0="tz_cc_oct" hue="🟪🔵" let="tz⁺⁺" symbol-0="🟪🔵tz⁺⁺ oct"  />
-  <line id-key-0="vy_aa_oct" hue="🟫🟢" let="vy⁻⁻" symbol-0="🟫🟢vy⁻⁻ oct"  />
-  <line id-key-0="wy_ac_oct" hue="🟨🟢" let="wy⁻⁺" symbol-0="🟨🟢wy⁻⁺ oct"  />
-  <line id-key-0="wx_ac_oct" hue="🟨🔴" let="wx⁻⁺" symbol-0="🟨🔴wx⁻⁺ oct"  />
-  <line id-key-0="uy_ac_oct" hue="⬜🟢" let="uy⁻⁺" symbol-0="⬜🟢uy⁻⁺ oct"  />  
+  <line id-key-0="ux_cc_oct" hue="⬜🔴" let="ux⁺⁺" symbol-0="⬜🔴ux⁺⁺ oct" formula="(x - λ)/0 = y/(-1) = (z + λ)/1" />
+  <line id-key-0="tx_cc_oct" hue="🟪🔴" let="tx⁺⁺" symbol-0="🟪🔴tx⁺⁺ oct" formula="(x - λ)/0 = y/1 = (z - λ)/(-1)" />
+  <line id-key-0="ty_cc_oct" hue="🟪🟢" let="ty⁺⁺" symbol-0="🟪🟢ty⁺⁺ oct" formula="(x - λ)/(-1) = (y - λ)/0 = z/1" />
+  <line id-key-0="vx_ca_oct" hue="🟫🔴" let="vx⁺⁻" symbol-0="🟫🔴vx⁺⁻ oct" formula="(x + λ)/0 = y/1 = (z + λ)/1" />
+  <line id-key-0="wz_aa_oct" hue="🟨🔵" let="wz⁻⁻" symbol-0="🟨🔵wz⁻⁻ oct" formula="x/1 = (y - λ)/(-1) = (z + λ)/0" />
+  <line id-key-0="vz_ac_oct" hue="🟫🔵" let="vz⁻⁺" symbol-0="🟫🔵vz⁻⁺ oct" formula="x/1 = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="uz_ac_oct" hue="⬜🔵" let="uz⁻⁺" symbol-0="⬜🔵uz⁻⁺ oct" formula="x/(-1) = (y - λ)/(-1) = (z - λ)/0" />
+  <line id-key-0="tz_aa_oct" hue="🟪🔵" let="tz⁻⁻" symbol-0="🟪🔵tz⁻⁻ oct" formula="x/(-1) = (y + λ)/1 = (z + λ)/0" />
+  <line id-key-0="vy_cc_oct" hue="🟫🟢" let="vy⁺⁺" symbol-0="🟫🟢vy⁺⁺ oct" formula="(x + λ)/1 = (y - λ)/0 = z/(-1)" />
+  <line id-key-0="wy_ca_oct" hue="🟨🟢" let="wy⁺⁻" symbol-0="🟨🟢wy⁺⁻ oct" formula="(x + λ)/1 = (y + λ)/0 = z/1" />
+  <line id-key-0="wx_ca_oct" hue="🟨🔴" let="wx⁺⁻" symbol-0="🟨🔴wx⁺⁻ oct" formula="(x + λ)/0 = y/(-1) = (z - λ)/(-1)" />
+  <line id-key-0="uy_ca_oct" hue="⬜🟢" let="uy⁺⁻" symbol-0="⬜🟢uy⁺⁻ oct" formula="(x - λ)/(-1) = (y + λ)/0 = z/(-1)" />
+  <line id-key-0="ux_aa_oct" hue="⬜🔴" let="ux⁻⁻" symbol-0="⬜🔴ux⁻⁻ oct" formula="(x + λ)/0 = y/1 = (z - λ)/(-1)" />
+  <line id-key-0="tx_aa_oct" hue="🟪🔴" let="tx⁻⁻" symbol-0="🟪🔴tx⁻⁻ oct" formula="(x + λ)/0 = y/(-1) = (z + λ)/1" />
+  <line id-key-0="ty_aa_oct" hue="🟪🟢" let="ty⁻⁻" symbol-0="🟪🟢ty⁻⁻ oct" formula="(x + λ)/1 = (y + λ)/0 = z/(-1)" />
+  <line id-key-0="vx_ac_oct" hue="🟫🔴" let="vx⁻⁺" symbol-0="🟫🔴vx⁻⁺ oct" formula="(x - λ)/0 = y/(-1) = (z - λ)/(-1)" />
+  <line id-key-0="wz_cc_oct" hue="🟨🔵" let="wz⁺⁺" symbol-0="🟨🔵wz⁺⁺ oct" formula="x/(-1) = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="vz_ca_oct" hue="🟫🔵" let="vz⁺⁻" symbol-0="🟫🔵vz⁺⁻ oct" formula="x/(-1) = (y - λ)/(-1) = (z + λ)/0" />
+  <line id-key-0="uz_ca_oct" hue="⬜🔵" let="uz⁺⁻" symbol-0="⬜🔵uz⁺⁻ oct" formula="x/1 = (y + λ)/1 = (z + λ)/0" />
+  <line id-key-0="tz_cc_oct" hue="🟪🔵" let="tz⁺⁺" symbol-0="🟪🔵tz⁺⁺ oct" formula="x/1 = (y - λ)/(-1) = (z - λ)/0" />
+  <line id-key-0="vy_aa_oct" hue="🟫🟢" let="vy⁻⁻" symbol-0="🟫🟢vy⁻⁻ oct" formula="(x - λ)/(-1) = (y + λ)/0 = z/1" />
+  <line id-key-0="wy_ac_oct" hue="🟨🟢" let="wy⁻⁺" symbol-0="🟨🟢wy⁻⁺ oct" formula="(x - λ)/(-1) = (y - λ)/0 = z/(-1)" />
+  <line id-key-0="wx_ac_oct" hue="🟨🔴" let="wx⁻⁺" symbol-0="🟨🔴wx⁻⁺ oct" formula="(x - λ)/0 = y/1 = (z + λ)/1" />
+  <line id-key-0="uy_ac_oct" hue="⬜🟢" let="uy⁻⁺" symbol-0="⬜🟢uy⁻⁺ oct" formula="(x + λ)/1 = (y - λ)/0 = z/1" />  
   </geometry>
 
  <geometry dim="1" role="krawędź-symetralnej" belongs="czworościany-foremne">
-  <line id-key-0="agz_bc_tet" id-key-1="gaz_bc_tet" hue="💜🔵" let="agz⁰⁺ gaz⁰⁺" symbol-0="💜🔵agz⁰⁺ tet" symbol-1="💜🔵gaz⁰⁺ tet" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF″⁻⁺" a "🟢pL″⁺⁺"; -->
-  <line id-key-0="agz_ba_tet" id-key-1="gaz_ba_tet" hue="💜🔵" let="agz⁰⁻ gaz⁰⁻" symbol-0="💜🔵agz⁰⁻ tet" symbol-1="💜🔵gaz⁰⁻ tet" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF″⁺⁻" a "🟢pL″⁻⁻"; -->
-  <line id-key-0="agy_bc_tet" id-key-1="gay_bc_tet" hue="💜🟢" let="agy⁰⁺ gay⁰⁺" symbol-0="💜🟢agy⁰⁺ tet" symbol-1="💜🟢gay⁰⁺ tet" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pS′⁻" a "🔴pF″⁺⁻"; -->
-  <line id-key-0="agy_ba_tet" id-key-1="gay_ba_tet" hue="💜🟢" let="agy⁰⁻ gay⁰⁻" symbol-0="💜🟢agy⁰⁻ tet" symbol-1="💜🟢gay⁰⁻ tet" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pS′⁺" a "🔴pF″⁻⁺"; -->
-  <line id-key-0="agx_bc_tet" id-key-1="gax_bc_tet" hue="💜🔴" let="agx⁰⁺ gax⁰⁺" symbol-0="💜🔴agx⁰⁺ tet" symbol-1="💜🔴gax⁰⁺ tet" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS′⁺" a "🟢pL″⁻⁻"; -->
-  <line id-key-0="agx_ba_tet" id-key-1="gax_ba_tet" hue="💜🔴" let="agx⁰⁻ gax⁰⁻" symbol-0="💜🔴agx⁰⁻ tet" symbol-1="💜🔴gax⁰⁻ tet" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS′⁻" a "🟢pL″⁺⁺"; -->
-  <line id-key-0="bhz_bc_tet" id-key-1="hbz_bc_tet" hue="🤍🔵" let="bhz⁰⁺ hbz⁰⁺" symbol-0="🤍🔵bhz⁰⁺ tet" symbol-1="🤍🔵hbz⁰⁺ tet" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF″⁻⁻" a "🟢pK″⁺⁺"; -->
-  <line id-key-0="bhz_ba_tet" id-key-1="hbz_ba_tet" hue="🤍🔵" let="bhz⁰⁻ hbz⁰⁻" symbol-0="🤍🔵bhz⁰⁻ tet" symbol-1="🤍🔵hbz⁰⁻ tet" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF″⁺⁺" a "🟢pK″⁻⁻"; -->
-  <line id-key-0="bhy_bc_tet" id-key-1="hby_bc_tet" hue="🤍🟢" let="bhy⁰⁺ hby⁰⁺" symbol-0="🤍🟢bhy⁰⁺ tet" symbol-1="🤍🟢hby⁰⁺ tet" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pR′⁺" a "🔴pF″⁺⁺"; -->
-  <line id-key-0="bhy_ba_tet" id-key-1="hby_ba_tet" hue="🤍🟢" let="bhy⁰⁻ hby⁰⁻" symbol-0="🤍🟢bhy⁰⁻ tet" symbol-1="🤍🟢hby⁰⁻ tet" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pR′⁻" a "🔴pF″⁻⁻"; -->
-  <line id-key-0="bhx_bc_tet" id-key-1="hbx_bc_tet" hue="🤍🔴" let="bhx⁰⁺ hbx⁰⁺" symbol-0="🤍🔴bhx⁰⁺ tet" symbol-1="🤍🔴hbx⁰⁺ tet" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR′⁺" a "🟢pK″⁺⁺"; -->
-  <line id-key-0="bhx_ba_tet" id-key-1="hbx_ba_tet" hue="🤍🔴" let="bhx⁰⁻ hbx⁰⁻" symbol-0="🤍🔴bhx⁰⁻ tet" symbol-1="🤍🔴hbx⁰⁻ tet" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR′⁻" a "🟢pK″⁻⁻"; -->
-  <line id-key-0="ciz_bc_tet" id-key-1="icz_bc_tet" hue="🤎🔵" let="ciz⁰⁺ icz⁰⁺" symbol-0="🤎🔵ciz⁰⁺ tet" symbol-1="🤎🔵icz⁰⁺ tet" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE″⁺⁺" a "🟢pL″⁺⁻"; -->
-  <line id-key-0="ciz_ba_tet" id-key-1="icz_ba_tet" hue="🤎🔵" let="ciz⁰⁻ icz⁰⁻" symbol-0="🤎🔵ciz⁰⁻ tet" symbol-1="🤎🔵icz⁰⁻ tet" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE″⁻⁻" a "🟢pL″⁻⁺"; -->
-  <line id-key-0="ciy_bc_tet" id-key-1="icy_bc_tet" hue="🤎🟢" let="ciy⁰⁺ icy⁰⁺" symbol-0="🤎🟢ciy⁰⁺ tet" symbol-1="🤎🟢icy⁰⁺ tet" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pR′⁺" a "🔴pE″⁺⁺"; -->
-  <line id-key-0="ciy_ba_tet" id-key-1="icy_ba_tet" hue="🤎🟢" let="ciy⁰⁻ icy⁰⁻" symbol-0="🤎🟢ciy⁰⁻ tet" symbol-1="🤎🟢icy⁰⁻ tet" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pR′⁻" a "🔴pE″⁻⁻"; -->
-  <line id-key-0="cix_bc_tet" id-key-1="icx_bc_tet" hue="🤎🔴" let="cix⁰⁺ icx⁰⁺" symbol-0="🤎🔴cix⁰⁺ tet" symbol-1="🤎🔴icx⁰⁺ tet" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR′⁺" a "🟢pL″⁻⁺"; -->
-  <line id-key-0="cix_ba_tet" id-key-1="icx_ba_tet" hue="🤎🔴" let="cix⁰⁻ icx⁰⁻" symbol-0="🤎🔴cix⁰⁻ tet" symbol-1="🤎🔴icx⁰⁻ tet" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR′⁻" a "🟢pL″⁺⁻"; -->
-  <line id-key-0="djz_bc_tet" id-key-1="jdz_bc_tet" hue="💛🔵" let="djz⁰⁺ jdz⁰⁺" symbol-0="💛🔵djz⁰⁺ tet" symbol-1="💛🔵jdz⁰⁺ tet" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE″⁺⁻" a "🟢pK″⁺⁻"; -->
-  <line id-key-0="djz_ba_tet" id-key-1="jdz_ba_tet" hue="💛🔵" let="djz⁰⁻ jdz⁰⁻" symbol-0="💛🔵djz⁰⁻ tet" symbol-1="💛🔵jdz⁰⁻ tet" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE″⁻⁺" a "🟢pK″⁻⁺"; -->
-  <line id-key-0="djy_bc_tet" id-key-1="jdy_bc_tet" hue="💛🟢" let="djy⁰⁺ jdy⁰⁺" symbol-0="💛🟢djy⁰⁺ tet" symbol-1="💛🟢jdy⁰⁺ tet" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pS′⁻" a "🔴pE″⁺⁻"; -->
-  <line id-key-0="djy_ba_tet" id-key-1="jdy_ba_tet" hue="💛🟢" let="djy⁰⁻ jdy⁰⁻" symbol-0="💛🟢djy⁰⁻ tet" symbol-1="💛🟢jdy⁰⁻ tet" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pS′⁺" a "🔴pE″⁻⁺"; -->
-  <line id-key-0="djx_bc_tet" id-key-1="jdx_bc_tet" hue="💛🔴" let="djx⁰⁺ jdx⁰⁺" symbol-0="💛🔴djx⁰⁺ tet" symbol-1="💛🔴jdx⁰⁺ tet" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS′⁺" a "🟢pK″⁺⁻"; -->
-  <line id-key-0="djx_ba_tet" id-key-1="jdx_ba_tet" hue="💛🔴" let="djx⁰⁻ jdx⁰⁻" symbol-0="💛🔴djx⁰⁻ tet" symbol-1="💛🔴jdx⁰⁻ tet" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS′⁻" a "🟢pK″⁻⁺"; -->
-  <line id-key-0="gmz_bc_tet" id-key-1="mgz_bc_tet" hue="💜🔵" let="gmz⁰⁺ mgz⁰⁺" symbol-0="💜🔵gmz⁰⁺ tet" symbol-1="💜🔵mgz⁰⁺ tet" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF′⁻" a "🟢pL″⁺⁻"; -->
-  <line id-key-0="gmz_ba_tet" id-key-1="mgz_ba_tet" hue="💜🔵" let="gmz⁰⁻ mgz⁰⁻" symbol-0="💜🔵gmz⁰⁻ tet" symbol-1="💜🔵mgz⁰⁻ tet" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF′⁺" a "🟢pL″⁻⁺"; -->
-  <line id-key-0="gmy_bc_tet" id-key-1="mgy_bc_tet" hue="💜🟢" let="gmy⁰⁺ mgy⁰⁺" symbol-0="💜🟢gmy⁰⁺ tet" symbol-1="💜🟢mgy⁰⁺ tet" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF′⁺" a "🔵pS″⁻⁻"; -->
-  <line id-key-0="gmy_ba_tet" id-key-1="mgy_ba_tet" hue="💜🟢" let="gmy⁰⁻ mgy⁰⁻" symbol-0="💜🟢gmy⁰⁻ tet" symbol-1="💜🟢mgy⁰⁻ tet" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF′⁻" a "🔵pS″⁺⁺"; -->
-  <line id-key-0="gmx_bc_tet" id-key-1="mgx_bc_tet" hue="💜🔴" let="gmx⁰⁺ mgx⁰⁺" symbol-0="💜🔴gmx⁰⁺ tet" symbol-1="💜🔴mgx⁰⁺ tet" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS″⁺⁺" a "🟢pL″⁻⁺"; -->
-  <line id-key-0="gmx_ba_tet" id-key-1="mgx_ba_tet" hue="💜🔴" let="gmx⁰⁻ mgx⁰⁻" symbol-0="💜🔴gmx⁰⁻ tet" symbol-1="💜🔴mgx⁰⁻ tet" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS″⁻⁻" a "🟢pL″⁺⁻"; -->
-  <line id-key-0="hnz_bc_tet" id-key-1="nhz_bc_tet" hue="🤍🔵" let="hnz⁰⁺ nhz⁰⁺" symbol-0="🤍🔵hnz⁰⁺ tet" symbol-1="🤍🔵nhz⁰⁺ tet" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF′⁻" a "🟢pK″⁺⁻"; -->
-  <line id-key-0="hnz_ba_tet" id-key-1="nhz_ba_tet" hue="🤍🔵" let="hnz⁰⁻ nhz⁰⁻" symbol-0="🤍🔵hnz⁰⁻ tet" symbol-1="🤍🔵nhz⁰⁻ tet" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF′⁺" a "🟢pK″⁻⁺"; -->
-  <line id-key-0="hny_bc_tet" id-key-1="nhy_bc_tet" hue="🤍🟢" let="hny⁰⁺ nhy⁰⁺" symbol-0="🤍🟢hny⁰⁺ tet" symbol-1="🤍🟢nhy⁰⁺ tet" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF′⁺" a "🔵pR″⁺⁻"; -->
-  <line id-key-0="hny_ba_tet" id-key-1="nhy_ba_tet" hue="🤍🟢" let="hny⁰⁻ nhy⁰⁻" symbol-0="🤍🟢hny⁰⁻ tet" symbol-1="🤍🟢nhy⁰⁻ tet" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF′⁻" a "🔵pR″⁻⁺"; -->
-  <line id-key-0="hnx_bc_tet" id-key-1="nhx_bc_tet" hue="🤍🔴" let="hnx⁰⁺ nhx⁰⁺" symbol-0="🤍🔴hnx⁰⁺ tet" symbol-1="🤍🔴nhx⁰⁺ tet" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR″⁺⁻" a "🟢pK″⁺⁻"; -->
-  <line id-key-0="hnx_ba_tet" id-key-1="nhx_ba_tet" hue="🤍🔴" let="hnx⁰⁻ nhx⁰⁻" symbol-0="🤍🔴hnx⁰⁻ tet" symbol-1="🤍🔴nhx⁰⁻ tet" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR″⁻⁺" a "🟢pK″⁻⁺"; -->
-  <line id-key-0="ipz_bc_tet" id-key-1="piz_bc_tet" hue="🤎🔵" let="ipz⁰⁺ piz⁰⁺" symbol-0="🤎🔵ipz⁰⁺ tet" symbol-1="🤎🔵piz⁰⁺ tet" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE′⁺" a "🟢pL″⁺⁺"; -->
-  <line id-key-0="ipz_ba_tet" id-key-1="piz_ba_tet" hue="🤎🔵" let="ipz⁰⁻ piz⁰⁻" symbol-0="🤎🔵ipz⁰⁻ tet" symbol-1="🤎🔵piz⁰⁻ tet" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE′⁻" a "🟢pL″⁻⁻"; -->
-  <line id-key-0="ipy_bc_tet" id-key-1="piy_bc_tet" hue="🤎🟢" let="ipy⁰⁺ piy⁰⁺" symbol-0="🤎🟢ipy⁰⁺ tet" symbol-1="🤎🟢piy⁰⁺ tet" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE′⁺" a "🔵pR″⁺⁺"; -->
-  <line id-key-0="ipy_ba_tet" id-key-1="piy_ba_tet" hue="🤎🟢" let="ipy⁰⁻ piy⁰⁻" symbol-0="🤎🟢ipy⁰⁻ tet" symbol-1="🤎🟢piy⁰⁻ tet" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE′⁻" a "🔵pR″⁻⁻"; -->
-  <line id-key-0="ipx_bc_tet" id-key-1="pix_bc_tet" hue="🤎🔴" let="ipx⁰⁺ pix⁰⁺" symbol-0="🤎🔴ipx⁰⁺ tet" symbol-1="🤎🔴pix⁰⁺ tet" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR″⁺⁺" a "🟢pL″⁻⁻"; -->
-  <line id-key-0="ipx_ba_tet" id-key-1="pix_ba_tet" hue="🤎🔴" let="ipx⁰⁻ pix⁰⁻" symbol-0="🤎🔴ipx⁰⁻ tet" symbol-1="🤎🔴pix⁰⁻ tet" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR″⁻⁻" a "🟢pL″⁺⁺"; -->
-  <line id-key-0="jqz_bc_tet" id-key-1="qjz_bc_tet" hue="💛🔵" let="jqz⁰⁺ qjz⁰⁺" symbol-0="💛🔵jqz⁰⁺ tet" symbol-1="💛🔵qjz⁰⁺ tet" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE′⁺" a "🟢pK″⁺⁺"; -->
-  <line id-key-0="jqz_ba_tet" id-key-1="qjz_ba_tet" hue="💛🔵" let="jqz⁰⁻ qjz⁰⁻" symbol-0="💛🔵jqz⁰⁻ tet" symbol-1="💛🔵qjz⁰⁻ tet" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE′⁻" a "🟢pK″⁻⁻"; -->
-  <line id-key-0="jqy_bc_tet" id-key-1="qjy_bc_tet" hue="💛🟢" let="jqy⁰⁺ qjy⁰⁺" symbol-0="💛🟢jqy⁰⁺ tet" symbol-1="💛🟢qjy⁰⁺ tet" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE′⁺" a "🔵pS″⁻⁺"; -->
-  <line id-key-0="jqy_ba_tet" id-key-1="qjy_ba_tet" hue="💛🟢" let="jqy⁰⁻ qjy⁰⁻" symbol-0="💛🟢jqy⁰⁻ tet" symbol-1="💛🟢qjy⁰⁻ tet" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE′⁻" a "🔵pS″⁺⁻"; -->
-  <line id-key-0="jqx_bc_tet" id-key-1="qjx_bc_tet" hue="💛🔴" let="jqx⁰⁺ qjx⁰⁺" symbol-0="💛🔴jqx⁰⁺ tet" symbol-1="💛🔴qjx⁰⁺ tet" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS″⁺⁻" a "🟢pK″⁺⁺"; -->
-  <line id-key-0="jqx_ba_tet" id-key-1="qjx_ba_tet" hue="💛🔴" let="jqx⁰⁻ qjx⁰⁻" symbol-0="💛🔴jqx⁰⁻ tet" symbol-1="💛🔴qjx⁰⁻ tet" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS″⁻⁺" a "🟢pK″⁻⁻"; -->
-  <line id-key-0="maz_bc_tet" id-key-1="amz_bc_tet" hue="💜🔵" let="maz⁰⁺ amz⁰⁺" symbol-0="💜🔵maz⁰⁺ tet" symbol-1="💜🔵amz⁰⁺ tet" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pL′⁺" a "🔴pF″⁻⁻"; -->
-  <line id-key-0="maz_ba_tet" id-key-1="amz_ba_tet" hue="💜🔵" let="maz⁰⁻ amz⁰⁻" symbol-0="💜🔵maz⁰⁻ tet" symbol-1="💜🔵amz⁰⁻ tet" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pL′⁻" a "🔴pF″⁺⁺"; -->
-  <line id-key-0="may_bc_tet" id-key-1="amy_bc_tet" hue="💜🟢" let="may⁰⁺ amy⁰⁺" symbol-0="💜🟢may⁰⁺ tet" symbol-1="💜🟢amy⁰⁺ tet" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF″⁺⁺" a "🔵pS″⁻⁺"; -->
-  <line id-key-0="may_ba_tet" id-key-1="amy_ba_tet" hue="💜🟢" let="may⁰⁻ amy⁰⁻" symbol-0="💜🟢may⁰⁻ tet" symbol-1="💜🟢amy⁰⁻ tet" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF″⁻⁻" a "🔵pS″⁺⁻"; -->
-  <line id-key-0="max_bc_tet" id-key-1="amx_bc_tet" hue="💜🔴" let="max⁰⁺ amx⁰⁺" symbol-0="💜🔴max⁰⁺ tet" symbol-1="💜🔴amx⁰⁺ tet" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pL′⁻" a "🔵pS″⁺⁻"; -->
-  <line id-key-0="max_ba_tet" id-key-1="amx_ba_tet" hue="💜🔴" let="max⁰⁻ amx⁰⁻" symbol-0="💜🔴max⁰⁻ tet" symbol-1="💜🔴amx⁰⁻ tet" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pL′⁺" a "🔵pS″⁻⁺"; -->
-  <line id-key-0="nbz_bc_tet" id-key-1="bnz_bc_tet" hue="🤍🔵" let="nbz⁰⁺ bnz⁰⁺" symbol-0="🤍🔵nbz⁰⁺ tet" symbol-1="🤍🔵bnz⁰⁺ tet" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pK′⁺" a "🔴pF″⁻⁺"; -->
-  <line id-key-0="nbz_ba_tet" id-key-1="bnz_ba_tet" hue="🤍🔵" let="nbz⁰⁻ bnz⁰⁻" symbol-0="🤍🔵nbz⁰⁻ tet" symbol-1="🤍🔵bnz⁰⁻ tet" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pK′⁻" a "🔴pF″⁺⁻"; -->
-  <line id-key-0="nby_bc_tet" id-key-1="bny_bc_tet" hue="🤍🟢" let="nby⁰⁺ bny⁰⁺" symbol-0="🤍🟢nby⁰⁺ tet" symbol-1="🤍🟢bny⁰⁺ tet" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF″⁺⁻" a "🔵pR″⁺⁺"; -->
-  <line id-key-0="nby_ba_tet" id-key-1="bny_ba_tet" hue="🤍🟢" let="nby⁰⁻ bny⁰⁻" symbol-0="🤍🟢nby⁰⁻ tet" symbol-1="🤍🟢bny⁰⁻ tet" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF″⁻⁺" a "🔵pR″⁻⁻"; -->
-  <line id-key-0="nbx_bc_tet" id-key-1="bnx_bc_tet" hue="🤍🔴" let="nbx⁰⁺ bnx⁰⁺" symbol-0="🤍🔴nbx⁰⁺ tet" symbol-1="🤍🔴bnx⁰⁺ tet" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pK′⁺" a "🔵pR″⁺⁺"; -->
-  <line id-key-0="nbx_ba_tet" id-key-1="bnx_ba_tet" hue="🤍🔴" let="nbx⁰⁻ bnx⁰⁻" symbol-0="🤍🔴nbx⁰⁻ tet" symbol-1="🤍🔴bnx⁰⁻ tet" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pK′⁻" a "🔵pR″⁻⁻"; -->
-  <line id-key-0="pcz_bc_tet" id-key-1="cpz_bc_tet" hue="🤎🔵" let="pcz⁰⁺ cpz⁰⁺" symbol-0="🤎🔵pcz⁰⁺ tet" symbol-1="🤎🔵cpz⁰⁺ tet" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pL′⁺" a "🔴pE″⁺⁻"; -->
-  <line id-key-0="pcz_ba_tet" id-key-1="cpz_ba_tet" hue="🤎🔵" let="pcz⁰⁻ cpz⁰⁻" symbol-0="🤎🔵pcz⁰⁻ tet" symbol-1="🤎🔵cpz⁰⁻ tet" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pL′⁻" a "🔴pE″⁻⁺"; -->
-  <line id-key-0="pcy_bc_tet" id-key-1="cpy_bc_tet" hue="🤎🟢" let="pcy⁰⁺ cpy⁰⁺" symbol-0="🤎🟢pcy⁰⁺ tet" symbol-1="🤎🟢cpy⁰⁺ tet" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE″⁺⁻" a "🔵pR″⁺⁻"; -->
-  <line id-key-0="pcy_ba_tet" id-key-1="cpy_ba_tet" hue="🤎🟢" let="pcy⁰⁻ cpy⁰⁻" symbol-0="🤎🟢pcy⁰⁻ tet" symbol-1="🤎🟢cpy⁰⁻ tet" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE″⁻⁺" a "🔵pR″⁻⁺"; -->
-  <line id-key-0="pcx_bc_tet" id-key-1="cpx_bc_tet" hue="🤎🔴" let="pcx⁰⁺ cpx⁰⁺" symbol-0="🤎🔴pcx⁰⁺ tet" symbol-1="🤎🔴cpx⁰⁺ tet" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pL′⁻" a "🔵pR″⁺⁻"; -->
-  <line id-key-0="pcx_ba_tet" id-key-1="cpx_ba_tet" hue="🤎🔴" let="pcx⁰⁻ cpx⁰⁻" symbol-0="🤎🔴pcx⁰⁻ tet" symbol-1="🤎🔴cpx⁰⁻ tet" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pL′⁺" a "🔵pR″⁻⁺"; -->
-  <line id-key-0="qdz_bc_tet" id-key-1="dqz_bc_tet" hue="💛🔵" let="qdz⁰⁺ dqz⁰⁺" symbol-0="💛🔵qdz⁰⁺ tet" symbol-1="💛🔵dqz⁰⁺ tet" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pK′⁺" a "🔴pE″⁺⁺"; -->
-  <line id-key-0="qdz_ba_tet" id-key-1="dqz_ba_tet" hue="💛🔵" let="qdz⁰⁻ dqz⁰⁻" symbol-0="💛🔵qdz⁰⁻ tet" symbol-1="💛🔵dqz⁰⁻ tet" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pK′⁻" a "🔴pE″⁻⁻"; -->
-  <line id-key-0="qdy_bc_tet" id-key-1="dqy_bc_tet" hue="💛🟢" let="qdy⁰⁺ dqy⁰⁺" symbol-0="💛🟢qdy⁰⁺ tet" symbol-1="💛🟢dqy⁰⁺ tet" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE″⁺⁺" a "🔵pS″⁻⁻"; -->
-  <line id-key-0="qdy_ba_tet" id-key-1="dqy_ba_tet" hue="💛🟢" let="qdy⁰⁻ dqy⁰⁻" symbol-0="💛🟢qdy⁰⁻ tet" symbol-1="💛🟢dqy⁰⁻ tet" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE″⁻⁻" a "🔵pS″⁺⁺"; -->
-  <line id-key-0="qdx_bc_tet" id-key-1="dqx_bc_tet" hue="💛🔴" let="qdx⁰⁺ dqx⁰⁺" symbol-0="💛🔴qdx⁰⁺ tet" symbol-1="💛🔴dqx⁰⁺ tet" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pK′⁺" a "🔵pS″⁺⁺"; -->
-  <line id-key-0="qdx_ba_tet" id-key-1="dqx_ba_tet" hue="💛🔴" let="qdx⁰⁻ dqx⁰⁻" symbol-0="💛🔴qdx⁰⁻ tet" symbol-1="💛🔴dqx⁰⁻ tet" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pK′⁻" a "🔵pS″⁻⁻"; -->
+  <line id-key-0="agz_bc_tet" id-key-1="gaz_bc_tet" hue="💜🔵" let="agz⁰⁺ gaz⁰⁺" symbol-0="💜🔵agz⁰⁺ tet" symbol-1="💜🔵gaz⁰⁺ tet" formula="(x - λ/5)/(-1) = (y + λ)/1 = (z - λ)/0" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF″⁻⁺" a "🟢pL″⁺⁺"; -->
+  <line id-key-0="agz_ba_tet" id-key-1="gaz_ba_tet" hue="💜🔵" let="agz⁰⁻ gaz⁰⁻" symbol-0="💜🔵agz⁰⁻ tet" symbol-1="💜🔵gaz⁰⁻ tet" formula="(x + λ/5)/1 = (y - λ)/(-1) = (z + λ)/0" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF″⁺⁻" a "🟢pL″⁻⁻"; -->
+  <line id-key-0="agy_bc_tet" id-key-1="gay_bc_tet" hue="💜🟢" let="agy⁰⁺ gay⁰⁺" symbol-0="💜🟢agy⁰⁺ tet" symbol-1="💜🟢gay⁰⁺ tet" formula="(x + λ)/4 = (y - λ)/0 = z/(-5)" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pS′⁻" a "🔴pF″⁺⁻"; -->
+  <line id-key-0="agy_ba_tet" id-key-1="gay_ba_tet" hue="💜🟢" let="agy⁰⁻ gay⁰⁻" symbol-0="💜🟢agy⁰⁻ tet" symbol-1="💜🟢gay⁰⁻ tet" formula="(x - λ)/(-4) = (y + λ)/0 = z/5" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pS′⁺" a "🔴pF″⁻⁺"; -->
+  <line id-key-0="agx_bc_tet" id-key-1="gax_bc_tet" hue="💜🔴" let="agx⁰⁺ gax⁰⁺" symbol-0="💜🔴agx⁰⁺ tet" symbol-1="💜🔴gax⁰⁺ tet" formula="(x - λ)/0 = (y + λ)/4 = z/(-5)" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS′⁺" a "🟢pL″⁻⁻"; -->
+  <line id-key-0="agx_ba_tet" id-key-1="gax_ba_tet" hue="💜🔴" let="agx⁰⁻ gax⁰⁻" symbol-0="💜🔴agx⁰⁻ tet" symbol-1="💜🔴gax⁰⁻ tet" formula="(x + λ)/0 = (y - λ)/(-4) = z/5" /><!-- 🆕 bok "💜ftAG AG⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS′⁻" a "🟢pL″⁺⁺"; -->
+  <line id-key-0="bhz_bc_tet" id-key-1="hbz_bc_tet" hue="🤍🔵" let="bhz⁰⁺ hbz⁰⁺" symbol-0="🤍🔵bhz⁰⁺ tet" symbol-1="🤍🔵hbz⁰⁺ tet" formula="(x + λ/5)/1 = (y + λ)/1 = (z - λ)/0" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF″⁻⁻" a "🟢pK″⁺⁺"; -->
+  <line id-key-0="bhz_ba_tet" id-key-1="hbz_ba_tet" hue="🤍🔵" let="bhz⁰⁻ hbz⁰⁻" symbol-0="🤍🔵bhz⁰⁻ tet" symbol-1="🤍🔵hbz⁰⁻ tet" formula="(x - λ/5)/(-1) = (y - λ)/(-1) = (z + λ)/0" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF″⁺⁺" a "🟢pK″⁻⁻"; -->
+  <line id-key-0="bhy_bc_tet" id-key-1="hby_bc_tet" hue="🤍🟢" let="bhy⁰⁺ hby⁰⁺" symbol-0="🤍🟢bhy⁰⁺ tet" symbol-1="🤍🟢hby⁰⁺ tet" formula="(x - λ)/(-4) = (y - λ)/0 = z/(-5)" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pR′⁺" a "🔴pF″⁺⁺"; -->
+  <line id-key-0="bhy_ba_tet" id-key-1="hby_ba_tet" hue="🤍🟢" let="bhy⁰⁻ hby⁰⁻" symbol-0="🤍🟢bhy⁰⁻ tet" symbol-1="🤍🟢hby⁰⁻ tet" formula="(x + λ)/4 = (y + λ)/0 = z/5" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pR′⁻" a "🔴pF″⁻⁻"; -->
+  <line id-key-0="bhx_bc_tet" id-key-1="hbx_bc_tet" hue="🤍🔴" let="bhx⁰⁺ hbx⁰⁺" symbol-0="🤍🔴bhx⁰⁺ tet" symbol-1="🤍🔴hbx⁰⁺ tet" formula="(x - λ)/0 = (y - λ)/(-4) = z/5" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR′⁺" a "🟢pK″⁺⁺"; -->
+  <line id-key-0="bhx_ba_tet" id-key-1="hbx_ba_tet" hue="🤍🔴" let="bhx⁰⁻ hbx⁰⁻" symbol-0="🤍🔴bhx⁰⁻ tet" symbol-1="🤍🔴hbx⁰⁻ tet" formula="(x + λ)/0 = (y + λ)/4 = z/(-5)" /><!-- 🆕 bok "🤍ftBH BH⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR′⁻" a "🟢pK″⁻⁻"; -->
+  <line id-key-0="ciz_bc_tet" id-key-1="icz_bc_tet" hue="🤎🔵" let="ciz⁰⁺ icz⁰⁺" symbol-0="🤎🔵ciz⁰⁺ tet" symbol-1="🤎🔵icz⁰⁺ tet" formula="(x - λ/5)/(-1) = (y - λ)/(-1) = (z - λ)/0" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE″⁺⁺" a "🟢pL″⁺⁻"; -->
+  <line id-key-0="ciz_ba_tet" id-key-1="icz_ba_tet" hue="🤎🔵" let="ciz⁰⁻ icz⁰⁻" symbol-0="🤎🔵ciz⁰⁻ tet" symbol-1="🤎🔵icz⁰⁻ tet" formula="(x + λ/5)/1 = (y + λ)/1 = (z + λ)/0" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE″⁻⁻" a "🟢pL″⁻⁺"; -->
+  <line id-key-0="ciy_bc_tet" id-key-1="icy_bc_tet" hue="🤎🟢" let="ciy⁰⁺ icy⁰⁺" symbol-0="🤎🟢ciy⁰⁺ tet" symbol-1="🤎🟢icy⁰⁺ tet" formula="(x - λ)/(-4) = (y - λ)/0 = z/5" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pR′⁺" a "🔴pE″⁺⁺"; -->
+  <line id-key-0="ciy_ba_tet" id-key-1="icy_ba_tet" hue="🤎🟢" let="ciy⁰⁻ icy⁰⁻" symbol-0="🤎🟢ciy⁰⁻ tet" symbol-1="🤎🟢icy⁰⁻ tet" formula="(x + λ)/4 = (y + λ)/0 = z/(-5)" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pR′⁻" a "🔴pE″⁻⁻"; -->
+  <line id-key-0="cix_bc_tet" id-key-1="icx_bc_tet" hue="🤎🔴" let="cix⁰⁺ icx⁰⁺" symbol-0="🤎🔴cix⁰⁺ tet" symbol-1="🤎🔴icx⁰⁺ tet" formula="(x - λ)/0 = (y - λ)/(-4) = z/(-5)" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR′⁺" a "🟢pL″⁻⁺"; -->
+  <line id-key-0="cix_ba_tet" id-key-1="icx_ba_tet" hue="🤎🔴" let="cix⁰⁻ icx⁰⁻" symbol-0="🤎🔴cix⁰⁻ tet" symbol-1="🤎🔴icx⁰⁻ tet" formula="(x + λ)/0 = (y + λ)/4 = z/5" /><!-- 🆕 bok "🤎ftCI CI⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR′⁻" a "🟢pL″⁺⁻"; -->
+  <line id-key-0="djz_bc_tet" id-key-1="jdz_bc_tet" hue="💛🔵" let="djz⁰⁺ jdz⁰⁺" symbol-0="💛🔵djz⁰⁺ tet" symbol-1="💛🔵jdz⁰⁺ tet" formula="(x + λ/5)/1 = (y - λ)/(-1) = (z - λ)/0" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE″⁺⁻" a "🟢pK″⁺⁻"; -->
+  <line id-key-0="djz_ba_tet" id-key-1="jdz_ba_tet" hue="💛🔵" let="djz⁰⁻ jdz⁰⁻" symbol-0="💛🔵djz⁰⁻ tet" symbol-1="💛🔵jdz⁰⁻ tet" formula="(x - λ/5)/(-1) = (y + λ)/1 = (z + λ)/0" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE″⁻⁺" a "🟢pK″⁻⁺"; -->
+  <line id-key-0="djy_bc_tet" id-key-1="jdy_bc_tet" hue="💛🟢" let="djy⁰⁺ jdy⁰⁺" symbol-0="💛🟢djy⁰⁺ tet" symbol-1="💛🟢jdy⁰⁺ tet" formula="(x + λ)/4 = (y - λ)/0 = z/5" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔵pS′⁻" a "🔴pE″⁺⁻"; -->
+  <line id-key-0="djy_ba_tet" id-key-1="jdy_ba_tet" hue="💛🟢" let="djy⁰⁻ jdy⁰⁻" symbol-0="💛🟢djy⁰⁻ tet" symbol-1="💛🟢jdy⁰⁻ tet" formula="(x - λ)/(-4) = (y + λ)/0 = z/(-5)" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔵pS′⁺" a "🔴pE″⁻⁺"; -->
+  <line id-key-0="djx_bc_tet" id-key-1="jdx_bc_tet" hue="💛🔴" let="djx⁰⁺ jdx⁰⁺" symbol-0="💛🔴djx⁰⁺ tet" symbol-1="💛🔴jdx⁰⁺ tet" formula="(x - λ)/0 = (y + λ)/4 = z/5" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS′⁺" a "🟢pK″⁺⁻"; -->
+  <line id-key-0="djx_ba_tet" id-key-1="jdx_ba_tet" hue="💛🔴" let="djx⁰⁻ jdx⁰⁻" symbol-0="💛🔴djx⁰⁻ tet" symbol-1="💛🔴jdx⁰⁻ tet" formula="(x + λ)/0 = (y - λ)/(-4) = z/(-5)" /><!-- 🆕 bok "💛ftDJ DJ⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS′⁻" a "🟢pK″⁻⁺"; -->
+  <line id-key-0="gmz_bc_tet" id-key-1="mgz_bc_tet" hue="💜🔵" let="gmz⁰⁺ mgz⁰⁺" symbol-0="💜🔵gmz⁰⁺ tet" symbol-1="💜🔵mgz⁰⁺ tet" formula="x/(-5) = (y + λ)/4 = (z - λ)/0" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF′⁻" a "🟢pL″⁺⁻"; -->
+  <line id-key-0="gmz_ba_tet" id-key-1="mgz_ba_tet" hue="💜🔵" let="gmz⁰⁻ mgz⁰⁻" symbol-0="💜🔵gmz⁰⁻ tet" symbol-1="💜🔵mgz⁰⁻ tet" formula="x/5 = (y - λ)/(-4) = (z + λ)/0" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF′⁺" a "🟢pL″⁻⁺"; -->
+  <line id-key-0="gmy_bc_tet" id-key-1="mgy_bc_tet" hue="💜🟢" let="gmy⁰⁺ mgy⁰⁺" symbol-0="💜🟢gmy⁰⁺ tet" symbol-1="💜🟢mgy⁰⁺ tet" formula="x/(-5) = (y - λ)/0 = (z + λ)/4" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF′⁺" a "🔵pS″⁻⁻"; -->
+  <line id-key-0="gmy_ba_tet" id-key-1="mgy_ba_tet" hue="💜🟢" let="gmy⁰⁻ mgy⁰⁻" symbol-0="💜🟢gmy⁰⁻ tet" symbol-1="💜🟢mgy⁰⁻ tet" formula="x/5 = (y + λ)/0 = (z - λ)/(-4)" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF′⁻" a "🔵pS″⁺⁺"; -->
+  <line id-key-0="gmx_bc_tet" id-key-1="mgx_bc_tet" hue="💜🔴" let="gmx⁰⁺ mgx⁰⁺" symbol-0="💜🔴gmx⁰⁺ tet" symbol-1="💜🔴mgx⁰⁺ tet" formula="(x - λ)/0 = (y + λ)/1 = (z - λ/5)/(-1)" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS″⁺⁺" a "🟢pL″⁻⁺"; -->
+  <line id-key-0="gmx_ba_tet" id-key-1="mgx_ba_tet" hue="💜🔴" let="gmx⁰⁻ mgx⁰⁻" symbol-0="💜🔴gmx⁰⁻ tet" symbol-1="💜🔴mgx⁰⁻ tet" formula="(x + λ)/0 = (y - λ)/(-1) = (z + λ/5)/1" /><!-- 🆕 bok "💜ftGM GM⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS″⁻⁻" a "🟢pL″⁺⁻"; -->
+  <line id-key-0="hnz_bc_tet" id-key-1="nhz_bc_tet" hue="🤍🔵" let="hnz⁰⁺ nhz⁰⁺" symbol-0="🤍🔵hnz⁰⁺ tet" symbol-1="🤍🔵nhz⁰⁺ tet" formula="x/5 = (y + λ)/4 = (z - λ)/0" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pF′⁻" a "🟢pK″⁺⁻"; -->
+  <line id-key-0="hnz_ba_tet" id-key-1="nhz_ba_tet" hue="🤍🔵" let="hnz⁰⁻ nhz⁰⁻" symbol-0="🤍🔵hnz⁰⁻ tet" symbol-1="🤍🔵nhz⁰⁻ tet" formula="x/(-5) = (y - λ)/(-4) = (z + λ)/0" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pF′⁺" a "🟢pK″⁻⁺"; -->
+  <line id-key-0="hny_bc_tet" id-key-1="nhy_bc_tet" hue="🤍🟢" let="hny⁰⁺ nhy⁰⁺" symbol-0="🤍🟢hny⁰⁺ tet" symbol-1="🤍🟢nhy⁰⁺ tet" formula="x/5 = (y - λ)/0 = (z + λ)/4" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF′⁺" a "🔵pR″⁺⁻"; -->
+  <line id-key-0="hny_ba_tet" id-key-1="nhy_ba_tet" hue="🤍🟢" let="hny⁰⁻ nhy⁰⁻" symbol-0="🤍🟢hny⁰⁻ tet" symbol-1="🤍🟢nhy⁰⁻ tet" formula="x/(-5) = (y + λ)/0 = (z - λ)/(-4)" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF′⁻" a "🔵pR″⁻⁺"; -->
+  <line id-key-0="hnx_bc_tet" id-key-1="nhx_bc_tet" hue="🤍🔴" let="hnx⁰⁺ nhx⁰⁺" symbol-0="🤍🔴hnx⁰⁺ tet" symbol-1="🤍🔴nhx⁰⁺ tet" formula="(x - λ)/0 = (y - λ)/(-1) = (z + λ/5)/1" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR″⁺⁻" a "🟢pK″⁺⁻"; -->
+  <line id-key-0="hnx_ba_tet" id-key-1="nhx_ba_tet" hue="🤍🔴" let="hnx⁰⁻ nhx⁰⁻" symbol-0="🤍🔴hnx⁰⁻ tet" symbol-1="🤍🔴nhx⁰⁻ tet" formula="(x + λ)/0 = (y + λ)/1 = (z - λ/5)/(-1)" /><!-- 🆕 bok "🤍ftHN HN⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR″⁻⁺" a "🟢pK″⁻⁺"; -->
+  <line id-key-0="ipz_bc_tet" id-key-1="piz_bc_tet" hue="🤎🔵" let="ipz⁰⁺ piz⁰⁺" symbol-0="🤎🔵ipz⁰⁺ tet" symbol-1="🤎🔵piz⁰⁺ tet" formula="x/(-5) = (y - λ)/(-4) = (z - λ)/0" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE′⁺" a "🟢pL″⁺⁺"; -->
+  <line id-key-0="ipz_ba_tet" id-key-1="piz_ba_tet" hue="🤎🔵" let="ipz⁰⁻ piz⁰⁻" symbol-0="🤎🔵ipz⁰⁻ tet" symbol-1="🤎🔵piz⁰⁻ tet" formula="x/5 = (y + λ)/4 = (z + λ)/0" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE′⁻" a "🟢pL″⁻⁻"; -->
+  <line id-key-0="ipy_bc_tet" id-key-1="piy_bc_tet" hue="🤎🟢" let="ipy⁰⁺ piy⁰⁺" symbol-0="🤎🟢ipy⁰⁺ tet" symbol-1="🤎🟢piy⁰⁺ tet" formula="x/5 = (y - λ)/0 = (z - λ)/(-4)" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE′⁺" a "🔵pR″⁺⁺"; -->
+  <line id-key-0="ipy_ba_tet" id-key-1="piy_ba_tet" hue="🤎🟢" let="ipy⁰⁻ piy⁰⁻" symbol-0="🤎🟢ipy⁰⁻ tet" symbol-1="🤎🟢piy⁰⁻ tet" formula="x/(-5) = (y + λ)/0 = (z + λ)/4" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE′⁻" a "🔵pR″⁻⁻"; -->
+  <line id-key-0="ipx_bc_tet" id-key-1="pix_bc_tet" hue="🤎🔴" let="ipx⁰⁺ pix⁰⁺" symbol-0="🤎🔴ipx⁰⁺ tet" symbol-1="🤎🔴pix⁰⁺ tet" formula="(x - λ)/0 = (y - λ)/(-1) = (z - λ/5)/(-1)" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pR″⁺⁺" a "🟢pL″⁻⁻"; -->
+  <line id-key-0="ipx_ba_tet" id-key-1="pix_ba_tet" hue="🤎🔴" let="ipx⁰⁻ pix⁰⁻" symbol-0="🤎🔴ipx⁰⁻ tet" symbol-1="🤎🔴pix⁰⁻ tet" formula="(x + λ)/0 = (y + λ)/1 = (z + λ/5)/1" /><!-- 🆕 bok "🤎ftIP IP⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pR″⁻⁻" a "🟢pL″⁺⁺"; -->
+  <line id-key-0="jqz_bc_tet" id-key-1="qjz_bc_tet" hue="💛🔵" let="jqz⁰⁺ qjz⁰⁺" symbol-0="💛🔵jqz⁰⁺ tet" symbol-1="💛🔵qjz⁰⁺ tet" formula="x/5 = (y - λ)/(-4) = (z - λ)/0" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🔴pE′⁺" a "🟢pK″⁺⁺"; -->
+  <line id-key-0="jqz_ba_tet" id-key-1="qjz_ba_tet" hue="💛🔵" let="jqz⁰⁻ qjz⁰⁻" symbol-0="💛🔵jqz⁰⁻ tet" symbol-1="💛🔵qjz⁰⁻ tet" formula="x/(-5) = (y + λ)/4 = (z + λ)/0" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🔴pE′⁻" a "🟢pK″⁻⁻"; -->
+  <line id-key-0="jqy_bc_tet" id-key-1="qjy_bc_tet" hue="💛🟢" let="jqy⁰⁺ qjy⁰⁺" symbol-0="💛🟢jqy⁰⁺ tet" symbol-1="💛🟢qjy⁰⁺ tet" formula="x/(-5) = (y - λ)/0 = (z - λ)/(-4)" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE′⁺" a "🔵pS″⁻⁺"; -->
+  <line id-key-0="jqy_ba_tet" id-key-1="qjy_ba_tet" hue="💛🟢" let="jqy⁰⁻ qjy⁰⁻" symbol-0="💛🟢jqy⁰⁻ tet" symbol-1="💛🟢qjy⁰⁻ tet" formula="x/5 = (y + λ)/0 = (z + λ)/4" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE′⁻" a "🔵pS″⁺⁻"; -->
+  <line id-key-0="jqx_bc_tet" id-key-1="qjx_bc_tet" hue="💛🔴" let="jqx⁰⁺ qjx⁰⁺" symbol-0="💛🔴jqx⁰⁺ tet" symbol-1="💛🔴qjx⁰⁺ tet" formula="(x - λ)/0 = (y + λ)/1 = (z + λ/5)/1" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🔵pS″⁺⁻" a "🟢pK″⁺⁺"; -->
+  <line id-key-0="jqx_ba_tet" id-key-1="qjx_ba_tet" hue="💛🔴" let="jqx⁰⁻ qjx⁰⁻" symbol-0="💛🔴jqx⁰⁻ tet" symbol-1="💛🔴qjx⁰⁻ tet" formula="(x + λ)/0 = (y - λ)/(-1) = (z - λ/5)/(-1)" /><!-- 🆕 bok "💛ftJQ JQ⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🔵pS″⁻⁺" a "🟢pK″⁻⁻"; -->
+  <line id-key-0="maz_bc_tet" id-key-1="amz_bc_tet" hue="💜🔵" let="maz⁰⁺ amz⁰⁺" symbol-0="💜🔵maz⁰⁺ tet" symbol-1="💜🔵amz⁰⁺ tet" formula="(x + λ)/4 = y/(-5) = (z - λ)/0" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pL′⁺" a "🔴pF″⁻⁻"; -->
+  <line id-key-0="maz_ba_tet" id-key-1="amz_ba_tet" hue="💜🔵" let="maz⁰⁻ amz⁰⁻" symbol-0="💜🔵maz⁰⁻ tet" symbol-1="💜🔵amz⁰⁻ tet" formula="(x - λ)/(-4) = y/5 = (z + λ)/0" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pL′⁻" a "🔴pF″⁺⁺"; -->
+  <line id-key-0="may_bc_tet" id-key-1="amy_bc_tet" hue="💜🟢" let="may⁰⁺ amy⁰⁺" symbol-0="💜🟢may⁰⁺ tet" symbol-1="💜🟢amy⁰⁺ tet" formula="(x - λ/5)/(-1) = (y - λ)/0 = (z + λ)/1" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF″⁺⁺" a "🔵pS″⁻⁺"; -->
+  <line id-key-0="may_ba_tet" id-key-1="amy_ba_tet" hue="💜🟢" let="may⁰⁻ amy⁰⁻" symbol-0="💜🟢may⁰⁻ tet" symbol-1="💜🟢amy⁰⁻ tet" formula="(x + λ/5)/1 = (y + λ)/0 = (z - λ)/(-1)" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF″⁻⁻" a "🔵pS″⁺⁻"; -->
+  <line id-key-0="max_bc_tet" id-key-1="amx_bc_tet" hue="💜🔴" let="max⁰⁺ amx⁰⁺" symbol-0="💜🔴max⁰⁺ tet" symbol-1="💜🔴amx⁰⁺ tet" formula="(x - λ)/0 = y/(-5) = (z + λ)/4" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pL′⁻" a "🔵pS″⁺⁻"; -->
+  <line id-key-0="max_ba_tet" id-key-1="amx_ba_tet" hue="💜🔴" let="max⁰⁻ amx⁰⁻" symbol-0="💜🔴max⁰⁻ tet" symbol-1="💜🔴amx⁰⁻ tet" formula="(x + λ)/0 = y/5 = (z - λ)/(-4)" /><!-- 🆕 bok "💜ftMA MA⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pL′⁺" a "🔵pS″⁻⁺"; -->
+  <line id-key-0="nbz_bc_tet" id-key-1="bnz_bc_tet" hue="🤍🔵" let="nbz⁰⁺ bnz⁰⁺" symbol-0="🤍🔵nbz⁰⁺ tet" symbol-1="🤍🔵bnz⁰⁺ tet" formula="(x - λ)/(-4) = y/(-5) = (z - λ)/0" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pK′⁺" a "🔴pF″⁻⁺"; -->
+  <line id-key-0="nbz_ba_tet" id-key-1="bnz_ba_tet" hue="🤍🔵" let="nbz⁰⁻ bnz⁰⁻" symbol-0="🤍🔵nbz⁰⁻ tet" symbol-1="🤍🔵bnz⁰⁻ tet" formula="(x + λ)/4 = y/5 = (z + λ)/0" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pK′⁻" a "🔴pF″⁺⁻"; -->
+  <line id-key-0="nby_bc_tet" id-key-1="bny_bc_tet" hue="🤍🟢" let="nby⁰⁺ bny⁰⁺" symbol-0="🤍🟢nby⁰⁺ tet" symbol-1="🤍🟢bny⁰⁺ tet" formula="(x + λ/5)/1 = (y - λ)/0 = (z + λ)/1" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pF″⁺⁻" a "🔵pR″⁺⁺"; -->
+  <line id-key-0="nby_ba_tet" id-key-1="bny_ba_tet" hue="🤍🟢" let="nby⁰⁻ bny⁰⁻" symbol-0="🤍🟢nby⁰⁻ tet" symbol-1="🤍🟢bny⁰⁻ tet" formula="(x - λ/5)/(-1) = (y + λ)/0 = (z - λ)/(-1)" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pF″⁻⁺" a "🔵pR″⁻⁻"; -->
+  <line id-key-0="nbx_bc_tet" id-key-1="bnx_bc_tet" hue="🤍🔴" let="nbx⁰⁺ bnx⁰⁺" symbol-0="🤍🔴nbx⁰⁺ tet" symbol-1="🤍🔴bnx⁰⁺ tet" formula="(x - λ)/0 = y/5 = (z - λ)/(-4)" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pK′⁺" a "🔵pR″⁺⁺"; -->
+  <line id-key-0="nbx_ba_tet" id-key-1="bnx_ba_tet" hue="🤍🔴" let="nbx⁰⁻ bnx⁰⁻" symbol-0="🤍🔴nbx⁰⁻ tet" symbol-1="🤍🔴bnx⁰⁻ tet" formula="(x + λ)/0 = y/(-5) = (z + λ)/4" /><!-- 🆕 bok "🤍ftNB NB⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pK′⁻" a "🔵pR″⁻⁻"; -->
+  <line id-key-0="pcz_bc_tet" id-key-1="cpz_bc_tet" hue="🤎🔵" let="pcz⁰⁺ cpz⁰⁺" symbol-0="🤎🔵pcz⁰⁺ tet" symbol-1="🤎🔵cpz⁰⁺ tet" formula="(x + λ)/4 = y/5 = (z - λ)/0" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pL′⁺" a "🔴pE″⁺⁻"; -->
+  <line id-key-0="pcz_ba_tet" id-key-1="cpz_ba_tet" hue="🤎🔵" let="pcz⁰⁻ cpz⁰⁻" symbol-0="🤎🔵pcz⁰⁻ tet" symbol-1="🤎🔵cpz⁰⁻ tet" formula="(x - λ)/(-4) = y/(-5) = (z + λ)/0" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pL′⁻" a "🔴pE″⁻⁺"; -->
+  <line id-key-0="pcy_bc_tet" id-key-1="cpy_bc_tet" hue="🤎🟢" let="pcy⁰⁺ cpy⁰⁺" symbol-0="🤎🟢pcy⁰⁺ tet" symbol-1="🤎🟢cpy⁰⁺ tet" formula="(x + λ/5)/1 = (y - λ)/0 = (z - λ)/(-1)" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE″⁺⁻" a "🔵pR″⁺⁻"; -->
+  <line id-key-0="pcy_ba_tet" id-key-1="cpy_ba_tet" hue="🤎🟢" let="pcy⁰⁻ cpy⁰⁻" symbol-0="🤎🟢pcy⁰⁻ tet" symbol-1="🤎🟢cpy⁰⁻ tet" formula="(x - λ/5)/(-1) = (y + λ)/0 = (z + λ)/1" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE″⁻⁺" a "🔵pR″⁻⁺"; -->
+  <line id-key-0="pcx_bc_tet" id-key-1="cpx_bc_tet" hue="🤎🔴" let="pcx⁰⁺ cpx⁰⁺" symbol-0="🤎🔴pcx⁰⁺ tet" symbol-1="🤎🔴cpx⁰⁺ tet" formula="(x - λ)/0 = y/5 = (z + λ)/4" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pL′⁻" a "🔵pR″⁺⁻"; -->
+  <line id-key-0="pcx_ba_tet" id-key-1="cpx_ba_tet" hue="🤎🔴" let="pcx⁰⁻ cpx⁰⁻" symbol-0="🤎🔴pcx⁰⁻ tet" symbol-1="🤎🔴cpx⁰⁻ tet" formula="(x + λ)/0 = y/(-5) = (z - λ)/(-4)" /><!-- 🆕 bok "🤎ftPC PC⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pL′⁺" a "🔵pR″⁻⁺"; -->
+  <line id-key-0="qdz_bc_tet" id-key-1="dqz_bc_tet" hue="💛🔵" let="qdz⁰⁺ dqz⁰⁺" symbol-0="💛🔵qdz⁰⁺ tet" symbol-1="💛🔵dqz⁰⁺ tet" formula="(x - λ)/(-4) = y/5 = (z - λ)/0" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔵fh1 Z⁺ hex"; między "🟢pK′⁺" a "🔴pE″⁺⁺"; -->
+  <line id-key-0="qdz_ba_tet" id-key-1="dqz_ba_tet" hue="💛🔵" let="qdz⁰⁻ dqz⁰⁻" symbol-0="💛🔵qdz⁰⁻ tet" symbol-1="💛🔵dqz⁰⁻ tet" formula="(x + λ)/4 = y/(-5) = (z + λ)/0" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔵fh2 Z⁻ hex"; między "🟢pK′⁻" a "🔴pE″⁻⁻"; -->
+  <line id-key-0="qdy_bc_tet" id-key-1="dqy_bc_tet" hue="💛🟢" let="qdy⁰⁺ dqy⁰⁺" symbol-0="💛🟢qdy⁰⁺ tet" symbol-1="💛🟢dqy⁰⁺ tet" formula="(x - λ/5)/(-1) = (y - λ)/0 = (z - λ)/(-1)" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🟢fh3 Y⁺ hex"; między "🔴pE″⁺⁺" a "🔵pS″⁻⁻"; -->
+  <line id-key-0="qdy_ba_tet" id-key-1="dqy_ba_tet" hue="💛🟢" let="qdy⁰⁻ dqy⁰⁻" symbol-0="💛🟢qdy⁰⁻ tet" symbol-1="💛🟢dqy⁰⁻ tet" formula="(x + λ/5)/1 = (y + λ)/0 = (z + λ)/1" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🟢fh4 Y⁻ hex"; między "🔴pE″⁻⁻" a "🔵pS″⁺⁺"; -->
+  <line id-key-0="qdx_bc_tet" id-key-1="dqx_bc_tet" hue="💛🔴" let="qdx⁰⁺ dqx⁰⁺" symbol-0="💛🔴qdx⁰⁺ tet" symbol-1="💛🔴dqx⁰⁺ tet" formula="(x - λ)/0 = y/(-5) = (z - λ)/(-4)" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔴fh5 X⁺ hex"; między "🟢pK′⁺" a "🔵pS″⁺⁺"; -->
+  <line id-key-0="qdx_ba_tet" id-key-1="dqx_ba_tet" hue="💛🔴" let="qdx⁰⁻ dqx⁰⁻" symbol-0="💛🔴qdx⁰⁻ tet" symbol-1="💛🔴dqx⁰⁻ tet" formula="(x + λ)/0 = y/5 = (z + λ)/4" /><!-- 🆕 bok "💛ftQD QD⁰ tet" na ścianie "🔴fh6 X⁻ hex"; między "🟢pK′⁻" a "🔵pS″⁻⁻"; -->
  </geometry>
 
  <geometry dim="1" role="przekątna" belongs="sześcian-foremny">
-  <line id-key-0="tx_c" id-key-1="ux_c_rev" hue="🟪🔴" let="tx⁺ ux⁺" symbol-0="🟪🔴tx⁺" symbol-1="⬜🔴ux⁺" />
-  <line id-key-0="ty_c" id-key-1="vy_c_rev" hue="🟪🟢" let="ty⁺ vy⁺" symbol-0="🟪🟢ty⁺" symbol-1="🟫🟢vy⁺" />
-  <line id-key-0="tz_c" id-key-1="wz_c_rev" hue="🟪🔵" let="tz⁺ wz⁺" symbol-0="🟪🔵tz⁺" symbol-1="🟨🔵wz⁺" />
-  <line id-key-0="tx_a_rev" id-key-1="ux_a" hue="🟪🔴" let="tx⁻ ux⁻" symbol-0="🟪🔴tx⁻" symbol-1="⬜🔴ux⁻" />
-  <line id-key-0="ty_a_rev" id-key-1="vy_a" hue="🟪🟢" let="ty⁻ vy⁻" symbol-0="🟪🟢ty⁻" symbol-1="🟫🟢vy⁻" />
-  <line id-key-0="tz_a_rev" id-key-1="wz_a" hue="🟪🔵" let="tz⁻ wz⁻" symbol-0="🟪🔵tz⁻" symbol-1="🟨🔵wz⁻" />
-  <line id-key-0="vx_c" id-key-1="wx_c_rev" hue="🟫🔴" let="vx⁺ wx⁺" symbol-0="🟫🔴vx⁺" symbol-1="🟨🔴wx⁺" />
-  <line id-key-0="vy_c_rev" id-key-1="ty_c" hue="🟫🟢" let="vy⁺ ty⁺" symbol-0="🟫🟢vy⁺" symbol-1="🟪🟢ty⁺" />
-  <line id-key-0="vz_c" id-key-1="uz_c_rev" hue="🟫🔵" let="vz⁺ uz⁺" symbol-0="🟫🔵vz⁺" symbol-1="⬜🔵uz⁺" />
-  <line id-key-0="vx_a_rev" id-key-1="wx_a" hue="🟫🔴" let="vx⁻ wx⁻" symbol-0="🟫🔴vx⁻" symbol-1="🟨🔴wx⁻" />
-  <line id-key-0="vy_a" id-key-1="ty_a_rev" hue="🟫🟢" let="vy⁻ ty⁻" symbol-0="🟫🟢vy⁻" symbol-1="🟪🟢ty⁻" />
-  <line id-key-0="vz_a_rev" id-key-1="uz_a" hue="🟫🔵" let="vz⁻ uz⁻" symbol-0="🟫🔵vz⁻" symbol-1="⬜🔵uz⁻" />
-  <line id-key-0="wx_c_rev" id-key-1="vx_c" hue="🟨🔴" let="wx⁺ vx⁺" symbol-0="🟨🔴wx⁺" symbol-1="🟫🔴vx⁺" />
-  <line id-key-0="wy_c" id-key-1="uy_c_rev" hue="🟨🟢" let="wy⁺ uy⁺" symbol-0="🟨🟢wy⁺" symbol-1="⬜🟢uy⁺" />
-  <line id-key-0="wz_c_rev" id-key-1="tz_c" hue="🟨🔵" let="wz⁺ tz⁺" symbol-0="🟨🔵wz⁺" symbol-1="🟪🔵tz⁺" />
-  <line id-key-0="wx_a" id-key-1="vx_a_rev" hue="🟨🔴" let="wx⁻ vx⁻" symbol-0="🟨🔴wx⁻" symbol-1="🟫🔴vx⁻" />
-  <line id-key-0="wy_a_rev" id-key-1="uy_a" hue="🟨🟢" let="wy⁻ uy⁻" symbol-0="🟨🟢wy⁻" symbol-1="⬜🟢uy⁻" />
-  <line id-key-0="wz_a" id-key-1="tz_a_rev" hue="🟨🔵" let="wz⁻ tz⁻" symbol-0="🟨🔵wz⁻" symbol-1="🟪🔵tz⁻" />
-  <line id-key-0="ux_c_rev" id-key-1="tx_c" hue="⬜🔴" let="ux⁺ tx⁺" symbol-0="⬜🔴ux⁺" symbol-1="🟪🔴tx⁺" />
-  <line id-key-0="uy_c_rev" id-key-1="wy_c" hue="⬜🟢" let="uy⁺ wy⁺" symbol-0="⬜🟢uy⁺" symbol-1="🟨🟢wy⁺" />
-  <line id-key-0="uz_c_rev" id-key-1="vz_c" hue="⬜🔵" let="uz⁺ vz⁺" symbol-0="⬜🔵uz⁺" symbol-1="🟫🔵vz⁺" />
-  <line id-key-0="ux_a" id-key-1="tx_a_rev" hue="⬜🔴" let="ux⁻ tx⁻" symbol-0="⬜🔴ux⁻" symbol-1="🟪🔴tx⁻" />
-  <line id-key-0="uy_a" id-key-1="wy_a_rev" hue="⬜🟢" let="uy⁻ wy⁻" symbol-0="⬜🟢uy⁻" symbol-1="🟨🟢wy⁻" />
-  <line id-key-0="uz_a" id-key-1="vz_a_rev" hue="⬜🔵" let="uz⁻ vz⁻" symbol-0="⬜🔵uz⁻" symbol-1="🟫🔵vz⁻" />
+  <line id-key-0="tx_c" id-key-1="ux_c_rev" hue="🟪🔴" let="tx⁺ ux⁺" symbol-0="🟪🔴tx⁺" symbol-1="⬜🔴ux⁺" formula="(x - λ)/0 = (y - λ)/(-1) = (z - λ)/(-1)" />
+  <line id-key-0="ty_c" id-key-1="vy_c_rev" hue="🟪🟢" let="ty⁺ vy⁺" symbol-0="🟪🟢ty⁺" symbol-1="🟫🟢vy⁺" formula="(x - λ)/(-1) = (y - λ)/0 = (z - λ)/(-1)" />
+  <line id-key-0="tz_c" id-key-1="wz_c_rev" hue="🟪🔵" let="tz⁺ wz⁺" symbol-0="🟪🔵tz⁺" symbol-1="🟨🔵wz⁺" formula="(x - λ)/(-1) = (y - λ)/(-1) = (z - λ)/0" />
+  <line id-key-0="tx_a_rev" id-key-1="ux_a" hue="🟪🔴" let="tx⁻ ux⁻" symbol-0="🟪🔴tx⁻" symbol-1="⬜🔴ux⁻" formula="(x + λ)/0 = (y - λ)/(-1) = (z - λ)/(-1)" />
+  <line id-key-0="ty_a_rev" id-key-1="vy_a" hue="🟪🟢" let="ty⁻ vy⁻" symbol-0="🟪🟢ty⁻" symbol-1="🟫🟢vy⁻" formula="(x - λ)/(-1) = (y + λ)/0 = (z - λ)/(-1)" />
+  <line id-key-0="tz_a_rev" id-key-1="wz_a" hue="🟪🔵" let="tz⁻ wz⁻" symbol-0="🟪🔵tz⁻" symbol-1="🟨🔵wz⁻" formula="(x - λ)/(-1) = (y - λ)/(-1) = (z + λ)/0" />
+  <line id-key-0="vx_c" id-key-1="wx_c_rev" hue="🟫🔴" let="vx⁺ wx⁺" symbol-0="🟫🔴vx⁺" symbol-1="🟨🔴wx⁺" formula="(x - λ)/0 = (y - λ)/(-1) = (z + λ)/1" />
+  <line id-key-0="vy_c_rev" id-key-1="ty_c" hue="🟫🟢" let="vy⁺ ty⁺" symbol-0="🟫🟢vy⁺" symbol-1="🟪🟢ty⁺" formula="(x + λ)/1 = (y - λ)/0 = (z + λ)/1" />
+  <line id-key-0="vz_c" id-key-1="uz_c_rev" hue="🟫🔵" let="vz⁺ uz⁺" symbol-0="🟫🔵vz⁺" symbol-1="⬜🔵uz⁺" formula="(x + λ)/1 = (y - λ)/(-1) = (z - λ)/0" />
+  <line id-key-0="vx_a_rev" id-key-1="wx_a" hue="🟫🔴" let="vx⁻ wx⁻" symbol-0="🟫🔴vx⁻" symbol-1="🟨🔴wx⁻" formula="(x + λ)/0 = (y - λ)/(-1) = (z + λ)/1" />
+  <line id-key-0="vy_a" id-key-1="ty_a_rev" hue="🟫🟢" let="vy⁻ ty⁻" symbol-0="🟫🟢vy⁻" symbol-1="🟪🟢ty⁻" formula="(x + λ)/1 = (y + λ)/0 = (z + λ)/1" />
+  <line id-key-0="vz_a_rev" id-key-1="uz_a" hue="🟫🔵" let="vz⁻ uz⁻" symbol-0="🟫🔵vz⁻" symbol-1="⬜🔵uz⁻" formula="(x + λ)/1 = (y - λ)/(-1) = (z + λ)/0" />
+  <line id-key-0="wx_c_rev" id-key-1="vx_c" hue="🟨🔴" let="wx⁺ vx⁺" symbol-0="🟨🔴wx⁺" symbol-1="🟫🔴vx⁺" formula="(x - λ)/0 = (y + λ)/1 = (z - λ)/(-1)" />
+  <line id-key-0="wy_c" id-key-1="uy_c_rev" hue="🟨🟢" let="wy⁺ uy⁺" symbol-0="🟨🟢wy⁺" symbol-1="⬜🟢uy⁺" formula="(x + λ)/1 = (y - λ)/0 = (z - λ)/(-1)" />
+  <line id-key-0="wz_c_rev" id-key-1="tz_c" hue="🟨🔵" let="wz⁺ tz⁺" symbol-0="🟨🔵wz⁺" symbol-1="🟪🔵tz⁺" formula="(x + λ)/1 = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="wx_a" id-key-1="vx_a_rev" hue="🟨🔴" let="wx⁻ vx⁻" symbol-0="🟨🔴wx⁻" symbol-1="🟫🔴vx⁻" formula="(x + λ)/0 = (y + λ)/1 = (z - λ)/(-1)" />
+  <line id-key-0="wy_a_rev" id-key-1="uy_a" hue="🟨🟢" let="wy⁻ uy⁻" symbol-0="🟨🟢wy⁻" symbol-1="⬜🟢uy⁻" formula="(x + λ)/1 = (y + λ)/0 = (z - λ)/(-1)" />
+  <line id-key-0="wz_a" id-key-1="tz_a_rev" hue="🟨🔵" let="wz⁻ tz⁻" symbol-0="🟨🔵wz⁻" symbol-1="🟪🔵tz⁻" formula="(x + λ)/1 = (y + λ)/1 = (z + λ)/0" />
+  <line id-key-0="ux_c_rev" id-key-1="tx_c" hue="⬜🔴" let="ux⁺ tx⁺" symbol-0="⬜🔴ux⁺" symbol-1="🟪🔴tx⁺" formula="(x - λ)/0 = (y + λ)/1 = (z + λ)/1" />
+  <line id-key-0="uy_c_rev" id-key-1="wy_c" hue="⬜🟢" let="uy⁺ wy⁺" symbol-0="⬜🟢uy⁺" symbol-1="🟨🟢wy⁺" formula="(x - λ)/(-1) = (y - λ)/0 = (z + λ)/1" />
+  <line id-key-0="uz_c_rev" id-key-1="vz_c" hue="⬜🔵" let="uz⁺ vz⁺" symbol-0="⬜🔵uz⁺" symbol-1="🟫🔵vz⁺" formula="(x - λ)/(-1) = (y + λ)/1 = (z - λ)/0" />
+  <line id-key-0="ux_a" id-key-1="tx_a_rev" hue="⬜🔴" let="ux⁻ tx⁻" symbol-0="⬜🔴ux⁻" symbol-1="🟪🔴tx⁻" formula="(x + λ)/0 = (y + λ)/1 = (z + λ)/1" />
+  <line id-key-0="uy_a" id-key-1="wy_a_rev" hue="⬜🟢" let="uy⁻ wy⁻" symbol-0="⬜🟢uy⁻" symbol-1="🟨🟢wy⁻" formula="(x - λ)/(-1) = (y + λ)/0 = (z + λ)/1" />
+  <line id-key-0="uz_a" id-key-1="vz_a_rev" hue="⬜🔵" let="uz⁻ vz⁻" symbol-0="⬜🔵uz⁻" symbol-1="🟫🔵vz⁻" formula="(x - λ)/(-1) = (y + λ)/1 = (z + λ)/0" />
  </geometry>
 
 </ŹRÓDŁO_NAZW>
