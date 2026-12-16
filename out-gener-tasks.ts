@@ -18,7 +18,7 @@ export type AxisScope = "wszystkie" | "na-ściankach";
  *              bez niego — SETTINGS["ORT"],
  * - `panels` — układ paneli: wiersze oddzielone "|", w wierszu nazwy paneli od lewej;
  *              panel to kierunek patrzenia: ścianka (np. "Z-" — środek 🔵pZ⁻)
- *              albo róg sześcianu (np. "U-" — ⬜pU″⁻); "-" = ⁻, "+" = ⁺,
+ *              albo róg sześcianu (np. "U-" — ⬜pU‴⁻); "-" = ⁻, "+" = ⁺,
  * - `axes`   — dla każdego panelu osie ekranu [w prawo, w górę], np. "x+" = w stronę
  *              końca ⁺ osi 🔴x; oś w górę może być ukośna — liczy się jej rzut,
  * - `show`   — co pokazać: `points` — punkty na pokazanych ściankach (także na ich
@@ -29,7 +29,7 @@ export type AxisScope = "wszystkie" | "na-ściankach";
  *              panel pominięty = 0; `axes` opisują ekran przed obrotem,
  * - `faces`  — dla każdego panelu pokazywane ścianki: "X±", "Y±", "Z±" — sześcianu (fh1–fh6),
  *              "T±", "U±", "V±", "W±" — ośmiościanu (fo1–fo8), "T±±", "U±±", "V±±", "W±±"
- *              — faz (ffh1–ffh8, np. "V++" = V′⁺); także dodatkowe punkty, np. "pZ-" = pZ⁻
+ *              — czworościanów (ft1.1–ft8.1, np. "V++" = V′⁺); także dodatkowe punkty, np. "pZ-" = pZ⁻
  *              (liczba znaków na końcu = 1 + liczba primów, np. "pT--" = pT′⁻).
  */
 type TaskOf<T extends ViewType> = {

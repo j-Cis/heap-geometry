@@ -84,6 +84,7 @@ const ALL_SEGS: readonly Seg[] = ALL_KEYS
 const ALL_AXES: readonly NamedAxis[] = ALL_KEYS
   .filter((key) => keys.ownerOf(key)?.[0] === segments)
   .map((key) => labelOf(key))
+  .filter((label) => HUES.some((h) => label.startsWith(h)))
   .filter((label) => nameOf(label).length === 1)
   .map((label) => {
     const inner = segments.getByKeyOne(label).inner;
@@ -100,7 +101,7 @@ const NAMED_AXES: readonly NamedAxis[] = ALL_AXES.filter((a) =>
   AXIS_LETTERS.includes(a[0])
 );
 
-/** Ścianki sześcianu (fh1–fh6), ośmiościanu (fo1–fo8) i faz (ffh1–ffh8). */
+/** Ścianki sześcianu (fh1–fh6), ośmiościanu (fo1–fo8) i czworościanów (ft1.1–ft8.1). */
 const FACE_KEYS = [
   K.fh1_Z_c, //Symbol("🔵fh1 Z⁺ hex")
   K.fh2_Z_a, //Symbol("🔵fh2 Z⁻ hex")
@@ -116,14 +117,14 @@ const FACE_KEYS = [
   K.fo6_W_a, //Symbol("🟨fo6 W⁻ oct")
   K.fo7_U_c, //Symbol("⬜fo7 U⁺ oct")
   K.fo8_U_a, //Symbol("⬜fo8 U⁻ oct")
-  K.ffh1_T_1_c, //Symbol("🟪ffh1 T′⁺ faz")
-  K.ffh2_T_1_a, //Symbol("🟪ffh2 T′⁻ faz")
-  K.ffh3_V_1_c, //Symbol("🟫ffh3 V′⁺ faz")
-  K.ffh4_V_1_a, //Symbol("🟫ffh4 V′⁻ faz")
-  K.ffh5_W_1_c, //Symbol("🟨ffh5 W′⁺ faz")
-  K.ffh6_W_1_a, //Symbol("🟨ffh6 W′⁻ faz")
-  K.ffh7_U_1_c, //Symbol("⬜ffh7 U′⁺ faz")
-  K.ffh8_U_1_a, //Symbol("⬜ffh8 U′⁻ faz")
+  K.ft1i1_T_1_c, //Symbol("🟪ft1.1 T′⁺ tet")
+  K.ft2i1_T_1_a, //Symbol("🟪ft2.1 T′⁻ tet")
+  K.ft3i1_V_1_c, //Symbol("🟫ft3.1 V′⁺ tet")
+  K.ft4i1_V_1_a, //Symbol("🟫ft4.1 V′⁻ tet")
+  K.ft5i1_W_1_c, //Symbol("🟨ft5.1 W′⁺ tet")
+  K.ft6i1_W_1_a, //Symbol("🟨ft6.1 W′⁻ tet")
+  K.ft7i1_U_1_c, //Symbol("⬜ft7.1 U′⁺ tet")
+  K.ft8i1_U_1_a, //Symbol("⬜ft8.1 U′⁻ tet")
 ] as const;
 
 const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -235,12 +236,12 @@ const mix = (hex: string, to: number, t: number): string => {
       .join("");
 };
 /**
- * Kolor punktu: środki krawędzi ośmiościanu (np. "pE⁺") i sześcianu (np. "pE′⁺") —
+ * Kolor punktu: środki krawędzi ośmiościanu (np. "pE⁺") i sześcianu (np. "pE′⁺") oraz punkty obok nich (np. "pE″⁺⁻") —
  * pierwsza litera pary (E K R) jaśniejsza, druga (F L S) ciemniejsza.
  */
 const colorOf = (p: NamedPoint): string => {
   const base = BASE[p[1]];
-  const letter = /^p([EFKLRS])′?[⁺⁻]$/.exec(p[0])?.[1] ?? "";
+  const letter = /^p([EFKLRS])(?:′?[⁺⁻]|″[⁺⁻]{2})$/.exec(p[0])?.[1] ?? "";
   if ("EKR".includes(letter) && letter !== "") return mix(base, 255, 0.35);
   if ("FLS".includes(letter) && letter !== "") return mix(base, 0, 0.3);
   return base;
@@ -548,23 +549,23 @@ const parseBrackets = (spec: string): Map<string, string[]> => {
 
 /**
  * Nazwa z zapisu w zadaniu: liczba znaków na końcu = 1 + liczba primów,
- * np. "V+" → "V⁺", "V++" → "V′⁺", "pT---" → "pT″⁻", "pZ-" → "pZ⁻".
+ * np. "V+" → "V⁺", "V++" → "V′⁺", "pT----" → "pT‴⁻", "pZ-" → "pZ⁻".
  */
 const nameOfToken = (token: string): string => {
   const m = /^([^+-]+)(\++|-+)$/.exec(token);
-  if (m === null || m[2]!.length > 3) {
+  if (m === null || m[2]!.length > 4) {
     throw new RangeError(`Nieznany zapis "${token}"`);
   }
-  const primes = ["", "′", "″"][m[2]!.length - 1]!;
+  const primes = ["", "′", "″", "‴"][m[2]!.length - 1]!;
   return m[1]! + primes + (m[2]![0] === "+" ? "⁺" : "⁻");
 };
 
-/** Kierunek patrzenia: środek ścianki ("Z-" → 🔵pZ⁻) albo róg ("U-" → ⬜pU″⁻). */
+/** Kierunek patrzenia: środek ścianki ("Z-" → 🔵pZ⁻) albo róg ("U-" → ⬜pU‴⁻). */
 const panelDirection = (token: string): V3 => {
   const letter = token[0] ?? "";
   if ("XYZ".includes(letter)) return pointByName("p" + supSign(token))[2];
   if ("TUVW".includes(letter)) {
-    return pointByName("p" + letter + "″" + supSign(token.slice(1)))[2];
+    return pointByName("p" + letter + "‴" + supSign(token.slice(1)))[2];
   }
   throw new RangeError(`Nieznany panel "${token}"`);
 };
