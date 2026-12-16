@@ -19,8 +19,8 @@
 	"html.format.wrapLineLength": 500,
 	"html.format.wrapAttributes": "preserve-aligned",
 	"[xml]": {
-		"editor.defaultFormatter": "vscode.html-language-features"
+		"editor.defaultFormatter": "redhat.vscode-xml"
 	},
-	"xml.format.wrapLineLength": 500,
+	"xml.format.wrapLineLength": 2000,
 	"xml.format.wrapAttributes": "preserve-aligned"
 }
