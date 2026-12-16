@@ -286,52 +286,52 @@
  </geometry>
 
  <geometry dim="1" role="oś" belongs="sześcian-foremny">
-  <axis id-key-0="x" hue="🔴" let="x" symbol-0="🔴x" />
-  <axis id-key-0="y" hue="🟢" let="y" symbol-0="🟢y" />
-  <axis id-key-0="z" hue="🔵" let="z" symbol-0="🔵z" />
+  <axis id-key-0="x" hue="🔴" let="x" symbol-0="🔴x" formula="x/1 = y/0 = z/0" />
+  <axis id-key-0="y" hue="🟢" let="y" symbol-0="🟢y" formula="x/0 = y/1 = z/0" />
+  <axis id-key-0="z" hue="🔵" let="z" symbol-0="🔵z" formula="x/0 = y/0 = z/1" />
 </geometry>
 
  <geometry dim="1" role="oś" belongs="ośmiościan-foremny">
-  <axis id-key-0="t" hue="🟪" let="t" symbol-0="🟪t" />
-  <axis id-key-0="u" hue="⬜" let="u" symbol-0="⬜u" />
-  <axis id-key-0="v" hue="🟫" let="v" symbol-0="🟫v" />
-  <axis id-key-0="w" hue="🟨" let="w" symbol-0="🟨w" />
+  <axis id-key-0="t" hue="🟪" let="t" symbol-0="🟪t" formula="x/1 = y/1 = z/1" />
+  <axis id-key-0="u" hue="⬜" let="u" symbol-0="⬜u" formula="x/1 = y/(-1) = z/(-1)" />
+  <axis id-key-0="v" hue="🟫" let="v" symbol-0="🟫v" formula="x/(-1) = y/1 = z/(-1)" />
+  <axis id-key-0="w" hue="🟨" let="w" symbol-0="🟨w" formula="x/(-1) = y/(-1) = z/1" />
 </geometry>
 
  <geometry dim="1" role="oś" belongs="czworościany-foremne">
-  <axis id-key-0="ag" id-key-1="ga" hue="🟪" let="ag ga" symbol-0="🟪ag" symbol-1="🟪ga" /><!-- oś przez "🟪pAG⁻", "⚫p0", "🟪pAG⁺"; -->
-  <axis id-key-0="gm" id-key-1="mg" hue="🟪" let="gm mg" symbol-0="🟪gm" symbol-1="🟪mg" /><!-- oś przez "🟪pGM⁻", "⚫p0", "🟪pGM⁺"; -->
-  <axis id-key-0="ma" id-key-1="am" hue="🟪" let="ma am" symbol-0="🟪ma" symbol-1="🟪am" /><!-- oś przez "🟪pMA⁻", "⚫p0", "🟪pMA⁺"; -->
-  <axis id-key-0="bh" id-key-1="hb" hue="⬜" let="bh hb" symbol-0="⬜bh" symbol-1="⬜hb" /><!-- oś przez "⬜pBH⁻", "⚫p0", "⬜pBH⁺"; -->
-  <axis id-key-0="hn" id-key-1="nh" hue="⬜" let="hn nh" symbol-0="⬜hn" symbol-1="⬜nh" /><!-- oś przez "⬜pHN⁻", "⚫p0", "⬜pHN⁺"; -->
-  <axis id-key-0="nb" id-key-1="bn" hue="⬜" let="nb bn" symbol-0="⬜nb" symbol-1="⬜bn" /><!-- oś przez "⬜pNB⁻", "⚫p0", "⬜pNB⁺"; -->
-  <axis id-key-0="ci" id-key-1="ic" hue="🟫" let="ci ic" symbol-0="🟫ci" symbol-1="🟫ic" /><!-- oś przez "🟫pCI⁻", "⚫p0", "🟫pCI⁺"; -->
-  <axis id-key-0="ip" id-key-1="pi" hue="🟫" let="ip pi" symbol-0="🟫ip" symbol-1="🟫pi" /><!-- oś przez "🟫pIP⁻", "⚫p0", "🟫pIP⁺"; -->
-  <axis id-key-0="pc" id-key-1="cp" hue="🟫" let="pc cp" symbol-0="🟫pc" symbol-1="🟫cp" /><!-- oś przez "🟫pPC⁻", "⚫p0", "🟫pPC⁺"; -->
-  <axis id-key-0="dj" id-key-1="jd" hue="🟨" let="dj jd" symbol-0="🟨dj" symbol-1="🟨jd" /><!-- oś przez "🟨pDJ⁻", "⚫p0", "🟨pDJ⁺"; -->
-  <axis id-key-0="jq" id-key-1="qj" hue="🟨" let="jq qj" symbol-0="🟨jq" symbol-1="🟨qj" /><!-- oś przez "🟨pJQ⁻", "⚫p0", "🟨pJQ⁺"; -->
-  <axis id-key-0="qd" id-key-1="dq" hue="🟨" let="qd dq" symbol-0="🟨qd" symbol-1="🟨dq" /><!-- oś przez "🟨pQD⁻", "⚫p0", "🟨pQD⁺"; -->
+  <axis id-key-0="ag" id-key-1="ga" hue="🟪" let="ag ga" symbol-0="🟪ag" symbol-1="🟪ga" formula="x/5 = y/5 = z/4" /><!-- oś przez "🟪pAG⁻", "⚫p0", "🟪pAG⁺"; -->
+  <axis id-key-0="gm" id-key-1="mg" hue="🟪" let="gm mg" symbol-0="🟪gm" symbol-1="🟪mg" formula="x/4 = y/5 = z/5" /><!-- oś przez "🟪pGM⁻", "⚫p0", "🟪pGM⁺"; -->
+  <axis id-key-0="ma" id-key-1="am" hue="🟪" let="ma am" symbol-0="🟪ma" symbol-1="🟪am" formula="x/5 = y/4 = z/5" /><!-- oś przez "🟪pMA⁻", "⚫p0", "🟪pMA⁺"; -->
+  <axis id-key-0="bh" id-key-1="hb" hue="⬜" let="bh hb" symbol-0="⬜bh" symbol-1="⬜hb" formula="x/5 = y/(-5) = z/(-4)" /><!-- oś przez "⬜pBH⁻", "⚫p0", "⬜pBH⁺"; -->
+  <axis id-key-0="hn" id-key-1="nh" hue="⬜" let="hn nh" symbol-0="⬜hn" symbol-1="⬜nh" formula="x/4 = y/(-5) = z/(-5)" /><!-- oś przez "⬜pHN⁻", "⚫p0", "⬜pHN⁺"; -->
+  <axis id-key-0="nb" id-key-1="bn" hue="⬜" let="nb bn" symbol-0="⬜nb" symbol-1="⬜bn" formula="x/5 = y/(-4) = z/(-5)" /><!-- oś przez "⬜pNB⁻", "⚫p0", "⬜pNB⁺"; -->
+  <axis id-key-0="ci" id-key-1="ic" hue="🟫" let="ci ic" symbol-0="🟫ci" symbol-1="🟫ic" formula="x/(-5) = y/5 = z/(-4)" /><!-- oś przez "🟫pCI⁻", "⚫p0", "🟫pCI⁺"; -->
+  <axis id-key-0="ip" id-key-1="pi" hue="🟫" let="ip pi" symbol-0="🟫ip" symbol-1="🟫pi" formula="x/(-4) = y/5 = z/(-5)" /><!-- oś przez "🟫pIP⁻", "⚫p0", "🟫pIP⁺"; -->
+  <axis id-key-0="pc" id-key-1="cp" hue="🟫" let="pc cp" symbol-0="🟫pc" symbol-1="🟫cp" formula="x/(-5) = y/4 = z/(-5)" /><!-- oś przez "🟫pPC⁻", "⚫p0", "🟫pPC⁺"; -->
+  <axis id-key-0="dj" id-key-1="jd" hue="🟨" let="dj jd" symbol-0="🟨dj" symbol-1="🟨jd" formula="x/(-5) = y/(-5) = z/4" /><!-- oś przez "🟨pDJ⁻", "⚫p0", "🟨pDJ⁺"; -->
+  <axis id-key-0="jq" id-key-1="qj" hue="🟨" let="jq qj" symbol-0="🟨jq" symbol-1="🟨qj" formula="x/(-4) = y/(-5) = z/5" /><!-- oś przez "🟨pJQ⁻", "⚫p0", "🟨pJQ⁺"; -->
+  <axis id-key-0="qd" id-key-1="dq" hue="🟨" let="qd dq" symbol-0="🟨qd" symbol-1="🟨dq" formula="x/(-5) = y/(-4) = z/5" /><!-- oś przez "🟨pQD⁻", "⚫p0", "🟨pQD⁺"; -->
 </geometry>
 
  <geometry dim="1" role="oś">
-  <axis id-key-0="a" hue="🔴" let="a" belongs="czworościany"        symbol-0="🔴a" /><!-- oś przez "🔴pA′⁻", "🔴pA⁻", "⚫p0", "🔴pA⁺", "🔴pA′⁺"; -->
-  <axis id-key-0="b" hue="🔴" let="b" belongs="czworościany"        symbol-0="🔴b" /><!-- oś przez "🔴pB′⁻", "🔴pB⁻", "⚫p0", "🔴pB⁺", "🔴pB′⁺"; -->
-  <axis id-key-0="c" hue="🔴" let="c" belongs="czworościany"        symbol-0="🔴c" /><!-- oś przez "🔴pC′⁻", "🔴pC⁻", "⚫p0", "🔴pC⁺", "🔴pC′⁺"; -->
-  <axis id-key-0="d" hue="🔴" let="d" belongs="czworościany"        symbol-0="🔴d" /><!-- oś przez "🔴pD′⁻", "🔴pD⁻", "⚫p0", "🔴pD⁺", "🔴pD′⁺"; -->
-  <axis id-key-0="e" hue="🔴" let="e" belongs="sześcian ośmiościan" symbol-0="🔴e" /><!-- oś przez "🔴pE′⁻", "🔴pE⁻", "⚫p0", "🔴pE⁺", "🔴pE′⁺"; -->
-  <axis id-key-0="f" hue="🔴" let="f" belongs="sześcian ośmiościan" symbol-0="🔴f" /><!-- oś przez "🔴pF′⁻", "🔴pF⁻", "⚫p0", "🔴pF⁺", "🔴pF′⁺"; -->
-  <axis id-key-0="g" hue="🟢" let="g" belongs="czworościany"        symbol-0="🟢g" /><!-- oś przez "🟢pG′⁻", "🟢pG⁻", "⚫p0", "🟢pG⁺", "🟢pG′⁺"; -->
-  <axis id-key-0="h" hue="🟢" let="h" belongs="czworościany"        symbol-0="🟢h" /><!-- oś przez "🟢pH′⁻", "🟢pH⁻", "⚫p0", "🟢pH⁺", "🟢pH′⁺"; -->
-  <axis id-key-0="i" hue="🟢" let="i" belongs="czworościany"        symbol-0="🟢i" /><!-- oś przez "🟢pI′⁻", "🟢pI⁻", "⚫p0", "🟢pI⁺", "🟢pI′⁺"; -->
-  <axis id-key-0="j" hue="🟢" let="j" belongs="czworościany"        symbol-0="🟢j" /><!-- oś przez "🟢pJ′⁻", "🟢pJ⁻", "⚫p0", "🟢pJ⁺", "🟢pJ′⁺"; -->
-  <axis id-key-0="k" hue="🟢" let="k" belongs="sześcian ośmiościan" symbol-0="🟢k" /><!-- oś przez "🟢pK′⁻", "🟢pK⁻", "⚫p0", "🟢pK⁺", "🟢pK′⁺"; -->
-  <axis id-key-0="l" hue="🟢" let="l" belongs="sześcian ośmiościan" symbol-0="🟢l" /><!-- oś przez "🟢pL′⁻", "🟢pL⁻", "⚫p0", "🟢pL⁺", "🟢pL′⁺"; -->
-  <axis id-key-0="m" hue="🔵" let="m" belongs="czworościany"        symbol-0="🔵m" /><!-- oś przez "🔵pM′⁻", "🔵pM⁻", "⚫p0", "🔵pM⁺", "🔵pM′⁺"; -->
-  <axis id-key-0="n" hue="🔵" let="n" belongs="czworościany"        symbol-0="🔵n" /><!-- oś przez "🔵pN′⁻", "🔵pN⁻", "⚫p0", "🔵pN⁺", "🔵pN′⁺"; -->
-  <axis id-key-0="p" hue="🔵" let="p" belongs="czworościany"        symbol-0="🔵p" /><!-- oś przez "🔵pP′⁻", "🔵pP⁻", "⚫p0", "🔵pP⁺", "🔵pP′⁺"; -->
-  <axis id-key-0="q" hue="🔵" let="q" belongs="czworościany"        symbol-0="🔵q" /><!-- oś przez "🔵pQ′⁻", "🔵pQ⁻", "⚫p0", "🔵pQ⁺", "🔵pQ′⁺"; -->
-  <axis id-key-0="r" hue="🔵" let="r" belongs="sześcian ośmiościan" symbol-0="🔵r" /><!-- oś przez "🔵pR′⁻", "🔵pR⁻", "⚫p0", "🔵pR⁺", "🔵pR′⁺"; -->
-  <axis id-key-0="s" hue="🔵" let="s" belongs="sześcian ośmiościan" symbol-0="🔵s" /><!-- oś przez "🔵pS′⁻", "🔵pS⁻", "⚫p0", "🔵pS⁺", "🔵pS′⁺"; -->
+  <axis id-key-0="a" hue="🔴" let="a" belongs="czworościany"        symbol-0="🔴a" formula="x/2 = y/1 = z/1" /><!-- oś przez "🔴pA′⁻", "🔴pA⁻", "⚫p0", "🔴pA⁺", "🔴pA′⁺"; -->
+  <axis id-key-0="b" hue="🔴" let="b" belongs="czworościany"        symbol-0="🔴b" formula="x/2 = y/(-1) = z/(-1)" /><!-- oś przez "🔴pB′⁻", "🔴pB⁻", "⚫p0", "🔴pB⁺", "🔴pB′⁺"; -->
+  <axis id-key-0="c" hue="🔴" let="c" belongs="czworościany"        symbol-0="🔴c" formula="x/(-2) = y/1 = z/(-1)" /><!-- oś przez "🔴pC′⁻", "🔴pC⁻", "⚫p0", "🔴pC⁺", "🔴pC′⁺"; -->
+  <axis id-key-0="d" hue="🔴" let="d" belongs="czworościany"        symbol-0="🔴d" formula="x/(-2) = y/(-1) = z/1" /><!-- oś przez "🔴pD′⁻", "🔴pD⁻", "⚫p0", "🔴pD⁺", "🔴pD′⁺"; -->
+  <axis id-key-0="e" hue="🔴" let="e" belongs="sześcian ośmiościan" symbol-0="🔴e" formula="x/0 = y/1 = z/1" /><!-- oś przez "🔴pE′⁻", "🔴pE⁻", "⚫p0", "🔴pE⁺", "🔴pE′⁺"; -->
+  <axis id-key-0="f" hue="🔴" let="f" belongs="sześcian ośmiościan" symbol-0="🔴f" formula="x/0 = y/1 = z/(-1)" /><!-- oś przez "🔴pF′⁻", "🔴pF⁻", "⚫p0", "🔴pF⁺", "🔴pF′⁺"; -->
+  <axis id-key-0="g" hue="🟢" let="g" belongs="czworościany"        symbol-0="🟢g" formula="x/1 = y/2 = z/1" /><!-- oś przez "🟢pG′⁻", "🟢pG⁻", "⚫p0", "🟢pG⁺", "🟢pG′⁺"; -->
+  <axis id-key-0="h" hue="🟢" let="h" belongs="czworościany"        symbol-0="🟢h" formula="x/1 = y/(-2) = z/(-1)" /><!-- oś przez "🟢pH′⁻", "🟢pH⁻", "⚫p0", "🟢pH⁺", "🟢pH′⁺"; -->
+  <axis id-key-0="i" hue="🟢" let="i" belongs="czworościany"        symbol-0="🟢i" formula="x/(-1) = y/2 = z/(-1)" /><!-- oś przez "🟢pI′⁻", "🟢pI⁻", "⚫p0", "🟢pI⁺", "🟢pI′⁺"; -->
+  <axis id-key-0="j" hue="🟢" let="j" belongs="czworościany"        symbol-0="🟢j" formula="x/(-1) = y/(-2) = z/1" /><!-- oś przez "🟢pJ′⁻", "🟢pJ⁻", "⚫p0", "🟢pJ⁺", "🟢pJ′⁺"; -->
+  <axis id-key-0="k" hue="🟢" let="k" belongs="sześcian ośmiościan" symbol-0="🟢k" formula="x/1 = y/0 = z/1" /><!-- oś przez "🟢pK′⁻", "🟢pK⁻", "⚫p0", "🟢pK⁺", "🟢pK′⁺"; -->
+  <axis id-key-0="l" hue="🟢" let="l" belongs="sześcian ośmiościan" symbol-0="🟢l" formula="x/(-1) = y/0 = z/1" /><!-- oś przez "🟢pL′⁻", "🟢pL⁻", "⚫p0", "🟢pL⁺", "🟢pL′⁺"; -->
+  <axis id-key-0="m" hue="🔵" let="m" belongs="czworościany"        symbol-0="🔵m" formula="x/1 = y/1 = z/2" /><!-- oś przez "🔵pM′⁻", "🔵pM⁻", "⚫p0", "🔵pM⁺", "🔵pM′⁺"; -->
+  <axis id-key-0="n" hue="🔵" let="n" belongs="czworościany"        symbol-0="🔵n" formula="x/1 = y/(-1) = z/(-2)" /><!-- oś przez "🔵pN′⁻", "🔵pN⁻", "⚫p0", "🔵pN⁺", "🔵pN′⁺"; -->
+  <axis id-key-0="p" hue="🔵" let="p" belongs="czworościany"        symbol-0="🔵p" formula="x/(-1) = y/1 = z/(-2)" /><!-- oś przez "🔵pP′⁻", "🔵pP⁻", "⚫p0", "🔵pP⁺", "🔵pP′⁺"; -->
+  <axis id-key-0="q" hue="🔵" let="q" belongs="czworościany"        symbol-0="🔵q" formula="x/(-1) = y/(-1) = z/2" /><!-- oś przez "🔵pQ′⁻", "🔵pQ⁻", "⚫p0", "🔵pQ⁺", "🔵pQ′⁺"; -->
+  <axis id-key-0="r" hue="🔵" let="r" belongs="sześcian ośmiościan" symbol-0="🔵r" formula="x/1 = y/1 = z/0" /><!-- oś przez "🔵pR′⁻", "🔵pR⁻", "⚫p0", "🔵pR⁺", "🔵pR′⁺"; -->
+  <axis id-key-0="s" hue="🔵" let="s" belongs="sześcian ośmiościan" symbol-0="🔵s" formula="x/1 = y/(-1) = z/0" /><!-- oś przez "🔵pS′⁻", "🔵pS⁻", "⚫p0", "🔵pS⁺", "🔵pS′⁺"; -->
  </geometry>
 
  <geometry dim="1" role="krawędź" belongs="sześcian-foremny">
